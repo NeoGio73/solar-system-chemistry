@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+title: "Ocean Worlds: a browser tool for the chemistry of the solar system"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Picione
+    given-names: John
+    affiliation: Daytona State College
+    orcid: "https://orcid.org/0009-0007-9182-9664"
+license: MIT
+repository-code: "https://github.com/NeoGio73/solar-system-chemistry"
+url: "https://neogio73.github.io/solar-system-chemistry/"
+keywords:
+  - Enceladus
+  - Europa
+  - ocean worlds
+  - solution chemistry
+  - astronomy education
+  - chemistry education

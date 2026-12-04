@@ -1,0 +1,46 @@
+# Ocean Worlds: the chemistry of the solar system
+
+A browser tool for learning solution chemistry from the hidden oceans of Saturn's moon Enceladus and
+Jupiter's moon Europa. It is the materials for the astroEDU activity "Salty Oceans Under Ice" (ages 16–19,
+secondary and first-year university chemistry), and is built to carry later lessons on other worlds.
+
+- **Enceladus, "Salt in the spray":** the spray of vapour and ice grains from the south-polar cracks,
+  Cassini's results on the salt in the grains, practice readings to sample near the vents and in the E ring,
+  and a cutaway of the ice shell, ocean and rocky core.
+- **Europa, "An ocean that conducts":** Jupiter's magnetic field sweeping past Europa, the field a
+  conducting salty ocean makes in response (switch the inside between ocean and solid ice), a conductivity
+  check (pure water, ice, salt water), and the sodium chloride Hubble found in young chaos terrain.
+
+Every value shown comes from `data/worlds.json`, with its unit, source, link and status. The 3D views are
+not to scale and say so. Nothing about the student is stored or sent; the only thing kept in the browser
+is the graphics choice.
+
+## Using it
+
+- **Online:** open the GitHub Pages address (`https://neogio73.github.io/solar-system-chemistry/`, once
+  Pages is turned on).
+- **Offline:** download the repository as a ZIP, unzip it, and double-click `index.html`. Everything is in
+  the folder; nothing is fetched from the internet.
+
+The start screen measures the device and picks a graphics setting (High, Medium or Low), as in the author's
+other tools; students can change it there or with the Graphics button. Address options: `?tier=low`
+(or `medium`, `high`) skips the check; `?world=europa` (or `enceladus`) skips the start screen;
+`?review=1` hides the author's name for double-blind review.
+
+## Editing it
+
+- Science values: `data/worlds.json`. Interface text: `data/strings.en.json` (copy it to translate).
+  Title, author and links: `data/config.json` (the author's name appears nowhere else).
+- Code: `src/`. It holds no science values; `tools/check.py` fails if a number with a unit appears there.
+- Build: `npm install`, then `npm run build` writes `app.js` (one script with three.js, the code and the
+  data inside, so the tool opens from a folder). Commit `app.js` with every change.
+- Check before every commit: `python3 tools/check.py`.
+- Browser test (needs Python Playwright and Chrome): `python3 test/browser.py file /tmp/shots` opens every
+  view, saves screenshots and fails on console errors or three.js warnings.
+
+## Credits and licences
+
+Code: MIT licence (`LICENSE`). Text and data: CC BY 4.0 (`LICENSE-CONTENT.md`). Third-party parts are listed
+in `THIRD-PARTY-NOTICES.md`. The code and drafts of the text were developed with the help of generative AI
+tools; the author checked every scientific value against the cited sources and is responsible for all
+content.

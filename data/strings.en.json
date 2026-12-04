@@ -1,0 +1,180 @@
+{
+  "_about": "Every word the tool shows, in English. To translate, copy this file as strings.<language>.json, translate the values (never the keys) and keep the {placeholders} as they are. Numbers and units come from worlds.json.",
+  "start": {
+    "eyebrow": "Solar system chemistry",
+    "lead": "Two small moons hide oceans under their ice. Use real spacecraft results to find out how salty they are, and how scientists can tell the oceans are there at all.",
+    "choose": "Choose a world",
+    "checking": "Checking graphics…",
+    "start": "Start",
+    "status_measuring": "Measuring {tier} graphics…",
+    "status_result": "Graphics: {tier} ({fps} frames per second measured)",
+    "status_unmeasured": "Graphics: {tier} (could not measure)",
+    "status_chosen": "Graphics: {tier} (chosen)",
+    "graphics": "Graphics",
+    "auto": "Auto",
+    "no_webgl": "This browser cannot show the 3D view (WebGL is off or not supported). Try another browser, or ask your instructor for the worksheet version."
+  },
+  "tiers": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "top": {
+    "world": "World",
+    "graphics": "Graphics",
+    "about": "About",
+    "menu": "Start screen"
+  },
+  "worlds": {
+    "enceladus": {
+      "name": "Enceladus",
+      "host": "moon of Saturn",
+      "pick": "Salt in the spray"
+    },
+    "europa": {
+      "name": "Europa",
+      "host": "moon of Jupiter",
+      "pick": "An ocean that conducts"
+    }
+  },
+  "view": {
+    "not_to_scale": "Not to scale",
+    "not_to_scale_note": "Sizes, distances and layer thicknesses are drawn for clarity, not to scale.",
+    "cutaway": "Cutaway",
+    "labels": "Labels",
+    "plume": "Spray",
+    "field": "Jupiter's field",
+    "inside": "Inside",
+    "inside_ocean": "Salty ocean",
+    "inside_ice": "Solid ice only",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "controls": "View controls",
+    "rotate_help": "3D view. Drag, or use the arrow keys, to turn it; scroll, or use + and −, to zoom. The Text view tab describes what is shown."
+  },
+  "labels": {
+    "enceladus": "Enceladus",
+    "europa": "Europa",
+    "saturn": "Saturn (far away)",
+    "jupiter": "Jupiter (far away)",
+    "stripes": "Warm cracks (\"tiger stripes\")",
+    "plume": "Spray of vapour and ice grains",
+    "ice": "Ice shell",
+    "ocean": "Salty ocean",
+    "core": "Rocky core",
+    "interior": "Rocky interior",
+    "chaos": "Young chaos terrain (Tara Regio)",
+    "induced": "Field made by the ocean",
+    "galileo": "Galileo spacecraft (path)",
+    "no_ocean": "Solid ice (no ocean)"
+  },
+  "panel": {
+    "tabs": {
+      "data": "Data",
+      "samples": "Samples",
+      "describe": "Text view",
+      "try": "Try it"
+    },
+    "source": "Source",
+    "status": {
+      "sourced": "From the source",
+      "calculated": "Calculated from sourced values",
+      "model": "Setting for this tool"
+    },
+    "show_source": "About this value"
+  },
+  "enceladus": {
+    "intro": "Cassini flew through the spray from Enceladus's south pole and through Saturn's E ring, which the spray feeds. Its dust analyser broke ice grains apart and measured what was in them.",
+    "cards": {
+      "salt": "Salt in salt-rich grains",
+      "salts": "Salts found",
+      "ering": "Out in the E ring",
+      "vents": "Close to the vents",
+      "phosphate": "Phosphate in the ocean",
+      "why": "Why phosphate stays dissolved",
+      "seawater": "Earth's seawater, for comparison"
+    },
+    "ering_text": "{salt_poor} almost pure ice; {salt_rich} salt-rich",
+    "vents_text": "{share} is in salt-rich grains",
+    "phosphate_text": "{value} {unit}, at least 100 times Earth's ocean",
+    "seawater_text": "{salinity}; Na⁺ {na}; Cl⁻ {cl}",
+    "sample_head": "Sample ice grains",
+    "sample_help": "Collect grains in two places. Each salt-rich grain gives a practice reading of its salt content. Record them on your worksheet.",
+    "sample_vents": "Sample near the vents",
+    "sample_ering": "Sample in the E ring",
+    "practice_note": "Practice readings are drawn at random within the measured range of {low} to {high} {unit} and rounded to {step} {step_unit}. They are not individual Cassini measurements.",
+    "table": {
+      "n": "Grain",
+      "where": "Where",
+      "kind": "Kind",
+      "salt": "Sodium salts"
+    },
+    "where_vents": "Near the vents",
+    "where_ering": "E ring",
+    "kind_rich": "Salt-rich",
+    "kind_poor": "Almost pure ice",
+    "trace": "Traces only",
+    "none_yet": "No grains sampled yet.",
+    "summary": "{n} grains: {rich} salt-rich, {poor} almost pure ice. Mean of the salt-rich readings: {mean} {unit}.",
+    "summary_none": "{n} grains: no salt-rich grains yet.",
+    "clear": "Clear samples",
+    "describe": {
+      "base": "Enceladus, a small white moon of Saturn, is in the centre. Saturn is a pale, banded ball far behind it.",
+      "plume_on": "A spray of vapour and ice grains rises from four warm cracks near the south pole. Round points are almost pure ice; diamond-shaped points are salt-rich grains.",
+      "plume_off": "The spray is hidden.",
+      "cut_on": "A wedge is cut out of the moon to show the layers inside: an ice shell on the outside, a salty ocean under it, and a rocky core in the middle. The layers are not drawn to scale.",
+      "cut_off": "The moon is shown whole."
+    }
+  },
+  "europa": {
+    "intro": "Europa sits inside Jupiter's magnetic field. As Jupiter turns, the field at Europa swings back and forth. A layer that conducts electricity would make a magnetic field of its own in response, and Galileo's magnetometer looked for it.",
+    "cards": {
+      "flip": "Jupiter's field at Europa reverses every",
+      "flyby": "Galileo's closest test flyby",
+      "result": "What the magnetometer showed",
+      "salt": "Salt on the surface"
+    },
+    "flyby_text": "{value} {unit} above the surface, {date}",
+    "salt_text": "Irradiated sodium chloride absorbs light at {value} {unit}, seen by the Hubble Space Telescope in young chaos terrain.",
+    "test_head": "Try it: what is inside?",
+    "test_help": "Switch the inside between a salty ocean and solid ice, and watch whether Europa makes a field of its own. Then check which liquids conduct.",
+    "response_ocean": "A conducting layer: Europa makes its own field, pointing against Jupiter's change. This matches what Galileo measured.",
+    "response_ice": "No conducting layer: no field of its own. This does not match what Galileo measured.",
+    "conduct_head": "Which conducts?",
+    "conduct": {
+      "pure": {
+        "name": "Pure water",
+        "result": "Bulb dark: almost no ions."
+      },
+      "ice": {
+        "name": "Ice",
+        "result": "Bulb dark: ions cannot move in the solid."
+      },
+      "salt": {
+        "name": "Salt water (NaCl)",
+        "result": "Bulb lit: NaCl(s) → Na⁺(aq) + Cl⁻(aq). The ions carry the current."
+      }
+    },
+    "describe": {
+      "base": "Europa, a pale moon criss-crossed with reddish-brown lines, is in the centre. Jupiter is a large banded ball behind it.",
+      "field_on": "Curved lines show Jupiter's magnetic field sweeping past Europa. Their direction reverses back and forth.",
+      "field_off": "Jupiter's field lines are hidden.",
+      "inside_ocean": "Inside is a salty ocean. Short arrows around Europa show the field the ocean makes, which reverses with Jupiter's.",
+      "inside_ice": "Inside is solid ice only. Europa makes no field of its own.",
+      "cut_on": "A wedge is cut out to show the ice shell, the layer under it and the rocky interior. The layers are not drawn to scale.",
+      "cut_off": "The moon is shown whole."
+    },
+    "clock": "Time shown (sped up): {h} h. Jupiter's field at Europa reverses every {p} {unit}."
+  },
+  "about": {
+    "title": "About this tool",
+    "what": "A browser tool for learning solution chemistry from the oceans of Enceladus and Europa. It runs on any computer with a web browser and sends nothing anywhere.",
+    "scale": "The 3D views are not to scale. Sizes, distances and layer thicknesses are drawn so they can be seen.",
+    "values": "Every value shown has a source. Select \"About this value\" beside it to see where it comes from.",
+    "made_by": "Made by {author}, {affiliation}.",
+    "made_by_review": "Author's name withheld for review.",
+    "ai": "The code and drafts of the text were developed with the help of generative AI tools. The author checked every scientific value against the cited sources and is responsible for all content.",
+    "licence": "Code: MIT licence. Text and data: CC BY 4.0. Fonts: SIL Open Font License. three.js: MIT licence.",
+    "close": "Close"
+  }
+}

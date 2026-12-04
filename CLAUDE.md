@@ -1,0 +1,40 @@
+# CLAUDE.md — Ocean Worlds (solar-system-chemistry)
+
+Read this at the start of every session, before changing any code.
+
+## Rules that hold throughout
+
+1. **No science in `src/`.** Every number, unit and sentence of science comes from `data/worlds.json`
+   (value, unit, source, url, status). A new value gets a real source; never invent one. Settings made for
+   the simulation have status `model` and a `note` saying why.
+2. **All interface text in `data/strings.en.json`**, so the tool can be translated. Keep `{placeholders}`.
+3. **Units on every number shown.** No bare numbers in the interface.
+4. **Not to scale, always said.** The "Not to scale" tag stays on every 3D view; cutaway layers are not
+   given thicknesses.
+5. **The author's name lives only in `data/config.json`.** `?review=1` (or `"review": true`) hides it for
+   double-blind review.
+6. **No student data.** No analytics, no network calls. `localStorage` holds the graphics choice only.
+7. **Opens from a folder.** `app.js` is a classic script (esbuild `iife`) with the data inside, so a
+   double-clicked `index.html` works. Do not switch to ES modules, `fetch()` of data, or CDN links.
+8. **Accessibility.** Everything works by keyboard with a visible focus ring; the Text view tab describes
+   the 3D view; colour is never the only signal (salt-rich grains are diamonds, salt-poor grains are round);
+   honour `prefers-reduced-motion`.
+9. **Graphics tiers** (High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
+   in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository).
+10. **Before every commit:** `npm run build`, `python3 tools/check.py`, and `python3 test/browser.py`.
+    Commit `app.js` with the change.
+11. **Git:** author name `NeoGio73`, email as in the owner's other repositories. Keep the co-author and
+    session lines at the end of each commit message. Do not change repository settings or enable hosting.
+
+## three.js
+
+Pinned at 0.187.0 (r187) in `package.json`. Check the installed source in `node_modules/three/` before
+using an API from memory. Stay on `WebGLRenderer` (not WebGPU/TSL). Use `THREE.Timer`, not `THREE.Clock`.
+After any change, the browser test must show no three.js warnings at any tier.
+
+## Where things are
+
+- `src/main.js`: start screen, graphics check, worlds, view controls, panel, dialogs.
+- `src/enceladus.js`, `src/europa.js`: the two scenes. `src/common.js`: star field, surface maps drawn at
+  start, giant planets, layered moon and cutaway, labels. `src/engine.js`: renderer, bloom, tiers.
+- `data/`: `worlds.json` (science), `strings.en.json` (text), `config.json` (title, author, links).

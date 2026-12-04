@@ -1,0 +1,12 @@
+{
+  "_about": "Settings that are not science and not interface text. The author's name and links appear here and nowhere else, so a review copy can hide them: open the tool with ?review=1, or set review to true before building the copy for double-blind review.",
+  "title": "Ocean Worlds",
+  "subtitle": "The chemistry of the solar system",
+  "author": "John Picione",
+  "affiliation": "Daytona State College",
+  "orcid": "https://orcid.org/0009-0007-9182-9664",
+  "repository": "https://github.com/NeoGio73/solar-system-chemistry",
+  "review": false,
+  "version": "0.1.0",
+  "storage_key": "ssc-prefs"
+}
