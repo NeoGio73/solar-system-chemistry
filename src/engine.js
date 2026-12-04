@@ -1,4 +1,4 @@
-// Renderer, post-processing and the three graphics tiers. Text, data and every number are the same in all
+// Renderer, post-processing and the four graphics tiers (Ultra, High, Medium, Low, as in Daughter). Text, data and every number are the same in all
 // tiers; only the look changes. The tier method follows the owner's earlier tools (Daughter in the CHM1025
 // repository, Star to Black Hole): measure about 90 frames at Medium on the start screen, try High if that
 // was fast and keep it only if it stays fast, drop to Low if it was slow, and in Auto lower the render
@@ -10,6 +10,17 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export const TIERS = {
+  ultra: {
+    scale: 1.0, minScale: 0.85,
+    maxDpr: 2.5,
+    tex: 4096,
+    seg: 192,
+    plume: 14000,
+    stars: 9000,
+    lines: 18,
+    steps: 240,
+    bloom: { strength: 0.5, radius: 0.5, threshold: 0.8, res: 1.0 },
+  },
   high: {
     scale: 1.0, minScale: 0.75,   // render scale (fraction of the device pixel ratio), and how far Auto may lower it
     maxDpr: 2,                     // maximum device pixel ratio
@@ -44,7 +55,7 @@ export const TIERS = {
     bloom: null,
   },
 };
-export const ORDER = ['low', 'medium', 'high'];
+export const ORDER = ['low', 'medium', 'high', 'ultra'];
 
 // Thresholds of the start-screen check (milliseconds per frame), as in the owner's game.
 export const BENCH = { frames: 90, fast: 18.5, keepHigh: 19.5, slow: 34, timeout: 6000, minFrames: 15 };

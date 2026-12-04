@@ -19,7 +19,7 @@ Read this at the start of every session, before changing any code.
 8. **Accessibility.** Everything works by keyboard with a visible focus ring; the Text view tab describes
    the 3D view; colour is never the only signal (salt-rich grains are diamonds, salt-poor grains are round);
    honour `prefers-reduced-motion`.
-9. **Graphics tiers** (High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
+9. **Graphics tiers** (Ultra, High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
    in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository).
 10. **Before every commit:** `npm run build`, `python3 tools/check.py`, and `python3 test/browser.py`.
     Commit `app.js` with the change.

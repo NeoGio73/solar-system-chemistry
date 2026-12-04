@@ -15,6 +15,7 @@
     "no_webgl": "This browser cannot show the 3D view (WebGL is off or not supported). Try another browser, or ask your instructor for the worksheet version."
   },
   "tiers": {
+    "ultra": "Ultra",
     "high": "High",
     "medium": "Medium",
     "low": "Low"

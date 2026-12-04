@@ -22,9 +22,9 @@ is the graphics choice.
 - **Offline:** download the repository as a ZIP, unzip it, and double-click `index.html`. Everything is in
   the folder; nothing is fetched from the internet.
 
-The start screen measures the device and picks a graphics setting (High, Medium or Low), as in the author's
+The start screen measures the device and picks a graphics setting (Ultra, High, Medium or Low), as in the author's
 other tools; students can change it there or with the Graphics button. Address options: `?tier=low`
-(or `medium`, `high`) skips the check; `?world=europa` (or `enceladus`) skips the start screen;
+(or `medium`, `high`, `ultra`) skips the check; `?world=europa` (or `enceladus`) skips the start screen;
 `?review=1` hides the author's name for double-blind review.
 
 ## Editing it

@@ -1,6 +1,6 @@
 // The tool: start screen with the graphics check, the two worlds, view controls, the data panel, samples,
 // the text view and the dialogs. Address options:
-//   ?tier=high|medium|low   start on a tier (skips the check)
+//   ?tier=ultra|high|medium|low  start on a tier (skips the check)
 //   ?world=enceladus|europa start in a world (skips the start screen)
 //   ?review=1               hide the author's name (copy for double-blind review)
 import * as THREE from 'three';
@@ -172,7 +172,7 @@ function refreshTierButtons() {
     const bar = $(id);
     bar.setAttribute('aria-label', t('top.graphics'));
     if (!bar.childElementCount) {
-      for (const k of ['auto', 'high', 'medium', 'low']) {
+      for (const k of ['auto', 'ultra', 'high', 'medium', 'low']) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'chip'; b.dataset.tier = k;
         b.textContent = k === 'auto' ? t('start.auto') : t('tiers.' + k);
@@ -202,6 +202,8 @@ function pickTier(k) {
 const frameTimes = [];
 let benchmarking = false;
 async function measure(frames) {
+  // a page in a background tab or a hidden window draws few or no frames; wait until it can be seen
+  while (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
   frameTimes.length = 0;
   benchmarking = true;
   const t0 = performance.now();
@@ -227,20 +229,22 @@ async function runBenchmark(first) {
   setStatus(t('start.status_measuring', { tier: t('tiers.' + tierKey) }));
   await sleep(600);
   let ms = await measure(BENCH.frames);
-  if (ms !== null) {
-    const idx = ORDER.indexOf(tierKey);
-    if (ms < BENCH.fast && idx < ORDER.length - 1) {
+  if (ms !== null && ms < BENCH.fast) {
+    // fast: try each higher tier in turn, keeping it only if it stays fast
+    while (ORDER.indexOf(tierKey) < ORDER.length - 1) {
       const prev = tierKey;
-      setTier(ORDER[idx + 1]);
+      setTier(ORDER[ORDER.indexOf(tierKey) + 1]);
       await sleep(800);
       const ms2 = await measure(BENCH.frames);
-      if (ms2 === null || ms2 > BENCH.keepHigh) setTier(prev); else ms = ms2;
-    } else if (ms > BENCH.slow && idx > 0) {
-      setTier(ORDER[idx - 1]);
-      await sleep(800);
-      const ms2 = await measure(BENCH.frames);   // report the speed of the tier it settled on
-      if (ms2 !== null) ms = ms2;
+      if (ms2 === null || ms2 > BENCH.keepHigh) { setTier(prev); break; }
+      ms = ms2;
+      if (ms2 >= BENCH.fast) break;
     }
+  } else if (ms !== null && ms > BENCH.slow && ORDER.indexOf(tierKey) > 0) {
+    setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
+    await sleep(800);
+    const ms2 = await measure(BENCH.frames);   // report the speed of the tier it settled on
+    if (ms2 !== null) ms = ms2;
   }
   setStatus(ms === null
     ? t('start.status_unmeasured', { tier: t('tiers.' + tierKey) })
@@ -547,7 +551,7 @@ let fpsAcc = 0, fpsN = 0, fps = 0, lowSince = 0, clockT = 0;
 function frame(ts) {
   timer.update(ts);
   const dt = Math.min(timer.getDelta(), 0.1);
-  if (benchmarking) frameTimes.push(dt * 1000);
+  if (benchmarking && !document.hidden) frameTimes.push(dt * 1000);
   controls.update();
   const moving = !view.paused || !started;
   world.update(dt, moving, renderer.getPixelRatio());

@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.goto(base + '?tier=low')
     pg.wait_for_timeout(2500)
     pg.screenshot(path=str(out / '1-start.png'))
-    for tier in ['low', 'high']:
+    for tier in ['low', 'high', 'ultra']:
         pg.goto(base + f'?tier={tier}&world=enceladus')
         pg.wait_for_timeout(3000)
         pg.screenshot(path=str(out / f'2-enceladus-{tier}.png'))
