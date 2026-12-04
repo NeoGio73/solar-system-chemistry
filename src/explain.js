@@ -166,10 +166,10 @@ const PICTURES = {
 
 const section = (head, html, tag) => `<h3 class="ex-head">${esc(head)}${tag ? ` <span class="ex-tag">${esc(tag)}</span>` : ''}</h3>${html}`;
 
-function steps(base, sKey, fKey) {
+function steps(base, sKey, fKey, vars) {
   let html = '';
   for (let i = 1; has(`${base}.${sKey}${i}`) || FORMULAS[`${base}.${fKey}${i}`]; i++) {
-    if (has(`${base}.${sKey}${i}`)) html += `<p>${esc(t(`${base}.${sKey}${i}`))}</p>`;
+    if (has(`${base}.${sKey}${i}`)) html += `<p>${esc(t(`${base}.${sKey}${i}`, vars))}</p>`;
     const f = FORMULAS[`${base}.${fKey}${i}`];
     if (f) html += `<div class="formula">${f}</div>`;
   }
@@ -196,7 +196,7 @@ function words(base, v) {
 }
 
 /** The body of the "About this value" box for the value at this path in worlds.json. */
-export function explainHTML(path, v) {
+export function explainHTML(path, v, vars) {
   const base = `explain.${path}`;
   const rows = [];
   // the value and where it comes from
@@ -206,16 +206,16 @@ export function explainHTML(path, v) {
   if (v.source) head += `<p class="small">${esc(t('panel.source'))}: ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.source)}</a>` : esc(v.source)}</p>`;
   rows.push(head);
   if (PICTURES[path] && has(`${base}.alt`)) rows.push(section(t('explain.head_picture'), PICTURES[path](t(`${base}.alt`))));
-  if (has(`${base}.why`)) rows.push(section(t('explain.head_why'), `<p>${esc(t(`${base}.why`))}</p>`));
+  if (has(`${base}.why`)) rows.push(section(t('explain.head_why'), `<p>${esc(t(`${base}.why`, vars))}</p>`));
   // the working every student is expected to follow
-  const work = steps(base, 's', 'f');
+  const work = steps(base, 's', 'f', vars);
   if (work) {
     let w = work;
     if (has(`${base}.assume`)) w += `<p class="small muted">${esc(t('explain.assumes'))}: ${esc(t(`${base}.assume`))}</p>`;
     rows.push(section(t('explain.head_work'), w, t('explain.core')));
   }
   // physics for older students, folded until opened
-  const phys = steps(base, 'p', 'pf');
+  const phys = steps(base, 'p', 'pf', vars);
   if (phys) {
     rows.push(`<details class="ex-further"><summary><span class="ex-head-in">${esc(t('explain.head_further'))}</span> <span class="ex-tag">${esc(t('explain.further_note'))}</span></summary>${phys}</details>`);
   }

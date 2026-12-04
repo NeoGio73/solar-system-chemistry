@@ -100,6 +100,49 @@
       "source": "NASA/JPL, \"Sounds of Enceladus\", PIA07869 (Cassini magnetometer team, Imperial College London)",
       "url": "https://science.nasa.gov/photojournal/sounds-of-enceladus/",
       "status": "sourced"
+    },
+    "seafloor": {
+      "value": "Hot water reacting with rock on the seafloor",
+      "unit": "",
+      "what": "What Cassini's dust analyser and mass spectrometer tell us about the boundary between Enceladus's ocean and its rocky core",
+      "source": "Hsu, H.-W. et al. 2015, \"Ongoing hydrothermal activities within Enceladus\", Nature 519, 207–210; Waite, J. H. et al. 2017, \"Cassini finds molecular hydrogen in the Enceladus plume: Evidence for hydrothermal processes\", Science 356, 155–159",
+      "url": "https://www.doi.org/10.1038/NATURE14262",
+      "status": "sourced"
+    },
+    "silica_radius": {
+      "low": 2,
+      "high": 8,
+      "unit": "nm",
+      "what": "Radius of the silica (SiO₂) nanoparticles found by Cassini's dust analyser, which came from Enceladus's ocean",
+      "source": "Hsu, H.-W. et al. 2015, \"Ongoing hydrothermal activities within Enceladus\", Nature 519, 207–210",
+      "url": "https://www.doi.org/10.1038/NATURE14262",
+      "status": "sourced"
+    },
+    "hydrothermal_temperature": {
+      "value": 90,
+      "unit": "°C",
+      "qualifier": "more than",
+      "what": "Temperature of the water–rock reactions needed to make such silica grains, from laboratory experiments",
+      "source": "Hsu, H.-W. et al. 2015, \"Ongoing hydrothermal activities within Enceladus\", Nature 519, 207–210",
+      "url": "https://www.doi.org/10.1038/NATURE14262",
+      "status": "sourced"
+    },
+    "hydrogen": {
+      "value": "Molecular hydrogen (H₂) in the spray; the most plausible source is reactions between hot rock and water",
+      "unit": "",
+      "date": "flyby of October 2015",
+      "what": "What Cassini's Ion and Neutral Mass Spectrometer found",
+      "source": "Waite, J. H. et al. 2017, \"Cassini finds molecular hydrogen in the Enceladus plume: Evidence for hydrothermal processes\", Science 356, 155–159",
+      "url": "https://sseh.uchicago.edu/doc/Waite_et_al_2017.pdf",
+      "status": "sourced"
+    },
+    "iron_hydrogen": {
+      "value": "Water oxidizes some of the iron (Fe²⁺) in the rock to magnetite, giving off hydrogen gas",
+      "unit": "",
+      "what": "How hot water and iron-bearing rock make H₂ on Earth",
+      "source": "Sleep, N. H. et al. 2004, \"H₂-rich fluids from serpentinization\", Proceedings of the National Academy of Sciences 101, 12818",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC516479",
+      "status": "sourced"
     }
   },
   "europa": {
@@ -392,6 +435,34 @@
       "url": "https://pressbooks.online.ucf.edu/chemistryfundamentals/chapter/11-5-colligative-properties/",
       "status": "sourced",
       "sig": 3
+    },
+    "atomic_weight_si": {
+      "value": 28.085,
+      "unit": "g/mol",
+      "what": "Atomic weight of silicon",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "molar_mass_sio2": {
+      "value": 60.08,
+      "unit": "g/mol",
+      "what": "Molar mass of silica, SiO₂",
+      "formula": "chemistry.atomic_weight_si + 2*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "density_silica": {
+      "value": 2.2,
+      "unit": "g/cm³",
+      "what": "Density of amorphous silica (specific gravity 2.2)",
+      "source": "NOAA CAMEO Chemicals, \"Silica, amorphous\" (from the NIOSH Pocket Guide)",
+      "url": "https://cameochemicals.noaa.gov/chemical/25061",
+      "status": "sourced",
+      "sig": 2
     }
   },
   "constants": {
@@ -500,6 +571,13 @@
       "unit": "nm",
       "what": "Red end of the spectrum picture",
       "note": "Drawing range for the picture only; the eye sees a little beyond both ends.",
+      "status": "model"
+    },
+    "silica_radius": {
+      "value": 4,
+      "unit": "nm",
+      "what": "Radius of the silica grain in the worked example",
+      "note": "A round value inside the measured range (enceladus.silica_radius).",
       "status": "model"
     }
   },
@@ -917,6 +995,42 @@
       "formula": "earth.seawater_cl/1000*earth.seawater_density/1000",
       "source": "Worked out here",
       "sig": 3,
+      "status": "calculated"
+    },
+    "silica_r_cm": {
+      "value": 4e-07,
+      "unit": "cm",
+      "what": "Grain radius in centimetres",
+      "formula": "examples.silica_radius*1e-7",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
+    },
+    "silica_volume": {
+      "value": 2.68e-19,
+      "unit": "cm³",
+      "what": "Volume of the example grain, (4/3)πr³",
+      "formula": "4/3*3.141592653589793*(examples.silica_radius*1e-7)**3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "silica_mass": {
+      "value": 5.9e-19,
+      "unit": "g",
+      "what": "Mass of the example grain",
+      "formula": "chemistry.density_silica*4/3*3.141592653589793*(examples.silica_radius*1e-7)**3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "silica_units": {
+      "value": 5900.0,
+      "unit": "SiO₂ units",
+      "what": "SiO₂ formula units in the example grain",
+      "formula": "chemistry.density_silica*4/3*3.141592653589793*(examples.silica_radius*1e-7)**3/chemistry.molar_mass_sio2*constants.avogadro",
+      "source": "Worked out here",
+      "sig": 2,
       "status": "calculated"
     }
   }

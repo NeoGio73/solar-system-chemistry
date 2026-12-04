@@ -12,6 +12,7 @@ import { createEnceladus } from './enceladus.js';
 import { createEuropa } from './europa.js';
 import { explainHTML } from './explain.js';
 import { sound, loadRecordings } from './sound.js';
+import { createSeafloor } from './closeup.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -549,7 +550,9 @@ function describe() {
   const parts = [t(D + 'base')];
   if (worldKey === 'enceladus') parts.push(t(D + (view.plume ? 'plume_on' : 'plume_off')));
   else parts.push(t(D + (view.field ? 'field_on' : 'field_off')), t(D + (view.ocean ? 'inside_ocean' : 'inside_ice')));
-  parts.push(t(D + (view.cut ? 'cut_on' : 'cut_off')), t('view.not_to_scale_note'));
+  parts.push(t(D + (view.cut ? 'cut_on' : 'cut_off')));
+  if (view.cut && worldKey === 'enceladus') parts.push(t('zoom.describe_hint', { label: t('zoom.open_seafloor') }));
+  parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ');
 }
 
@@ -562,6 +565,78 @@ function about() {
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
 $('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg-graphics').showModal(); });
+
+// ---------------------------------------------------------------- close-ups of the boundaries inside a moon
+// A button sits on the cut face at the seafloor while the cutaway is open. It flies the camera in and opens a
+// close-up drawn at the scale of molecules, with its evidence and its chemistry.
+const zoomBtn = document.createElement('button');
+zoomBtn.type = 'button'; zoomBtn.className = 'hotspot'; zoomBtn.textContent = t('zoom.open_seafloor'); zoomBtn.hidden = true;
+viewport.append(zoomBtn);
+const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.Vector3();
+let zoomOpen = false, closeup = null, fly = null, saved = null;
+function updateHotspot() {
+  const A = world && world.anchors;
+  let show = started && !zoomOpen && view.cut && worldKey === 'enceladus' && A && A.seafloor;
+  if (show) {
+    A.seafloor(hsPos); A.seafloorNormal(hsN);
+    if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
+    hsPos.project(camera);
+    if (hsPos.z > 1 || Math.abs(hsPos.x) > 1 || Math.abs(hsPos.y) > 1) show = false;
+  }
+  zoomBtn.hidden = !show;
+  if (show) { zoomBtn.style.left = ((hsPos.x + 1) / 2 * viewport.clientWidth).toFixed(1) + 'px'; zoomBtn.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px'; }
+}
+function flyTo(pos, target, seconds, done) {
+  if (reducedMotion || seconds <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); done && done(); return; }
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), s0: performance.now(), d: seconds * 1000, done };
+}
+function stepFly() {
+  if (!fly) return;
+  const k = Math.min(1, (performance.now() - fly.s0) / fly.d), e = k * k * (3 - 2 * k);
+  camera.position.lerpVectors(fly.p0, fly.p1, e);
+  controls.target.lerpVectors(fly.t0, fly.t1, e);
+  if (k >= 1) { const d = fly.done; fly = null; d && d(); }
+}
+function openSeafloor() {
+  zoomOpen = true; zoomBtn.hidden = true;
+  saved = { pos: camera.position.clone(), target: controls.target.clone(), min: controls.minDistance };
+  controls.minDistance = 0.4;
+  const pt = new THREE.Vector3(); world.anchors.seafloor(pt);
+  flyTo(pt.clone().add(new THREE.Vector3(0.28, -0.12, 0.9)), pt, 1.2, showSeafloor);
+}
+function showSeafloor() {
+  const T = val('enceladus.hydrothermal_temperature'), R = val('enceladus.silica_radius');
+  const vars = { t: `${T.value} ${T.unit}`, r_low: `${R.low}`, r_high: `${R.high} ${R.unit}` };
+  $('dlg-zoom-title').textContent = t('zoom.title_seafloor');
+  const ev = (k, kind) => `<li><span class="ev-tag ev-${kind}">${esc(t('zoom.' + kind))}</span> ${esc(t('explain.enceladus.seafloor.' + k, vars))}</li>`;
+  const shape = (svg) => `<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">${svg}</svg>`;
+  $('zoom-body').innerHTML =
+    `<div class="zoom-stage"><canvas id="zoom-canvas" role="img" aria-label="${esc(t('zoom.describe'))}"></canvas></div>`
+    + `<div class="zoom-row"><button type="button" class="btn" id="zoom-play"></button><p class="small muted">${esc(t('zoom.scale'))}</p></div>`
+    + `<ul class="zoom-legend">`
+    + `<li>${shape('<circle cx="11" cy="7" r="2" fill="#d9e6ee"/>')}${esc(t('zoom.legend_dissolved'))}</li>`
+    + `<li>${shape('<circle cx="11" cy="7" r="5" fill="#c9cdd1" stroke="#fff"/>')}${esc(t('zoom.legend_grain'))}</li>`
+    + `<li>${shape('<circle cx="8" cy="7" r="3.2" fill="#9fe0d0"/><circle cx="14" cy="7" r="3.2" fill="#9fe0d0"/>')}${esc(t('zoom.legend_h2'))}</li></ul>`
+    + `<h3 class="ex-head">${esc(t('zoom.evidence_head'))}</h3><ul class="zoom-evidence">`
+    + ev('ev_m1', 'measured') + ev('ev_m2', 'measured') + ev('ev_i1', 'inferred') + ev('ev_i2', 'inferred') + ev('ev_u1', 'unknown') + ev('ev_u2', 'unknown') + `</ul>`
+    + `<div class="exbox zoom-explain">${explainHTML('enceladus.seafloor', val('enceladus.seafloor'), vars)}</div>`;
+  closeup = createSeafloor($('zoom-canvas'), vars, reducedMotion || view.paused);
+  const play = $('zoom-play');
+  const setPlay = () => { play.textContent = closeup.running ? t('zoom.pause') : t('zoom.play'); };
+  play.addEventListener('click', () => { closeup.running ? closeup.pause() : closeup.play(); setPlay(); });
+  setPlay();
+  $('dlg-zoom').showModal();
+}
+$('dlg-zoom-close').textContent = t('zoom.close');
+$('dlg-zoom').addEventListener('close', () => {
+  if (closeup) { closeup.dispose(); closeup = null; }
+  $('zoom-body').innerHTML = '';
+  if (saved) {
+    const s = saved; saved = null;
+    flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; zoomBtn.focus(); });
+  } else zoomOpen = false;
+});
+zoomBtn.addEventListener('click', openSeafloor);
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {
@@ -596,6 +671,7 @@ function frame(ts) {
   timer.update(ts);
   const dt = Math.min(timer.getDelta(), 0.1);
   if (benchmarking && !document.hidden) frameTimes.push(dt * 1000);
+  stepFly();
   controls.update();
   const moving = !view.paused || !started;
   if (!world) return;
@@ -609,6 +685,7 @@ function frame(ts) {
   }
   if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
   labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight);
+  updateHotspot();
   post.render();
 
   // in Auto, lower the render scale, then the tier, if the frame rate stays low

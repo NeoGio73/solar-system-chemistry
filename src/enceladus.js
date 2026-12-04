@@ -184,6 +184,21 @@ export function createEnceladus({ T, sun, planes, maps }) {
   const stripeDir = new THREE.Vector3(), tmp = new THREE.Vector3();
   for (const s of S) for (const [lon, lat] of s) stripeDir.add(dirFromLonLat(lon, lat, tmp));
   stripeDir.normalize();
+  // the seafloor close-up: a point on the cut face (the plane z = 0) where the ocean meets the core, marked
+  // by a soft warm glow while the cut is open
+  const floorDir = new THREE.Vector3(Math.cos(-0.45), Math.sin(-0.45), 0);
+  const floorPt = floorDir.clone().multiplyScalar(0.6).setZ(0.004);
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,170,90,1)'); gr.addColorStop(0.4, 'rgba(240,120,50,0.5)'); gr.addColorStop(1, 'rgba(240,120,50,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+  })();
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.position.copy(floorPt); glow.scale.setScalar(0.16); glow.visible = false;
+  root.add(glow);
+
   // label points on the wedge's cut face (the plane x = 0), at each layer's depth, spread along the face
   const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
   const anchors = {
@@ -193,24 +208,27 @@ export function createEnceladus({ T, sun, planes, maps }) {
     stripesNormal: (out) => out.copy(stripeDir).applyEuler(moon.rotation),
     plume: (out) => out.copy(stripeDir).multiplyScalar(1.9).applyEuler(moon.rotation),
     ice: wedge(0.92), ocean: wedge(0.72), core: wedge(0.3),
+    seafloor: (out) => out.copy(floorPt),
+    seafloorNormal: (out) => out.set(0, 0, 1),
   };
 
   let time = 0;
   return {
     root, layers, anchors,
     camera: { pos: [1.2, -2.1, 5.0], target: [0, -0.7, 0] },
-    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; },
+    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; glow.visible = on; },
     setPlume(on) { plume.visible = on; },
     realMap: !!(maps && maps.enceladus),
     update(dt, moving, pr) {
       if (moving) { time += dt; moon.rotation.y += dt * 0.035; }
       plumeMat.uniforms.uTime.value = time;
       caps.update(time);
+      glow.scale.setScalar(0.15 + 0.03 * Math.sin(time * 2.2));
       plumeMat.uniforms.uScale.value = pr;
     },
     dispose() {
       root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
-      map.dispose(); caps.dispose();
+      map.dispose(); caps.dispose(); glowTex.dispose();
       if (bands) bands.dispose();
       if (ringTex) ringTex.dispose();
     },

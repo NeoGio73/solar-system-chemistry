@@ -126,20 +126,21 @@ dialog p + p { margin-top: 10px; }
 dialog form { margin-top: 16px; }
 #dlg-source { max-width: min(720px, 94vw); width: 720px; }
 #source-body { max-height: 70vh; overflow-y: auto; padding-right: 6px; }
-#source-body .ex-val { font-family: var(--mono); font-size: 17px; }
-#source-body .ex-head { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-#source-body .pic { display: block; width: 100%; height: auto; max-width: 480px; font-family: var(--sans); }
-#source-body .formula { margin: 8px 0 12px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--hair); border-radius: 6px; overflow-x: auto; }
-#source-body .formula .katex-display { margin: 0; }
-#source-body .katex { font-size: 1.08em; color: var(--ink); }
-#source-body .ex-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink2); text-transform: none; vertical-align: 1px; }
-#source-body details.ex-further { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--hair); }
-#source-body details.ex-further > summary { cursor: pointer; min-height: 28px; list-style-position: inside; }
-#source-body details.ex-further > summary .ex-head-in { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-#source-body details.ex-further[open] > summary { margin-bottom: 8px; }
-#source-body dl.ex-words { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
-#source-body dl.ex-words dt { font-weight: 600; color: var(--ink); }
-#source-body dl.ex-words dd { margin: 0; color: var(--ink2); }
+#zoom-body { max-height: 74vh; overflow-y: auto; padding-right: 6px; }
+.exbox .ex-val { font-family: var(--mono); font-size: 17px; }
+.exbox .ex-head { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.exbox .pic { display: block; width: 100%; height: auto; max-width: 480px; font-family: var(--sans); }
+.exbox .formula { margin: 8px 0 12px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--hair); border-radius: 6px; overflow-x: auto; }
+.exbox .formula .katex-display { margin: 0; }
+.exbox .katex { font-size: 1.08em; color: var(--ink); }
+.exbox .ex-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink2); text-transform: none; vertical-align: 1px; }
+.exbox details.ex-further { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--hair); }
+.exbox details.ex-further > summary { cursor: pointer; min-height: 28px; list-style-position: inside; }
+.exbox details.ex-further > summary .ex-head-in { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.exbox details.ex-further[open] > summary { margin-bottom: 8px; }
+.exbox dl.ex-words { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
+.exbox dl.ex-words dt { font-weight: 600; color: var(--ink); }
+.exbox dl.ex-words dd { margin: 0; color: var(--ink2); }
 @media (max-width: 560px) { #source-body dl.ex-words { grid-template-columns: 1fr; gap: 2px; } #source-body dl.ex-words dd { margin-bottom: 6px; } }
 .fallback { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--ground); z-index: 30; font-size: 18px; text-align: center; }
 
@@ -157,3 +158,27 @@ dialog form { margin-top: 16px; }
 .card.listen .listen-btn { margin-top: 8px; }
 .card.listen p[role=status]:empty { display: none; }
 .card.listen p[role=status] { margin-top: 6px; }
+
+/* Close-up of a boundary inside the moon: the button on the cut face and the box it opens. */
+.hotspot { position: absolute; transform: translate(-13.5px, -50%); z-index: 4; pointer-events: auto;
+  background: rgba(10, 16, 24, 0.85); color: var(--ink); border: 1px solid #ffb27a; border-radius: 999px;
+  padding: 6px 12px 6px 26px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.hotspot::before { content: ""; position: absolute; left: 9px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px;
+  border-radius: 50%; border: 2px solid #ffb27a; box-sizing: border-box; }
+.hotspot:hover { background: rgba(30, 40, 52, 0.95); }
+.hotspot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#dlg-zoom { max-width: min(760px, 95vw); width: 760px; }
+.zoom-stage { background: #05080c; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.zoom-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.zoom-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.zoom-row p { margin: 0; flex: 1 1 260px; }
+.zoom-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 4px; padding: 0; font-size: 13px; }
+.zoom-legend li { display: flex; align-items: center; gap: 6px; }
+.zoom-evidence { list-style: none; padding: 0; margin: 6px 0 14px; }
+.zoom-evidence li { margin: 6px 0; line-height: 1.45; }
+.ev-tag { display: inline-block; min-width: 92px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+  border-radius: 4px; padding: 1px 6px; margin-right: 6px; border: 1px solid; }
+.ev-measured { color: #9fe0d0; border-color: #9fe0d0; }
+.ev-inferred { color: #ffd27a; border-color: #ffd27a; border-style: dashed; }
+.ev-unknown { color: #c9c9d6; border-color: #c9c9d6; border-style: dotted; }
+.zoom-explain { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 10px; }

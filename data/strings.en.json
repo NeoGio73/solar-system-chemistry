@@ -224,7 +224,7 @@
         "s1": "Each salt dissolving in water:",
         "f1": "\\begin{aligned}\\text{NaCl}(s)&\\longrightarrow\\text{Na}^{+}(aq)+\\text{Cl}^{-}(aq)\\\\\\text{NaHCO}_3(s)&\\longrightarrow\\text{Na}^{+}(aq)+\\text{HCO}_3^{-}(aq)\\\\\\text{Na}_2\\text{CO}_3(s)&\\longrightarrow2\\,\\text{Na}^{+}(aq)+\\text{CO}_3^{2-}(aq)\\end{aligned}",
         "s2": "Molar masses from the atomic weights:",
-        "f2": "\\begin{aligned}\\text{NaCl}&:\\ [[chemistry.atomic_weight_na]]+[[chemistry.atomic_weight_cl]]=[[chemistry.molar_mass_nacl]]\\ \\text{g/mol}\\\\\\text{NaHCO}_3&:\\ [[chemistry.atomic_weight_na]]+[[chemistry.atomic_weight_h]]+[[chemistry.atomic_weight_c]]+3([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_nahco3]]\\ \\text{g/mol}\\\\\\text{Na}_2\\text{CO}_3&:\\ 2([[chemistry.atomic_weight_na]])+[[chemistry.atomic_weight_c]]+3([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_na2co3]]\\ \\text{g/mol}\\end{aligned}",
+        "f2": "\\begin{aligned}\\text{NaCl}&:\\ [[chemistry.atomic_weight_na]]\\ \\text{g/mol}+[[chemistry.atomic_weight_cl]]\\ \\text{g/mol}=[[chemistry.molar_mass_nacl]]\\ \\text{g/mol}\\\\\\text{NaHCO}_3&:\\ [[chemistry.atomic_weight_na]]\\ \\text{g/mol}+[[chemistry.atomic_weight_h]]\\ \\text{g/mol}+[[chemistry.atomic_weight_c]]\\ \\text{g/mol}+3([[chemistry.atomic_weight_o]]\\ \\text{g/mol})\\\\&\\quad=[[chemistry.molar_mass_nahco3]]\\ \\text{g/mol}\\\\\\text{Na}_2\\text{CO}_3&:\\ 2([[chemistry.atomic_weight_na]]\\ \\text{g/mol})+[[chemistry.atomic_weight_c]]\\ \\text{g/mol}+3([[chemistry.atomic_weight_o]]\\ \\text{g/mol})\\\\&\\quad=[[chemistry.molar_mass_na2co3]]\\ \\text{g/mol}\\end{aligned}",
         "s3": "All three are strong electrolytes: they come apart completely into ions. In water each ion is surrounded by water molecules (hydration), with the oxygen ends of the water molecules towards Na⁺ and the hydrogen ends towards the negative ions. Water is polar, which is why it dissolves ionic compounds so well."
       },
       "e_ring_salt_rich_share": {
@@ -252,7 +252,7 @@
         "s1": "Millimoles per litre to moles per litre:",
         "f1": "\\dfrac{[[examples.phosphate]]\\ \\cancel{\\text{mmol}}\\ \\text{PO}_4^{3-}}{1\\ \\text{L}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.phosphate_mol]]\\ \\text{mol PO}_4^{3-}/\\text{L}",
         "s2": "Molar mass of the phosphate ion, then grams per litre:",
-        "f2": "\\begin{gathered}[[chemistry.atomic_weight_p]]+4([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_po4]]\\ \\text{g/mol}\\\\\\dfrac{[[worked.phosphate_mol]]\\ \\cancel{\\text{mol}}}{1\\ \\text{L}}\\times\\dfrac{[[chemistry.molar_mass_po4]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.phosphate_g]]\\ \\text{g/L}\\end{gathered}"
+        "f2": "\\begin{gathered}[[chemistry.atomic_weight_p]]\\ \\text{g/mol}+4([[chemistry.atomic_weight_o]]\\ \\text{g/mol})=[[chemistry.molar_mass_po4]]\\ \\text{g/mol}\\\\\\dfrac{[[worked.phosphate_mol]]\\ \\cancel{\\text{mol}}}{1\\ \\text{L}}\\times\\dfrac{[[chemistry.molar_mass_po4]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.phosphate_g]]\\ \\text{g/L}\\end{gathered}"
       },
       "phosphate_reason": {
         "why": "On Earth, calcium ions take phosphate out of water as solid calcium phosphate. Enceladus's ocean is rich in carbonate, which takes the calcium first as solid calcium carbonate. With the calcium gone, phosphate stays dissolved.",
@@ -270,6 +270,27 @@
       "recording": {
         "why": "Space is silent: there is no air to carry sound. But spacecraft carry instruments that measure waves in magnetic and electric fields, and some of those waves wiggle at rates we could hear if they were sound. Scientists send the measurements to a speaker, the way a radio turns radio waves into music. This recording comes from Cassini's magnetometer close to Enceladus. The waves it heard are made by charged molecules from the gas around the moon, and that gas comes from the spray.",
         "s1": "How a field wave becomes a sound: the instrument records how the field changes, many times a second. A speaker is driven with the same changes, so its cone moves the air the way the field moved. The pitch you hear is how many times a second the field wiggled."
+      },
+      "seafloor": {
+        "why": "This is where the ocean touches rock, and it is the most active chemistry inside Enceladus that we know of. Cassini caught tiny grains of silica, the stuff of sand and quartz, that came from the ocean, and hydrogen gas in the spray. Laboratory experiments show that grains like these form when water hotter than {t} has reacted with rock and then cools. On Earth, places like this, hydrothermal vents, are home to whole communities of living things.",
+        "ev_m1": "Silica grains {r_low} to {r_high} in radius came from Enceladus's ocean (Cassini's dust analyser).",
+        "ev_m2": "Hydrogen gas is in the spray (Cassini's mass spectrometer, October 2015 flyby).",
+        "ev_i1": "Water hotter than {t} reacted with rock to make the grains: the conditions that make them in laboratory experiments.",
+        "ev_i2": "The hydrogen comes from hot rock reacting with water; the team found no other plausible source.",
+        "ev_u1": "Exactly where on the seafloor this happens, and how large the hot regions are.",
+        "ev_u2": "Whether anything lives there.",
+        "s1": "Solubility depends on temperature. Hot water dissolves more silica from rock. When that water cools it holds more silica than it can keep dissolved, a supersaturated solution, and the extra comes out as a solid:",
+        "f1": "\\text{SiO}_2(s)\\ \\overset{\\text{hot}}{\\underset{\\text{cooling}}{\\rightleftharpoons}}\\ \\text{SiO}_2(aq)",
+        "s2": "How many SiO₂ units make one grain? Take a grain inside the measured range. First the molar mass, and the radius in centimetres:",
+        "f2": "\\begin{gathered}[[chemistry.atomic_weight_si]]\\ \\text{g/mol}+2([[chemistry.atomic_weight_o]]\\ \\text{g/mol})=[[chemistry.molar_mass_sio2]]\\ \\text{g/mol}\\\\[4pt][[examples.silica_radius]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-7}\\ \\text{cm}}{1\\ \\cancel{\\text{nm}}}=[[worked.silica_r_cm]]\\ \\text{cm}\\end{gathered}",
+        "s3": "Volume of a sphere, then mass from the density:",
+        "f3": "\\begin{gathered}V=\\tfrac{4}{3}\\pi r^{3}=\\tfrac{4}{3}\\pi([[worked.silica_r_cm]]\\ \\text{cm})^{3}=[[worked.silica_volume]]\\ \\text{cm}^3\\\\[4pt][[worked.silica_volume]]\\ \\cancel{\\text{cm}^3}\\times\\dfrac{[[chemistry.density_silica]]\\ \\text{g}}{1\\ \\cancel{\\text{cm}^3}}=[[worked.silica_mass]]\\ \\text{g}\\end{gathered}",
+        "s4": "Grams to moles to formula units:",
+        "f4": "[[worked.silica_mass]]\\ \\cancel{\\text{g}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{[[chemistry.molar_mass_sio2]]\\ \\cancel{\\text{g}}}\\times\\dfrac{[[constants.avogadro|4]]\\ \\text{SiO}_2\\ \\text{units}}{1\\ \\cancel{\\text{mol}}}=[[worked.silica_units]]\\ \\text{SiO}_2\\ \\text{units}",
+        "s5": "Only a few thousand formula units: a nanoparticle, far too small to see with a light microscope.",
+        "s6": "Where the hydrogen comes from: iron in the rock gives up electrons (it is oxidized), and hydrogen from water takes them (it is reduced) and leaves as H₂ gas. On Earth this happens where seawater meets hot, iron-rich rock.",
+        "p1": "How did grains from the seafloor reach Cassini? They rose through the ocean, were frozen into ice grains in the spray, and were thrown out into Saturn's E ring. There they were freed from the ice and caught by Cassini's dust analyser.",
+        "assume": "The worked grain uses a round radius inside the measured range, and the density of amorphous silica."
       }
     },
     "earth": {
@@ -535,7 +556,61 @@
         "term": "plasma",
         "match": "plasma",
         "define": "A gas in which some particles have lost electrons, so it holds ions and free electrons and conducts electricity."
+      },
+      "supersat": {
+        "term": "supersaturated",
+        "match": "supersaturated",
+        "define": "Holding more dissolved solute than it can keep at that temperature; the extra tends to come out as a solid."
+      },
+      "solubility": {
+        "term": "solubility",
+        "match": "solubility",
+        "define": "The most solute that can dissolve in a given amount of solvent at a given temperature."
+      },
+      "hydrothermal": {
+        "term": "hydrothermal vent",
+        "match": "hydrothermal",
+        "define": "A place where water heated by hot rock flows out into the ocean."
+      },
+      "oxidized": {
+        "term": "oxidized, reduced",
+        "match": "oxidized, reduced",
+        "define": "An atom that loses electrons is oxidized; one that gains electrons is reduced."
+      },
+      "nano": {
+        "term": "nanoparticle",
+        "match": "nanoparticle",
+        "define": "A particle only a few nanometres (billionths of a metre) across."
+      },
+      "formula": {
+        "term": "formula unit",
+        "match": "formula unit, formula units",
+        "define": "The smallest repeating group in an ionic compound or network solid, such as one SiO₂."
       }
     }
+  },
+  "zoom": {
+    "_about": "The close-up of a boundary inside a moon, opened from a button on the cut face.",
+    "open_seafloor": "Seafloor: zoom in",
+    "title_seafloor": "Close-up: where Enceladus's ocean meets rock",
+    "scale": "Drawn at the scale of molecules and grains, far smaller than the 3D view, and not to scale.",
+    "play": "Play",
+    "pause": "Pause",
+    "close": "Back to the moon",
+    "evidence_head": "How we know",
+    "measured": "measured",
+    "inferred": "inferred",
+    "unknown": "not known yet",
+    "legend_dissolved": "dissolved silica, SiO₂(aq)",
+    "legend_grain": "silica grain (solid)",
+    "legend_h2": "hydrogen gas, H₂",
+    "lbl_rock": "rock",
+    "lbl_hot": "hot water, more than {t}",
+    "lbl_cool": "cooler ocean water",
+    "lbl_dissolve": "hot water dissolves silica from the rock",
+    "lbl_precip": "as it cools, silica comes out as tiny grains",
+    "lbl_h2": "water + iron in rock → H₂ gas",
+    "describe": "Close-up of the seafloor of Enceladus, not to scale. At the bottom is rock. From a crack in the rock, hot water rises into the colder ocean. Small dots, dissolved silica, rise with the hot water; as the water cools, they gather into larger round silica grains. Pairs of small circles, hydrogen gas, rise from the rock where water reacts with iron in it.",
+    "describe_hint": "A button on the cut face, “{label}”, opens a close-up of the seafloor."
   }
 }

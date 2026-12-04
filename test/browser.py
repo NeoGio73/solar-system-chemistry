@@ -43,6 +43,26 @@ with sync_playwright() as p:
         pg.screenshot(path=str(out / f'2-enceladus-{tier}.png'))
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
     pg.screenshot(path=str(out / '3-enceladus-cut.png'))
+    # the seafloor close-up: a button on the cut face flies in and opens the box; closing flies back
+    hs = pg.locator('button.hotspot')
+    if not hs.is_visible(): problems.append('enceladus: no seafloor button on the cut face')
+    else:
+        hs.click()
+        dz = pg.locator('#dlg-zoom')
+        try: dz.wait_for(state='visible', timeout=6000)
+        except Exception: pass
+        pg.wait_for_timeout(600)
+        if not dz.is_visible(): problems.append('enceladus: the seafloor close-up did not open')
+        else:
+            if not dz.locator('canvas').count(): problems.append('close-up: no picture')
+            if dz.locator('.katex-error').count(): problems.append('close-up: a formula did not render')
+            if dz.locator('.ev-tag').count() != 6: problems.append('close-up: evidence list incomplete')
+            if '{' in dz.inner_text(): problems.append('close-up: an unfilled {placeholder}')
+            dz.screenshot(path=str(out / '3b-seafloor-closeup.png'))
+            pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+            if dz.is_visible(): problems.append('close-up: Escape did not close it')
+            try: hs.wait_for(state='visible', timeout=6000)
+            except Exception: problems.append('close-up: the button did not come back after closing')
     pg.get_by_role('tab', name='Samples').click()
     for _ in range(4): pg.get_by_role('button', name='Sample near the vents').click()
     for _ in range(3): pg.get_by_role('button', name='Sample in the E ring').click()
