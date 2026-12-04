@@ -132,6 +132,15 @@ dialog form { margin-top: 16px; }
 #source-body .formula { margin: 8px 0 12px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--hair); border-radius: 6px; overflow-x: auto; }
 #source-body .formula .katex-display { margin: 0; }
 #source-body .katex { font-size: 1.08em; color: var(--ink); }
+#source-body .ex-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink2); text-transform: none; vertical-align: 1px; }
+#source-body details.ex-further { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--hair); }
+#source-body details.ex-further > summary { cursor: pointer; min-height: 28px; list-style-position: inside; }
+#source-body details.ex-further > summary .ex-head-in { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+#source-body details.ex-further[open] > summary { margin-bottom: 8px; }
+#source-body dl.ex-words { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
+#source-body dl.ex-words dt { font-weight: 600; color: var(--ink); }
+#source-body dl.ex-words dd { margin: 0; color: var(--ink2); }
+@media (max-width: 560px) { #source-body dl.ex-words { grid-template-columns: 1fr; gap: 2px; } #source-body dl.ex-words dd { margin-bottom: 6px; } }
 .fallback { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--ground); z-index: 30; font-size: 18px; text-align: center; }
 
 @media (max-width: 900px) {

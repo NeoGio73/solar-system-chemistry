@@ -404,6 +404,7 @@ function renderData() {
       card(t('enceladus.cards.why'), 'enceladus.phosphate_reason', val('enceladus.phosphate_reason').value),
       card(t('enceladus.cards.seawater'), 'earth.seawater_salinity', t('enceladus.seawater_text', {
         salinity: fmt(val('earth.seawater_salinity')), na: fmt(val('earth.seawater_na')), cl: fmt(val('earth.seawater_cl')) })),
+      card(t('enceladus.cards.freezing'), 'earth.seawater_freezing'),
     );
   } else {
     p.textContent = t('europa.intro'); box.append(p);
@@ -415,6 +416,7 @@ function renderData() {
       card(t('europa.cards.salt'), 'europa.nacl_band', t('europa.salt_text', val('europa.nacl_band'))),
       card(t('enceladus.cards.seawater'), 'earth.seawater_salinity', t('enceladus.seawater_text', {
         salinity: fmt(val('earth.seawater_salinity')), na: fmt(val('earth.seawater_na')), cl: fmt(val('earth.seawater_cl')) })),
+      card(t('enceladus.cards.freezing'), 'earth.seawater_freezing'),
     );
   }
 }

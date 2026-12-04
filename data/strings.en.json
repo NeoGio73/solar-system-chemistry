@@ -96,7 +96,8 @@
       "vents": "Close to the vents",
       "phosphate": "Phosphate in the ocean",
       "why": "Why phosphate stays dissolved",
-      "seawater": "Earth's seawater, for comparison"
+      "seawater": "Earth's seawater, for comparison",
+      "freezing": "Seawater freezes at"
     },
     "ering_text": "{salt_poor} almost pure ice; {salt_rich} salt-rich",
     "vents_text": "{share} is in salt-rich grains",
@@ -156,7 +157,7 @@
       },
       "salt": {
         "name": "Salt water (NaCl)",
-        "result": "Bulb lit: NaCl(s) → Na⁺(aq) + Cl⁻(aq). The ions carry the current."
+        "result": "Bulb lit: NaCl(s) → Na⁺(aq) + Cl⁻(aq). A strong electrolyte: the ions carry the current."
       }
     },
     "describe": {
@@ -198,15 +199,13 @@
         "assume": "All the salt is treated as sodium chloride, the main salt found, at a round value inside the measured range.",
         "s1": "Melt some salt-rich grains. Percent by mass gives the grams of salt:",
         "f1": "[[examples.basis_mass]]\\ \\cancel{\\text{g melt}}\\times\\dfrac{[[examples.salt_percent]]\\ \\text{g NaCl}}{100\\ \\cancel{\\text{g melt}}}=[[worked.salt_mass]]\\ \\text{g NaCl}",
-        "s2": "The rest is water. Change grams to kilograms:",
-        "f2": "[[worked.water_mass]]\\ \\cancel{\\text{g}}\\ \\text{water}\\times\\dfrac{1\\ \\text{kg}}{1000\\ \\cancel{\\text{g}}}=[[worked.water_kg]]\\ \\text{kg water}",
-        "s3": "Change grams of NaCl to millimoles with the molar mass:",
-        "f3": "[[worked.salt_mass]]\\ \\cancel{\\text{g NaCl}}\\times\\dfrac{1\\ \\cancel{\\text{mol NaCl}}}{[[chemistry.molar_mass_nacl]]\\ \\cancel{\\text{g NaCl}}}\\times\\dfrac{1000\\ \\text{mmol NaCl}}{1\\ \\cancel{\\text{mol NaCl}}}=[[worked.nacl_mmol]]\\ \\text{mmol NaCl}",
-        "s4": "In water each NaCl gives one sodium ion. Divide by the kilograms of water:",
-        "f4": "\\begin{gathered}\\text{NaCl}(s)\\longrightarrow\\text{Na}^{+}(aq)+\\text{Cl}^{-}(aq)\\\\\\dfrac{[[worked.nacl_mmol]]\\ \\text{mmol Na}^{+}}{[[worked.water_kg]]\\ \\text{kg water}}=[[worked.grain_na]]\\ \\text{mmol Na}^{+}/\\text{kg}\\end{gathered}",
-        "s5": "Compare with Earth's seawater. The units cancel, leaving how many times as much:",
-        "f5": "\\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol Na}^{+}/\\text{kg}}}{[[worked.grain_na]]\\ \\cancel{\\text{mmol Na}^{+}/\\text{kg}}}=[[worked.seawater_over_grain]]",
-        "s6": "Seawater has more sodium ion than this grain, but the grain is still plainly salt water."
+        "s2": "Change grams of NaCl to millimoles with the molar mass:",
+        "f2": "[[worked.salt_mass]]\\ \\cancel{\\text{g NaCl}}\\times\\dfrac{1\\ \\cancel{\\text{mol NaCl}}}{[[chemistry.molar_mass_nacl]]\\ \\cancel{\\text{g NaCl}}}\\times\\dfrac{1000\\ \\text{mmol NaCl}}{1\\ \\cancel{\\text{mol NaCl}}}=[[worked.nacl_mmol]]\\ \\text{mmol NaCl}",
+        "s3": "NaCl is a strong electrolyte: in water every formula unit comes apart into ions, one Na⁺ each. Seawater's values are given per kilogram of seawater, so divide by the kilograms of melted grain to compare like with like:",
+        "f3": "\\begin{gathered}\\text{NaCl}(s)\\longrightarrow\\text{Na}^{+}(aq)+\\text{Cl}^{-}(aq)\\\\[4pt]\\dfrac{[[worked.nacl_mmol]]\\ \\text{mmol Na}^{+}}{[[worked.basis_kg]]\\ \\text{kg melted grain}}=[[worked.grain_na]]\\ \\text{mmol Na}^{+}/\\text{kg}\\end{gathered}",
+        "s4": "Compare with Earth's seawater. The units cancel, leaving how many times as much:",
+        "f4": "\\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol Na}^{+}/\\text{kg}}}{[[worked.grain_na]]\\ \\cancel{\\text{mmol Na}^{+}/\\text{kg}}}=[[worked.seawater_over_grain]]",
+        "s5": "Seawater has more sodium ion than this grain, but the grain is still plainly salt water. The card on freezing points takes this grain one step further."
       },
       "salts_found": {
         "why": "All three are ionic compounds of sodium. In water each one comes apart into ions, so a grain that froze from this water carries the salts with it. Sodium carbonate gives three ions per formula unit; the other two give two each. The number of dissolved particles is what changes freezing and boiling points.",
@@ -214,7 +213,8 @@
         "s1": "Each salt dissolving in water:",
         "f1": "\\begin{aligned}\\text{NaCl}(s)&\\longrightarrow\\text{Na}^{+}(aq)+\\text{Cl}^{-}(aq)\\\\\\text{NaHCO}_3(s)&\\longrightarrow\\text{Na}^{+}(aq)+\\text{HCO}_3^{-}(aq)\\\\\\text{Na}_2\\text{CO}_3(s)&\\longrightarrow2\\,\\text{Na}^{+}(aq)+\\text{CO}_3^{2-}(aq)\\end{aligned}",
         "s2": "Molar masses from the atomic weights:",
-        "f2": "\\begin{aligned}\\text{NaCl}&:\\ [[chemistry.atomic_weight_na]]+[[chemistry.atomic_weight_cl]]=[[chemistry.molar_mass_nacl]]\\ \\text{g/mol}\\\\\\text{NaHCO}_3&:\\ [[chemistry.atomic_weight_na]]+[[chemistry.atomic_weight_h]]+[[chemistry.atomic_weight_c]]+3([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_nahco3]]\\ \\text{g/mol}\\\\\\text{Na}_2\\text{CO}_3&:\\ 2([[chemistry.atomic_weight_na]])+[[chemistry.atomic_weight_c]]+3([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_na2co3]]\\ \\text{g/mol}\\end{aligned}"
+        "f2": "\\begin{aligned}\\text{NaCl}&:\\ [[chemistry.atomic_weight_na]]+[[chemistry.atomic_weight_cl]]=[[chemistry.molar_mass_nacl]]\\ \\text{g/mol}\\\\\\text{NaHCO}_3&:\\ [[chemistry.atomic_weight_na]]+[[chemistry.atomic_weight_h]]+[[chemistry.atomic_weight_c]]+3([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_nahco3]]\\ \\text{g/mol}\\\\\\text{Na}_2\\text{CO}_3&:\\ 2([[chemistry.atomic_weight_na]])+[[chemistry.atomic_weight_c]]+3([[chemistry.atomic_weight_o]])=[[chemistry.molar_mass_na2co3]]\\ \\text{g/mol}\\end{aligned}",
+        "s3": "All three are strong electrolytes: they come apart completely into ions. In water each ion is surrounded by water molecules (hydration), with the oxygen ends of the water molecules towards Na⁺ and the hydrogen ends towards the negative ions. Water is polar, which is why it dissolves ionic compounds so well."
       },
       "e_ring_salt_rich_share": {
         "why": "These percentages are counts: out of every 100 grain spectra Cassini took in the E ring, this many were of each kind. Most E-ring grains are almost pure ice; salt-rich grains are rare out there.",
@@ -246,11 +246,15 @@
       "phosphate_reason": {
         "why": "On Earth, calcium ions take phosphate out of water as solid calcium phosphate. Enceladus's ocean is rich in carbonate, which takes the calcium first as solid calcium carbonate. With the calcium gone, phosphate stays dissolved.",
         "alt": "Calcium ions joined to carbonate ions as a solid, while phosphate ions stay free in the water.",
-        "s1": "What happens: carbonate takes the calcium out as a solid.",
-        "f1": "\\text{Ca}^{2+}(aq)+\\text{CO}_3^{2-}(aq)\\longrightarrow\\text{CaCO}_3(s)",
-        "s2": "What that holds back: with little calcium left, this solid cannot form, so phosphate stays in solution.",
-        "f2": "3\\,\\text{Ca}^{2+}(aq)+2\\,\\text{PO}_4^{3-}(aq)\\longrightarrow\\text{Ca}_3(\\text{PO}_4)_2(s)",
-        "s3": "Both solids are insoluble salts; which one forms depends on which ions are left in the water."
+        "s1": "The same reaction in a beaker: mix a calcium chloride solution with a sodium carbonate solution. The full equation:",
+        "f1": "\\text{CaCl}_2(aq)+\\text{Na}_2\\text{CO}_3(aq)\\longrightarrow\\text{CaCO}_3(s)+2\\,\\text{NaCl}(aq)",
+        "s2": "Write the dissolved compounds as ions. Na⁺ and Cl⁻ appear unchanged on both sides: they are spectator ions, so cross them out:",
+        "f2": "\\text{Ca}^{2+}(aq)+\\cancel{2\\,\\text{Cl}^{-}(aq)}+\\cancel{2\\,\\text{Na}^{+}(aq)}+\\text{CO}_3^{2-}(aq)\\longrightarrow\\text{CaCO}_3(s)+\\cancel{2\\,\\text{Na}^{+}(aq)}+\\cancel{2\\,\\text{Cl}^{-}(aq)}",
+        "s3": "What is left is the net ionic equation: carbonate takes the calcium out as a solid.",
+        "f3": "\\text{Ca}^{2+}(aq)+\\text{CO}_3^{2-}(aq)\\longrightarrow\\text{CaCO}_3(s)",
+        "s4": "What that holds back: with little calcium left, this solid cannot form, so phosphate stays in solution.",
+        "f4": "3\\,\\text{Ca}^{2+}(aq)+2\\,\\text{PO}_4^{3-}(aq)\\longrightarrow\\text{Ca}_3(\\text{PO}_4)_2(s)",
+        "s5": "Both solids are insoluble salts; which one forms depends on which ions are left in the water."
       }
     },
     "earth": {
@@ -262,7 +266,23 @@
         "s2": "Millimoles of each ion to grams, using the atomic weights:",
         "f2": "\\begin{aligned}\\text{Na}^{+}&:\\ \\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol}}}{\\text{kg}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.atomic_weight_na]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.seawater_na_g]]\\ \\text{g/kg}\\\\\\text{Cl}^{-}&:\\ \\dfrac{[[earth.seawater_cl]]\\ \\cancel{\\text{mmol}}}{\\text{kg}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.atomic_weight_cl]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.seawater_cl_g]]\\ \\text{g/kg}\\end{aligned}",
         "s3": "Together, as a share of all the salt:",
-        "f3": "\\dfrac{[[worked.seawater_nacl_g]]\\ \\cancel{\\text{g/kg}}}{[[earth.seawater_salinity]]\\ \\cancel{\\text{g/kg}}}\\times100\\ \\%=[[worked.seawater_nacl_share]]\\ \\%"
+        "f3": "\\dfrac{[[worked.seawater_nacl_g]]\\ \\cancel{\\text{g/kg}}}{[[earth.seawater_salinity]]\\ \\cancel{\\text{g/kg}}}\\times100\\ \\%=[[worked.seawater_nacl_share]]\\ \\%",
+        "s4": "Dilution: how much seawater, topped up with pure water, makes the melted grain of the salt card? Salt is neither made nor lost, so the mass of salt is the same before and after:",
+        "f4": "\\begin{gathered}C_1m_1=C_2m_2\\\\[4pt]m_1=\\dfrac{([[examples.salt_percent]]\\ \\cancel{\\%})([[examples.basis_mass]]\\ \\text{g})}{[[worked.seawater_percent]]\\ \\cancel{\\%}}=[[worked.dilute_sea]]\\ \\text{g seawater}\\\\[4pt][[examples.basis_mass]]\\ \\text{g}-[[worked.dilute_sea]]\\ \\text{g}=[[worked.dilute_water]]\\ \\text{g pure water}\\end{gathered}",
+        "assume": "The dilution treats sea salt and the grain's salt as the same salt, which they nearly are: mostly sodium chloride."
+      },
+      "seawater_freezing": {
+        "why": "Dissolved particles get in the way of water molecules joining the ice, so a solution freezes below 0 °C. How far below depends on how many particles are dissolved, not on what they are: a colligative property. Ions count separately, so one NaCl counts twice. This is part of how an ocean can stay liquid under a shell of ice.",
+        "alt": "A temperature scale: pure water freezes at 0 °C, the example grain a little below, and seawater lower still, with the estimate beside the measured value.",
+        "s1": "Molality uses kilograms of water, the solvent. For the melted grain of the salt card:",
+        "f1": "m=\\dfrac{[[worked.nacl_mmol]]\\ \\cancel{\\text{mmol}}\\ \\text{NaCl}}{[[worked.water_mass]]\\ \\cancel{\\text{g}}\\ \\text{water}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{1000\\ \\cancel{\\text{g}}}{1\\ \\text{kg}}=[[worked.grain_molality]]\\ \\text{mol/kg}",
+        "s2": "Each NaCl gives two particles (i = 2). Freezing point lowering:",
+        "f2": "\\Delta T_f=i\\,K_f\\,m=2\\times[[chemistry.kf_water]]\\ \\dfrac{^\\circ\\text{C}\\,\\cancel{\\text{kg}}}{\\cancel{\\text{mol}}}\\times[[worked.grain_molality]]\\ \\dfrac{\\cancel{\\text{mol}}}{\\cancel{\\text{kg}}}=[[worked.grain_dtf]]\\ ^\\circ\\text{C}\\ \\rightarrow\\ \\text{freezes at}\\ [[worked.grain_fp]]\\ ^\\circ\\text{C}",
+        "s3": "Check against Earth's seawater, counting the sodium and chloride ions directly. A kilogram of seawater holds this much water:",
+        "f3": "\\begin{gathered}1\\ \\text{kg}-\\dfrac{[[earth.seawater_salinity]]\\ \\cancel{\\text{g}}}{1000\\ \\cancel{\\text{g}}/\\text{kg}}=[[worked.sea_water_kg]]\\ \\text{kg water}\\\\[4pt]\\dfrac{([[earth.seawater_na]]+[[earth.seawater_cl]])\\ \\cancel{\\text{mmol}}}{[[worked.sea_water_kg]]\\ \\text{kg}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.sea_molality]]\\ \\text{mol/kg}\\end{gathered}",
+        "s4": "The particles are already counted one by one, so no i is needed:",
+        "f4": "\\Delta T_f=[[chemistry.kf_water]]\\ \\dfrac{^\\circ\\text{C}\\,\\cancel{\\text{kg}}}{\\cancel{\\text{mol}}}\\times[[worked.sea_molality]]\\ \\dfrac{\\cancel{\\text{mol}}}{\\cancel{\\text{kg}}}=[[worked.sea_dtf]]\\ ^\\circ\\text{C}\\ \\rightarrow\\ [[worked.sea_fp]]\\ ^\\circ\\text{C}",
+        "s5": "The measured value is a little higher. This simple estimate leaves out the other ions in seawater and the way ions affect one another, but it still lands close."
       }
     },
     "europa": {
@@ -282,28 +302,30 @@
         "alt": "A curve of field strength against height above Europa, falling as the height grows, with Galileo's flyby height marked.",
         "p1": "Distance from Europa's centre at closest approach:",
         "pf1": "r=R+h=[[europa.radius]]\\ \\text{km}+[[europa.flyby_altitude]]\\ \\text{km}=[[worked.flyby_distance]]\\ \\text{km}",
-        "p2": "The field of a magnet (a dipole) falls as one over the distance cubed. Compared with the surface:",
+        "p2": "The field of a magnet (a dipole) falls as one over the distance cubed; why it is a cube comes from how a magnet's field spreads out, and here we take it as given. Compared with the surface:",
         "pf2": "\\left(\\dfrac{R}{r}\\right)^{3}=\\left(\\dfrac{[[europa.radius]]\\ \\cancel{\\text{km}}}{[[worked.flyby_distance]]\\ \\cancel{\\text{km}}}\\right)^{3}=([[worked.flyby_ratio]])^{3}\\ \\rightarrow\\ [[worked.flyby_field_share]]\\ \\%",
         "p3": "So at the flyby height the ocean's field still had about half its surface strength: strong enough to measure."
       },
       "conducting_layer": {
         "why": "A changing magnetic field drives electric currents in anything that conducts. Those currents make a field of their own that pushes back against the change. Galileo measured just such a field at Europa. Salt water conducts because its ions can move; solid ice hardly conducts at all.",
         "alt": "Europa with a ring of ocean: Jupiter's field changes, currents flow round in the ocean, and the ocean's own field points against the change.",
+        "s1": "What carries the current in the ocean: ions, free to move in the water. Sodium chloride is a strong electrolyte: it comes apart completely.",
+        "f1": "\\text{NaCl}(s)\\longrightarrow\\text{Na}^{+}(aq)+\\text{Cl}^{-}(aq)",
+        "s2": "Pure water has almost no ions, and in ice the ions cannot move, so neither conducts well. Switch the inside to solid ice in the 3D view and the ocean's field disappears: no moving ions, no current, no answering field.",
         "p1": "Faraday's law: the voltage driven round a loop equals how fast the magnetic flux through it changes. The minus sign is Lenz's law: the response opposes the change.",
-        "pf1": "\\mathcal{E}=-\\dfrac{\\Delta\\Phi_B}{\\Delta t}",
-        "p2": "What carries the current in the ocean: ions, free to move in the water.",
-        "pf2": "\\text{NaCl}(s)\\longrightarrow\\text{Na}^{+}(aq)+\\text{Cl}^{-}(aq)",
-        "p3": "Switch the inside to solid ice in the 3D view and the ocean's field disappears: no moving ions, no current, no answering field."
+        "pf1": "\\mathcal{E}=-\\dfrac{\\Delta\\Phi_B}{\\Delta t}"
       },
       "nacl_band": {
         "why": "Salt is white, but the radiation around Jupiter damages salt crystals so that they absorb blue light near this wavelength. Take blue out of white light and what is left looks yellowish: the colour of Tara Regio. Finding this absorption there points to salt from the ocean below.",
         "alt": "The visible spectrum from violet to red, with the absorbed band in the blue marked.",
-        "p1": "Wavelength in metres:",
-        "pf1": "\\lambda=[[europa.nacl_band]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-9}\\ \\text{m}}{1\\ \\cancel{\\text{nm}}}=[[worked.lambda_m]]\\ \\text{m}",
-        "p2": "Energy of one photon, E = hc/λ:",
-        "pf2": "E=\\dfrac{hc}{\\lambda}=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.photon_j]]\\ \\text{J}",
-        "p3": "In electronvolts, and for a mole of photons:",
-        "pf3": "\\begin{gathered}[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times\\dfrac{1\\ \\text{eV}}{[[constants.elementary_charge|4]]\\ \\cancel{\\text{J}}}=[[worked.photon_ev]]\\ \\text{eV}\\\\[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times[[constants.avogadro|4]]\\ \\text{mol}^{-1}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.photon_kj_mol]]\\ \\text{kJ/mol}\\end{gathered}"
+        "s1": "Wavelength in metres:",
+        "f1": "\\lambda=[[europa.nacl_band]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-9}\\ \\text{m}}{1\\ \\cancel{\\text{nm}}}=[[worked.lambda_m]]\\ \\text{m}",
+        "s2": "Energy of one photon, E = hc/λ:",
+        "f2": "E=\\dfrac{hc}{\\lambda}=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.photon_j]]\\ \\text{J}",
+        "s3": "For a mole of photons, in kilojoules:",
+        "f3": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times[[constants.avogadro|4]]\\ \\text{mol}^{-1}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.photon_kj_mol]]\\ \\text{kJ/mol}",
+        "p1": "Physicists often give a photon's energy in electronvolts:",
+        "pf1": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times\\dfrac{1\\ \\text{eV}}{[[constants.elementary_charge|4]]\\ \\cancel{\\text{J}}}=[[worked.photon_ev]]\\ \\text{eV}"
       }
     },
     "pic": {
@@ -335,7 +357,152 @@
       "red": "red",
       "absorbed": "absorbed: {nm}",
       "solid": "solid",
-      "dissolved": "stays dissolved"
+      "dissolved": "stays dissolved",
+      "fresh": "pure water",
+      "grain_fp": "example grain",
+      "sea_est": "seawater, estimate",
+      "sea_meas": "seawater, measured"
+    },
+    "core": "core",
+    "head_further": "Going further",
+    "further_note": "physics, for older students and physics classes",
+    "head_words": "Words",
+    "glossary": {
+      "ion": {
+        "term": "ion",
+        "match": "ion, ions",
+        "define": "An atom or group of atoms with an electric charge, such as Na⁺ or Cl⁻."
+      },
+      "ionic": {
+        "term": "ionic compound",
+        "match": "ionic compound, ionic compounds",
+        "define": "A compound made of positive and negative ions held together, such as sodium chloride."
+      },
+      "cation": {
+        "term": "cation",
+        "match": "cation, cations",
+        "define": "A positive ion. Calcium, Ca²⁺, has a charge of 2+."
+      },
+      "percent": {
+        "term": "percent by mass",
+        "match": "percent by mass",
+        "define": "Grams of a part in every 100 grams of the whole."
+      },
+      "solute": {
+        "term": "solute",
+        "match": "solute",
+        "define": "The substance that is dissolved, such as salt in salt water."
+      },
+      "molar": {
+        "term": "molar mass",
+        "match": "molar mass, molar masses",
+        "define": "The mass of one mole of a substance, in grams per mole."
+      },
+      "mmol": {
+        "term": "millimole (mmol)",
+        "match": "millimole, millimoles, mmol",
+        "define": "One thousandth of a mole."
+      },
+      "spectrum": {
+        "term": "spectrum",
+        "match": "spectrum, spectra",
+        "define": "A measurement spread out over a range: light spread out by wavelength (as Hubble took it), or the pieces of a grain spread out by mass (as Cassini's dust analyser took it)."
+      },
+      "wavelength": {
+        "term": "wavelength",
+        "match": "wavelength",
+        "define": "The distance from one wave crest to the next. For visible light it is a few hundred nanometres; blue light is shorter than red."
+      },
+      "photon": {
+        "term": "photon",
+        "match": "photon, photons",
+        "define": "A single packet of light energy."
+      },
+      "ering": {
+        "term": "E ring",
+        "match": "E ring, E-ring",
+        "define": "A wide, faint ring of Saturn made of tiny ice grains, fed by the spray from Enceladus."
+      },
+      "escape": {
+        "term": "escape speed",
+        "match": "escape speed",
+        "define": "The speed something must leave a surface at to get away from that body's gravity for good."
+      },
+      "dipole": {
+        "term": "dipole",
+        "match": "dipole",
+        "define": "A magnet with a north and a south pole, like a bar magnet. Its field weakens quickly with distance."
+      },
+      "flux": {
+        "term": "magnetic flux",
+        "match": "flux",
+        "define": "How much magnetic field passes through a loop."
+      },
+      "chaos": {
+        "term": "chaos terrain",
+        "match": "chaos terrain",
+        "define": "Areas of Europa's surface broken into jumbled blocks of ice."
+      },
+      "solid": {
+        "term": "insoluble",
+        "match": "insoluble",
+        "define": "Does not dissolve to any great extent; such a salt comes out of water as a solid."
+      },
+      "solution": {
+        "term": "solution",
+        "match": "solution, solutions",
+        "define": "A mixture that is the same throughout: a solute dissolved in a solvent."
+      },
+      "solvent": {
+        "term": "solvent",
+        "match": "solvent",
+        "define": "The substance that does the dissolving, here water."
+      },
+      "electrolyte": {
+        "term": "strong electrolyte",
+        "match": "strong electrolyte, strong electrolytes, electrolyte",
+        "define": "A substance that comes apart completely into ions in water, so the solution conducts electricity well."
+      },
+      "hydration": {
+        "term": "hydration",
+        "match": "hydration",
+        "define": "Water molecules gathering round each dissolved ion."
+      },
+      "polar": {
+        "term": "polar",
+        "match": "polar",
+        "define": "A molecule with a slightly negative end and a slightly positive end. Water is polar."
+      },
+      "spectator": {
+        "term": "spectator ion",
+        "match": "spectator ion, spectator ions",
+        "define": "An ion that is the same on both sides of an equation and takes no part in the reaction."
+      },
+      "netionic": {
+        "term": "net ionic equation",
+        "match": "net ionic equation",
+        "define": "An equation that shows only the ions and solids that take part, with spectator ions left out."
+      },
+      "molality": {
+        "term": "molality",
+        "match": "molality",
+        "define": "Moles of solute per kilogram of solvent, in mol/kg."
+      },
+      "molarity": {
+        "term": "molarity",
+        "match": "mol/l, moles per litre",
+        "define": "Moles of solute per litre of solution, in mol/L."
+      },
+      "dilution": {
+        "term": "dilution",
+        "match": "dilution",
+        "define": "Adding solvent to make a solution less concentrated; the amount of solute stays the same."
+      },
+      "colligative": {
+        "term": "colligative property",
+        "match": "colligative",
+        "define": "A property that depends on how many particles are dissolved, not on what they are."
+      }
     }
   }
 }

@@ -102,6 +102,20 @@ const PICTURES = {
     }
     return svg(90, b, alt);
   },
+  // a temperature scale: pure water, the example grain, and seawater estimated and measured
+  'earth.seawater_freezing'(alt) {
+    const marks = [[val('earth.fresh_freezing').value, 'fresh', C.ice, 'earth.fresh_freezing'], [val('worked.grain_fp').value, 'grain_fp', C.amber, 'worked.grain_fp'],
+      [val('worked.sea_fp').value, 'sea_est', C.accent, 'worked.sea_fp'], [val('earth.seawater_freezing').value, 'sea_meas', '#7fb27f', 'earth.seawater_freezing']];
+    const lo = Math.min(...marks.map((m) => m[0])) * 1.25, X = (v) => 440 - (v / lo) * 400;
+    let b = `<line x1="30" y1="60" x2="450" y2="60" stroke="${C.line}" stroke-width="2"/>`;
+    marks.forEach(([v, k, col, path], i) => {
+      const x = X(v), up = i % 2 === 0;
+      b += `<line x1="${x}" y1="52" x2="${x}" y2="68" stroke="${col}" stroke-width="3"/>`
+        + text(x, up ? 40 : 90, P(k), { anchor: 'middle', fill: col, size: 12 })
+        + text(x, up ? 24 : 106, esc(withUnit(path)), { anchor: 'middle', fill: col, size: 12 });
+    });
+    return svg(116, b, alt);
+  },
   // the swinging part of Jupiter's field at Europa, reversing every half cycle
   'europa.field_reversal'(alt) {
     let d = '';
@@ -150,7 +164,7 @@ const PICTURES = {
   },
 };
 
-const section = (head, html) => `<h3 class="ex-head">${esc(head)}</h3>${html}`;
+const section = (head, html, tag) => `<h3 class="ex-head">${esc(head)}${tag ? ` <span class="ex-tag">${esc(tag)}</span>` : ''}</h3>${html}`;
 
 function steps(base, sKey, fKey) {
   let html = '';
@@ -160,6 +174,25 @@ function steps(base, sKey, fKey) {
     if (f) html += `<div class="formula">${f}</div>`;
   }
   return html;
+}
+
+// all the words of a box, to find which glossary entries it needs
+function boxText(base, v) {
+  const parts = [v.what || '', typeof v.value === 'string' ? v.value : ''];
+  for (const k of ['why']) if (has(`${base}.${k}`)) parts.push(t(`${base}.${k}`));
+  for (const p of ['s', 'p']) for (let i = 1; i < 20; i++) if (has(`${base}.${p}${i}`)) parts.push(t(`${base}.${p}${i}`));
+  return parts.join(' ').toLowerCase();
+}
+
+function words(base, v) {
+  const text = boxText(base, v);
+  const G = t('explain.glossary');
+  const found = Object.values(G).filter((e) => typeof e === 'object' && e.match.split(',').some((m) => {
+    const w = m.trim().toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|[^a-z])${w}([^a-z]|$)`).test(text);
+  }));
+  if (!found.length) return '';
+  return `<dl class="ex-words">${found.map((e) => `<dt>${esc(e.term)}</dt><dd>${esc(e.define)}</dd>`).join('')}</dl>`;
 }
 
 /** The body of the "About this value" box for the value at this path in worlds.json. */
@@ -174,14 +207,20 @@ export function explainHTML(path, v) {
   rows.push(head);
   if (PICTURES[path] && has(`${base}.alt`)) rows.push(section(t('explain.head_picture'), PICTURES[path](t(`${base}.alt`))));
   if (has(`${base}.why`)) rows.push(section(t('explain.head_why'), `<p>${esc(t(`${base}.why`))}</p>`));
+  // the working every student is expected to follow
   const work = steps(base, 's', 'f');
   if (work) {
     let w = work;
     if (has(`${base}.assume`)) w += `<p class="small muted">${esc(t('explain.assumes'))}: ${esc(t(`${base}.assume`))}</p>`;
-    rows.push(section(t('explain.head_work'), w));
+    rows.push(section(t('explain.head_work'), w, t('explain.core')));
   }
+  // physics for older students, folded until opened
   const phys = steps(base, 'p', 'pf');
-  if (phys) rows.push(section(t('explain.head_physics'), phys));
+  if (phys) {
+    rows.push(`<details class="ex-further"><summary><span class="ex-head-in">${esc(t('explain.head_further'))}</span> <span class="ex-tag">${esc(t('explain.further_note'))}</span></summary>${phys}</details>`);
+  }
   if (FORMULAS[`${base}.uses_examples`]) rows.push(`<p class="small muted">${esc(t('explain.example_note'))}</p>`);
+  const wd = words(base, v);
+  if (wd) rows.push(section(t('explain.head_words'), wd));
   return rows.join('');
 }

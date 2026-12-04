@@ -58,7 +58,7 @@
       "status": "sourced"
     },
     "phosphate_reason": {
-      "value": "Carbonate removes calcium and other multivalent cations as carbonate minerals, so phosphate stays dissolved",
+      "value": "Carbonate removes calcium and other ions with a charge of 2+ or more as carbonate minerals, so phosphate stays dissolved",
       "unit": "",
       "what": "Why phosphate can build up in a carbonate-rich ocean",
       "source": "Abundant phosphorus expected for possible life in Enceladus's ocean, NTRS 20230002394",
@@ -242,6 +242,23 @@
       "source": "University of Hawaiʻi OCN 623 notes",
       "url": "https://www.soest.hawaii.edu/oceanography/courses/OCN623/Spring%202015/Salinity2015web.pdf",
       "status": "sourced"
+    },
+    "seawater_freezing": {
+      "value": -1.9,
+      "unit": "°C",
+      "qualifier": "about",
+      "what": "Freezing point of seawater (fresh water freezes at 0 °C)",
+      "source": "NOAA National Ocean Service, \"Can the ocean freeze?\"",
+      "url": "https://oceanservice.noaa.gov/facts/oceanfreeze.html",
+      "status": "sourced"
+    },
+    "fresh_freezing": {
+      "value": 0,
+      "unit": "°C",
+      "what": "Freezing point of fresh water",
+      "source": "NOAA National Ocean Service, \"Can the ocean freeze?\"",
+      "url": "https://oceanservice.noaa.gov/facts/oceanfreeze.html",
+      "status": "sourced"
     }
   },
   "chemistry": {
@@ -339,6 +356,15 @@
       "url": "https://iupac.qmul.ac.uk/AtWt/",
       "sig": 4,
       "status": "calculated"
+    },
+    "kf_water": {
+      "value": 1.86,
+      "unit": "°C kg/mol",
+      "what": "Freezing-point lowering constant of water, K_f",
+      "source": "OpenStax Chemistry 2e, section 11.5, table of boiling point elevation and freezing point depression constants",
+      "url": "https://pressbooks.online.ucf.edu/chemistryfundamentals/chapter/11-5-colligative-properties/",
+      "status": "sourced",
+      "sig": 3
     }
   },
   "constants": {
@@ -498,10 +524,10 @@
       "status": "calculated"
     },
     "grain_na": {
-      "value": 173,
+      "value": 171,
       "unit": "mmol/kg",
-      "what": "Sodium ion in the melted grain, per kilogram of water",
-      "formula": "1000*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/((examples.basis_mass - examples.basis_mass*examples.salt_percent/100)/1000)",
+      "what": "Sodium ion per kilogram of melted grain (the same basis as the seawater values)",
+      "formula": "1000*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/(examples.basis_mass/1000)",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
@@ -736,6 +762,105 @@
       "unit": "m",
       "what": "450 nm in metres",
       "formula": "europa.nacl_band*1e-9",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "basis_kg": {
+      "value": 0.1,
+      "unit": "kg",
+      "what": "The melted grain in kilograms",
+      "formula": "examples.basis_mass/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "grain_molality": {
+      "value": 0.173,
+      "unit": "mol/kg",
+      "what": "Molality of NaCl in the example grain (moles per kilogram of water)",
+      "formula": "examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/((examples.basis_mass - examples.basis_mass*examples.salt_percent/100)/1000)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "grain_dtf": {
+      "value": 0.64,
+      "unit": "°C",
+      "what": "Freezing point lowering of the example grain, i K_f m with i = 2 for NaCl",
+      "formula": "2*chemistry.kf_water*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/((examples.basis_mass - examples.basis_mass*examples.salt_percent/100)/1000)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "grain_fp": {
+      "value": -0.64,
+      "unit": "°C",
+      "what": "Freezing point of the example grain",
+      "formula": "-2*chemistry.kf_water*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/((examples.basis_mass - examples.basis_mass*examples.salt_percent/100)/1000)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "sea_particles": {
+      "value": 1015,
+      "unit": "mmol/kg",
+      "what": "Sodium and chloride ions together, per kilogram of seawater",
+      "formula": "earth.seawater_na + earth.seawater_cl",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "sea_water_kg": {
+      "value": 0.965,
+      "unit": "kg",
+      "what": "Water in a kilogram of seawater",
+      "formula": "1 - earth.seawater_salinity/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "sea_molality": {
+      "value": 1.05,
+      "unit": "mol/kg",
+      "what": "Sodium and chloride ions per kilogram of water in seawater",
+      "formula": "(earth.seawater_na + earth.seawater_cl)/1000/(1 - earth.seawater_salinity/1000)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "sea_dtf": {
+      "value": 1.96,
+      "unit": "°C",
+      "what": "Freezing point lowering estimated from sodium and chloride alone",
+      "formula": "chemistry.kf_water*(earth.seawater_na + earth.seawater_cl)/1000/(1 - earth.seawater_salinity/1000)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "sea_fp": {
+      "value": -2.0,
+      "unit": "°C",
+      "what": "Freezing point of seawater estimated from sodium and chloride alone",
+      "formula": "-chemistry.kf_water*(earth.seawater_na + earth.seawater_cl)/1000/(1 - earth.seawater_salinity/1000)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "dilute_sea": {
+      "value": 28.6,
+      "unit": "g seawater",
+      "what": "Seawater needed to make the example grain's solution",
+      "formula": "examples.salt_percent*examples.basis_mass/(earth.seawater_salinity/1000*100)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "dilute_water": {
+      "value": 71.4,
+      "unit": "g water",
+      "what": "Pure water to add",
+      "formula": "examples.basis_mass - examples.salt_percent*examples.basis_mass/(earth.seawater_salinity/1000*100)",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
