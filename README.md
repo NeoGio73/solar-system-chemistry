@@ -11,6 +11,12 @@ secondary and first-year university chemistry), and is built to carry later less
   conducting salty ocean makes in response (switch the inside between ocean and solid ice), a conductivity
   check (pure water, ice, salt water), and the sodium chloride Hubble found in young chaos terrain.
 
+- **Close-ups inside the moons:** with the cutaway open, buttons on the cut face fly in to three boundaries,
+  drawn at the scale of molecules: Enceladus's seafloor (silica grains and hydrogen from hot water and rock),
+  the crack where Enceladus's spray starts (evaporation, salt-rich and salt-poor grains), and Europa's
+  ice–ocean boundary (salt pushed out of freezing ice into brine). Each lists its evidence as measured,
+  inferred or not known yet, and works a solutions problem with full dimensional analysis.
+
 Every value shown comes from `data/worlds.json`, with its unit, source, link and status. The 3D views are
 not to scale and say so. Nothing about the student is stored or sent; the only thing kept in the browser
 is the graphics choice.

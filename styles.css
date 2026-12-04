@@ -182,3 +182,10 @@ dialog form { margin-top: 16px; }
 .ev-inferred { color: #ffd27a; border-color: #ffd27a; border-style: dashed; }
 .ev-unknown { color: #c9c9d6; border-color: #c9c9d6; border-style: dotted; }
 .zoom-explain { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+/* on phones the close-up keeps a readable size and scrolls sideways, rather than shrinking its labels */
+.zoom-swipe { display: none; margin: 6px 0 0; }
+@media (max-width: 640px) {
+  .zoom-swipe { display: block; }
+  .zoom-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoom-stage canvas { width: 600px; max-width: none; }
+}

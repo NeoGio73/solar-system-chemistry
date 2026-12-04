@@ -730,6 +730,7 @@
     "lbl_evaporate": "almost no pressure above: water evaporates fast",
     "lbl_water": "salty water in the crack",
     "describe_spray": "Close-up of a crack in Enceladus's south pole where the spray starts, not to scale. Ice walls rise on both sides to the surface at the top. At the bottom is salty water. Water vapour, small dots, rises fast from the water. Bubbles burst at the surface and throw up droplets that freeze into salt-rich grains, drawn as diamonds; most of these big grains fall back. Higher up, vapour condenses into small round salt-poor grains, which escape out of the top of the crack.",
-    "describe_hint_spray": "A second button, “{label}”, opens a close-up of the crack where the spray starts."
+    "describe_hint_spray": "A second button, “{label}”, opens a close-up of the crack where the spray starts.",
+    "swipe": "Swipe the picture sideways to see all of it."
   }
 }

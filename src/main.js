@@ -674,7 +674,8 @@ function showZoom(z) {
   $('dlg-zoom-title').textContent = t(z.title);
   const ev = ([k, kind]) => `<li><span class="ev-tag ev-${kind}">${esc(t('zoom.' + kind))}</span> ${esc(t(`explain.${z.path}.${k}`, vars))}</li>`;
   $('zoom-body').innerHTML =
-    `<div class="zoom-stage"><canvas id="zoom-canvas" role="img" aria-label="${esc(t(z.describe))}"></canvas></div>`
+    `<div class="zoom-stage" tabindex="0" role="group" aria-label="${esc(t(z.title))}"><canvas id="zoom-canvas" role="img" aria-label="${esc(t(z.describe))}"></canvas></div>`
+    + `<p class="small muted zoom-swipe">${esc(t('zoom.swipe'))}</p>`
     + `<div class="zoom-row"><button type="button" class="btn" id="zoom-play"></button><p class="small muted">${esc(t(z.scale))}</p></div>`
     + `<ul class="zoom-legend">${z.legend.map(([svg, key]) => `<li>${shape(svg)}${esc(t(key))}</li>`).join('')}</ul>`
     + `<h3 class="ex-head">${esc(t('zoom.evidence_head'))}</h3><ul class="zoom-evidence">${z.evidence.map(ev).join('')}</ul>`
