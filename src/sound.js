@@ -1,6 +1,7 @@
 // Sound. Space is silent, so the tool keeps two kinds of sound apart and says which is which:
 //  - mood sound, made here in the browser with the Web Audio API (a slow drone, a hiss while the spray is on
 //    at Enceladus, a hum that follows Jupiter's swinging field at Europa). It is not a recording of anything.
+//    The hiss sits at the cracks and the hum at Europa, so they follow the view like sounds in a game.
 //  - real recordings: radio and plasma waves measured by Cassini and Juno, turned into sound by the mission
 //    teams (sounds/sounds.js, built by tools/sounds.py; credits in THIRD-PARTY-NOTICES.md). They play only
 //    when a student presses "Listen", and the mood sound drops while they play.
@@ -18,6 +19,17 @@ function noiseBuffer(c, seconds, brown) {
     if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
   }
   return b;
+}
+
+// a sound source placed in the 3D scene (same units as the scene)
+function panner(ref, rolloff) {
+  const p = ctx.createPanner();
+  p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = rolloff; p.maxDistance = 1000;
+  return p;
+}
+function setVec(node, names, v, fallback) {
+  if (node[names[0]]) { const t = ctx.currentTime; names.forEach((n, i) => node[n].setTargetAtTime(v[i], t, 0.05)); }
+  else if (fallback) fallback(v);
 }
 
 function build() {
@@ -45,14 +57,19 @@ function build() {
   const hiss = ctx.createBufferSource(); hiss.buffer = noiseBuffer(ctx, 4, false); hiss.loop = true;
   const hissF = ctx.createBiquadFilter(); hissF.type = 'bandpass'; hissF.frequency.value = 3200; hissF.Q.value = 0.7;
   const hissG = ctx.createGain(); hissG.gain.value = 0;
-  hiss.connect(hissF).connect(hissG).connect(mood); hiss.start();
+  // placed at the cracks: louder as the view comes closer, softer when they face away, panned left and right
+  const hissPan = panner(1.5, 1.2);
+  hissPan.coneInnerAngle = 140; hissPan.coneOuterAngle = 280; hissPan.coneOuterGain = 0.3;
+  hiss.connect(hissF).connect(hissG).connect(hissPan).connect(mood); hiss.start();
 
   // the field hum: a low tone whose loudness and pitch follow the swinging field
   const hum = ctx.createOscillator(); hum.type = 'triangle'; hum.frequency.value = 196;
   const humG = ctx.createGain(); humG.gain.value = 0;
-  hum.connect(humG).connect(mood); hum.start();
+  // placed at Europa: it fills the space near the moon and fades as the view pulls back
+  const humPan = panner(3, 1);
+  hum.connect(humG).connect(humPan).connect(mood); hum.start();
 
-  nodes = { tones, hissG, humG, hum };
+  nodes = { tones, hissG, humG, hum, hissPan, humPan };
   tune();
 }
 
@@ -78,13 +95,33 @@ export const sound = {
     if (!on && clip) { clip.pause(); clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.3); }
   },
   setWorld(k) { world = k; tune(); },
+  /** Moves the listener to the camera: position, the way it looks, and its up direction (arrays of 3). */
+  listener(pos, fwd, up) {
+    if (!ctx) return;
+    const L = ctx.listener;
+    setVec(L, ['positionX', 'positionY', 'positionZ'], pos, (v) => L.setPosition(...v));
+    if (L.forwardX) setVec(L, ['forwardX', 'forwardY', 'forwardZ', 'upX', 'upY', 'upZ'], [...fwd, ...up]);
+    else L.setOrientation(...fwd, ...up);
+  },
+  /** Places the spray hiss at the cracks (pos), facing out along dir; and the field hum at Europa. */
+  placeHiss(pos, dir) {
+    if (!nodes) return;
+    const p = nodes.hissPan;
+    setVec(p, ['positionX', 'positionY', 'positionZ'], pos, (v) => p.setPosition(...v));
+    setVec(p, ['orientationX', 'orientationY', 'orientationZ'], dir, (v) => p.setOrientation(...v));
+  },
+  placeHum(pos) {
+    if (!nodes) return;
+    const p = nodes.humPan;
+    setVec(p, ['positionX', 'positionY', 'positionZ'], pos, (v) => p.setPosition(...v));
+  },
   /** The spray's hiss, at Enceladus only. */
-  plume(visible) { if (nodes && world === 'enceladus') nodes.hissG.gain.setTargetAtTime(visible ? 0.09 : 0, ctx.currentTime, 0.6); },
+  plume(visible) { if (nodes && world === 'enceladus') nodes.hissG.gain.setTargetAtTime(visible ? 0.6 : 0, ctx.currentTime, 0.6); },
   /** The field hum at Europa: s is the swinging part of the field, from −1 to 1. */
   field(s, visible) {
     if (!nodes || world !== 'europa') return;
     const t = ctx.currentTime;
-    nodes.humG.gain.setTargetAtTime(visible ? 0.06 + 0.12 * Math.abs(s) : 0, t, 0.2);
+    nodes.humG.gain.setTargetAtTime(visible ? 0.13 + 0.26 * Math.abs(s) : 0, t, 0.2);
     nodes.hum.frequency.setTargetAtTime(196 * (1 + 0.06 * s), t, 0.2);
   },
   /**

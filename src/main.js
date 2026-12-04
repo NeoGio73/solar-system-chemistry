@@ -589,6 +589,7 @@ function start(k) {
 
 // ---------------------------------------------------------------- loop
 const timer = new THREE.Timer();
+const camDir = new THREE.Vector3(), sndPos = new THREE.Vector3(), sndDir = new THREE.Vector3();
 timer.connect(document);
 let fpsAcc = 0, fpsN = 0, fps = 0, lowSince = 0, clockT = 0;
 function frame(ts) {
@@ -599,7 +600,13 @@ function frame(ts) {
   const moving = !view.paused || !started;
   if (!world) return;
   world.update(dt, moving, renderer.getPixelRatio());
-  if (view.sound && world.swing) sound.field(world.swing(), world.fieldShown());
+  if (view.sound) {
+    // the listener rides with the camera; the hiss sits at the cracks, the hum at Europa
+    camera.getWorldDirection(camDir);
+    sound.listener(camera.position.toArray(), camDir.toArray(), camera.up.toArray());
+    if (world.anchors.stripes) { world.anchors.stripes(sndPos); world.anchors.stripesNormal(sndDir); sound.placeHiss(sndPos.toArray(), sndDir.toArray()); }
+    if (world.swing) { sound.field(world.swing(), world.fieldShown()); sound.placeHum([0, 0, 0]); }
+  }
   if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
   labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight);
   post.render();
