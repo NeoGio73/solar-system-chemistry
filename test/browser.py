@@ -19,7 +19,7 @@ else:
 problems = []
 with sync_playwright() as p:
     exe = os.environ.get('CHROME', '/usr/bin/google-chrome')
-    b = p.chromium.launch(executable_path=exe, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    b = p.chromium.launch(executable_path=exe, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 1400, 'height': 850})
     def on_console(m):
         txt = m.text
@@ -63,6 +63,19 @@ with sync_playwright() as p:
     pg.get_by_role('button', name='About', exact=True).click(); pg.wait_for_timeout(300)
     pg.screenshot(path=str(out / '8-about.png'))
     pg.keyboard.press('Escape')
+    # sound: off at the start; the toggle starts the mood sound; Listen plays the recording (if built)
+    for w in ['enceladus', 'europa']:
+        go(f'?tier=low&world={w}', 800)
+        snd = pg.locator('#view-controls button', has_text='Sound')
+        if snd.get_attribute('aria-pressed') != 'false': problems.append(f'{w}: sound is on at the start')
+        snd.click(); pg.wait_for_timeout(1200)
+        if snd.get_attribute('aria-pressed') != 'true': problems.append(f'{w}: the Sound button did not turn on')
+        pg.locator('#tab-data .listen-btn').click(); pg.wait_for_timeout(1500)
+        st = pg.locator('#tab-data .card.listen [role=status]').inner_text()
+        built = (ROOT / 'sounds' / 'sounds.js').exists()
+        if built and 'Playing' not in st: problems.append(f'{w}: the recording did not start ({st!r})')
+        if not built and 'missing' not in st: problems.append(f'{w}: no message for the missing recording')
+        snd.click(); pg.wait_for_timeout(300)
     # every "About this value" box in both worlds: opens, has a picture or working, and its formulas rendered
     for w in ['enceladus', 'europa']:
         go(f'?tier=low&world={w}', 800)
@@ -71,7 +84,7 @@ with sync_playwright() as p:
             btns.nth(i).click(); pg.wait_for_timeout(250)
             body = pg.locator('#source-body')
             if body.locator('.katex-error').count(): problems.append(f'{w} box {i + 1}: a formula did not render')
-            if not (body.locator('svg.pic').count() or body.locator('.formula').count()): problems.append(f'{w} box {i + 1}: no picture or working')
+            if not body.locator('.ex-head').count(): problems.append(f'{w} box {i + 1}: no explanation beyond the source')
             if i == 0: pg.locator('#dlg-source').screenshot(path=str(out / f'8b-{w}-value.png'))
             pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     go('?review=1&tier=low&world=europa', 1500)

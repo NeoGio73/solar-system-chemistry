@@ -11,6 +11,7 @@ import { makeStars, makeClipPlanes, createLabels, loadMaps } from './common.js';
 import { createEnceladus } from './enceladus.js';
 import { createEuropa } from './europa.js';
 import { explainHTML } from './explain.js';
+import { sound, loadRecordings } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -87,7 +88,7 @@ viewport.addEventListener('keydown', (e) => {
 });
 
 // ---------------------------------------------------------------- state
-const view = { cut: false, labels: true, plume: true, field: true, ocean: true, paused: reducedMotion };
+const view = { cut: false, labels: true, plume: true, field: true, ocean: true, paused: reducedMotion, sound: false };
 const samples = [];
 let worldKey = 'enceladus', world = null, stars = null;
 let tierKey = null, auto = true, renderScale = 1, busy = false, maps = null;
@@ -298,7 +299,7 @@ function viewControls() {
   box.innerHTML = '';
   box.append(toggle(t('view.cutaway'), 'cut', (on) => world.setCut(on)));
   box.append(toggle(t('view.labels'), 'labels'));
-  if (worldKey === 'enceladus') box.append(toggle(t('view.plume'), 'plume', (on) => world.setPlume(on)));
+  if (worldKey === 'enceladus') box.append(toggle(t('view.plume'), 'plume', (on) => { world.setPlume(on); sound.plume(on); }));
   else {
     box.append(toggle(t('view.field'), 'field', (on) => world.setField(on)));
     box.append(insideGroup('view'));
@@ -309,6 +310,10 @@ function viewControls() {
   setP();
   pause.addEventListener('click', () => { view.paused = !view.paused; setP(); });
   box.append(pause);
+  // sound starts off every time; the About box and the Listen card say what is real and what is mood
+  const snd = toggle(t('view.sound'), 'sound', (on) => { sound.set(on); if (on) { sound.setWorld(worldKey); sound.plume(view.plume); } renderListen(); });
+  snd.title = t('view.sound_note');
+  box.append(snd);
 }
 
 // "Inside: Salty ocean / Solid ice only", in the view controls and in the Try it tab, kept in step
@@ -405,6 +410,7 @@ function renderData() {
       card(t('enceladus.cards.seawater'), 'earth.seawater_salinity', t('enceladus.seawater_text', {
         salinity: fmt(val('earth.seawater_salinity')), na: fmt(val('earth.seawater_na')), cl: fmt(val('earth.seawater_cl')) })),
       card(t('enceladus.cards.freezing'), 'earth.seawater_freezing'),
+      listenCard(),
     );
   } else {
     p.textContent = t('europa.intro'); box.append(p);
@@ -417,8 +423,40 @@ function renderData() {
       card(t('enceladus.cards.seawater'), 'earth.seawater_salinity', t('enceladus.seawater_text', {
         salinity: fmt(val('earth.seawater_salinity')), na: fmt(val('earth.seawater_na')), cl: fmt(val('earth.seawater_cl')) })),
       card(t('enceladus.cards.freezing'), 'earth.seawater_freezing'),
+      listenCard(),
     );
   }
+}
+
+// A real spacecraft recording, turned into sound by the mission team; plays only when asked
+let listenEl = null;
+function listenCard() {
+  const path = `${worldKey}.recording`;
+  const el = card(t(`${worldKey}.cards.listen`), path, t(`${worldKey}.listen_text`));
+  el.classList.add('listen');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn listen-btn';
+  const st = document.createElement('p'); st.className = 'small muted'; st.setAttribute('role', 'status');
+  b.addEventListener('click', async () => {
+    if (sound.playing) { sound.stop(); return; }
+    const recs = await loadRecordings();
+    const url = recs && recs[worldKey];
+    if (!url) { st.textContent = t('view.listen_missing'); return; }
+    const toggleBtn = [...$('view-controls').querySelectorAll('button')].find((x) => x.textContent === t('view.sound'));
+    if (!view.sound) { view.sound = true; if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'true'); sound.setWorld(worldKey); sound.plume(view.plume); }
+    sound.play(url, () => renderListen());
+    renderListen();
+  });
+  el.insertBefore(b, el.querySelector('.src'));
+  el.insertBefore(st, el.querySelector('.src'));
+  listenEl = { b, st };
+  renderListen();
+  return el;
+}
+function renderListen() {
+  if (!listenEl) return;
+  listenEl.b.textContent = sound.playing ? t('view.listen_stop') : t('view.listen');
+  listenEl.st.textContent = sound.playing ? t('view.listen_playing') : '';
 }
 
 // Enceladus: practice readings of ice grains
@@ -519,7 +557,7 @@ function about() {
   const rev = reviewMode();
   const made = rev ? t('about.made_by_review') : t('about.made_by', { author: CONFIG.author, affiliation: CONFIG.affiliation });
   $('dlg-about-title').textContent = t('about.title');
-  $('about-body').innerHTML = [t('about.what'), t('about.scale'), t('about.values'), t('about.maps'), made, t('about.ai'), t('about.licence')]
+  $('about-body').innerHTML = [t('about.what'), t('about.scale'), t('about.values'), t('about.maps'), t('about.sound'), made, t('about.ai'), t('about.licence')]
     .map((s) => `<p>${esc(s)}</p>`).join('') + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
@@ -528,7 +566,9 @@ $('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {
   conductPick = null;
+  if (sound.playing) sound.stop();
   buildWorld(k, false);
+  sound.setWorld(k); sound.plume(view.plume);
   $('world-name').textContent = t(`worlds.${k}.name`);
   $('world-host').textContent = t(`worlds.${k}.host`);
   insideGroups.length = 0;
@@ -559,6 +599,7 @@ function frame(ts) {
   const moving = !view.paused || !started;
   if (!world) return;
   world.update(dt, moving, renderer.getPixelRatio());
+  if (view.sound && world.swing) sound.field(world.swing(), world.fieldShown());
   if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
   labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight);
   post.render();

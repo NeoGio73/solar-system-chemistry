@@ -209,6 +209,8 @@ export function createEuropa({ T, sun, planes, period, maps }) {
       trace(); updateArrows();
     },
     hours: () => phase % (2 * period),
+    swing: () => swing(),
+    fieldShown: () => showField,
     update(dt, moving) {
       if (!moving) return;
       moon.rotation.y += dt * 0.03;

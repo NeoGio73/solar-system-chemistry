@@ -44,6 +44,9 @@ After any change, the browser test must show no three.js warnings at any tier.
   made into HTML with KaTeX by `tools/build.mjs`. Worked results live in `worlds.json` (`worked`, status
   `calculated`, with a `formula` that `tools/check.py` recomputes); numbers chosen for examples live in
   `examples` (status `model`). Dimensional analysis is always written out in full, units cancelled with `\cancel`.
+- Sound: `src/sound.js`. Off at the start and never stored. Mood sound (drone, spray hiss, field hum) is made
+  with Web Audio and is labelled as mood; real recordings (Cassini, Juno) are in `sounds/sounds.js`, built by
+  `python3 tools/sounds.py <folder of downloaded files>`, and play only from the Listen card.
 - `maps/maps-<tier>.js`: the NASA and USGS surface maps as data: URLs, one classic script per tier (Low uses
   Medium), loaded the first time a tier is used. Built by `python3 tools/maps.py <folder of downloaded images>`;
   the list of images and every change made to them is at the top of that script. Credits: THIRD-PARTY-NOTICES.md.

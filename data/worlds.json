@@ -91,6 +91,15 @@
       "url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
       "sig": 3,
       "status": "calculated"
+    },
+    "recording": {
+      "value": "Ion cyclotron waves near Enceladus, measured by Cassini's magnetometer and made audible",
+      "unit": "",
+      "date": "flybys of 17 February and 9 March 2005",
+      "what": "Waves in the magnetic field near Enceladus. Their pitch shows which ions are present; they helped reveal the gas around the moon that the spray supplies.",
+      "source": "NASA/JPL, \"Sounds of Enceladus\", PIA07869 (Cassini magnetometer team, Imperial College London)",
+      "url": "https://science.nasa.gov/photojournal/sounds-of-enceladus/",
+      "status": "sourced"
     }
   },
   "europa": {
@@ -152,6 +161,15 @@
       "what": "Time for Europa to go once round Jupiter",
       "source": "NASA Space Science Data Coordinated Archive, Jovian Satellite Fact Sheet",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "status": "sourced"
+    },
+    "recording": {
+      "value": "Plasma waves near Europa, measured by Juno's Waves instrument and made audible",
+      "unit": "",
+      "date": "flyby of 29 September 2022",
+      "what": "Radio-frequency waves in the plasma around Europa, between 50 and 150 kHz, shifted down into the range of hearing. About an hour and a half of measurements is played in a few seconds; the changing pitch follows the changing density of charged particles.",
+      "source": "NASA/JPL-Caltech/SwRI/University of Iowa; Juno Waves audio, University of Iowa Radio and Plasma Wave Group (CC BY 3.0)",
+      "url": "https://space.physics.uiowa.edu/plasma-wave/juno/audio/202209/jno-E45-LFRH-Europa-fuh-22-272-0836-1006-blk.html",
       "status": "sourced"
     }
   },

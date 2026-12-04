@@ -1,0 +1,122 @@
+// Sound. Space is silent, so the tool keeps two kinds of sound apart and says which is which:
+//  - mood sound, made here in the browser with the Web Audio API (a slow drone, a hiss while the spray is on
+//    at Enceladus, a hum that follows Jupiter's swinging field at Europa). It is not a recording of anything.
+//  - real recordings: radio and plasma waves measured by Cassini and Juno, turned into sound by the mission
+//    teams (sounds/sounds.js, built by tools/sounds.py; credits in THIRD-PARTY-NOTICES.md). They play only
+//    when a student presses "Listen", and the mood sound drops while they play.
+// Sound is off when the tool opens (classrooms, and browsers will not start sound without a click), and the
+// choice is not stored. All levels here are drawing choices for the mix, not measurements.
+
+let ctx = null, master = null, mood = null, nodes = null, world = 'enceladus', on = false;
+let clip = null;
+
+function noiseBuffer(c, seconds, brown) {
+  const n = Math.floor(c.sampleRate * seconds), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < n; i++) {
+    const w = Math.random() * 2 - 1;
+    if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
+  }
+  return b;
+}
+
+function build() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  mood = ctx.createGain(); mood.gain.value = 1; mood.connect(master);
+
+  // the drone: two soft tones a fifth apart through a slowly opening and closing low-pass filter
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 4; lp.connect(mood);
+  const lfo = ctx.createOscillator(); lfo.frequency.value = 0.045;
+  const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 260; lfo.connect(lfoAmt).connect(lp.frequency); lfo.start();
+  const droneGain = ctx.createGain(); droneGain.gain.value = 0.16; droneGain.connect(lp);
+  const tones = [0, 1.5].map((ratio, i) => {
+    const o = ctx.createOscillator(); o.type = i ? 'triangle' : 'sine';
+    o.connect(droneGain); o.start(); return { o, ratio };
+  });
+  // a faint wind of brown noise behind it
+  const wind = ctx.createBufferSource(); wind.buffer = noiseBuffer(ctx, 6, true); wind.loop = true;
+  const windF = ctx.createBiquadFilter(); windF.type = 'lowpass'; windF.frequency.value = 300;
+  const windG = ctx.createGain(); windG.gain.value = 0.05;
+  wind.connect(windF).connect(windG).connect(mood); wind.start();
+
+  // the spray: band-passed white noise that breathes slowly
+  const hiss = ctx.createBufferSource(); hiss.buffer = noiseBuffer(ctx, 4, false); hiss.loop = true;
+  const hissF = ctx.createBiquadFilter(); hissF.type = 'bandpass'; hissF.frequency.value = 3200; hissF.Q.value = 0.7;
+  const hissG = ctx.createGain(); hissG.gain.value = 0;
+  hiss.connect(hissF).connect(hissG).connect(mood); hiss.start();
+
+  // the field hum: a low tone whose loudness and pitch follow the swinging field
+  const hum = ctx.createOscillator(); hum.type = 'sine'; hum.frequency.value = 98;
+  const humG = ctx.createGain(); humG.gain.value = 0;
+  hum.connect(humG).connect(mood); hum.start();
+
+  nodes = { tones, hissG, humG, hum };
+  tune();
+}
+
+// each world gets its own key: a colder, higher drone at Enceladus, a deeper one at Europa
+function tune() {
+  if (!nodes) return;
+  const base = world === 'enceladus' ? 61.7 : 49;
+  const t = ctx.currentTime;
+  for (const { o, ratio } of nodes.tones) o.frequency.setTargetAtTime(base * (ratio || 1), t, 1.5);
+  if (world !== 'enceladus') nodes.hissG.gain.setTargetAtTime(0, t, 0.5);
+  if (world !== 'europa') nodes.humG.gain.setTargetAtTime(0, t, 0.5);
+}
+
+export const sound = {
+  get on() { return on; },
+  /** Turns sound on or off. Must first be called from a click (browsers require it). */
+  set(v) {
+    on = v;
+    if (on && !ctx) build();
+    if (!ctx) return;
+    if (on && ctx.state === 'suspended') ctx.resume();
+    master.gain.setTargetAtTime(on ? 0.55 : 0, ctx.currentTime, 0.4);
+    if (!on && clip) { clip.pause(); clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.3); }
+  },
+  setWorld(k) { world = k; tune(); },
+  /** The spray's hiss, at Enceladus only. */
+  plume(visible) { if (nodes && world === 'enceladus') nodes.hissG.gain.setTargetAtTime(visible ? 0.035 : 0, ctx.currentTime, 0.6); },
+  /** The field hum at Europa: s is the swinging part of the field, from −1 to 1. */
+  field(s, visible) {
+    if (!nodes || world !== 'europa') return;
+    const t = ctx.currentTime;
+    nodes.humG.gain.setTargetAtTime(visible ? 0.05 + 0.07 * Math.abs(s) : 0, t, 0.2);
+    nodes.hum.frequency.setTargetAtTime(98 * (1 + 0.06 * s), t, 0.2);
+  },
+  /**
+   * Plays a real recording (a data: URL), with the mood sound turned down while it plays. Sound is switched on
+   * if it was off. onEnd is called when it finishes or is stopped.
+   */
+  play(url, onEnd) {
+    if (!on) this.set(true);
+    if (clip) { clip.pause(); clip = null; }
+    const a = new Audio(url);
+    clip = a;
+    mood.gain.setTargetAtTime(0.2, ctx.currentTime, 0.3);
+    const done = () => { if (clip === a) { clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.6); } if (onEnd) onEnd(); };
+    a.addEventListener('ended', done, { once: true });
+    a.play().catch(done);
+    return a;
+  },
+  stop() { if (clip) { const a = clip; a.pause(); clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.6); a.dispatchEvent(new Event('ended')); } },
+  get playing() { return !!clip; },
+};
+
+// the recordings live in sounds/sounds.js (a classic script, so the tool still opens from a folder), loaded
+// the first time a student asks to listen
+let loading = null;
+export function loadRecordings() {
+  if (window.SSC_SOUNDS) return Promise.resolve(window.SSC_SOUNDS);
+  if (loading) return loading;
+  loading = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'sounds/sounds.js';
+    s.onload = () => resolve(window.SSC_SOUNDS || null);
+    s.onerror = () => { loading = null; resolve(null); };
+    document.head.appendChild(s);
+  });
+  return loading;
+}

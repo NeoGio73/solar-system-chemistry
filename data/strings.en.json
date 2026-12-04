@@ -54,7 +54,13 @@
     "resume": "Resume motion",
     "controls": "View controls",
     "rotate_help": "3D view. Drag, or use the arrow keys, to turn it; scroll, or use + and −, to zoom. The Text view tab describes what is shown.",
-    "map_drawn": "Surface: drawn for this tool"
+    "map_drawn": "Surface: drawn for this tool",
+    "sound": "Sound",
+    "sound_note": "Space is silent. The background sound is mood, made by this tool. The Listen card plays a real spacecraft recording, made audible.",
+    "listen": "Listen to the recording",
+    "listen_stop": "Stop",
+    "listen_playing": "Playing the spacecraft recording. The mood sound is turned down while it plays.",
+    "listen_missing": "The recording file is missing from this copy of the tool (sounds/sounds.js)."
   },
   "labels": {
     "enceladus": "Enceladus",
@@ -97,7 +103,8 @@
       "phosphate": "Phosphate in the ocean",
       "why": "Why phosphate stays dissolved",
       "seawater": "Earth's seawater, for comparison",
-      "freezing": "Seawater freezes at"
+      "freezing": "Seawater freezes at",
+      "listen": "Listen: Cassini near Enceladus"
     },
     "ering_text": "{salt_poor} almost pure ice; {salt_rich} salt-rich",
     "vents_text": "{share} is in salt-rich grains",
@@ -129,7 +136,8 @@
       "plume_off": "The spray is hidden.",
       "cut_on": "A wedge is cut out of the moon to show the layers inside: an ice shell on the outside, a salty ocean under it, and a rocky core in the middle. The layers are not drawn to scale.",
       "cut_off": "The moon is shown whole."
-    }
+    },
+    "listen_text": "Waves in the magnetic field near Enceladus, measured by Cassini and turned into sound."
   },
   "europa": {
     "intro": "Europa sits inside Jupiter's magnetic field. As Jupiter turns, the field at Europa swings back and forth. A layer that conducts electricity would make a magnetic field of its own in response, and Galileo's magnetometer looked for it.",
@@ -137,7 +145,8 @@
       "flip": "Jupiter's field at Europa reverses every",
       "flyby": "Galileo's closest test flyby",
       "result": "What the magnetometer showed",
-      "salt": "Salt on the surface"
+      "salt": "Salt on the surface",
+      "listen": "Listen: Juno near Europa"
     },
     "flyby_text": "{value} {unit} above the surface, {date}",
     "salt_text": "Irradiated sodium chloride absorbs light at {value} {unit}, seen by the Hubble Space Telescope in young chaos terrain.",
@@ -169,7 +178,8 @@
       "cut_on": "A wedge is cut out to show the ice shell, the layer under it and the rocky interior. The layers are not drawn to scale.",
       "cut_off": "The moon is shown whole."
     },
-    "clock": "Time shown (sped up): {h} h. Jupiter's field at Europa reverses every {p} {unit}."
+    "clock": "Time shown (sped up): {h} h. Jupiter's field at Europa reverses every {p} {unit}.",
+    "listen_text": "Waves in the charged gas around Europa, measured by Juno and turned into sound."
   },
   "about": {
     "title": "About this tool",
@@ -177,6 +187,7 @@
     "scale": "The 3D views are not to scale. Sizes, distances and layer thicknesses are drawn so they can be seen.",
     "values": "Every value shown has a source. Select \"About this value\" beside it to see where it comes from.",
     "maps": "Pictures: Enceladus is Cassini's global colour map (NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute); its colours are enhanced, reaching into ultraviolet and infrared. Europa is the USGS Voyager and Galileo global mosaic (USGS Astrogeology, NASA/JPL); it is black and white, so the colour is added. Jupiter is Cassini's map from its December 2000 flyby (NASA/JPL/Space Science Institute). Saturn's band colours are measured from Cassini's October 2004 portrait, from the southern half, and repeated in the north; its rings are Cassini's natural-colour scan from the C ring to the F ring (both NASA/JPL/Space Science Institute). The faces of the cutaway are drawn, not photographed.",
+    "sound": "Sound: space is silent, so there is nothing to hear out there. Sound is off when the tool opens. When it is on, the background (a drone, the hiss of the spray, the hum of Jupiter's swinging field) is mood sound made by this tool, not a recording. The Listen cards play real recordings: radio and plasma waves measured by Cassini (NASA/JPL) and Juno (NASA/JPL-Caltech/SwRI/University of Iowa), turned into sound by the mission teams.",
     "made_by": "Made by {author}, {affiliation}.",
     "made_by_review": "Author's name withheld for review.",
     "ai": "The code and drafts of the text were developed with the help of generative AI tools. The author checked every scientific value against the cited sources and is responsible for all content.",
@@ -255,6 +266,10 @@
         "s4": "What that holds back: with little calcium left, this solid cannot form, so phosphate stays in solution.",
         "f4": "3\\,\\text{Ca}^{2+}(aq)+2\\,\\text{PO}_4^{3-}(aq)\\longrightarrow\\text{Ca}_3(\\text{PO}_4)_2(s)",
         "s5": "Both solids are insoluble salts; which one forms depends on which ions are left in the water."
+      },
+      "recording": {
+        "why": "Space is silent: there is no air to carry sound. But spacecraft carry instruments that measure waves in magnetic and electric fields, and some of those waves wiggle at rates we could hear if they were sound. Scientists send the measurements to a speaker, the way a radio turns radio waves into music. This recording comes from Cassini's magnetometer close to Enceladus. The waves it heard are made by charged molecules from the gas around the moon, and that gas comes from the spray.",
+        "s1": "How a field wave becomes a sound: the instrument records how the field changes, many times a second. A speaker is driven with the same changes, so its cone moves the air the way the field moved. The pitch you hear is how many times a second the field wiggled."
       }
     },
     "earth": {
@@ -330,6 +345,10 @@
         "f3": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times[[constants.avogadro|4]]\\ \\text{mol}^{-1}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.photon_kj_mol]]\\ \\text{kJ/mol}",
         "p1": "Physicists often give a photon's energy in electronvolts:",
         "pf1": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times\\dfrac{1\\ \\text{eV}}{[[constants.elementary_charge|4]]\\ \\cancel{\\text{J}}}=[[worked.photon_ev]]\\ \\text{eV}"
+      },
+      "recording": {
+        "why": "Space is silent: there is no air to carry sound. Juno's Waves instrument measured radio-frequency waves in the plasma, the thin gas of charged particles, around Europa. Those waves are far too high-pitched to hear, so the team shifted them down into the range of hearing and sped up the playback. The pitch rises and falls with the density of charged particles near Europa.",
+        "s1": "A plasma is the fourth state of matter: a gas in which some atoms or molecules have lost electrons, so it holds ions and free electrons. Like salt water, it conducts electricity, because it has charges that can move."
       }
     },
     "pic": {
@@ -511,6 +530,11 @@
         "term": "density",
         "match": "density",
         "define": "Mass per volume, here in kilograms per cubic metre or kilograms per litre."
+      },
+      "plasma": {
+        "term": "plasma",
+        "match": "plasma",
+        "define": "A gas in which some particles have lost electrons, so it holds ions and free electrons and conducts electricity."
       }
     }
   }

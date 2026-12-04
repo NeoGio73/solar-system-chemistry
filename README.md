@@ -40,6 +40,9 @@ other tools; students can change it there or with the Graphics button. Address o
   (one script per graphics tier, loaded when that tier is first used). To rebuild them, download the images
   listed at the top of `tools/maps.py` into one folder and run `python3 tools/maps.py <that folder>`
   (needs Pillow and NumPy). Credits are in `THIRD-PARTY-NOTICES.md`.
+- Sound: off when the tool opens. The background is mood sound made in the browser; the Listen card plays
+  real Cassini and Juno recordings from `sounds/sounds.js`. To rebuild it, download the two files listed at
+  the top of `tools/sounds.py` and run `python3 tools/sounds.py <that folder>` (needs ffmpeg).
 - Check before every commit: `python3 tools/check.py`.
 - Browser test (needs Python Playwright and Chrome): `python3 test/browser.py file /tmp/shots` opens every
   view, saves screenshots and fails on console errors or three.js warnings.

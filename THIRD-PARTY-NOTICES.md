@@ -27,3 +27,15 @@ educational use with credit. The maps are resized; what else is changed is liste
   https://www.jpl.nasa.gov/images/pia06193-the-greatest-saturn-portrait-yet/
 
 The star field and the faces of the cutaway are drawn by the code.
+
+## Sounds (in sounds/, built by tools/sounds.py)
+Space is silent. The background sound (drone, spray hiss, field hum) is made by the code with the Web Audio
+API and is not a recording. The Listen cards play these real recordings of radio and plasma waves, made
+audible by the mission teams; they are only resized and evened out in level:
+
+- Enceladus: "Sounds of Enceladus", PIA07869, Cassini magnetometer, flybys of 17 February and 9 March 2005.
+  NASA/JPL. https://science.nasa.gov/photojournal/sounds-of-enceladus/
+- Europa: Juno Waves audio from the Europa flyby of 29 September 2022. NASA/JPL-Caltech/SwRI/University of
+  Iowa; audio by the University of Iowa Radio and Plasma Wave Group, licensed CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/).
+  https://space.physics.uiowa.edu/plasma-wave/juno/audio/202209/jno-E45-LFRH-Europa-fuh-22-272-0836-1006-blk.html

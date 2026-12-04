@@ -154,3 +154,6 @@ dialog form { margin-top: 16px; }
   #source-body .katex { font-size: 0.84em; }
   #source-body .formula { padding: 6px; }
 }
+.card.listen .listen-btn { margin-top: 8px; }
+.card.listen p[role=status]:empty { display: none; }
+.card.listen p[role=status] { margin-top: 6px; }
