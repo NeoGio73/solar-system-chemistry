@@ -39,3 +39,17 @@ export function reviewMode() {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export { esc };
+
+/** Whether a string exists at this path (no warning when it does not). */
+export function has(path) {
+  return typeof path.split('.').reduce((o, k) => (o == null ? o : o[k]), STRINGS) === 'string';
+}
+
+/** A number from worlds.json written with its own significant figures ("sig"), for text and pictures. */
+export function numText(v, sig) {
+  const n = sig || v.sig;
+  const s = n ? Number(v.value).toPrecision(n) : String(v.value);
+  if (!/e/i.test(s)) return s;
+  const [m, e] = s.split(/e/i);
+  return `${m} × 10${String(parseInt(e, 10)).replace(/-/g, '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])}`;
+}

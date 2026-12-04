@@ -64,6 +64,33 @@
       "source": "Abundant phosphorus expected for possible life in Enceladus's ocean, NTRS 20230002394",
       "url": "https://ntrs.nasa.gov/citations/20230002394",
       "status": "sourced"
+    },
+    "gm": {
+      "value": 7.21037,
+      "unit": "km³/s²",
+      "what": "Enceladus's mass times the gravitational constant, GM",
+      "source": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+      "status": "sourced"
+    },
+    "radius": {
+      "value": 252.1,
+      "unit": "km",
+      "what": "Enceladus's mean radius",
+      "source": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "escape_speed": {
+      "value": 239,
+      "unit": "m/s",
+      "what": "Speed needed to escape Enceladus from its surface, v = √(2GM/R)",
+      "formula": "(2*enceladus.gm*1e9/(enceladus.radius*1e3))**0.5",
+      "source": "Worked out here from JPL's GM and radius",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+      "sig": 3,
+      "status": "calculated"
     }
   },
   "europa": {
@@ -108,6 +135,43 @@
       "what": "Centre of Tara Regio, the chaos region with the strongest salt absorption; places it on the Europa map",
       "source": "Gazetteer of Planetary Nomenclature, IAU WGPSN and USGS Astrogeology, feature 14296 (Tara Regio)",
       "url": "https://planetarynames.wr.usgs.gov/Feature/14296",
+      "status": "sourced"
+    },
+    "radius": {
+      "value": 1560.8,
+      "unit": "km",
+      "what": "Europa's mean radius",
+      "source": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "orbital_period": {
+      "value": 3.551181,
+      "unit": "d",
+      "what": "Time for Europa to go once round Jupiter",
+      "source": "NASA Space Science Data Coordinated Archive, Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "status": "sourced"
+    }
+  },
+  "jupiter": {
+    "_about": "Jupiter, for the field that sweeps past Europa.",
+    "rotation_period": {
+      "value": 9.925,
+      "unit": "h",
+      "what": "Jupiter's rotation period (System III, which follows the magnetic field)",
+      "source": "NASA Space Science Data Coordinated Archive, Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "status": "sourced",
+      "sig": 5
+    },
+    "dipole_tilt": {
+      "value": 9.4,
+      "unit": "°",
+      "what": "Tilt of Jupiter's magnetic field to its spin axis",
+      "source": "NASA Space Science Data Coordinated Archive, Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
       "status": "sourced"
     }
   },
@@ -181,13 +245,135 @@
     }
   },
   "chemistry": {
+    "_about": "Atomic weights, and molar masses worked out from them.",
+    "atomic_weight_h": {
+      "value": 1.008,
+      "unit": "g/mol",
+      "what": "Atomic weight of hydrogen",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 4
+    },
+    "atomic_weight_c": {
+      "value": 12.011,
+      "unit": "g/mol",
+      "what": "Atomic weight of carbon",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "atomic_weight_o": {
+      "value": 15.999,
+      "unit": "g/mol",
+      "what": "Atomic weight of oxygen",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "atomic_weight_na": {
+      "value": 22.99,
+      "unit": "g/mol",
+      "what": "Atomic weight of sodium",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "atomic_weight_p": {
+      "value": 30.974,
+      "unit": "g/mol",
+      "what": "Atomic weight of phosphorus",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "atomic_weight_cl": {
+      "value": 35.45,
+      "unit": "g/mol",
+      "what": "Atomic weight of chlorine",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 4
+    },
     "molar_mass_nacl": {
       "value": 58.44,
       "unit": "g/mol",
-      "what": "Molar mass of sodium chloride (Na 22.990 g/mol + Cl 35.453 g/mol)",
-      "source": "IUPAC standard atomic weights",
+      "what": "Molar mass of sodium chloride, NaCl",
+      "formula": "chemistry.atomic_weight_na + chemistry.atomic_weight_cl",
+      "source": "Worked out here from the IUPAC atomic weights",
       "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
       "status": "calculated"
+    },
+    "molar_mass_nahco3": {
+      "value": 84.01,
+      "unit": "g/mol",
+      "what": "Molar mass of sodium hydrogen carbonate, NaHCO₃",
+      "formula": "chemistry.atomic_weight_na + chemistry.atomic_weight_h + chemistry.atomic_weight_c + 3*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "molar_mass_na2co3": {
+      "value": 105.99,
+      "unit": "g/mol",
+      "what": "Molar mass of sodium carbonate, Na₂CO₃",
+      "formula": "2*chemistry.atomic_weight_na + chemistry.atomic_weight_c + 3*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "molar_mass_po4": {
+      "value": 94.97,
+      "unit": "g/mol",
+      "what": "Molar mass of the phosphate ion, PO₄³⁻",
+      "formula": "chemistry.atomic_weight_p + 4*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    }
+  },
+  "constants": {
+    "_about": "Physical constants.",
+    "planck": {
+      "value": 6.62607015e-34,
+      "unit": "J s",
+      "what": "Planck constant, h",
+      "source": "NIST, CODATA values of the fundamental physical constants (exact in the SI since 2019)",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "status": "sourced"
+    },
+    "light_speed": {
+      "value": 299792458,
+      "unit": "m/s",
+      "what": "Speed of light in vacuum, c",
+      "source": "NIST, CODATA values of the fundamental physical constants (exact in the SI since 2019)",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "status": "sourced"
+    },
+    "avogadro": {
+      "value": 6.02214076e+23,
+      "unit": "1/mol",
+      "what": "Avogadro constant",
+      "source": "NIST, CODATA values of the fundamental physical constants (exact in the SI since 2019)",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "status": "sourced"
+    },
+    "elementary_charge": {
+      "value": 1.602176634e-19,
+      "unit": "C",
+      "what": "Elementary charge (1 eV = this many joules)",
+      "source": "NIST, CODATA values of the fundamental physical constants (exact in the SI since 2019)",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "status": "sourced"
     }
   },
   "simulation": {
@@ -209,6 +395,350 @@
       "unit": "% by mass",
       "note": "Practice readings are drawn at random within the measured range and rounded to this step. They are not individual measurements.",
       "status": "model"
+    }
+  },
+  "examples": {
+    "_about": "Numbers chosen for the worked examples in \"About this value\". They are choices, not measurements.",
+    "salt_percent": {
+      "value": 1.0,
+      "unit": "% by mass",
+      "what": "Salt in the worked example",
+      "note": "A round value inside the measured range (enceladus.salt_rich_grain_salt). All the salt is treated as NaCl, the main salt found.",
+      "status": "model",
+      "sig": 2
+    },
+    "basis_mass": {
+      "value": 100,
+      "unit": "g",
+      "what": "Mass of ice grain melted in the worked example",
+      "note": "Any mass works; 100 g makes percent by mass easy to read.",
+      "status": "model"
+    },
+    "grains_counted": {
+      "value": 500,
+      "unit": "grains",
+      "what": "Number of E-ring grains in the counting example",
+      "note": "A round number of grains for the example.",
+      "status": "model"
+    },
+    "phosphate": {
+      "value": 1,
+      "unit": "mmol/L",
+      "what": "Phosphate in the worked example",
+      "note": "The low end of \"a few\" millimoles per litre (enceladus.phosphate).",
+      "status": "model"
+    },
+    "size_ratio": {
+      "value": 2,
+      "unit": "times as wide",
+      "what": "Size of a big grain compared with a small one",
+      "note": "For the example only; Cassini's papers describe salt-rich grains as larger, without one ratio for all.",
+      "status": "model"
+    },
+    "visible_low": {
+      "value": 400,
+      "unit": "nm",
+      "what": "Violet end of the spectrum picture",
+      "note": "Drawing range for the picture only; the eye sees a little beyond both ends.",
+      "status": "model"
+    },
+    "visible_high": {
+      "value": 700,
+      "unit": "nm",
+      "what": "Red end of the spectrum picture",
+      "note": "Drawing range for the picture only; the eye sees a little beyond both ends.",
+      "status": "model"
+    }
+  },
+  "worked": {
+    "_about": "Results of the worked examples, from the values above. tools/check.py recomputes each one.",
+    "salt_mass": {
+      "value": 1.0,
+      "unit": "g NaCl",
+      "what": "Salt in the melted grain",
+      "formula": "examples.basis_mass*examples.salt_percent/100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "water_mass": {
+      "value": 99.0,
+      "unit": "g water",
+      "what": "Water in the melted grain",
+      "formula": "examples.basis_mass - examples.basis_mass*examples.salt_percent/100",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "water_kg": {
+      "value": 0.099,
+      "unit": "kg water",
+      "what": "Water in the melted grain, in kilograms",
+      "formula": "(examples.basis_mass - examples.basis_mass*examples.salt_percent/100)/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "nacl_mol": {
+      "value": 0.0171,
+      "unit": "mol NaCl",
+      "what": "Moles of NaCl in the melted grain",
+      "formula": "examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "nacl_mmol": {
+      "value": 17.1,
+      "unit": "mmol NaCl",
+      "what": "Millimoles of NaCl in the melted grain",
+      "formula": "1000*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "grain_na": {
+      "value": 173,
+      "unit": "mmol/kg",
+      "what": "Sodium ion in the melted grain, per kilogram of water",
+      "formula": "1000*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/((examples.basis_mass - examples.basis_mass*examples.salt_percent/100)/1000)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "seawater_over_grain": {
+      "value": 2.7,
+      "unit": "times",
+      "what": "How many times more sodium ion seawater has than the example grain",
+      "formula": "earth.seawater_na/worked.grain_na",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "e_ring_expected": {
+      "value": 30,
+      "unit": "salt-rich grains",
+      "what": "Salt-rich grains expected among the grains counted",
+      "formula": "examples.grains_counted*enceladus.e_ring_salt_rich_share/100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "mass_ratio": {
+      "value": 8,
+      "unit": "times the mass",
+      "what": "Mass of the big grain compared with the small one (mass grows as width cubed)",
+      "formula": "examples.size_ratio**3",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
+    },
+    "seawater_percent": {
+      "value": 3.5,
+      "unit": "% by mass",
+      "what": "Salt in seawater as a percent by mass",
+      "formula": "earth.seawater_salinity/1000*100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "seawater_na_g": {
+      "value": 10.78,
+      "unit": "g/kg",
+      "what": "Sodium in seawater, in grams per kilogram",
+      "formula": "earth.seawater_na/1000*chemistry.atomic_weight_na",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "seawater_cl_g": {
+      "value": 19.36,
+      "unit": "g/kg",
+      "what": "Chloride in seawater, in grams per kilogram",
+      "formula": "earth.seawater_cl/1000*chemistry.atomic_weight_cl",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "seawater_nacl_g": {
+      "value": 30.14,
+      "unit": "g/kg",
+      "what": "Sodium and chloride together, in grams per kilogram",
+      "formula": "earth.seawater_na/1000*chemistry.atomic_weight_na + earth.seawater_cl/1000*chemistry.atomic_weight_cl",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "seawater_nacl_share": {
+      "value": 86,
+      "unit": "% of the salt",
+      "what": "Share of seawater salt that is sodium and chloride ions",
+      "formula": "(earth.seawater_na/1000*chemistry.atomic_weight_na + earth.seawater_cl/1000*chemistry.atomic_weight_cl)/earth.seawater_salinity*100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "phosphate_mol": {
+      "value": 0.001,
+      "unit": "mol/L",
+      "what": "Phosphate in the example, in moles per litre",
+      "formula": "examples.phosphate/1000",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
+    },
+    "phosphate_g": {
+      "value": 0.095,
+      "unit": "g/L",
+      "what": "Phosphate in the example, in grams per litre",
+      "formula": "examples.phosphate/1000*chemistry.molar_mass_po4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "europa_period_h": {
+      "value": 85.23,
+      "unit": "h",
+      "what": "Europa's orbit in hours",
+      "formula": "europa.orbital_period*24",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "jupiter_rate": {
+      "value": 0.1008,
+      "unit": "turns/h",
+      "what": "How fast Jupiter turns",
+      "formula": "1/jupiter.rotation_period",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "europa_rate": {
+      "value": 0.01173,
+      "unit": "turns/h",
+      "what": "How fast Europa goes round",
+      "formula": "1/(europa.orbital_period*24)",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "relative_rate": {
+      "value": 0.089,
+      "unit": "turns/h",
+      "what": "How fast Jupiter turns as seen from Europa",
+      "formula": "1/jupiter.rotation_period - 1/(europa.orbital_period*24)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "synodic": {
+      "value": 11.2,
+      "unit": "h",
+      "what": "Time for Jupiter to turn once as seen from Europa",
+      "formula": "1/(1/jupiter.rotation_period - 1/(europa.orbital_period*24))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "half_synodic": {
+      "value": 5.6,
+      "unit": "h",
+      "what": "Half of that: the time between reversals of the field Europa feels",
+      "formula": "0.5/(1/jupiter.rotation_period - 1/(europa.orbital_period*24))",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "flyby_distance": {
+      "value": 1911.8,
+      "unit": "km",
+      "what": "Galileo's distance from Europa's centre at closest approach",
+      "formula": "europa.radius + europa.flyby_altitude",
+      "source": "Worked out here",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "flyby_ratio": {
+      "value": 0.8164,
+      "unit": "",
+      "what": "Europa radius ÷ distance from the centre",
+      "formula": "europa.radius/(europa.radius + europa.flyby_altitude)",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "flyby_field_share": {
+      "value": 54,
+      "unit": "% of the surface strength",
+      "what": "The ocean's field at the flyby height, compared with at the surface (a dipole field falls as 1/r³)",
+      "formula": "100*(europa.radius/(europa.radius + europa.flyby_altitude))**3",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "photon_j": {
+      "value": 4.414e-19,
+      "unit": "J",
+      "what": "Energy of one photon of 450 nm light",
+      "formula": "constants.planck*constants.light_speed/(europa.nacl_band*1e-9)",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "photon_ev": {
+      "value": 2.76,
+      "unit": "eV",
+      "what": "Energy of one photon of 450 nm light, in electronvolts",
+      "formula": "constants.planck*constants.light_speed/(europa.nacl_band*1e-9)/constants.elementary_charge",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "photon_kj_mol": {
+      "value": 266,
+      "unit": "kJ/mol",
+      "what": "Energy of a mole of 450 nm photons",
+      "formula": "constants.planck*constants.light_speed/(europa.nacl_band*1e-9)*constants.avogadro/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "gm_si": {
+      "value": 7210370000.0,
+      "unit": "m³/s²",
+      "what": "Enceladus's GM in SI units",
+      "formula": "enceladus.gm*1e9",
+      "source": "Worked out here",
+      "sig": 6,
+      "status": "calculated"
+    },
+    "radius_m": {
+      "value": 252100.0,
+      "unit": "m",
+      "what": "Enceladus's radius in metres",
+      "formula": "enceladus.radius*1000",
+      "source": "Worked out here",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "escape_squared": {
+      "value": 57200.0,
+      "unit": "m²/s²",
+      "what": "2GM/R for Enceladus",
+      "formula": "2*enceladus.gm*1e9/(enceladus.radius*1000)",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "lambda_m": {
+      "value": 4.5e-07,
+      "unit": "m",
+      "what": "450 nm in metres",
+      "formula": "europa.nacl_band*1e-9",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
     }
   }
 }

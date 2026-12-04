@@ -31,6 +31,8 @@ other tools; students can change it there or with the Graphics button. Address o
 
 - Science values: `data/worlds.json`. Interface text: `data/strings.en.json` (copy it to translate).
   Title, author and links: `data/config.json` (the author's name appears nowhere else).
+- "About this value" boxes: words and formulas (TeX) in the `explain` section of `data/strings.en.json`;
+  worked results in `data/worlds.json` under `worked`, each with the formula `tools/check.py` recomputes.
 - Code: `src/`. It holds no science values; `tools/check.py` fails if a number with a unit appears there.
 - Build: `npm install`, then `npm run build` writes `app.js` (one script with three.js, the code and the
   data inside, so the tool opens from a folder). Commit `app.js` with every change.

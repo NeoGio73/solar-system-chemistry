@@ -62,6 +62,18 @@ with sync_playwright() as p:
     pg.screenshot(path=str(out / '7-europa-cut.png'))
     pg.get_by_role('button', name='About', exact=True).click(); pg.wait_for_timeout(300)
     pg.screenshot(path=str(out / '8-about.png'))
+    pg.keyboard.press('Escape')
+    # every "About this value" box in both worlds: opens, has a picture or working, and its formulas rendered
+    for w in ['enceladus', 'europa']:
+        go(f'?tier=low&world={w}', 800)
+        btns = pg.locator('#tab-data button.src')
+        for i in range(btns.count()):
+            btns.nth(i).click(); pg.wait_for_timeout(250)
+            body = pg.locator('#source-body')
+            if body.locator('.katex-error').count(): problems.append(f'{w} box {i + 1}: a formula did not render')
+            if not (body.locator('svg.pic').count() or body.locator('.formula').count()): problems.append(f'{w} box {i + 1}: no picture or working')
+            if i == 0: pg.locator('#dlg-source').screenshot(path=str(out / f'8b-{w}-value.png'))
+            pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     go('?review=1&tier=low&world=europa', 1500)
     pg.get_by_role('button', name='About', exact=True).click()
     if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('review mode shows the author name')

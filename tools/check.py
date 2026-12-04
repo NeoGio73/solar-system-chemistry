@@ -1,5 +1,6 @@
 """Checks the repository before a commit. Standard library only. Run: python3 tools/check.py
 - every science value in data/worlds.json has a unit, a source (or a note, for settings) and a known status
+- every calculated value with a formula comes out the same when worked out again from the values it uses
 - every {placeholder} in the strings file is filled somewhere in the code, and no string is empty
 - the author's name appears only in data/config.json (so a review copy can hide it)
 - no number with a unit is typed into src/ (science belongs in data/)
@@ -31,8 +32,28 @@ for path, v in walk_values(worlds):
         if not v.get('note'): errors.append(f'{path}: a setting needs a note saying why')
     else:
         if not v.get('source'): errors.append(f'{path}: no source')
-        if not v.get('url'): errors.append(f'{path}: no link to the source')
+        if not v.get('url') and not v.get('formula'): errors.append(f'{path}: no link to the source')
     if not ('value' in v or ('low' in v and 'high' in v)): errors.append(f'{path}: no value')
+
+# calculated values: work each one out again from the values its formula names, and compare at its precision
+import math
+def lookup(path):
+    node = worlds
+    for k in path.split('.'): node = node[k]
+    return node['value']
+def sig_round(x, n):
+    return 0 if x == 0 else round(x, -int(math.floor(math.log10(abs(x)))) + n - 1)
+for path, v in walk_values(worlds):
+    f = v.get('formula')
+    if not f: continue
+    try:
+        expr = re.sub(r'\b([a-z_]+\.[a-z_0-9]+)\b', lambda m: repr(lookup(m.group(1))), f)
+        got = eval(expr, {'__builtins__': {}}, {})
+    except Exception as e:
+        errors.append(f'{path}: formula fails ({e})'); continue
+    n = v.get('sig', 3)
+    if sig_round(got, n) != sig_round(v['value'], n):
+        errors.append(f'{path}: stored {v["value"]}, but the formula gives {sig_round(got, n)} (to {n} significant figures)')
 
 def walk_strings(node, path=''):
     if isinstance(node, dict):

@@ -39,6 +39,11 @@ After any change, the browser test must show no three.js warnings at any tier.
 - `src/enceladus.js`, `src/europa.js`: the two scenes. `src/common.js`: star field, surface maps drawn at
   start, giant planets, layered moon and cutaway, labels. `src/engine.js`: renderer, bloom, tiers.
 - `data/`: `worlds.json` (science), `strings.en.json` (text), `config.json` (title, author, links).
+- "About this value" boxes: `src/explain.js` (pictures drawn as SVG from the data, and the layout). Their words
+  and formulas are in the `explain` section of `strings.en.json`; formulas are TeX with `[[path]]` for values,
+  made into HTML with KaTeX by `tools/build.mjs`. Worked results live in `worlds.json` (`worked`, status
+  `calculated`, with a `formula` that `tools/check.py` recomputes); numbers chosen for examples live in
+  `examples` (status `model`). Dimensional analysis is always written out in full, units cancelled with `\cancel`.
 - `maps/maps-<tier>.js`: the NASA and USGS surface maps as data: URLs, one classic script per tier (Low uses
   Medium), loaded the first time a tier is used. Built by `python3 tools/maps.py <folder of downloaded images>`;
   the list of images and every change made to them is at the top of that script. Credits: THIRD-PARTY-NOTICES.md.

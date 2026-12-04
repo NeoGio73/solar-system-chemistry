@@ -10,6 +10,7 @@ import { t, val, fmt, esc, reviewMode, CONFIG } from './text.js';
 import { makeStars, makeClipPlanes, createLabels, loadMaps } from './common.js';
 import { createEnceladus } from './enceladus.js';
 import { createEuropa } from './europa.js';
+import { explainHTML } from './explain.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -375,18 +376,15 @@ function card(title, valuePath, text) {
   el.innerHTML = `<h3>${esc(title)}</h3>` + (text ? `<p class="txt">${esc(text)}</p>` : `<p class="val">${esc(fmt(v))}</p>`);
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'src'; b.textContent = t('panel.show_source');
-  b.addEventListener('click', () => showSource(title, v));
+  b.addEventListener('click', () => showSource(title, valuePath, v));
   el.append(b);
   return el;
 }
 
-function showSource(title, v) {
+function showSource(title, path, v) {
   $('dlg-source-title').textContent = title;
-  const rows = [`<p>${esc(v.what || '')}</p>`, `<p class="val">${esc(fmt(v))}${v.date ? ' (' + esc(v.date) + ')' : ''}</p>`,
-    `<p class="small muted">${esc(t('panel.status.' + v.status))}</p>`];
-  if (v.note) rows.push(`<p class="small">${esc(v.note)}</p>`);
-  if (v.source) rows.push(`<p class="small">${esc(t('panel.source'))}: ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.source)}</a>` : esc(v.source)}</p>`);
-  $('source-body').innerHTML = rows.join('');
+  $('source-body').innerHTML = explainHTML(path, v);
+  $('source-body').scrollTop = 0;
   $('dlg-source').showModal();
 }
 

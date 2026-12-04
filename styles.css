@@ -124,6 +124,14 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 dialog h2 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
 dialog p + p { margin-top: 10px; }
 dialog form { margin-top: 16px; }
+#dlg-source { max-width: min(720px, 94vw); width: 720px; }
+#source-body { max-height: 70vh; overflow-y: auto; padding-right: 6px; }
+#source-body .ex-val { font-family: var(--mono); font-size: 17px; }
+#source-body .ex-head { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+#source-body .pic { display: block; width: 100%; height: auto; max-width: 480px; font-family: var(--sans); }
+#source-body .formula { margin: 8px 0 12px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--hair); border-radius: 6px; overflow-x: auto; }
+#source-body .formula .katex-display { margin: 0; }
+#source-body .katex { font-size: 1.08em; color: var(--ink); }
 .fallback { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--ground); z-index: 30; font-size: 18px; text-align: center; }
 
 @media (max-width: 900px) {
@@ -133,3 +141,7 @@ dialog form { margin-top: 16px; }
   .start { background: rgba(11, 14, 17, 0.82); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (max-width: 560px) {
+  #source-body .katex { font-size: 0.84em; }
+  #source-body .formula { padding: 6px; }
+}
