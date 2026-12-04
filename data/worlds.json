@@ -259,6 +259,15 @@
       "source": "NOAA National Ocean Service, \"Can the ocean freeze?\"",
       "url": "https://oceanservice.noaa.gov/facts/oceanfreeze.html",
       "status": "sourced"
+    },
+    "seawater_density": {
+      "value": 1023.39,
+      "unit": "kg/m³",
+      "what": "Density of standard seawater (salinity 35) at 25 °C and 1 atm, from the TEOS-10 equation of state",
+      "source": "ITTC Recommended Procedures 7.5-02-01-03, \"Fresh Water and Seawater Properties\" (2011), Table 3 (TEOS-10)",
+      "url": "https://home.hvl.no/ansatte/gste/ftp/MAS124_Intro_Marinteknikk/Laborasjon/Water_density_ITTC.pdf",
+      "status": "sourced",
+      "sig": 6
     }
   },
   "chemistry": {
@@ -861,6 +870,33 @@
       "unit": "g water",
       "what": "Pure water to add",
       "formula": "examples.basis_mass - examples.salt_percent*examples.basis_mass/(earth.seawater_salinity/1000*100)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "sea_density_kgl": {
+      "value": 1.0234,
+      "unit": "kg/L",
+      "what": "Density of seawater in kilograms per litre",
+      "formula": "earth.seawater_density/1000",
+      "source": "Worked out here",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "sea_na_molar": {
+      "value": 0.48,
+      "unit": "mol/L",
+      "what": "Sodium ion in seawater, in moles per litre (molarity)",
+      "formula": "earth.seawater_na/1000*earth.seawater_density/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "sea_cl_molar": {
+      "value": 0.559,
+      "unit": "mol/L",
+      "what": "Chloride ion in seawater, in moles per litre (molarity)",
+      "formula": "earth.seawater_cl/1000*earth.seawater_density/1000",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"

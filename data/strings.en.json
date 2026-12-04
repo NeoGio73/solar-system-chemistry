@@ -261,15 +261,19 @@
       "seawater_salinity": {
         "why": "Earth's ocean is the yardstick for the other oceans. Grams per kilogram is parts per thousand by mass. Sodium and chloride ions make up most of the salt.",
         "alt": "A bar for the salt in a kilogram of seawater, split into chloride, sodium and all other ions.",
+        "assume": "The dilution treats sea salt and the grain's salt as the same salt, which they nearly are: mostly sodium chloride.",
         "s1": "Grams per kilogram as a percent by mass:",
         "f1": "\\dfrac{[[earth.seawater_salinity]]\\ \\text{g salt}}{1\\ \\cancel{\\text{kg}}\\ \\text{seawater}}\\times\\dfrac{1\\ \\cancel{\\text{kg}}}{1000\\ \\text{g}}\\times100\\ \\%=[[worked.seawater_percent]]\\ \\%\\ \\text{by mass}",
         "s2": "Millimoles of each ion to grams, using the atomic weights:",
         "f2": "\\begin{aligned}\\text{Na}^{+}&:\\ \\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol}}}{\\text{kg}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.atomic_weight_na]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.seawater_na_g]]\\ \\text{g/kg}\\\\\\text{Cl}^{-}&:\\ \\dfrac{[[earth.seawater_cl]]\\ \\cancel{\\text{mmol}}}{\\text{kg}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.atomic_weight_cl]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.seawater_cl_g]]\\ \\text{g/kg}\\end{aligned}",
         "s3": "Together, as a share of all the salt:",
         "f3": "\\dfrac{[[worked.seawater_nacl_g]]\\ \\cancel{\\text{g/kg}}}{[[earth.seawater_salinity]]\\ \\cancel{\\text{g/kg}}}\\times100\\ \\%=[[worked.seawater_nacl_share]]\\ \\%",
-        "s4": "Dilution: how much seawater, topped up with pure water, makes the melted grain of the salt card? Salt is neither made nor lost, so the mass of salt is the same before and after:",
-        "f4": "\\begin{gathered}C_1m_1=C_2m_2\\\\[4pt]m_1=\\dfrac{([[examples.salt_percent]]\\ \\cancel{\\%})([[examples.basis_mass]]\\ \\text{g})}{[[worked.seawater_percent]]\\ \\cancel{\\%}}=[[worked.dilute_sea]]\\ \\text{g seawater}\\\\[4pt][[examples.basis_mass]]\\ \\text{g}-[[worked.dilute_sea]]\\ \\text{g}=[[worked.dilute_water]]\\ \\text{g pure water}\\end{gathered}",
-        "assume": "The dilution treats sea salt and the grain's salt as the same salt, which they nearly are: mostly sodium chloride."
+        "s4": "Molarity is per litre of solution, so first turn the density into kilograms per litre:",
+        "f4": "[[earth.seawater_density]]\\ \\dfrac{\\text{kg}}{\\cancel{\\text{m}^3}}\\times\\dfrac{1\\ \\cancel{\\text{m}^3}}{1000\\ \\text{L}}=[[worked.sea_density_kgl]]\\ \\text{kg/L}",
+        "s5": "Then millimoles per kilogram of seawater to moles per litre of seawater:",
+        "f5": "\\begin{aligned}\\text{Na}^{+}&:\\ \\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol}}}{\\cancel{\\text{kg}}}\\times\\dfrac{[[worked.sea_density_kgl]]\\ \\cancel{\\text{kg}}}{1\\ \\text{L}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.sea_na_molar]]\\ \\text{mol/L}\\\\\\text{Cl}^{-}&:\\ \\dfrac{[[earth.seawater_cl]]\\ \\cancel{\\text{mmol}}}{\\cancel{\\text{kg}}}\\times\\dfrac{[[worked.sea_density_kgl]]\\ \\cancel{\\text{kg}}}{1\\ \\text{L}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.sea_cl_molar]]\\ \\text{mol/L}\\end{aligned}",
+        "s6": "Dilution: how much seawater, topped up with pure water, makes the melted grain of the salt card? Salt is neither made nor lost, so the mass of salt is the same before and after:",
+        "f6": "\\begin{gathered}C_1m_1=C_2m_2\\\\[4pt]m_1=\\dfrac{([[examples.salt_percent]]\\ \\cancel{\\%})([[examples.basis_mass]]\\ \\text{g})}{[[worked.seawater_percent]]\\ \\cancel{\\%}}=[[worked.dilute_sea]]\\ \\text{g seawater}\\\\[4pt][[examples.basis_mass]]\\ \\text{g}-[[worked.dilute_sea]]\\ \\text{g}=[[worked.dilute_water]]\\ \\text{g pure water}\\end{gathered}"
       },
       "seawater_freezing": {
         "why": "Dissolved particles get in the way of water molecules joining the ice, so a solution freezes below 0 °C. How far below depends on how many particles are dissolved, not on what they are: a colligative property. Ions count separately, so one NaCl counts twice. This is part of how an ocean can stay liquid under a shell of ice.",
@@ -490,7 +494,7 @@
       },
       "molarity": {
         "term": "molarity",
-        "match": "mol/l, moles per litre",
+        "match": "molarity, mol/l, moles per litre",
         "define": "Moles of solute per litre of solution, in mol/L."
       },
       "dilution": {
@@ -502,6 +506,11 @@
         "term": "colligative property",
         "match": "colligative",
         "define": "A property that depends on how many particles are dissolved, not on what they are."
+      },
+      "density": {
+        "term": "density",
+        "match": "density",
+        "define": "Mass per volume, here in kilograms per cubic metre or kilograms per litre."
       }
     }
   }
