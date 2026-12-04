@@ -1,0 +1,68 @@
+"""Opens the tool in headless Chrome and takes screenshots of each view; fails on console errors or
+three.js warnings. Usage: python3 test/browser.py [file|http] [outdir]
+Needs Python Playwright and a Chrome; WebGL runs in software (SwiftShader), so frame rates are low here."""
+import sys, os, subprocess, time, pathlib
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+mode = sys.argv[1] if len(sys.argv) > 1 else 'file'
+out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/ssc-shots'); out.mkdir(parents=True, exist_ok=True)
+
+server = None
+if mode == 'http':
+    server = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1)
+    base = 'http://127.0.0.1:8765/index.html'
+else:
+    base = (ROOT / 'index.html').as_uri()
+
+problems = []
+with sync_playwright() as p:
+    exe = os.environ.get('CHROME', '/usr/bin/google-chrome')
+    b = p.chromium.launch(executable_path=exe, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    pg = b.new_page(viewport={'width': 1400, 'height': 850})
+    def on_console(m):
+        txt = m.text
+        if m.type in ('error', 'warning') or 'THREE' in txt:
+            if 'GPU stall' in txt or 'Automatic fallback to software WebGL' in txt: return
+            problems.append(f'{m.type}: {txt}')
+    pg.on('console', on_console)
+    pg.on('pageerror', lambda e: problems.append(f'pageerror: {e}'))
+
+    pg.goto(base + '?tier=low')
+    pg.wait_for_timeout(2500)
+    pg.screenshot(path=str(out / '1-start.png'))
+    for tier in ['low', 'high']:
+        pg.goto(base + f'?tier={tier}&world=enceladus')
+        pg.wait_for_timeout(3000)
+        pg.screenshot(path=str(out / f'2-enceladus-{tier}.png'))
+    pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
+    pg.screenshot(path=str(out / '3-enceladus-cut.png'))
+    pg.get_by_role('tab', name='Samples').click()
+    for _ in range(4): pg.get_by_role('button', name='Sample near the vents').click()
+    for _ in range(3): pg.get_by_role('button', name='Sample in the E ring').click()
+    pg.wait_for_timeout(300)
+    pg.screenshot(path=str(out / '4-enceladus-samples.png'))
+    pg.goto(base + '?tier=medium&world=europa')
+    pg.wait_for_timeout(3000)
+    pg.screenshot(path=str(out / '5-europa.png'))
+    pg.get_by_role('tab', name='Try it').click()
+    pg.locator('#tab-samples').get_by_role('radio', name='Solid ice only').click()
+    pg.get_by_role('button', name='Salt water (NaCl)').click()
+    pg.wait_for_timeout(1200)
+    pg.screenshot(path=str(out / '6-europa-ice.png'))
+    pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
+    pg.screenshot(path=str(out / '7-europa-cut.png'))
+    pg.get_by_role('button', name='About', exact=True).click(); pg.wait_for_timeout(300)
+    pg.screenshot(path=str(out / '8-about.png'))
+    pg.goto(base + '?review=1&tier=low&world=europa'); pg.wait_for_timeout(1500)
+    pg.get_by_role('button', name='About', exact=True).click()
+    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('review mode shows the author name')
+    pg.set_viewport_size({'width': 420, 'height': 860}); pg.wait_for_timeout(800)
+    pg.keyboard.press('Escape')
+    pg.screenshot(path=str(out / '9-phone.png'))
+    b.close()
+
+if server: server.terminate()
+print('\n'.join(problems) if problems else 'no console problems')
+sys.exit(1 if problems else 0)

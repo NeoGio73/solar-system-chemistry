@@ -1,0 +1,181 @@
+// Enceladus: the moon, its warm south-polar cracks, the spray of vapour and ice grains, the layers seen in
+// the cutaway, and Saturn far behind. Drawn for clarity, not to scale. The look follows what the sources
+// describe in words: salt-rich grains are larger and stay close to the moon; small, salt-poor grains travel
+// out into the E ring (Heidelberg University press release on Postberg et al. 2011).
+import * as THREE from 'three';
+import { rng, dirFromLonLat, lonLatOf, noiseCanvas, upscale, stamp, canvasTexture, makeGiant, layer, setCut } from './common.js';
+
+const TILT = 1.1;   // tips the south pole towards the viewer (radians)
+
+// the four cracks, laid out in a flat map around the south pole (degrees of arc from the pole)
+function stripes() {
+  const out = [];
+  for (let k = 0; k < 4; k++) {
+    const y0 = (k - 1.5) * 8.5, pts = [];
+    for (let i = 0; i <= 60; i++) {
+      const x = -17 + 34 * i / 60;
+      const y = y0 + 2.2 * Math.sin(x / 9 + k) + 0.02 * x * x;
+      const theta = Math.hypot(x, y), lon = (THREE.MathUtils.radToDeg(Math.atan2(y, x)) + 360) % 360;
+      pts.push([lon, -90 + theta]);
+    }
+    out.push(pts);
+  }
+  return out;
+}
+
+function surfaceMap(width) {
+  // bright, fresh ice: smooth plains, cratered regions, long grooves, and an uncratered south-polar region
+  const base = noiseCanvas(width / 2, 7, 2.6, 5, (n, lat, v, noise) => {
+    const old = noise(v.x * 1.6 + 5, v.y * 1.6, v.z * 1.6) > 0.52 && lat > -50 ? 1 : 0;
+    const k = 226 + (n - 0.5) * 46 - old * 10 + (lat < -55 ? 8 : 0);
+    return [k - 8, k - 1, k + 9];
+  });
+  const c = upscale(base, width), ctx = c.getContext('2d');
+  const r = rng(99), a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), v = new THREE.Vector3();
+  // grooves: long, faint, bluish arcs
+  for (let i = 0; i < 34; i++) {
+    a.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize();
+    b.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).cross(a).normalize();
+    const len = 0.3 + 0.9 * r(), start = r() * Math.PI * 2, steps = Math.round(len * 140);
+    for (let s = 0; s <= steps; s++) {
+      q.setFromAxisAngle(a, start + len * s / steps); v.copy(b).applyQuaternion(q);
+      const [lon, lat] = lonLatOf(v);
+      if (lat < -52) continue;
+      stamp(ctx, lon, lat, 0.35, '#8ea7b8', 0.12);
+    }
+  }
+  // craters: small and soft, none in the young south-polar region
+  for (let i = 0; i < width * 0.45; i++) {
+    const lat = Math.asin(r() * 2 - 1) * 180 / Math.PI;
+    if (lat < -52) continue;
+    const lon = r() * 360, rad = 0.25 + 1.9 * Math.pow(r(), 4);
+    stamp(ctx, lon, lat, rad, '#a9b2ba', 0.22);
+    stamp(ctx, lon + rad * 0.18, lat + rad * 0.14, rad * 0.72, '#f2f6f9', 0.3);
+  }
+  // the cracks: a bluish band, then a narrow bright line along each
+  for (const s of stripes()) {
+    for (const [lon, lat] of s) stamp(ctx, lon, lat, 1.6, '#5f93b8', 0.2);
+    for (const [lon, lat] of s) stamp(ctx, lon, lat, 0.4, '#d6ecf8', 0.55);
+  }
+  return c;
+}
+
+export function createEnceladus({ T, sun, planes }) {
+  const root = new THREE.Group();
+  const moon = new THREE.Group();
+  moon.rotation.x = TILT;
+  root.add(moon);
+
+  const map = canvasTexture(surfaceMap(T.tex));
+  const ice = layer({ radius: 1, seg: T.seg, outside: new THREE.MeshStandardMaterial({ map, roughness: 0.78 }), insideColor: 0xcfe3ef, planes });
+  const ocean = layer({ radius: 0.82, seg: T.seg, outside: new THREE.MeshStandardMaterial({ color: 0x1d5f9a, roughness: 0.3, emissive: 0x06203a }), insideColor: 0x1a5590, planes });
+  const core = layer({ radius: 0.6, seg: T.seg, outside: new THREE.MeshStandardMaterial({ color: 0x6b5a4a, roughness: 0.95 }), insideColor: 0x5a4a3c, planes });
+  moon.add(ice, ocean, core);
+  const layers = [ice, ocean, core];
+
+  // spray: points that rise from the cracks, drawn in the moon's own frame so they turn with it
+  const N = T.plume, r = rng(4242), S = stripes();
+  const origin = new Float32Array(N * 3), dir = new Float32Array(N * 3), seed = new Float32Array(N * 3);
+  const o = new THREE.Vector3(), up = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3();
+  for (let i = 0; i < N; i++) {
+    const s = S[Math.floor(r() * S.length)], [lon, lat] = s[Math.floor(r() * s.length)];
+    dirFromLonLat(lon, lat, o);
+    up.copy(o);
+    t1.set(0, 1, 0).cross(up).normalize(); t2.copy(up).cross(t1);
+    const spread = 0.28 * Math.sqrt(r()), a = r() * Math.PI * 2;
+    const d = up.clone().addScaledVector(t1, spread * Math.cos(a)).addScaledVector(t2, spread * Math.sin(a)).normalize();
+    o.multiplyScalar(1.002);
+    origin.set([o.x, o.y, o.z], i * 3); dir.set([d.x, d.y, d.z], i * 3);
+    const rich = r() < 0.35 ? 1 : 0;   // drawn share only; the panel's numbers come from the data
+    seed.set([r(), 0.6 + 0.8 * r(), rich], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(origin, 3));
+  g.setAttribute('aDir', new THREE.BufferAttribute(dir, 3));
+  g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 3));
+  const plumeMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uScale: { value: 1 } },
+    vertexShader: `attribute vec3 aDir; attribute vec3 aSeed; uniform float uTime, uScale; varying float vA; varying float vKind;
+      void main(){
+        float rich = aSeed.z;
+        float age = fract(uTime * 0.05 * aSeed.y + aSeed.x);
+        // salt-rich grains are large and fall back near the moon; small grains go on out
+        float dist = rich > 0.5 ? 0.9 * age * (1.0 - 0.55 * age) : 3.2 * age;
+        vec3 p = position + aDir * dist * (0.6 + 0.4 * aSeed.y);
+        vA = smoothstep(0.0, 0.04, age) * pow(1.0 - age, rich > 0.5 ? 0.8 : 1.6);
+        vKind = rich;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = (rich > 0.5 ? 5.0 : 2.6) * uScale * (3.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `varying float vA; varying float vKind;
+      void main(){
+        vec2 q = gl_PointCoord - 0.5;
+        float a;
+        vec3 col;
+        if (vKind > 0.5) { a = 1.0 - smoothstep(0.38, 0.5, abs(q.x) + abs(q.y)); col = vec3(1.0, 0.78, 0.45); }   // diamond, warm
+        else { a = 1.0 - smoothstep(0.25, 0.5, length(q)); col = vec3(0.78, 0.9, 1.0); }                            // round, cool
+        gl_FragColor = vec4(col * a * vA * 0.9, a * vA);
+      }`,
+    blending: THREE.AdditiveBlending, depthWrite: false, transparent: true,
+  });
+  const plume = new THREE.Points(g, plumeMat);
+  plume.frustumCulled = false;
+  moon.add(plume);
+
+  // Saturn and its rings, far behind
+  const saturn = new THREE.Group();
+  const ball = makeGiant({ radius: 5, colors: ['#c9b48a', '#e2d3ad', '#b79f74', '#efe3c4'], turbulence: 0.05, sun, seed: 3.0 });
+  const ringMat = new THREE.ShaderMaterial({
+    uniforms: { uIn: { value: 6.2 }, uOut: { value: 11.6 } },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform float uIn, uOut; varying vec3 vP;
+      void main(){ float r = (length(vP.xy) - uIn) / (uOut - uIn);
+        float band = 0.55 + 0.25 * sin(r * 90.0) + 0.2 * sin(r * 23.0 + 1.0);
+        float gap = smoothstep(0.62, 0.64, r) * (1.0 - smoothstep(0.67, 0.69, r));
+        float a = band * (1.0 - gap * 0.9) * smoothstep(0.0, 0.04, r) * (1.0 - smoothstep(0.96, 1.0, r)) * 0.5;
+        gl_FragColor = vec4(vec3(0.62, 0.57, 0.48) * a, a * 0.85);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    side: THREE.DoubleSide, transparent: true, depthWrite: false,
+  });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(6.2, 11.6, 128, 1), ringMat);
+  ring.rotation.x = -Math.PI / 2 + 0.38;
+  saturn.add(ball, ring);
+  saturn.position.set(-31, 28, -58);
+  saturn.rotation.z = 0.2;
+  root.add(saturn);
+
+  // label anchors
+  const S0 = S[1][30], S1 = S[2][30];
+  const stripeDir = dirFromLonLat((S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2);
+  const tmp = new THREE.Vector3();
+  // label points on the wedge's cut face (the plane x = 0), at each layer's depth, spread along the face
+  const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
+  const anchors = {
+    moon: (out) => out.set(-0.75, 1.15, 0.3),
+    saturn: (out) => out.copy(saturn.position).add(tmp.set(0, 6.2, 0)),
+    stripes: (out) => out.copy(stripeDir).multiplyScalar(1.0).applyEuler(moon.rotation),
+    stripesNormal: (out) => out.copy(stripeDir).applyEuler(moon.rotation),
+    plume: (out) => out.copy(stripeDir).multiplyScalar(1.9).applyEuler(moon.rotation),
+    ice: wedge(0.92), ocean: wedge(0.72), core: wedge(0.3),
+  };
+
+  let time = 0;
+  return {
+    root, layers, anchors,
+    camera: { pos: [1.2, -2.1, 5.0], target: [0, -0.7, 0] },
+    setCut(on) { setCut(layers, planes, on); },
+    setPlume(on) { plume.visible = on; },
+    update(dt, moving, pr) {
+      if (moving) { time += dt; moon.rotation.y += dt * 0.035; }
+      plumeMat.uniforms.uTime.value = time;
+      plumeMat.uniforms.uScale.value = pr;
+    },
+    dispose() {
+      root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
+      map.dispose();
+    },
+  };
+}

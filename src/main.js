@@ -1,0 +1,590 @@
+// The tool: start screen with the graphics check, the two worlds, view controls, the data panel, samples,
+// the text view and the dialogs. Address options:
+//   ?tier=high|medium|low   start on a tier (skips the check)
+//   ?world=enceladus|europa start in a world (skips the start screen)
+//   ?review=1               hide the author's name (copy for double-blind review)
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TIERS, ORDER, BENCH, ADAPT, webglAvailable, createRenderer, createPost } from './engine.js';
+import { t, val, fmt, esc, reviewMode, CONFIG } from './text.js';
+import { makeStars, makeClipPlanes, createLabels } from './common.js';
+import { createEnceladus } from './enceladus.js';
+import { createEuropa } from './europa.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------------------------------------------------------------- preferences (graphics only; nothing about the student)
+function loadPrefs() { try { return JSON.parse(localStorage.getItem(CONFIG.storage_key)) || {}; } catch (e) { return {}; } }
+function savePrefs(p) { try { localStorage.setItem(CONFIG.storage_key, JSON.stringify(p)); } catch (e) { /* storage blocked: fine */ } }
+const prefs = loadPrefs();
+
+// ---------------------------------------------------------------- static text
+document.title = CONFIG.title;
+$('brand-title').textContent = CONFIG.title;
+$('brand-sub').textContent = CONFIG.subtitle;
+$('start-eyebrow').textContent = t('start.eyebrow');
+$('start-title').textContent = CONFIG.title;
+$('start-lead').textContent = t('start.lead');
+$('start-choose').textContent = t('start.choose');
+$('start-graphics').textContent = t('start.graphics');
+$('btn-graphics').textContent = t('top.graphics');
+$('btn-about').textContent = t('top.about');
+$('dlg-graphics-title').textContent = t('top.graphics');
+$('dlg-graphics-close').textContent = t('about.close');
+$('dlg-about-close').textContent = t('about.close');
+$('dlg-source-close').textContent = t('about.close');
+$('scale-tag').textContent = t('view.not_to_scale');
+$('scale-tag').title = t('view.not_to_scale_note');
+$('world-pick').setAttribute('aria-label', t('top.world'));
+$('view-controls').setAttribute('aria-label', t('view.controls'));
+
+if (!webglAvailable()) {
+  $('fallback-text').textContent = t('start.no_webgl');
+  $('fallback').hidden = false;
+  $('start').hidden = true;
+  throw new Error('WebGL not available');
+}
+
+// ---------------------------------------------------------------- 3D setup
+const viewport = $('viewport');
+const renderer = createRenderer($('gl'));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.minDistance = 1.8;
+controls.maxDistance = 9;
+const SUN = new THREE.Vector3(6, 1.5, 2.4).normalize();
+const sunLight = new THREE.DirectionalLight(0xfff6ea, 2.6);
+sunLight.position.copy(SUN).multiplyScalar(50);
+scene.add(sunLight, new THREE.HemisphereLight(0x9fb8d0, 0x101418, 0.16));
+const planes = makeClipPlanes();
+const post = createPost(renderer, scene, camera);
+const labels = createLabels($('labels'), camera);
+
+viewport.tabIndex = 0;
+viewport.setAttribute('role', 'img');
+viewport.setAttribute('aria-label', t('view.rotate_help'));
+viewport.addEventListener('keydown', (e) => {
+  const off = camera.position.clone().sub(controls.target);
+  const step = 0.08;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') off.applyAxisAngle(new THREE.Vector3(0, 1, 0), e.key === 'ArrowLeft' ? -step : step);
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const axis = new THREE.Vector3().crossVectors(off, camera.up).normalize();
+    off.applyAxisAngle(axis, e.key === 'ArrowUp' ? step : -step);
+  } else if (e.key === '+' || e.key === '=') off.multiplyScalar(0.92);
+  else if (e.key === '-' || e.key === '_') off.multiplyScalar(1.08);
+  else return;
+  e.preventDefault();
+  off.setLength(THREE.MathUtils.clamp(off.length(), controls.minDistance, controls.maxDistance));
+  camera.position.copy(controls.target).add(off);
+  controls.update();
+});
+
+// ---------------------------------------------------------------- state
+const view = { cut: false, labels: true, plume: true, field: true, ocean: true, paused: reducedMotion };
+const samples = [];
+let worldKey = 'enceladus', world = null, stars = null;
+let tierKey = null, auto = true, renderScale = 1, busy = false;
+let started = false;
+
+// ---------------------------------------------------------------- worlds
+function buildWorld(key, keepCamera) {
+  const T = TIERS[tierKey];
+  if (!world) keepCamera = false;
+  if (world) { scene.remove(world.root); world.dispose(); }
+  labels.clear();
+  worldKey = key;
+  world = key === 'enceladus'
+    ? createEnceladus({ T, sun: SUN, planes })
+    : createEuropa({ T, sun: SUN, planes, period: val('europa.field_reversal').value });
+  scene.add(world.root);
+  world.setCut(view.cut);
+  if (world.setPlume) world.setPlume(view.plume);
+  if (world.setField) world.setField(view.field);
+  if (world.setInside) world.setInside(view.ocean);
+  if (!keepCamera) {
+    camera.position.fromArray(world.camera.pos);
+    controls.target.fromArray(world.camera.target);
+    controls.update();
+  }
+  addLabels();
+}
+
+function addLabels() {
+  const A = world.anchors, cut = () => view.cut;
+  if (worldKey === 'enceladus') {
+    labels.add(t('labels.enceladus'), A.moon, { flat: true });
+    labels.add(t('labels.saturn'), A.saturn);
+    labels.add(t('labels.stripes'), A.stripes, { normal: A.stripesNormal, when: () => !view.cut });
+    labels.add(t('labels.plume'), A.plume, { when: () => view.plume && !view.cut });
+    labels.add(t('labels.ice'), A.ice, { when: cut });
+    labels.add(t('labels.ocean'), A.ocean, { when: cut });
+    labels.add(t('labels.core'), A.core, { when: cut });
+  } else {
+    labels.add(t('labels.europa'), A.moon, { flat: true });
+    labels.add(t('labels.jupiter'), A.jupiter);
+    labels.add(t('labels.chaos'), A.chaos, { normal: A.chaosNormal, when: () => !view.cut });
+    labels.add(t('labels.galileo'), A.galileo);
+    labels.add(t('labels.induced'), A.induced, { when: () => view.ocean && view.field });
+    labels.add(t('labels.ice'), A.ice, { when: cut });
+    labels.add(view.ocean ? t('labels.ocean') : t('labels.no_ocean'), A.ocean, { when: cut });
+    labels.add(t('labels.interior'), A.core, { when: cut });
+  }
+}
+
+// ---------------------------------------------------------------- tiers (method from Daughter, CHM1025 repository)
+function applySize() {
+  const T = TIERS[tierKey];
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  const pr = Math.min(devicePixelRatio, T.maxDpr) * renderScale;
+  renderer.setPixelRatio(pr);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(1, h);
+  if (!started && w > 900) camera.setViewOffset(w, h, -w * 0.2, 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  post.resize(w, h, pr);
+  if (stars) stars.material.uniforms.uScale.value = pr;
+}
+new ResizeObserver(() => tierKey && applySize()).observe(viewport);
+
+function setTier(key) {
+  if (busy) return;
+  busy = true;
+  const T = TIERS[key];
+  tierKey = key;
+  renderScale = T.scale;
+  if (stars) { scene.remove(stars); stars.geometry.dispose(); stars.material.dispose(); }
+  stars = makeStars(T.stars); scene.add(stars);
+  buildWorld(worldKey, true);
+  post.build(T);
+  applySize();
+  refreshTierButtons();
+  busy = false;
+}
+
+function refreshTierButtons() {
+  for (const id of ['tier-bar-start', 'tier-bar-run']) {
+    const bar = $(id);
+    bar.setAttribute('aria-label', t('top.graphics'));
+    if (!bar.childElementCount) {
+      for (const k of ['auto', 'high', 'medium', 'low']) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.dataset.tier = k;
+        b.textContent = k === 'auto' ? t('start.auto') : t('tiers.' + k);
+        b.addEventListener('click', () => pickTier(k));
+        bar.append(b);
+      }
+    }
+    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(auto ? b.dataset.tier === 'auto' : b.dataset.tier === tierKey)));
+  }
+  $('run-status').textContent = statusText;
+}
+
+let statusText = '';
+function setStatus(s) { statusText = s; $('start-status').textContent = s; $('run-status').textContent = s; }
+
+function pickTier(k) {
+  if (k === 'auto') {
+    auto = true; savePrefs({ ...prefs, tier: 'auto' });
+    setTier('medium'); runBenchmark(false);
+    return;
+  }
+  auto = false; savePrefs({ ...prefs, tier: k });
+  setTier(k);
+  setStatus(t('start.status_chosen', { tier: t('tiers.' + k) }));
+}
+
+const frameTimes = [];
+let benchmarking = false;
+async function measure(frames) {
+  frameTimes.length = 0;
+  benchmarking = true;
+  const t0 = performance.now();
+  while (frameTimes.length < frames) {
+    if (performance.now() - t0 > BENCH.timeout) break;
+    await sleep(50);
+  }
+  benchmarking = false;
+  // A slow device may not reach 90 frames in the time allowed; its first frames are enough to show it is slow.
+  // (Daughter gives up here; this tool uses what it has, so a weak Chromebook still drops to Low.)
+  if (frameTimes.length < BENCH.minFrames) return null;
+  const s = [...frameTimes].sort((a, b) => a - b);
+  return s[Math.floor(s.length * 0.5)] * 0.5 + s.reduce((a, b) => a + b, 0) / s.length * 0.5;
+}
+
+function lockStart(locked) {
+  for (const b of $('start-worlds').querySelectorAll('button')) b.disabled = locked;
+  if (locked) setStatus(t('start.checking'));
+}
+
+async function runBenchmark(first) {
+  if (first) lockStart(true);
+  setStatus(t('start.status_measuring', { tier: t('tiers.' + tierKey) }));
+  await sleep(600);
+  let ms = await measure(BENCH.frames);
+  if (ms !== null) {
+    const idx = ORDER.indexOf(tierKey);
+    if (ms < BENCH.fast && idx < ORDER.length - 1) {
+      const prev = tierKey;
+      setTier(ORDER[idx + 1]);
+      await sleep(800);
+      const ms2 = await measure(BENCH.frames);
+      if (ms2 === null || ms2 > BENCH.keepHigh) setTier(prev); else ms = ms2;
+    } else if (ms > BENCH.slow && idx > 0) {
+      setTier(ORDER[idx - 1]);
+      await sleep(800);
+      const ms2 = await measure(BENCH.frames);   // report the speed of the tier it settled on
+      if (ms2 !== null) ms = ms2;
+    }
+  }
+  setStatus(ms === null
+    ? t('start.status_unmeasured', { tier: t('tiers.' + tierKey) })
+    : t('start.status_result', { tier: t('tiers.' + tierKey), fps: Math.round(1000 / ms) }));
+  refreshTierButtons();
+  lockStart(false);
+}
+
+// ---------------------------------------------------------------- top bar and view controls
+function worldButtons() {
+  const pick = $('world-pick');
+  pick.innerHTML = '';
+  for (const k of ['enceladus', 'europa']) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = t(`worlds.${k}.name`);
+    b.setAttribute('aria-current', String(k === worldKey));
+    b.addEventListener('click', () => { if (k !== worldKey) enterWorld(k); });
+    pick.append(b);
+  }
+  const sw = $('start-worlds');
+  if (!sw.childElementCount) {
+    for (const k of ['enceladus', 'europa']) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn primary';
+      b.innerHTML = `<span class="w">${esc(t(`worlds.${k}.name`))}</span><span class="h">${esc(t(`worlds.${k}.pick`))}</span>`;
+      b.addEventListener('click', () => start(k));
+      sw.append(b);
+    }
+  }
+}
+
+function toggle(label, key, onChange) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = label;
+  b.setAttribute('aria-pressed', String(view[key]));
+  b.addEventListener('click', () => {
+    view[key] = !view[key];
+    b.setAttribute('aria-pressed', String(view[key]));
+    onChange && onChange(view[key]);
+    describe();
+  });
+  return b;
+}
+
+function viewControls() {
+  const box = $('view-controls');
+  box.innerHTML = '';
+  box.append(toggle(t('view.cutaway'), 'cut', (on) => world.setCut(on)));
+  box.append(toggle(t('view.labels'), 'labels'));
+  if (worldKey === 'enceladus') box.append(toggle(t('view.plume'), 'plume', (on) => world.setPlume(on)));
+  else {
+    box.append(toggle(t('view.field'), 'field', (on) => world.setField(on)));
+    box.append(insideGroup('view'));
+  }
+  const pause = document.createElement('button');
+  pause.type = 'button'; pause.className = 'chip';
+  const setP = () => { pause.textContent = view.paused ? t('view.resume') : t('view.pause'); };
+  setP();
+  pause.addEventListener('click', () => { view.paused = !view.paused; setP(); });
+  box.append(pause);
+}
+
+// "Inside: Salty ocean / Solid ice only", in the view controls and in the Try it tab, kept in step
+const insideGroups = [];
+function insideGroup(where) {
+  const g = document.createElement('div');
+  g.className = 'grp'; g.setAttribute('role', 'radiogroup');
+  const lab = document.createElement('span');
+  lab.className = 'grp-label'; lab.textContent = t('view.inside'); lab.id = `inside-lbl-${where}`;
+  g.setAttribute('aria-labelledby', lab.id);
+  g.append(lab);
+  for (const [isOcean, key] of [[true, 'view.inside_ocean'], [false, 'view.inside_ice']]) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'radio'); b.textContent = t(key);
+    b.dataset.ocean = String(isOcean);
+    b.addEventListener('click', () => setInside(isOcean));
+    g.append(b);
+  }
+  insideGroups.push(g);
+  syncInside();
+  return g;
+}
+function syncInside() {
+  for (const g of insideGroups) g.querySelectorAll('[role=radio]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ocean === String(view.ocean))));
+}
+function setInside(isOcean) {
+  view.ocean = isOcean;
+  world.setInside(isOcean);
+  labels.clear(); addLabels();
+  syncInside();
+  renderTry();
+  describe();
+}
+
+// ---------------------------------------------------------------- panel
+function tabs() {
+  const list = $('tabs');
+  list.innerHTML = '';
+  const defs = [['data', t('panel.tabs.data')], ['samples', worldKey === 'enceladus' ? t('panel.tabs.samples') : t('panel.tabs.try')], ['describe', t('panel.tabs.describe')]];
+  const btns = defs.map(([id, label], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `tab-btn-${id}`; b.textContent = label;
+    b.setAttribute('aria-controls', `tab-${id}`);
+    $(`tab-${id}`).setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const j = (i + (e.key === 'ArrowRight' ? 1 : defs.length - 1)) % defs.length;
+        select(j); btns[j].focus();
+      }
+    });
+    list.append(b);
+    return b;
+  });
+  function select(i) {
+    btns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; $(`tab-${defs[j][0]}`).hidden = i !== j; });
+  }
+  select(0);
+}
+
+function card(title, valuePath, text) {
+  const v = val(valuePath);
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `<h3>${esc(title)}</h3>` + (text ? `<p class="txt">${esc(text)}</p>` : `<p class="val">${esc(fmt(v))}</p>`);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'src'; b.textContent = t('panel.show_source');
+  b.addEventListener('click', () => showSource(title, v));
+  el.append(b);
+  return el;
+}
+
+function showSource(title, v) {
+  $('dlg-source-title').textContent = title;
+  const rows = [`<p>${esc(v.what || '')}</p>`, `<p class="val">${esc(fmt(v))}${v.date ? ' (' + esc(v.date) + ')' : ''}</p>`,
+    `<p class="small muted">${esc(t('panel.status.' + v.status))}</p>`];
+  if (v.note) rows.push(`<p class="small">${esc(v.note)}</p>`);
+  if (v.source) rows.push(`<p class="small">${esc(t('panel.source'))}: ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.source)}</a>` : esc(v.source)}</p>`);
+  $('source-body').innerHTML = rows.join('');
+  $('dlg-source').showModal();
+}
+
+function renderData() {
+  const box = $('tab-data');
+  box.innerHTML = '';
+  const p = document.createElement('p'); p.className = 'intro';
+  if (worldKey === 'enceladus') {
+    p.textContent = t('enceladus.intro'); box.append(p);
+    const poor = val('enceladus.e_ring_salt_poor_share'), rich = val('enceladus.e_ring_salt_rich_share');
+    box.append(
+      card(t('enceladus.cards.salt'), 'enceladus.salt_rich_grain_salt'),
+      card(t('enceladus.cards.salts'), 'enceladus.salts_found'),
+      card(t('enceladus.cards.ering'), 'enceladus.e_ring_salt_rich_share', t('enceladus.ering_text', { salt_poor: fmt(poor), salt_rich: fmt(rich) })),
+      card(t('enceladus.cards.vents'), 'enceladus.near_vent_salt_rich_mass_share', t('enceladus.vents_text', { share: fmt(val('enceladus.near_vent_salt_rich_mass_share')) })),
+      card(t('enceladus.cards.phosphate'), 'enceladus.phosphate', t('enceladus.phosphate_text', val('enceladus.phosphate'))),
+      card(t('enceladus.cards.why'), 'enceladus.phosphate_reason', val('enceladus.phosphate_reason').value),
+      card(t('enceladus.cards.seawater'), 'earth.seawater_salinity', t('enceladus.seawater_text', {
+        salinity: fmt(val('earth.seawater_salinity')), na: fmt(val('earth.seawater_na')), cl: fmt(val('earth.seawater_cl')) })),
+    );
+  } else {
+    p.textContent = t('europa.intro'); box.append(p);
+    const fl = val('europa.flyby_altitude');
+    box.append(
+      card(t('europa.cards.flip'), 'europa.field_reversal'),
+      card(t('europa.cards.flyby'), 'europa.flyby_altitude', t('europa.flyby_text', fl)),
+      card(t('europa.cards.result'), 'europa.conducting_layer', val('europa.conducting_layer').value),
+      card(t('europa.cards.salt'), 'europa.nacl_band', t('europa.salt_text', val('europa.nacl_band'))),
+      card(t('enceladus.cards.seawater'), 'earth.seawater_salinity', t('enceladus.seawater_text', {
+        salinity: fmt(val('earth.seawater_salinity')), na: fmt(val('earth.seawater_na')), cl: fmt(val('earth.seawater_cl')) })),
+    );
+  }
+}
+
+// Enceladus: practice readings of ice grains
+function sampleGrain(where) {
+  const chance = val(where === 'vents' ? 'simulation.near_vent_salt_rich_chance' : 'simulation.e_ring_salt_rich_chance').value / 100;
+  const rich = Math.random() < chance;
+  let reading = null;
+  if (rich) {
+    const R = val('enceladus.salt_rich_grain_salt'), step = val('simulation.reading_step').value;
+    reading = Math.round((R.low + Math.random() * (R.high - R.low)) / step) * step;
+    reading = Math.min(R.high, Math.max(R.low, Number(reading.toFixed(3))));
+  }
+  samples.push({ where, rich, reading });
+  renderSamples();
+}
+
+function renderSamples() {
+  const box = $('tab-samples');
+  box.innerHTML = '';
+  const R = val('enceladus.salt_rich_grain_salt'), step = val('simulation.reading_step');
+  box.insertAdjacentHTML('beforeend', `<h3 class="section-head">${esc(t('enceladus.sample_head'))}</h3><p>${esc(t('enceladus.sample_help'))}</p>`);
+  const row = document.createElement('div'); row.className = 'btn-row';
+  for (const [w, k] of [['vents', 'enceladus.sample_vents'], ['ering', 'enceladus.sample_ering']]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = t(k);
+    b.addEventListener('click', () => sampleGrain(w));
+    row.append(b);
+  }
+  box.append(row);
+  const rich = samples.filter((s) => s.rich);
+  const status = document.createElement('p'); status.setAttribute('role', 'status');
+  if (samples.length) {
+    const mean = rich.length ? (rich.reduce((a, s) => a + s.reading, 0) / rich.length).toFixed(2) : null;
+    status.textContent = mean
+      ? t('enceladus.summary', { n: samples.length, rich: rich.length, poor: samples.length - rich.length, mean, unit: R.unit })
+      : t('enceladus.summary_none', { n: samples.length });
+  }
+  box.append(status);
+  if (!samples.length) {
+    box.insertAdjacentHTML('beforeend', `<p class="muted">${esc(t('enceladus.none_yet'))}</p>`);
+  } else {
+    const rows = samples.map((s, i) => `<tr><td class="num">${i + 1}</td><td>${esc(t(s.where === 'vents' ? 'enceladus.where_vents' : 'enceladus.where_ering'))}</td>
+      <td><span class="kind-mark ${s.rich ? 'rich' : 'poor'}" aria-hidden="true"></span>${esc(t(s.rich ? 'enceladus.kind_rich' : 'enceladus.kind_poor'))}</td>
+      <td class="num">${s.rich ? esc(s.reading.toFixed(1) + ' ' + R.unit) : esc(t('enceladus.trace'))}</td></tr>`).join('');
+    box.insertAdjacentHTML('beforeend', `<table class="samples"><thead><tr><th scope="col">${esc(t('enceladus.table.n'))}</th><th scope="col">${esc(t('enceladus.table.where'))}</th><th scope="col">${esc(t('enceladus.table.kind'))}</th><th scope="col">${esc(t('enceladus.table.salt'))}</th></tr></thead><tbody>${rows}</tbody></table>`);
+    const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'btn'; clear.textContent = t('enceladus.clear');
+    clear.addEventListener('click', () => { samples.length = 0; renderSamples(); });
+    box.append(clear);
+  }
+  box.insertAdjacentHTML('beforeend', `<p class="note">${esc(t('enceladus.practice_note', { low: R.low, high: R.high, unit: R.unit, step: step.value, step_unit: step.unit }))}</p>`);
+}
+
+// Europa: what is inside, and which liquids conduct
+let conductPick = null, clockEl = null;
+function renderTry() {
+  if (worldKey !== 'europa') return;
+  const box = $('tab-samples');
+  box.innerHTML = '';
+  insideGroups.splice(0).forEach((g) => g.isConnected && insideGroups.push(g));
+  box.insertAdjacentHTML('beforeend', `<h3 class="section-head">${esc(t('europa.test_head'))}</h3><p>${esc(t('europa.test_help'))}</p>`);
+  box.append(insideGroup('panel'));
+  const resp = document.createElement('p');
+  resp.className = 'response' + (view.ocean ? ' match' : '');
+  resp.setAttribute('role', 'status');
+  resp.textContent = view.ocean ? t('europa.response_ocean') : t('europa.response_ice');
+  box.append(resp);
+  clockEl = document.createElement('p'); clockEl.className = 'small muted';
+  box.append(clockEl);
+  box.insertAdjacentHTML('beforeend', `<h3 class="section-head">${esc(t('europa.conduct_head'))}</h3>`);
+  const grid = document.createElement('div'); grid.className = 'conduct';
+  const out = document.createElement('p'); out.setAttribute('role', 'status');
+  for (const k of ['pure', 'ice', 'salt']) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(conductPick === k));
+    b.innerHTML = `<span class="bulb${conductPick === k && k === 'salt' ? ' on' : ''}" aria-hidden="true"></span><span>${esc(t(`europa.conduct.${k}.name`))}</span>`;
+    b.addEventListener('click', () => { conductPick = k; renderTry(); });
+    grid.append(b);
+  }
+  if (conductPick) out.textContent = t(`europa.conduct.${conductPick}.result`);
+  box.append(grid, out);
+}
+
+function updateClock() {
+  if (!clockEl || worldKey !== 'europa' || !world.hours) return;
+  const P = val('europa.field_reversal');
+  clockEl.textContent = t('europa.clock', { h: world.hours().toFixed(1), p: P.value, unit: P.unit });
+}
+
+function describe() {
+  const D = worldKey === 'enceladus' ? 'enceladus.describe.' : 'europa.describe.';
+  const parts = [t(D + 'base')];
+  if (worldKey === 'enceladus') parts.push(t(D + (view.plume ? 'plume_on' : 'plume_off')));
+  else parts.push(t(D + (view.field ? 'field_on' : 'field_off')), t(D + (view.ocean ? 'inside_ocean' : 'inside_ice')));
+  parts.push(t(D + (view.cut ? 'cut_on' : 'cut_off')), t('view.not_to_scale_note'));
+  $('describe').textContent = parts.join(' ');
+}
+
+function about() {
+  const rev = reviewMode();
+  const made = rev ? t('about.made_by_review') : t('about.made_by', { author: CONFIG.author, affiliation: CONFIG.affiliation });
+  $('dlg-about-title').textContent = t('about.title');
+  $('about-body').innerHTML = [t('about.what'), t('about.scale'), t('about.values'), made, t('about.ai'), t('about.licence')]
+    .map((s) => `<p>${esc(s)}</p>`).join('') + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
+}
+$('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
+$('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg-graphics').showModal(); });
+
+// ---------------------------------------------------------------- entering a world
+function enterWorld(k) {
+  conductPick = null;
+  buildWorld(k, false);
+  $('world-name').textContent = t(`worlds.${k}.name`);
+  $('world-host').textContent = t(`worlds.${k}.host`);
+  insideGroups.length = 0;
+  worldButtons(); viewControls(); tabs(); renderData();
+  if (k === 'enceladus') renderSamples(); else renderTry();
+  describe();
+}
+
+function start(k) {
+  started = true;
+  document.body.classList.remove('starting');
+  $('start').hidden = true;
+  applySize();
+  enterWorld(k);
+  $('world-name').tabIndex = -1;
+  $('world-name').focus();
+}
+
+// ---------------------------------------------------------------- loop
+const timer = new THREE.Timer();
+timer.connect(document);
+let fpsAcc = 0, fpsN = 0, fps = 0, lowSince = 0, clockT = 0;
+function frame(ts) {
+  timer.update(ts);
+  const dt = Math.min(timer.getDelta(), 0.1);
+  if (benchmarking) frameTimes.push(dt * 1000);
+  controls.update();
+  const moving = !view.paused || !started;
+  world.update(dt, moving, renderer.getPixelRatio());
+  if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
+  labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight);
+  post.render();
+
+  // in Auto, lower the render scale, then the tier, if the frame rate stays low
+  fpsAcc += dt; fpsN++;
+  if (fpsAcc > 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
+  if (auto && started && !benchmarking && !busy) {
+    if (fps > 0 && fps < ADAPT.fps) lowSince += dt; else lowSince = 0;
+    if (lowSince > ADAPT.seconds) {
+      lowSince = 0;
+      const T = TIERS[tierKey];
+      if (renderScale - ADAPT.step >= T.minScale - 1e-6) { renderScale -= ADAPT.step; applySize(); }
+      else if (ORDER.indexOf(tierKey) > 0) setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
+    }
+  }
+  clockT -= dt;
+  if (clockT < 0) { clockT = 0.25; updateClock(); }
+}
+
+// ---------------------------------------------------------------- go
+const urlTier = TIERS[params.get('tier')] ? params.get('tier') : null;
+const savedTier = TIERS[prefs.tier] ? prefs.tier : null;
+const startTier = urlTier || savedTier || 'medium';
+auto = !urlTier && !savedTier;
+const urlWorld = ['enceladus', 'europa'].includes(params.get('world')) ? params.get('world') : null;
+
+worldButtons();
+setTier(startTier);
+renderer.setAnimationLoop(frame);
+refreshTierButtons();
+if (urlWorld) start(urlWorld);
+else if (auto) runBenchmark(true);
+else setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) }));
+
+// for automated checks
+window.__ssc = { setTier, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, get tier() { return tierKey; }, get fps() { return fps; } };

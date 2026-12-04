@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Worlds</title>
+<meta name="description" content="A browser tool for learning solution chemistry from the hidden oceans of Enceladus and Europa.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="starting">
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="eyebrow accent" id="brand-sub"></div>
+      <h1 id="brand-title"></h1>
+    </div>
+    <div class="top-actions">
+      <div class="world-pick" id="world-pick" role="group"></div>
+      <button type="button" class="btn" id="btn-graphics" aria-haspopup="dialog"></button>
+      <button type="button" class="btn" id="btn-about" aria-haspopup="dialog"></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="scene" id="scene" aria-labelledby="world-name">
+      <div class="viewport" id="viewport">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="hud world-title">
+          <div class="eyebrow accent" id="world-host"></div>
+          <h2 id="world-name"></h2>
+        </div>
+        <div class="hud scale-tag" id="scale-tag"></div>
+        <div class="hud view-controls" id="view-controls" role="group"></div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tab-body" id="tab-data" role="tabpanel" tabindex="0"></div>
+      <div class="tab-body" id="tab-samples" role="tabpanel" tabindex="0" hidden></div>
+      <div class="tab-body" id="tab-describe" role="tabpanel" tabindex="0" hidden>
+        <p id="describe" aria-live="polite"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="start-card">
+      <div class="eyebrow accent" id="start-eyebrow"></div>
+      <h1 id="start-title"></h1>
+      <p class="lead" id="start-lead"></p>
+      <h2 class="eyebrow" id="start-choose"></h2>
+      <div class="start-worlds" id="start-worlds"></div>
+      <div class="tier-row">
+        <span class="eyebrow" id="start-graphics"></span>
+        <div class="tier-bar" id="tier-bar-start" role="group"></div>
+      </div>
+      <p class="small muted" id="start-status" role="status"></p>
+    </div>
+  </div>
+
+  <dialog id="dlg-graphics" aria-labelledby="dlg-graphics-title">
+    <h2 id="dlg-graphics-title"></h2>
+    <div class="tier-bar" id="tier-bar-run" role="group"></div>
+    <p class="small muted" id="run-status"></p>
+    <form method="dialog"><button class="btn" id="dlg-graphics-close"></button></form>
+  </dialog>
+
+  <dialog id="dlg-about" aria-labelledby="dlg-about-title">
+    <h2 id="dlg-about-title"></h2>
+    <div id="about-body"></div>
+    <form method="dialog"><button class="btn" id="dlg-about-close"></button></form>
+  </dialog>
+
+  <dialog id="dlg-source" aria-labelledby="dlg-source-title">
+    <h2 id="dlg-source-title"></h2>
+    <div id="source-body"></div>
+    <form method="dialog"><button class="btn" id="dlg-source-close"></button></form>
+  </dialog>
+
+  <div class="fallback" id="fallback" hidden><p id="fallback-text"></p></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
