@@ -48,7 +48,8 @@ export function has(path) {
 /** A number from worlds.json written with its own significant figures ("sig"), for text and pictures. */
 export function numText(v, sig) {
   const n = sig || v.sig;
-  const s = n ? Number(v.value).toPrecision(n) : String(v.value);
+  const x = Number(v.value), small = x !== 0 && Math.abs(x) < 1e-3;
+  const s = small ? x.toExponential(n ? n - 1 : undefined) : n ? x.toPrecision(n) : String(v.value);
   if (!/e/i.test(s)) return s;
   const [m, e] = s.split(/e/i);
   return `${m} × 10${String(parseInt(e, 10)).replace(/-/g, '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])}`;

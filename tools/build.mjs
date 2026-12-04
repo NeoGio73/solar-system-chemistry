@@ -15,7 +15,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => JSON.parse(readFileSync(`${ROOT}/${f}`, 'utf8'));
 
 function texNumber(x, sig) {
-  const s = sig ? Number(x).toPrecision(sig) : String(x);
+  // very small numbers in scientific notation (5 × 10⁻⁵, not 0.00005), as a student would write them
+  const small = x !== 0 && Math.abs(x) < 1e-3;
+  const s = small ? Number(x).toExponential(sig ? sig - 1 : undefined) : sig ? Number(x).toPrecision(sig) : String(x);
   if (!/e/i.test(s)) return s;
   const [m, e] = s.split(/e/i);
   return `${m}\\times10^{${parseInt(e, 10)}}`;

@@ -252,3 +252,107 @@ export function createIceOcean(canvas, vars, reducedMotion) {
   }
   return animate(step, draw, reducedMotion, 500);
 }
+
+// Enceladus's spray: a south-polar crack seen side-on. Salty water lies at the bottom, open to almost no
+// pressure. Vapour (small dots) rises fast. Bubbles burst at the surface and throw up droplets that freeze into
+// salt-rich grains (amber diamonds, as elsewhere in the tool); most are heavy and fall back. Higher up, vapour
+// condenses into small round salt-poor grains, which escape from the top. Motions are a picture, not measured.
+const WATER = 300;                           // the water's surface in the crack, in canvas pixels
+export function createSpray(canvas, vars, reducedMotion) {
+  const ctx = setup(canvas);
+  const label = labeller(ctx);
+  let s = 23;
+  const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const CX = W / 2;
+  const half = (y) => 52 + Math.max(0, WATER - y) * 0.16 + Math.sin(y * 0.05) * 4;   // half-width of the crack
+
+  // the ice walls, drawn once
+  const walls = document.createElement('canvas'); walls.width = W; walls.height = H;
+  const wc = walls.getContext('2d');
+  const grd = wc.createLinearGradient(0, 0, 0, H);
+  grd.addColorStop(0, '#dfe9ef'); grd.addColorStop(1, '#93b4c8');
+  wc.fillStyle = grd;
+  for (const side of [-1, 1]) {
+    wc.beginPath(); wc.moveTo(side < 0 ? 0 : W, 0);
+    for (let y = 0; y <= H; y += 4) wc.lineTo(CX + side * half(y), y);
+    wc.lineTo(side < 0 ? 0 : W, H); wc.closePath(); wc.fill();
+  }
+  wc.save(); wc.globalCompositeOperation = 'source-atop';
+  wc.strokeStyle = 'rgba(80,120,150,0.3)'; wc.lineWidth = 1;
+  const R = 11, hw = R * Math.sqrt(3);
+  for (let row = 0; row * R * 1.5 < H + R; row++) {
+    for (let col = -1; col * hw < W + hw; col++) {
+      const cx = col * hw + (row % 2 ? hw / 2 : 0), cy = row * R * 1.5;
+      wc.beginPath();
+      for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; wc[k ? 'lineTo' : 'moveTo'](cx + R * Math.cos(a), cy + R * Math.sin(a)); }
+      wc.closePath(); wc.stroke();
+    }
+  }
+  wc.restore();
+
+  const vapour = [], rich = [], poor = [], bubbles = [];
+  const inCrack = (x, y) => Math.abs(x - CX) < half(y) - 3;
+  function step() {
+    // vapour leaves the water all the time
+    for (let k = 0; k < 3; k++) if (vapour.length < 160) { const x = CX + (rnd() - 0.5) * 2 * (half(WATER) - 6); vapour.push({ x, y: WATER - 2, vx: (rnd() - 0.5) * 0.4, vy: -(2 + rnd() * 1.5) }); }
+    // bubbles rise in the water and burst at its surface, throwing up droplets
+    if (bubbles.length < 8 && rnd() < 0.06) bubbles.push({ x: CX + (rnd() - 0.5) * 2 * (half(WATER) - 12), y: H - 6, r: 2 + rnd() * 3, burst: 0 });
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      if (b.burst) { b.burst++; if (b.burst > 14) bubbles.splice(i, 1); continue; }
+      b.y -= 0.6; b.r += 0.02;
+      if (b.y <= WATER + b.r) {
+        b.burst = 1;
+        const n = 1 + Math.floor(rnd() * 3);
+        for (let k = 0; k < n; k++) rich.push({ x: b.x, y: WATER - 2, vx: (rnd() - 0.5) * 1.1, vy: -(2.2 + rnd() * 1.4), size: 3.5 + rnd() * 2.5, spin: rnd() * 6 });
+      }
+    }
+    for (let i = vapour.length - 1; i >= 0; i--) {
+      const v = vapour[i]; v.x += v.vx; v.y += v.vy;
+      if (!inCrack(v.x, v.y)) v.vx = -v.vx, v.x += v.vx * 2;
+      if (v.y < 170 && v.y > 40 && rnd() < 0.006 && poor.length < 40) { poor.push({ x: v.x, y: v.y, vy: -(1.1 + rnd() * 0.6), vx: (rnd() - 0.5) * 0.3 }); vapour.splice(i, 1); continue; }
+      if (v.y < -4) vapour.splice(i, 1);
+    }
+    for (let i = rich.length - 1; i >= 0; i--) {
+      const g = rich[i]; g.vy += 0.022; g.x += g.vx; g.y += g.vy; g.spin += 0.05;
+      if (!inCrack(g.x, g.y)) { g.vx = -g.vx * 0.6; g.x += g.vx * 2; }
+      if (g.y > WATER || g.y < -8) rich.splice(i, 1);             // fell back, or escaped
+    }
+    for (let i = poor.length - 1; i >= 0; i--) {
+      const g = poor[i]; g.x += g.vx; g.y += g.vy;
+      if (!inCrack(g.x, g.y)) { g.vx = -g.vx; g.x += g.vx * 2; }
+      if (g.y < -6) poor.splice(i, 1);
+    }
+  }
+  function draw() {
+    ctx.fillStyle = '#05080c'; ctx.fillRect(0, 0, W, H);
+    // the salty water at the bottom of the crack
+    const wg = ctx.createLinearGradient(0, WATER, 0, H);
+    wg.addColorStop(0, '#1d5f9a'); wg.addColorStop(1, '#0b2c4d');
+    ctx.fillStyle = wg; ctx.fillRect(0, WATER, W, H - WATER);
+    for (const b of bubbles) {
+      ctx.strokeStyle = 'rgba(220,240,255,0.8)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(b.x, b.burst ? WATER : b.y, b.r + b.burst * 0.9, b.burst ? Math.PI : 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.drawImage(walls, 0, 0);
+    ctx.fillStyle = 'rgba(230,241,248,0.75)';
+    for (const v of vapour) ctx.fillRect(v.x - 0.8, v.y - 0.8, 1.6, 1.6);
+    // salt-poor grains: small round
+    ctx.fillStyle = '#ffffff';
+    for (const g of poor) { ctx.beginPath(); ctx.arc(g.x, g.y, 2.3, 0, Math.PI * 2); ctx.fill(); }
+    // salt-rich grains: amber diamonds
+    ctx.fillStyle = '#f2b45a'; ctx.strokeStyle = '#3a2508'; ctx.lineWidth = 0.8;
+    for (const g of rich) {
+      const r = g.size;
+      ctx.beginPath(); ctx.moveTo(g.x, g.y - r); ctx.lineTo(g.x + r * 0.75, g.y); ctx.lineTo(g.x, g.y + r); ctx.lineTo(g.x - r * 0.75, g.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    label(t('zoom.lbl_surface_e'), 12, 18, '#e8f2f8');
+    label(t('zoom.lbl_escape'), W - 12, 18, '#ffffff', 'right');
+    label(t('zoom.lbl_condense'), 12, 120, '#ffffff');
+    label(t('zoom.lbl_fallback'), W - 12, 160, '#f6cf8e', 'right');
+    label(t('zoom.lbl_droplets'), 12, 236, '#f6cf8e');
+    label(t('zoom.lbl_evaporate'), W - 12, 276, '#e8f2f8', 'right');
+    label(t('zoom.lbl_water'), CX, H - 14, '#a9d8f0', 'center');
+  }
+  return animate(step, draw, reducedMotion, 400);
+}

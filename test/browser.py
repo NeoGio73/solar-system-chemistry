@@ -35,9 +35,10 @@ with sync_playwright() as p:
         pg.wait_for_timeout(wait)
         if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'{q}: the NASA/USGS maps did not load')
 
-    def zoom_check(w, n_evidence, shot):
+    def zoom_check(w, n_evidence, shot, name=None):
         # a close-up: a button on the cut face flies in and opens the box; closing flies back
-        hs = pg.locator('button.hotspot')
+        hs = pg.locator('button.hotspot:visible', has_text=name) if name else pg.locator('button.hotspot:visible')
+        if hs.count() > 1: hs = hs.first
         if not hs.is_visible(): problems.append(f'{w}: no close-up button on the cut face'); return
         hs.click()
         dz = pg.locator('#dlg-zoom')
@@ -64,7 +65,9 @@ with sync_playwright() as p:
         pg.screenshot(path=str(out / f'2-enceladus-{tier}.png'))
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
     pg.screenshot(path=str(out / '3-enceladus-cut.png'))
-    zoom_check('enceladus', 6, '3b-seafloor-closeup')
+    if pg.locator('button.hotspot:visible').count() != 2: problems.append('enceladus: expected two close-up buttons')
+    zoom_check('enceladus', 6, '3b-seafloor-closeup', 'Seafloor')
+    zoom_check('enceladus spray', 8, '3c-spray-closeup', 'spray starts')
     pg.get_by_role('tab', name='Samples').click()
     for _ in range(4): pg.get_by_role('button', name='Sample near the vents').click()
     for _ in range(3): pg.get_by_role('button', name='Sample in the E ring').click()
@@ -83,7 +86,7 @@ with sync_playwright() as p:
     pg.screenshot(path=str(out / '6-europa-ice.png'))
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
     pg.screenshot(path=str(out / '7-europa-cut.png'))
-    if pg.locator('button.hotspot').is_visible(): problems.append('europa: ice-ocean button shown with no ocean')
+    if pg.locator('button.hotspot:visible').count(): problems.append('europa: ice-ocean button shown with no ocean')
     pg.get_by_role('button', name='About', exact=True).click(); pg.wait_for_timeout(300)
     pg.screenshot(path=str(out / '8-about.png'))
     pg.keyboard.press('Escape')

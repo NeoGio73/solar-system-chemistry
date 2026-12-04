@@ -12,7 +12,7 @@ import { createEnceladus } from './enceladus.js';
 import { createEuropa } from './europa.js';
 import { explainHTML } from './explain.js';
 import { sound, loadRecordings } from './sound.js';
-import { createSeafloor, createIceOcean } from './closeup.js';
+import { createSeafloor, createIceOcean, createSpray } from './closeup.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -551,8 +551,7 @@ function describe() {
   if (worldKey === 'enceladus') parts.push(t(D + (view.plume ? 'plume_on' : 'plume_off')));
   else parts.push(t(D + (view.field ? 'field_on' : 'field_off')), t(D + (view.ocean ? 'inside_ocean' : 'inside_ice')));
   parts.push(t(D + (view.cut ? 'cut_on' : 'cut_off')));
-  const z = ZOOMS[worldKey];
-  if (view.cut && z && z.when()) parts.push(t(z.hint, { label: t(z.open) }));
+  if (view.cut) for (const z of ZOOMS[worldKey] || []) if (z.when()) parts.push(t(z.hint, { label: t(z.open) }));
   parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ');
 }
@@ -569,12 +568,12 @@ $('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg
 
 // ---------------------------------------------------------------- close-ups of the boundaries inside a moon
 // A button sits on the cut face at a boundary while the cutaway is open. It flies the camera in and opens a
-// close-up drawn at the scale of molecules, with its evidence and its chemistry. One close-up per world for now:
-// Enceladus's seafloor, and Europa's ice–ocean boundary (only while the ocean is shown).
+// close-up drawn at the scale of molecules, with its evidence and its chemistry. Enceladus has two (the seafloor,
+// and the crack where the spray starts); Europa has its ice–ocean boundary (only while the ocean is shown).
 const minus = (x) => String(x).replace('-', '−');
 const shape = (svg) => `<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">${svg}</svg>`;
 const ZOOMS = {
-  enceladus: {
+  enceladus: [{
     anchor: 'seafloor', normal: 'seafloorNormal', when: () => true, path: 'enceladus.seafloor',
     open: 'zoom.open_seafloor', title: 'zoom.title_seafloor', scale: 'zoom.scale', describe: 'zoom.describe', hint: 'zoom.describe_hint',
     create: createSeafloor, offset: [0.28, -0.12, 0.9],
@@ -588,8 +587,26 @@ const ZOOMS = {
       const T = val('enceladus.hydrothermal_temperature'), R = val('enceladus.silica_radius');
       return { t: `${T.value} ${T.unit}`, r_low: `${R.low}`, r_high: `${R.high} ${R.unit}` };
     },
-  },
-  europa: {
+  }, {
+    anchor: 'spray', normal: 'sprayNormal', when: () => true, path: 'enceladus.spray_source',
+    open: 'zoom.open_spray', title: 'zoom.title_spray', scale: 'zoom.scale_spray', describe: 'zoom.describe_spray', hint: 'zoom.describe_hint_spray',
+    create: createSpray, offset: [0.22, -0.25, 0.9],
+    evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_m3', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_i3', 'inferred'], ['ev_u1', 'unknown'], ['ev_u2', 'unknown']],
+    legend: [
+      ['<rect x="10" y="6" width="2" height="2" fill="#e6f1f8"/>', 'zoom.legend_vapour'],
+      ['<path d="M11 1.5l4 5.5-4 5.5-4-5.5z" fill="#f2b45a" stroke="#3a2508" stroke-width="0.8"/>', 'zoom.legend_rich'],
+      ['<circle cx="11" cy="7" r="2.6" fill="#fff"/>', 'zoom.legend_poor'],
+    ],
+    vars() {
+      const R = val('examples.spray_grain_radius');
+      return {
+        salt: fmt(val('enceladus.salt_rich_grain_salt')), vent: fmt(val('enceladus.near_vent_salt_rich_mass_share')),
+        ering: fmt(val('enceladus.e_ring_salt_poor_share')), size: fmt(val('enceladus.salt_rich_grain_size')),
+        d: `${2 * R.value} ${R.unit}`, pct: fmt(val('examples.salt_percent')),
+      };
+    },
+  }],
+  europa: [{
     anchor: 'iceOcean', normal: 'iceOceanNormal', when: () => view.ocean, path: 'europa.ice_ocean',
     open: 'zoom.open_ice', title: 'zoom.title_ice', scale: 'zoom.scale_ice', describe: 'zoom.describe_ice', hint: 'zoom.describe_hint_ice',
     create: createIceOcean, offset: [0.3, -0.12, 0.9],
@@ -605,29 +622,32 @@ const ZOOMS = {
       const T = val('examples.brine_temperature'), Y = val('europa.clipper_arrival'), E = val('chemistry.nacl_eutectic');
       return { T: `${minus(T.value)} ${T.unit}`, lens: fmt(val('europa.water_lenses')), year: `${Y.value}`, eut: `${minus(E.value)} ${E.unit}` };
     },
-  },
+  }],
 };
-const zoomBtn = document.createElement('button');
-zoomBtn.type = 'button'; zoomBtn.className = 'hotspot'; zoomBtn.hidden = true;
-viewport.append(zoomBtn);
+// one button per close-up, shown on the cut face of its own world
+for (const list of Object.values(ZOOMS)) for (const z of list) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'hotspot'; b.hidden = true; b.textContent = t(z.open);
+  b.addEventListener('click', () => openZoom(z));
+  viewport.append(b); z.button = b;
+}
 const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.Vector3();
-let zoomOpen = false, closeup = null, fly = null, saved = null;
-const zoomHere = () => { const z = ZOOMS[worldKey]; const A = world && world.anchors; return z && A && A[z.anchor] && z.when() ? z : null; };
+let zoomOpen = false, closeup = null, fly = null, saved = null, lastZoom = null;
 function updateHotspot() {
-  const z = zoomHere(), A = world && world.anchors;
-  let show = started && !zoomOpen && view.cut && !!z;
-  if (show) {
-    A[z.anchor](hsPos); A[z.normal](hsN);
-    if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
-    hsPos.project(camera);
-    if (hsPos.z > 1 || Math.abs(hsPos.x) > 1 || Math.abs(hsPos.y) > 1) show = false;
-  }
-  zoomBtn.hidden = !show;
-  if (show) {
-    const label = t(z.open);
-    if (zoomBtn.textContent !== label) zoomBtn.textContent = label;
-    zoomBtn.style.left = ((hsPos.x + 1) / 2 * viewport.clientWidth).toFixed(1) + 'px';
-    zoomBtn.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px';
+  const A = world && world.anchors;
+  for (const [key, list] of Object.entries(ZOOMS)) for (const z of list) {
+    let show = started && !zoomOpen && view.cut && key === worldKey && !!A && !!A[z.anchor] && z.when();
+    if (show) {
+      A[z.anchor](hsPos); A[z.normal](hsN);
+      if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
+      hsPos.project(camera);
+      if (hsPos.z > 1 || Math.abs(hsPos.x) > 1 || Math.abs(hsPos.y) > 1) show = false;
+    }
+    z.button.hidden = !show;
+    if (show) {
+      z.button.style.left = ((hsPos.x + 1) / 2 * viewport.clientWidth).toFixed(1) + 'px';
+      z.button.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px';
+    }
   }
 }
 function flyTo(pos, target, seconds, done) {
@@ -641,9 +661,9 @@ function stepFly() {
   controls.target.lerpVectors(fly.t0, fly.t1, e);
   if (k >= 1) { const d = fly.done; fly = null; d && d(); }
 }
-function openZoom() {
-  const z = zoomHere(); if (!z) return;
-  zoomOpen = true; zoomBtn.hidden = true;
+function openZoom(z) {
+  if (zoomOpen || !world || !world.anchors[z.anchor]) return;
+  zoomOpen = true; lastZoom = z; z.button.hidden = true;
   saved = { pos: camera.position.clone(), target: controls.target.clone(), min: controls.minDistance };
   controls.minDistance = 0.4;
   const pt = new THREE.Vector3(); world.anchors[z.anchor](pt);
@@ -672,10 +692,9 @@ $('dlg-zoom').addEventListener('close', () => {
   $('zoom-body').innerHTML = '';
   if (saved) {
     const s = saved; saved = null;
-    flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; zoomBtn.focus(); });
+    flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; if (lastZoom) { updateHotspot(); lastZoom.button.focus(); } });
   } else zoomOpen = false;
 });
-zoomBtn.addEventListener('click', openZoom);
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {

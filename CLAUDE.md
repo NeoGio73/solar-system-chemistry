@@ -37,8 +37,8 @@ After any change, the browser test must show no three.js warnings at any tier.
 
 - `src/main.js`: start screen, graphics check, worlds, view controls, panel, dialogs, the close-up button on the cut
   face and its camera flight.
-- `src/closeup.js`: the 2D close-ups of boundaries inside a moon (the Enceladus seafloor; Europa's ice–ocean boundary). Each world's close-up is one entry
-  in the `ZOOMS` table in `main.js`. Words in `zoom` and
+- `src/closeup.js`: the 2D close-ups of boundaries inside a moon (Enceladus: the seafloor and the crack where the spray starts; Europa: the ice–ocean
+  boundary). Each close-up is one entry in the `ZOOMS` table in `main.js`, with its own button on the cut face. Words in `zoom` and
   `explain.<world>.<boundary>` of `strings.en.json`; every close-up lists its evidence as measured, inferred or not known yet.
 - `src/enceladus.js`, `src/europa.js`: the two scenes. `src/common.js`: star field, surface maps drawn at
   start, giant planets, layered moon and cutaway, labels. `src/engine.js`: renderer, bloom, tiers.

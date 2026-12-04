@@ -198,6 +198,19 @@ export function createEnceladus({ T, sun, planes, maps }) {
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   glow.position.copy(floorPt); glow.scale.setScalar(0.16); glow.visible = false;
   root.add(glow);
+  // the spray close-up: a point in the ice shell near the south pole, where the cracks reach down to water;
+  // a pale glow, so the two close-ups are told apart by colour and by their button text
+  const sprayPt = new THREE.Vector3(Math.cos(-1.22), Math.sin(-1.22), 0).multiplyScalar(0.88).setZ(0.004);
+  const sprayTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(235,248,255,1)'); gr.addColorStop(0.4, 'rgba(170,215,245,0.5)'); gr.addColorStop(1, 'rgba(170,215,245,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+  })();
+  const sprayGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprayTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  sprayGlow.position.copy(sprayPt); sprayGlow.scale.setScalar(0.12); sprayGlow.visible = false;
+  root.add(sprayGlow);
 
   // label points on the wedge's cut face (the plane x = 0), at each layer's depth, spread along the face
   const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
@@ -210,13 +223,15 @@ export function createEnceladus({ T, sun, planes, maps }) {
     ice: wedge(0.92), ocean: wedge(0.72), core: wedge(0.3),
     seafloor: (out) => out.copy(floorPt),
     seafloorNormal: (out) => out.set(0, 0, 1),
+    spray: (out) => out.copy(sprayPt),
+    sprayNormal: (out) => out.set(0, 0, 1),
   };
 
   let time = 0;
   return {
     root, layers, anchors,
     camera: { pos: [1.2, -2.1, 5.0], target: [0, -0.7, 0] },
-    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; glow.visible = on; },
+    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; glow.visible = on; sprayGlow.visible = on; },
     setPlume(on) { plume.visible = on; },
     realMap: !!(maps && maps.enceladus),
     update(dt, moving, pr) {
@@ -224,11 +239,12 @@ export function createEnceladus({ T, sun, planes, maps }) {
       plumeMat.uniforms.uTime.value = time;
       caps.update(time);
       glow.scale.setScalar(0.15 + 0.03 * Math.sin(time * 2.2));
+      sprayGlow.scale.setScalar(0.11 + 0.025 * Math.sin(time * 2.9 + 1));
       plumeMat.uniforms.uScale.value = pr;
     },
     dispose() {
       root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
-      map.dispose(); caps.dispose(); glowTex.dispose();
+      map.dispose(); caps.dispose(); glowTex.dispose(); sprayTex.dispose();
       if (bands) bands.dispose();
       if (ringTex) ringTex.dispose();
     },

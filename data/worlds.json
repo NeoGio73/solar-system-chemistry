@@ -143,6 +143,23 @@
       "source": "Sleep, N. H. et al. 2004, \"H₂-rich fluids from serpentinization\", Proceedings of the National Academy of Sciences 101, 12818",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC516479",
       "status": "sourced"
+    },
+    "spray_source": {
+      "value": "Salty water evaporating inside the cracks, throwing up droplets that freeze into grains",
+      "unit": "",
+      "what": "What Cassini's dust analyser tells us about where the spray starts: the ocean's surface inside the cracks near the south pole",
+      "source": "Postberg, F. et al. 2011, \"A salt-water reservoir as the source of a compositionally stratified plume on Enceladus\", Nature 474, 620–622; Postberg, F. et al. 2009, Nature 459, 1098–1101; Schmidt, J. et al. 2008, \"Slow dust in Enceladus' plume from condensation and wall collisions in tiger stripe fractures\", Nature 451, 685–688; ESA summary, 22 June 2011",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini_samples_the_icy_spray_of_Enceladus_water_plumes",
+      "status": "sourced"
+    },
+    "salt_rich_grain_size": {
+      "low": 0.2,
+      "high": 2,
+      "unit": "µm",
+      "what": "Typical size of the salt-rich ice grains from Enceladus measured by Cassini's dust analyser (about 1000 grains)",
+      "source": "Postberg, F., Zou, Z., Sekine, Y., Koga, M., Schmidt, J., Fox-Powell, M., Klenner, F., Hillier, J. K., Khawaja, N. & Srama, R. 2025, \"Salt diversity observed in Enceladus' ice grains suggest a complex plume formation process from the subsurface ocean\", EPSC-DPS Joint Meeting 2025, EPSC-DPS2025-618",
+      "url": "https://meetingorganizer.copernicus.org/EPSC-DPS2025/EPSC-DPS2025-618.html",
+      "status": "sourced"
     }
   },
   "europa": {
@@ -521,6 +538,15 @@
       "url": "https://arxiv.org/abs/2310.07072",
       "status": "sourced",
       "sig": 3
+    },
+    "density_ice": {
+      "value": 0.917,
+      "unit": "g/cm³",
+      "what": "Density of ordinary ice at 0 °C",
+      "source": "CRC Handbook of Chemistry and Physics, 61st edition (1980), as listed in CAMEO, Museum of Fine Arts Boston",
+      "url": "https://cameo.mfa.org/wiki/Ice",
+      "status": "sourced",
+      "sig": 3
     }
   },
   "constants": {
@@ -644,6 +670,14 @@
       "what": "Temperature of the brine pocket in the worked example",
       "note": "A round temperature colder than seawater's freezing point and warmer than the NaCl–water eutectic.",
       "status": "model"
+    },
+    "spray_grain_radius": {
+      "value": 0.5,
+      "unit": "µm",
+      "what": "Radius of the salt-rich grain in the worked example (1 µm across)",
+      "note": "A round value inside the measured size range (enceladus.salt_rich_grain_size), whether that range gives radius or diameter.",
+      "status": "model",
+      "sig": 1
     }
   },
   "worked": {
@@ -1139,6 +1173,60 @@
       "unit": "times",
       "what": "How many times saltier the brine is than Earth's seawater (by mass percent)",
       "formula": "100*(earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl/(1000 + (earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl)/(earth.seawater_salinity/10)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "spray_r_cm": {
+      "value": 5e-05,
+      "unit": "cm",
+      "what": "Radius of the example grain in centimetres",
+      "formula": "(examples.spray_grain_radius*1e-4)",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
+    },
+    "spray_volume": {
+      "value": 5.24e-13,
+      "unit": "cm³",
+      "what": "Volume of the example grain",
+      "formula": "4/3*3.141592653589793*(examples.spray_grain_radius*1e-4)**3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "spray_mass": {
+      "value": 4.8e-13,
+      "unit": "g",
+      "what": "Mass of the example grain (treated as ice)",
+      "formula": "chemistry.density_ice*4/3*3.141592653589793*(examples.spray_grain_radius*1e-4)**3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "spray_nacl_g": {
+      "value": 4.8e-15,
+      "unit": "g NaCl",
+      "what": "Mass of NaCl in the example grain",
+      "formula": "chemistry.density_ice*4/3*3.141592653589793*(examples.spray_grain_radius*1e-4)**3*examples.salt_percent/100",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "spray_nacl_mol": {
+      "value": 8.22e-17,
+      "unit": "mol NaCl",
+      "what": "Moles of NaCl in the example grain",
+      "formula": "chemistry.density_ice*4/3*3.141592653589793*(examples.spray_grain_radius*1e-4)**3*examples.salt_percent/100/chemistry.molar_mass_nacl",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "spray_na_ions": {
+      "value": 49000000.0,
+      "unit": "Na⁺ ions",
+      "what": "Sodium ions in the example grain",
+      "formula": "chemistry.density_ice*4/3*3.141592653589793*(examples.spray_grain_radius*1e-4)**3*examples.salt_percent/100/chemistry.molar_mass_nacl*constants.avogadro",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"

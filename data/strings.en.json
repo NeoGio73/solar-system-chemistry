@@ -292,6 +292,27 @@
         "p1": "How did grains from the seafloor reach Cassini? They rose through the ocean, were frozen into ice grains in the spray, and were thrown out into Saturn's E ring. There they were freed from the ice and caught by Cassini's dust analyser.",
         "assume": "The worked grain uses a round radius inside the measured range, and the density of amorphous silica.",
         "further_note": "for older students"
+      },
+      "spray_source": {
+        "why": "This is where Enceladus's ocean meets space. Inside the cracks at the south pole, salty water lies open to almost no air pressure, so it evaporates fast and throws up droplets. Nearly everything in the spray, and in Saturn's E ring, starts here. It is the reason Cassini could sample an ocean it could not reach.",
+        "ev_m1": "Salt-rich grains hold {salt} of sodium salts (Cassini's dust analyser).",
+        "ev_m2": "Near the vents, salt-rich grains carry {vent}; far out in the E ring, salt-poor grains make up {ering}.",
+        "ev_m3": "Salt-rich grains are typically {size} in size.",
+        "ev_i1": "Salty liquid water with a large evaporating surface lies in the cracks: models without liquid water cannot explain the salt.",
+        "ev_i2": "Salt-rich grains are frozen droplets thrown up by bursting bubbles at the water's surface; salt-poor grains condense from the vapour in the cracks.",
+        "ev_i3": "Most salt-rich grains are big and heavy and fall back onto the moon, so few reach the E ring.",
+        "ev_u1": "How far below the surface the water lies in the cracks; it has not been measured.",
+        "ev_u2": "Exactly how the droplets freeze: recent laboratory work finds it is more complex than quick freezing.",
+        "s1": "Salt is not volatile. When water evaporates, only water molecules leave; the ions stay in the liquid. So the vapour is nearly pure water, and grains that grow from vapour are salt-poor, while grains made from droplets keep the liquid's salt. Distillation separates water from salt in the same way:",
+        "f1": "\\text{H}_2\\text{O}(l)\\ \\xrightarrow{\\text{evaporation}}\\ \\text{H}_2\\text{O}(g)\\qquad \\text{Na}^+(aq),\\ \\text{Cl}^-(aq)\\ \\text{stay in the liquid}",
+        "s2": "How much salt is in one salt-rich grain? Take a grain {d} across with {pct} of salt. Radius in centimetres, volume, then mass (the grain is mostly ice):",
+        "f2": "\\begin{gathered}[[examples.spray_grain_radius]]\\ \\cancel{\\mu\\text{m}}\\times\\dfrac{10^{-4}\\ \\text{cm}}{1\\ \\cancel{\\mu\\text{m}}}=[[worked.spray_r_cm]]\\ \\text{cm}\\\\[6pt]V=\\tfrac{4}{3}\\pi r^{3}=\\tfrac{4}{3}\\pi([[worked.spray_r_cm]]\\ \\text{cm})^{3}=[[worked.spray_volume]]\\ \\text{cm}^3\\\\[6pt][[worked.spray_volume]]\\ \\cancel{\\text{cm}^3}\\times\\dfrac{[[chemistry.density_ice]]\\ \\text{g}}{1\\ \\cancel{\\text{cm}^3}}=[[worked.spray_mass]]\\ \\text{g}\\end{gathered}",
+        "s3": "Grams of grain to grams of salt, to moles, to ions (each NaCl gives one Na⁺):",
+        "f3": "\\begin{gathered}[[worked.spray_mass]]\\ \\cancel{\\text{g grain}}\\times\\dfrac{[[examples.salt_percent]]\\ \\text{g NaCl}}{100\\ \\cancel{\\text{g grain}}}=[[worked.spray_nacl_g]]\\ \\text{g NaCl}\\\\[6pt][[worked.spray_nacl_g]]\\ \\cancel{\\text{g}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{[[chemistry.molar_mass_nacl]]\\ \\cancel{\\text{g}}}\\times\\dfrac{[[constants.avogadro|4]]\\ \\text{Na}^+\\ \\text{ions}}{1\\ \\cancel{\\text{mol}}}=[[worked.spray_na_ions]]\\ \\text{Na}^+\\ \\text{ions}\\end{gathered}",
+        "s4": "Tens of millions of sodium ions, each with a chloride ion, in a grain far thinner than a hair: enough for Cassini's dust analyser to see the salt when the grain hit it.",
+        "p1": "Why does the water evaporate so fast? A liquid boils when its vapour pressure matches the pressure above it. Above the water in the crack there is almost no pressure, so the water boils even though it is near its freezing point. Dissolved salt lowers the vapour pressure a little: a colligative property, like the lowering of the freezing point.",
+        "further_note": "more chemistry, for older students",
+        "assume": "The worked grain uses a round size inside the measured range and the example salt content, treats the grain's density as that of ice, and counts all the salt as NaCl."
       }
     },
     "earth": {
@@ -631,6 +652,26 @@
         "term": "recrystallization",
         "match": "recrystallization",
         "define": "Purifying a solid by dissolving it and letting it crystallize again; impurities stay in the liquid."
+      },
+      "volatile": {
+        "term": "volatile",
+        "match": "volatile",
+        "define": "Easily turned into a gas. Water is volatile; salt is not."
+      },
+      "distill": {
+        "term": "distillation",
+        "match": "distillation",
+        "define": "Separating a liquid from what is dissolved in it by boiling it off and condensing the vapour."
+      },
+      "condense": {
+        "term": "condense",
+        "match": "condense, condenses, condensing",
+        "define": "To change from a gas to a liquid or a solid."
+      },
+      "vapourp": {
+        "term": "vapour pressure",
+        "match": "vapour pressure",
+        "define": "The pressure of the gas above a liquid when they are in balance; it rises with temperature."
       }
     }
   },
@@ -674,6 +715,21 @@
     "lbl_ocean": "salty ocean",
     "describe_ice": "Close-up of the boundary between Europa's ocean and its ice shell, not to scale. Ice made of hexagonal crystals fills the top; the salty ocean is at the bottom. Water molecules, small dots, join the ice at the freezing front. Sodium ions, small circles marked plus, and chloride ions, larger circles marked minus, do not fit into the ice: they collect just below the front, in brine pockets trapped between the crystals, and in streams of salty brine that sink back into the ocean. Higher in the ice is a pocket of liquid water, which is inferred, not seen. At the very top is the surface, where salt and carbon dioxide have been seen at Tara Regio.",
     "describe_hint_ice": "A button on the cut face, “{label}”, opens a close-up of the boundary between the ocean and the ice.",
-    "legend_inferred": "dashed outline: inferred, not seen"
+    "legend_inferred": "dashed outline: inferred, not seen",
+    "open_spray": "Where the spray starts: zoom in",
+    "title_spray": "Close-up: where Enceladus's spray starts",
+    "scale_spray": "Drawn at the scale of grains and molecules, far smaller than the 3D view, and not to scale. How deep the water lies in the crack is not known.",
+    "legend_vapour": "water vapour, H₂O(g)",
+    "legend_rich": "salt-rich grain: frozen droplet (diamond)",
+    "legend_poor": "salt-poor grain: from vapour (round)",
+    "lbl_surface_e": "surface: south-polar crack (tiger stripe)",
+    "lbl_escape": "small salt-poor grains escape, to the E ring",
+    "lbl_fallback": "big salt-rich grains: most fall back",
+    "lbl_condense": "vapour condenses: salt-poor grains",
+    "lbl_droplets": "bursting bubbles throw up droplets: they freeze salty",
+    "lbl_evaporate": "almost no pressure above: water evaporates fast",
+    "lbl_water": "salty water in the crack",
+    "describe_spray": "Close-up of a crack in Enceladus's south pole where the spray starts, not to scale. Ice walls rise on both sides to the surface at the top. At the bottom is salty water. Water vapour, small dots, rises fast from the water. Bubbles burst at the surface and throw up droplets that freeze into salt-rich grains, drawn as diamonds; most of these big grains fall back. Higher up, vapour condenses into small round salt-poor grains, which escape out of the top of the crack.",
+    "describe_hint_spray": "A second button, “{label}”, opens a close-up of the crack where the spray starts."
   }
 }
