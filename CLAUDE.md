@@ -15,7 +15,8 @@ Read this at the start of every session, before changing any code.
    double-blind review.
 6. **No student data.** No analytics, no network calls. `localStorage` holds the graphics choice only.
 7. **Opens from a folder.** `app.js` is a classic script (esbuild `iife`) with the data inside, so a
-   double-clicked `index.html` works. Do not switch to ES modules, `fetch()` of data, or CDN links.
+   double-clicked `index.html` works. The surface maps are classic scripts too (`maps/`). Do not switch to ES
+   modules, `fetch()` of data, or CDN links.
 8. **Accessibility.** Everything works by keyboard with a visible focus ring; the Text view tab describes
    the 3D view; colour is never the only signal (salt-rich grains are diamonds, salt-poor grains are round);
    honour `prefers-reduced-motion`.
@@ -38,3 +39,6 @@ After any change, the browser test must show no three.js warnings at any tier.
 - `src/enceladus.js`, `src/europa.js`: the two scenes. `src/common.js`: star field, surface maps drawn at
   start, giant planets, layered moon and cutaway, labels. `src/engine.js`: renderer, bloom, tiers.
 - `data/`: `worlds.json` (science), `strings.en.json` (text), `config.json` (title, author, links).
+- `maps/maps-<tier>.js`: the NASA and USGS surface maps as data: URLs, one classic script per tier (Low uses
+  Medium), loaded the first time a tier is used. Built by `python3 tools/maps.py <folder of downloaded images>`;
+  the list of images and every change made to them is at the top of that script. Credits: THIRD-PARTY-NOTICES.md.

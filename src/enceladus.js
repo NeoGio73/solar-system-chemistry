@@ -3,12 +3,15 @@
 // describe in words: salt-rich grains are larger and stay close to the moon; small, salt-poor grains travel
 // out into the E ring (Heidelberg University press release on Postberg et al. 2011).
 import * as THREE from 'three';
-import { rng, dirFromLonLat, lonLatOf, noiseCanvas, upscale, stamp, canvasTexture, makeGiant, layer, setCut } from './common.js';
+import { rng, dirFromLonLat, lonLatOf, noiseCanvas, upscale, stamp, canvasTexture, imageTexture, makeGiant, layer, setCut, makeCaps, CAP } from './common.js';
+import { val } from './text.js';
 
-const TILT = 1.1;   // tips the south pole towards the viewer (radians)
+const TILT = -0.6;   // tips the south pole towards the viewer (radians), so the cracks and the spray both show
 
-// the four cracks, laid out in a flat map around the south pole (degrees of arc from the pole)
-function stripes() {
+// The four cracks. With the maps file, their points are found in the Cassini map itself (tools/maps.py), so the
+// spray rises exactly where the map shows them. Without it, four drawn cracks around the south pole (degrees of
+// arc from the pole) stand in.
+function drawnStripes() {
   const out = [];
   for (let k = 0; k < 4; k++) {
     const y0 = (k - 1.5) * 8.5, pts = [];
@@ -53,35 +56,44 @@ function surfaceMap(width) {
     stamp(ctx, lon + rad * 0.18, lat + rad * 0.14, rad * 0.72, '#f2f6f9', 0.3);
   }
   // the cracks: a bluish band, then a narrow bright line along each
-  for (const s of stripes()) {
+  for (const s of drawnStripes()) {
     for (const [lon, lat] of s) stamp(ctx, lon, lat, 1.6, '#5f93b8', 0.2);
     for (const [lon, lat] of s) stamp(ctx, lon, lat, 0.4, '#d6ecf8', 0.55);
   }
   return c;
 }
 
-export function createEnceladus({ T, sun, planes }) {
+export function createEnceladus({ T, sun, planes, maps }) {
   const root = new THREE.Group();
   const moon = new THREE.Group();
   moon.rotation.x = TILT;
   root.add(moon);
 
-  const map = canvasTexture(surfaceMap(T.tex));
+  const map = maps && maps.enceladus ? imageTexture(maps.enceladus) : canvasTexture(surfaceMap(T.tex));
   const ice = layer({ radius: 1, seg: T.seg, outside: new THREE.MeshStandardMaterial({ map, roughness: 0.78 }), insideColor: 0xcfe3ef, planes });
   const ocean = layer({ radius: 0.82, seg: T.seg, outside: new THREE.MeshStandardMaterial({ color: 0x1d5f9a, roughness: 0.3, emissive: 0x06203a }), insideColor: 0x1a5590, planes });
   const core = layer({ radius: 0.6, seg: T.seg, outside: new THREE.MeshStandardMaterial({ color: 0x6b5a4a, roughness: 0.95 }), insideColor: 0x5a4a3c, planes });
   moon.add(ice, ocean, core);
   const layers = [ice, ocean, core];
 
+  // the faces of the cut
+  const caps = makeCaps([
+    { rIn: 0.82, rOut: 1.0, kind: CAP.ice, seed: 1 },
+    { rIn: 0.6, rOut: 0.82, kind: CAP.water, seed: 2 },
+    { rIn: 0, rOut: 0.6, kind: CAP.rock, seed: 3 },
+  ], sun);
+  root.add(caps.group);
+
   // spray: points that rise from the cracks, drawn in the moon's own frame so they turn with it
-  const N = T.plume, r = rng(4242), S = stripes();
+  const S = maps && maps.stripes ? [maps.stripes] : drawnStripes();
+  const N = T.plume, r = rng(4242);
   const origin = new Float32Array(N * 3), dir = new Float32Array(N * 3), seed = new Float32Array(N * 3);
   const o = new THREE.Vector3(), up = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3();
   for (let i = 0; i < N; i++) {
     const s = S[Math.floor(r() * S.length)], [lon, lat] = s[Math.floor(r() * s.length)];
     dirFromLonLat(lon, lat, o);
     up.copy(o);
-    t1.set(0, 1, 0).cross(up).normalize(); t2.copy(up).cross(t1);
+    t1.set(0, 1, 0).cross(up); if (t1.lengthSq() < 1e-6) t1.set(1, 0, 0); t1.normalize(); t2.copy(up).cross(t1);
     const spread = 0.28 * Math.sqrt(r()), a = r() * Math.PI * 2;
     const d = up.clone().addScaledVector(t1, spread * Math.cos(a)).addScaledVector(t2, spread * Math.sin(a)).normalize();
     o.multiplyScalar(1.002);
@@ -123,34 +135,55 @@ export function createEnceladus({ T, sun, planes }) {
   plume.frustumCulled = false;
   moon.add(plume);
 
-  // Saturn and its rings, far behind
+  // Saturn and its rings, far behind. With the maps file, the planet's band colours are measured from a Cassini
+  // portrait and the rings are a Cassini scan from the C ring out to the F ring, placed by radius from the data file.
   const saturn = new THREE.Group();
-  const ball = makeGiant({ radius: 5, colors: ['#c9b48a', '#e2d3ad', '#b79f74', '#efe3c4'], turbulence: 0.05, sun, seed: 3.0 });
+  const RS = 5;   // drawn radius (the background is not to scale with the moon)
+  const req = val('saturn.equatorial_radius').value;
+  const ringIn = RS * val('saturn.ring_c_inner').value / req;
+  const ringOut = RS * val('saturn.ring_f').value * 1.004 / req;   // the scan runs just past the F ring
+  const bands = maps && maps.saturn ? imageTexture(maps.saturn) : null;
+  const ball = makeGiant({ radius: RS, colors: ['#c9b48a', '#e2d3ad', '#b79f74', '#efe3c4'], turbulence: 0.05, sun, seed: 3.0,
+    bands, flatten: val('saturn.polar_radius').value / req });
+  const ringTex = maps && maps.rings ? imageTexture(maps.rings) : null;
+  if (ringTex) { ringTex.wrapS = ringTex.wrapT = THREE.ClampToEdgeWrapping; }
   const ringMat = new THREE.ShaderMaterial({
-    uniforms: { uIn: { value: 6.2 }, uOut: { value: 11.6 } },
-    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform float uIn, uOut; varying vec3 vP;
+    uniforms: { uIn: { value: ringIn }, uOut: { value: ringOut }, uTex: { value: ringTex }, uHas: { value: ringTex ? 1 : 0 },
+      uSun: { value: sun.clone().normalize() }, uCenter: { value: new THREE.Vector3() }, uR: { value: RS } },
+    vertexShader: `varying vec3 vP; varying vec3 vW; void main(){ vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz;
+      gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform float uIn, uOut, uR; uniform int uHas; uniform sampler2D uTex; uniform vec3 uSun, uCenter; varying vec3 vP; varying vec3 vW;
       void main(){ float r = (length(vP.xy) - uIn) / (uOut - uIn);
-        float band = 0.55 + 0.25 * sin(r * 90.0) + 0.2 * sin(r * 23.0 + 1.0);
-        float gap = smoothstep(0.62, 0.64, r) * (1.0 - smoothstep(0.67, 0.69, r));
-        float a = band * (1.0 - gap * 0.9) * smoothstep(0.0, 0.04, r) * (1.0 - smoothstep(0.96, 1.0, r)) * 0.5;
-        gl_FragColor = vec4(vec3(0.62, 0.57, 0.48) * a, a * 0.85);
+        vec3 col; float a;
+        if (uHas == 1) { vec4 t = texture2D(uTex, vec2(clamp(r, 0.0, 1.0), 0.5)); col = t.rgb; a = t.a * 0.92; }
+        else {
+          float band = 0.55 + 0.25 * sin(r * 90.0) + 0.2 * sin(r * 23.0 + 1.0);
+          float gap = smoothstep(0.62, 0.64, r) * (1.0 - smoothstep(0.67, 0.69, r));
+          a = band * (1.0 - gap * 0.9) * 0.5; col = vec3(0.62, 0.57, 0.48);
+        }
+        a *= smoothstep(0.0, 0.01, r) * (1.0 - smoothstep(0.995, 1.0, r));
+        // the planet's shadow across the rings
+        vec3 oc = vW - uCenter; float b = dot(oc, uSun), c = dot(oc, oc) - uR * uR;
+        float shade = (b < 0.0 && b * b - c > 0.0) ? 0.08 : 1.0;
+        gl_FragColor = vec4(col * shade * a, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
-    side: THREE.DoubleSide, transparent: true, depthWrite: false,
+    side: THREE.DoubleSide, transparent: true, depthWrite: false, premultipliedAlpha: true,
   });
-  const ring = new THREE.Mesh(new THREE.RingGeometry(6.2, 11.6, 128, 1), ringMat);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(ringIn, ringOut, 256, 1), ringMat);
   ring.rotation.x = -Math.PI / 2 + 0.38;
   saturn.add(ball, ring);
   saturn.position.set(-31, 28, -58);
   saturn.rotation.z = 0.2;
+  ringMat.uniforms.uCenter.value.copy(saturn.position);
   root.add(saturn);
 
   // label anchors
-  const S0 = S[1][30], S1 = S[2][30];
-  const stripeDir = dirFromLonLat((S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2);
-  const tmp = new THREE.Vector3();
+  // the cracks' label sits at the middle of all their points
+  const stripeDir = new THREE.Vector3(), tmp = new THREE.Vector3();
+  for (const s of S) for (const [lon, lat] of s) stripeDir.add(dirFromLonLat(lon, lat, tmp));
+  stripeDir.normalize();
   // label points on the wedge's cut face (the plane x = 0), at each layer's depth, spread along the face
   const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
   const anchors = {
@@ -166,16 +199,20 @@ export function createEnceladus({ T, sun, planes }) {
   return {
     root, layers, anchors,
     camera: { pos: [1.2, -2.1, 5.0], target: [0, -0.7, 0] },
-    setCut(on) { setCut(layers, planes, on); },
+    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; },
     setPlume(on) { plume.visible = on; },
+    realMap: !!(maps && maps.enceladus),
     update(dt, moving, pr) {
       if (moving) { time += dt; moon.rotation.y += dt * 0.035; }
       plumeMat.uniforms.uTime.value = time;
+      caps.update(time);
       plumeMat.uniforms.uScale.value = pr;
     },
     dispose() {
       root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
-      map.dispose();
+      map.dispose(); caps.dispose();
+      if (bands) bands.dispose();
+      if (ringTex) ringTex.dispose();
     },
   };
 }

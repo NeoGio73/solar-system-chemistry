@@ -6,7 +6,7 @@ secondary and first-year university chemistry), and is built to carry later less
 
 - **Enceladus, "Salt in the spray":** the spray of vapour and ice grains from the south-polar cracks,
   Cassini's results on the salt in the grains, practice readings to sample near the vents and in the E ring,
-  and a cutaway of the ice shell, ocean and rocky core.
+  and a cutaway of the ice shell, ocean and rocky core, on Cassini's colour map of the moon.
 - **Europa, "An ocean that conducts":** Jupiter's magnetic field sweeping past Europa, the field a
   conducting salty ocean makes in response (switch the inside between ocean and solid ice), a conductivity
   check (pure water, ice, salt water), and the sodium chloride Hubble found in young chaos terrain.
@@ -34,6 +34,10 @@ other tools; students can change it there or with the Graphics button. Address o
 - Code: `src/`. It holds no science values; `tools/check.py` fails if a number with a unit appears there.
 - Build: `npm install`, then `npm run build` writes `app.js` (one script with three.js, the code and the
   data inside, so the tool opens from a folder). Commit `app.js` with every change.
+- Surface maps: real NASA and USGS maps of Enceladus, Europa, Jupiter and Saturn's rings live in `maps/`
+  (one script per graphics tier, loaded when that tier is first used). To rebuild them, download the images
+  listed at the top of `tools/maps.py` into one folder and run `python3 tools/maps.py <that folder>`
+  (needs Pillow and NumPy). Credits are in `THIRD-PARTY-NOTICES.md`.
 - Check before every commit: `python3 tools/check.py`.
 - Browser test (needs Python Playwright and Chrome): `python3 test/browser.py file /tmp/shots` opens every
   view, saves screenshots and fails on console errors or three.js warnings.

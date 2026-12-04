@@ -30,12 +30,14 @@
     "enceladus": {
       "name": "Enceladus",
       "host": "moon of Saturn",
-      "pick": "Salt in the spray"
+      "pick": "Salt in the spray",
+      "map_credit": "Surface: Cassini map, enhanced colour (NASA/JPL-Caltech/SSI/LPI)"
     },
     "europa": {
       "name": "Europa",
       "host": "moon of Jupiter",
-      "pick": "An ocean that conducts"
+      "pick": "An ocean that conducts",
+      "map_credit": "Surface: Voyager and Galileo mosaic, colour added (USGS, NASA/JPL)"
     }
   },
   "view": {
@@ -51,7 +53,8 @@
     "pause": "Pause motion",
     "resume": "Resume motion",
     "controls": "View controls",
-    "rotate_help": "3D view. Drag, or use the arrow keys, to turn it; scroll, or use + and −, to zoom. The Text view tab describes what is shown."
+    "rotate_help": "3D view. Drag, or use the arrow keys, to turn it; scroll, or use + and −, to zoom. The Text view tab describes what is shown.",
+    "map_drawn": "Surface: drawn for this tool"
   },
   "labels": {
     "enceladus": "Enceladus",
@@ -172,6 +175,7 @@
     "what": "A browser tool for learning solution chemistry from the oceans of Enceladus and Europa. It runs on any computer with a web browser and sends nothing anywhere.",
     "scale": "The 3D views are not to scale. Sizes, distances and layer thicknesses are drawn so they can be seen.",
     "values": "Every value shown has a source. Select \"About this value\" beside it to see where it comes from.",
+    "maps": "Pictures: Enceladus is Cassini's global colour map (NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute); its colours are enhanced, reaching into ultraviolet and infrared. Europa is the USGS Voyager and Galileo global mosaic (USGS Astrogeology, NASA/JPL); it is black and white, so the colour is added. Jupiter is Cassini's map from its December 2000 flyby (NASA/JPL/Space Science Institute). Saturn's band colours are measured from Cassini's October 2004 portrait, from the southern half, and repeated in the north; its rings are Cassini's natural-colour scan from the C ring to the F ring (both NASA/JPL/Space Science Institute). The faces of the cutaway are drawn, not photographed.",
     "made_by": "Made by {author}, {affiliation}.",
     "made_by_review": "Author's name withheld for review.",
     "ai": "The code and drafts of the text were developed with the help of generative AI tools. The author checked every scientific value against the cited sources and is responsible for all content.",

@@ -60,6 +60,7 @@ a { color: var(--accent); }
 .world-title h2 { font-size: 26px; font-weight: 600; }
 #world-name:focus { outline: none; }
 .scale-tag { right: 14px; top: 14px; padding: 4px 10px; border: 1px dashed var(--line); border-radius: 4px; background: rgba(11, 14, 17, 0.72); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2); }
+.map-credit { right: 14px; top: 46px; max-width: 46%; text-align: right; font-size: 12px; color: var(--ink2); text-shadow: 0 1px 3px #000; }
 .view-controls { left: 12px; bottom: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
 .view-controls .sep { width: 1px; background: var(--hair); margin: 0 4px; }
 .view-controls .grp { display: inline-flex; gap: 4px; align-items: center; }
@@ -106,7 +107,7 @@ table.samples td.num { font-family: var(--mono); white-space: nowrap; }
 .response.match { border-color: var(--good); }
 
 /* start screen: the live 3D view shows behind it; the panel and top-bar buttons wait until a world is chosen */
-body.starting .panel, body.starting .top-actions, body.starting .world-title, body.starting .view-controls { display: none; }
+body.starting .panel, body.starting .top-actions, body.starting .world-title, body.starting .view-controls, body.starting .map-credit { display: none; }
 .start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: flex-start; padding: 24px clamp(16px, 6vw, 80px); background: linear-gradient(90deg, rgba(11, 14, 17, 0.92) 0%, rgba(11, 14, 17, 0.75) 45%, rgba(11, 14, 17, 0.1) 80%); z-index: 20; overflow-y: auto; }
 .start-card { max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
 .start-card h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 600; line-height: 1.05; }

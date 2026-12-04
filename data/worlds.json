@@ -1,137 +1,212 @@
 {
   "_about": "Every science value the tool shows. Each entry has a value (or low and high), a unit, a source with a link, and a status: sourced (taken from the source), calculated (worked out here from sourced values), model (a choice made for the simulation, with the reason in note). Nothing scientific is typed into src/. Checked against the sources on 4 December 2026.",
-
   "enceladus": {
     "salt_rich_grain_salt": {
-      "low": 0.5, "high": 2, "unit": "% by mass",
+      "low": 0.5,
+      "high": 2,
+      "unit": "% by mass",
       "what": "Sodium salts in salt-rich ice grains of Saturn's E ring",
       "source": "Postberg, F. et al. 2009, Nature 459, 1098–1101, doi:10.1038/nature08046",
       "url": "https://www.nature.com/articles/nature08046",
       "status": "sourced"
     },
     "salts_found": {
-      "value": ["NaCl", "NaHCO₃", "Na₂CO₃"], "unit": "",
+      "value": [
+        "NaCl",
+        "NaHCO₃",
+        "Na₂CO₃"
+      ],
+      "unit": "",
       "what": "Sodium salts identified in the salt-rich grains: sodium chloride and sodium carbonates",
       "source": "Postberg et al. 2009, EPSC abstract EPSC2009-411; ESA summary of Postberg et al. 2009",
       "url": "https://meetingorganizer.copernicus.org/EPSC2009/EPSC2009-411.pdf",
       "status": "sourced"
     },
     "e_ring_salt_poor_share": {
-      "value": 90, "unit": "% of grain spectra", "qualifier": "more than",
+      "value": 90,
+      "unit": "% of grain spectra",
+      "qualifier": "more than",
       "what": "Share of E-ring grain spectra that are almost pure water ice with only traces of sodium",
       "source": "ESA summary of Postberg et al. 2009",
       "url": "https://sci.esa.int/cassini-huygens/43954-sodium-salts-point-to-subsurface-ocean-on-enceladus",
       "status": "sourced"
     },
     "e_ring_salt_rich_share": {
-      "value": 6, "unit": "% of grain spectra", "qualifier": "about",
+      "value": 6,
+      "unit": "% of grain spectra",
+      "qualifier": "about",
       "what": "Share of E-ring grain spectra that contain abundant sodium salts",
       "source": "ESA summary of Postberg et al. 2009",
       "url": "https://sci.esa.int/cassini-huygens/43954-sodium-salts-point-to-subsurface-ocean-on-enceladus",
       "status": "sourced"
     },
     "near_vent_salt_rich_mass_share": {
-      "value": 99, "unit": "% of the ejected ice mass", "qualifier": "more than",
+      "value": 99,
+      "unit": "% of the ejected ice mass",
+      "qualifier": "more than",
       "what": "Share of the ice mass thrown out near the vents that is in salt-rich grains",
       "source": "Postberg, F. et al. 2011, Nature 474, 620–622, doi:10.1038/nature10175",
       "url": "https://heibib.ub.uni-heidelberg.de/search/Record/1502717859?print=1",
       "status": "sourced"
     },
     "phosphate": {
-      "value": "a few", "unit": "mmol/L",
+      "value": "a few",
+      "unit": "mmol/L",
       "what": "Dissolved phosphate in Enceladus's ocean, at least 100 times the concentration in Earth's ocean",
       "source": "Postberg, F. et al. 2023, Nature 618, 489–493, doi:10.1038/s41586-023-05987-9; EGU 2023 abstract EGU23-5425",
       "url": "https://meetingorganizer.copernicus.org/EGU23/EGU23-5425.html",
       "status": "sourced"
     },
     "phosphate_reason": {
-      "value": "Carbonate removes calcium and other multivalent cations as carbonate minerals, so phosphate stays dissolved", "unit": "",
+      "value": "Carbonate removes calcium and other multivalent cations as carbonate minerals, so phosphate stays dissolved",
+      "unit": "",
       "what": "Why phosphate can build up in a carbonate-rich ocean",
       "source": "Abundant phosphorus expected for possible life in Enceladus's ocean, NTRS 20230002394",
       "url": "https://ntrs.nasa.gov/citations/20230002394",
       "status": "sourced"
     }
   },
-
   "europa": {
     "field_reversal": {
-      "value": 5.5, "unit": "h",
+      "value": 5.5,
+      "unit": "h",
       "what": "Time for Jupiter's magnetic field at Europa to reverse direction",
       "source": "NASA/JPL news release, 10 January 2000, \"Galileo Findings Boost Idea of Other-Worldly Ocean\"",
       "url": "https://www.jpl.nasa.gov/news/galileo-findings-boost-idea-of-other-worldly-ocean/",
       "status": "sourced"
     },
     "flyby_altitude": {
-      "value": 351, "unit": "km", "date": "3 January 2000",
+      "value": 351,
+      "unit": "km",
+      "date": "3 January 2000",
       "what": "Galileo's height above Europa on the flyby that tested for an ocean",
       "source": "NASA/JPL news release, 10 January 2000",
       "url": "https://www.jpl.nasa.gov/news/galileo-findings-boost-idea-of-other-worldly-ocean/",
       "status": "sourced"
     },
     "conducting_layer": {
-      "value": "An electrically conducting layer, such as salt water, beneath the ice best explains the magnetometer readings; ice is a poor conductor", "unit": "",
+      "value": "An electrically conducting layer, such as salt water, beneath the ice best explains the magnetometer readings; ice is a poor conductor",
+      "unit": "",
       "what": "What Galileo's magnetometer showed",
       "source": "NASA/JPL news release, 25 August 2000 (Kivelson et al. 2000, Science 289, 1340); Khurana et al. 1998, Nature 395, 777",
       "url": "https://www.jpl.nasa.gov/news/galileo-evidence-points-to-possible-water-world-under-europas-icy-crust",
       "status": "sourced"
     },
     "nacl_band": {
-      "value": 450, "unit": "nm",
+      "value": 450,
+      "unit": "nm",
       "what": "Absorption of irradiated sodium chloride seen by the Hubble Space Telescope in young chaos terrain (Tara Regio)",
       "source": "Trumbo, S. K., Brown, M. E. & Hand, K. P. 2019, Science Advances 5, eaaw7123",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561749",
       "status": "sourced"
+    },
+    "tara_regio_center": {
+      "lat": -10.0,
+      "lon": 75.0,
+      "value": "10° S, 75° W",
+      "unit": "degrees (planetographic, west longitude)",
+      "what": "Centre of Tara Regio, the chaos region with the strongest salt absorption; places it on the Europa map",
+      "source": "Gazetteer of Planetary Nomenclature, IAU WGPSN and USGS Astrogeology, feature 14296 (Tara Regio)",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/14296",
+      "status": "sourced"
     }
   },
-
+  "saturn": {
+    "_about": "Saturn's size and ring edges, used to place the Cassini ring scan around the planet in the background (the background is not to scale with the moon).",
+    "equatorial_radius": {
+      "value": 60268,
+      "unit": "km",
+      "what": "Saturn's equatorial radius (1 bar level)",
+      "source": "NASA Space Science Data Coordinated Archive, Saturn Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+      "status": "sourced"
+    },
+    "polar_radius": {
+      "value": 54364,
+      "unit": "km",
+      "what": "Saturn's polar radius (1 bar level)",
+      "source": "NASA Space Science Data Coordinated Archive, Saturn Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+      "status": "sourced"
+    },
+    "ring_c_inner": {
+      "value": 74658,
+      "unit": "km",
+      "what": "Inner edge of the C ring, from Saturn's centre",
+      "source": "NASA Space Science Data Coordinated Archive, Saturnian Rings Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html",
+      "status": "sourced"
+    },
+    "ring_a_outer": {
+      "value": 136780,
+      "unit": "km",
+      "what": "Outer edge of the A ring, from Saturn's centre",
+      "source": "NASA Space Science Data Coordinated Archive, Saturnian Rings Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html",
+      "status": "sourced"
+    },
+    "ring_f": {
+      "value": 139826,
+      "unit": "km",
+      "what": "The F ring, from Saturn's centre",
+      "source": "NASA Space Science Data Coordinated Archive, Saturnian Rings Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html",
+      "status": "sourced"
+    }
+  },
   "earth": {
     "seawater_salinity": {
-      "value": 35, "unit": "g/kg",
+      "value": 35,
+      "unit": "g/kg",
       "what": "Salt in seawater of salinity 35 (3.5 % by mass)",
       "source": "Major ions in seawater of salinity 35, University of Hawaiʻi OCN 623 notes; reference salinity, Millero et al. 2008",
       "url": "https://www.soest.hawaii.edu/oceanography/courses/OCN623/Spring%202015/Salinity2015web.pdf",
       "status": "sourced"
     },
     "seawater_na": {
-      "value": 469, "unit": "mmol/kg",
+      "value": 469,
+      "unit": "mmol/kg",
       "what": "Sodium ion in seawater of salinity 35",
       "source": "University of Hawaiʻi OCN 623 notes",
       "url": "https://www.soest.hawaii.edu/oceanography/courses/OCN623/Spring%202015/Salinity2015web.pdf",
       "status": "sourced"
     },
     "seawater_cl": {
-      "value": 546, "unit": "mmol/kg",
+      "value": 546,
+      "unit": "mmol/kg",
       "what": "Chloride ion in seawater of salinity 35",
       "source": "University of Hawaiʻi OCN 623 notes",
       "url": "https://www.soest.hawaii.edu/oceanography/courses/OCN623/Spring%202015/Salinity2015web.pdf",
       "status": "sourced"
     }
   },
-
   "chemistry": {
     "molar_mass_nacl": {
-      "value": 58.44, "unit": "g/mol",
+      "value": 58.44,
+      "unit": "g/mol",
       "what": "Molar mass of sodium chloride (Na 22.990 g/mol + Cl 35.453 g/mol)",
       "source": "IUPAC standard atomic weights",
       "url": "https://iupac.qmul.ac.uk/AtWt/",
       "status": "calculated"
     }
   },
-
   "simulation": {
     "_about": "Settings for the practice readings. These are choices made for the tool, not measurements.",
     "e_ring_salt_rich_chance": {
-      "value": 6, "unit": "% of samples",
+      "value": 6,
+      "unit": "% of samples",
       "note": "Set from the share of salt-rich spectra in the E ring (enceladus.e_ring_salt_rich_share).",
       "status": "model"
     },
     "near_vent_salt_rich_chance": {
-      "value": 99, "unit": "% of samples",
+      "value": 99,
+      "unit": "% of samples",
       "note": "Set from the share by mass near the vents (enceladus.near_vent_salt_rich_mass_share); the share by number of grains is not reported.",
       "status": "model"
     },
     "reading_step": {
-      "value": 0.1, "unit": "% by mass",
+      "value": 0.1,
+      "unit": "% by mass",
       "note": "Practice readings are drawn at random within the measured range and rounded to this step. They are not individual measurements.",
       "status": "model"
     }

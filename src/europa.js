@@ -6,12 +6,19 @@
 // data file). A conducting sphere answers only the changing part, with the field of a magnetic dipole that
 // pushes back against the change (the textbook result for a conducting sphere in a changing uniform field).
 import * as THREE from 'three';
-import { rng, dirFromLonLat, lonLatOf, noiseCanvas, upscale, stamp, canvasTexture, makeGiant, layer, setCut } from './common.js';
+import { rng, dirFromLonLat, lonLatOf, noiseCanvas, upscale, stamp, canvasTexture, imageTexture, makeGiant, layer, setCut, makeCaps, CAP, turnToFace } from './common.js';
+import { val } from './text.js';
 
-const CHAOS = [100, -12];   // where the young chaos terrain is drawn on the map (placed to face the viewer)
+const DRAWN_CHAOS = [100, -12];   // where the drawn map (used only without the maps file) puts its chaos terrain
+// The USGS mosaic runs from 0° at its left edge eastward, so a place given in west longitude sits at 360° − west.
+function taraRegio() { const t = val('europa.tara_regio_center'); return [360 - t.lon, t.lat]; }
+// where Cassini's Jupiter map (PIA07782) shows the Great Red Spot, read off the picture: map longitude from the
+// left edge and latitude, in degrees. Used only to turn Jupiter so the spot faces the viewer.
+const RED_SPOT_ON_MAP = [131, -20];
+const CAMERA = { pos: [0.9, 0.7, 6.6], target: [0, 0.05, 0] };
 
 function surfaceMap(width) {
-  const chaos = dirFromLonLat(CHAOS[0], CHAOS[1]);
+  const chaos = dirFromLonLat(DRAWN_CHAOS[0], DRAWN_CHAOS[1]);
   // icy plains with mottled darker patches (chaos terrain); near the drawn Tara Regio the patches turn yellowish
   const base = noiseCanvas(width / 2, 21, 2.2, 5, (n, lat, v, noise) => {
     const k = (n - 0.5) * 1.4;
@@ -45,13 +52,18 @@ function surfaceMap(width) {
   return c;
 }
 
-export function createEuropa({ T, sun, planes, period }) {
+export function createEuropa({ T, sun, planes, period, maps }) {
   const root = new THREE.Group();
   const moon = new THREE.Group();
-  moon.rotation.x = 0.12;
   root.add(moon);
 
-  const map = canvasTexture(surfaceMap(T.tex));
+  const real = !!(maps && maps.europa);
+  const map = real ? imageTexture(maps.europa) : canvasTexture(surfaceMap(T.tex));
+  const CHAOS = real ? taraRegio() : DRAWN_CHAOS;
+  const chaosDir = dirFromLonLat(CHAOS[0], CHAOS[1]);
+  // start with Tara Regio turned towards the viewer
+  moon.rotation.y = turnToFace(chaosDir, new THREE.Vector3().fromArray(CAMERA.pos));
+  moon.rotation.x = 0.12;
   const ice = layer({ radius: 1, seg: T.seg, outside: new THREE.MeshStandardMaterial({ map, roughness: 0.82 }), insideColor: 0xd6e6ee, planes });
   const oceanMat = new THREE.MeshStandardMaterial({ color: 0x1d5f9a, roughness: 0.3, emissive: 0x06203a });
   const ocean = layer({ radius: 0.88, seg: T.seg, outside: oceanMat, insideColor: 0x1a5590, planes });
@@ -59,9 +71,19 @@ export function createEuropa({ T, sun, planes, period }) {
   moon.add(ice, ocean, core);
   const layers = [ice, ocean, core];
 
-  // Jupiter, far behind
-  const jupiter = makeGiant({ radius: 8.5, colors: ['#b98c62', '#efe1c8', '#9c6b48', '#f3e8d4'], turbulence: 0.12, sun, seed: 7.0 });
+  // the faces of the cut (the middle one turns to ice when the inside is set to solid ice)
+  const caps = makeCaps([
+    { rIn: 0.88, rOut: 1.0, kind: CAP.ice, seed: 4 },
+    { rIn: 0.68, rOut: 0.88, kind: CAP.water, seed: 5 },
+    { rIn: 0, rOut: 0.68, kind: CAP.rock, seed: 6 },
+  ], sun);
+  root.add(caps.group);
+
+  // Jupiter, far behind: Cassini's map when the maps file is there, turned so the Great Red Spot faces the viewer
+  const jupMap = maps && maps.jupiter ? imageTexture(maps.jupiter) : null;
+  const jupiter = makeGiant({ radius: 8.5, colors: ['#b98c62', '#efe1c8', '#9c6b48', '#f3e8d4'], turbulence: 0.12, sun, seed: 7.0, map: jupMap });
   jupiter.position.set(15, 1, -62);
+  if (jupMap) jupiter.rotation.y = turnToFace(dirFromLonLat(RED_SPOT_ON_MAP[0], RED_SPOT_ON_MAP[1]), new THREE.Vector3().fromArray(CAMERA.pos).sub(jupiter.position));
   root.add(jupiter);
 
   // Galileo's path: a dashed line skimming past (height not to scale)
@@ -157,7 +179,6 @@ export function createEuropa({ T, sun, planes, period }) {
   }
 
   const tmpV = new THREE.Vector3();
-  const chaosDir = dirFromLonLat(CHAOS[0], CHAOS[1]);
   // label points on the wedge's cut face (the plane x = 0), at each layer's depth, spread along the face
   const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
   const anchors = {
@@ -171,10 +192,12 @@ export function createEuropa({ T, sun, planes, period }) {
   };
 
   trace(); updateArrows();
+  let capTime = 0;
   return {
     root, layers, anchors,
-    camera: { pos: [0.9, 0.7, 6.6], target: [0, 0.05, 0] },
-    setCut(on) { setCut(layers, planes, on); },
+    camera: CAMERA,
+    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; },
+    realMap: real,
     setField(on) { showField = on; lines.visible = on; updateArrows(); },
     setInside(isOcean) {
       conducting = isOcean;
@@ -182,18 +205,21 @@ export function createEuropa({ T, sun, planes, period }) {
       oceanMat.emissive.set(isOcean ? 0x06203a : 0x000000);
       oceanMat.roughness = isOcean ? 0.3 : 0.7;
       ocean.userData.inMat.color.set(isOcean ? 0x1a5590 : 0xc4d8e4);
+      caps.setKind(1, isOcean ? CAP.water : CAP.ice);
       trace(); updateArrows();
     },
     hours: () => phase % (2 * period),
     update(dt, moving) {
       if (!moving) return;
       moon.rotation.y += dt * 0.03;
+      capTime += dt; caps.update(capTime);
       phase += dt * (period / 6);   // one reversal every 6 s on screen
       if (showField) { trace(); updateArrows(); }
     },
     dispose() {
       root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
-      map.dispose();
+      map.dispose(); caps.dispose();
+      if (jupMap) jupMap.dispose();
     },
   };
 }

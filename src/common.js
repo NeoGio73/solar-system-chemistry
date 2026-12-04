@@ -124,6 +124,53 @@ export function lonLatOf(v) {
   return [lon, lat];
 }
 
+export function imageTexture(img, srgb = true) {
+  const t = new THREE.Texture(img);
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
+  return t;
+}
+
+// The surface maps (from NASA and USGS images; see THIRD-PARTY-NOTICES.md) live in maps/maps-<tier>.js, one
+// classic script per graphics tier, so the tool still opens from a folder. Each is loaded the first time its tier
+// is used. If a file is missing the scenes fall back to maps drawn at start.
+const MAP_FILE = { ultra: 'ultra', high: 'high', medium: 'medium', low: 'medium' };
+const mapCache = {};
+export function loadMaps(tier) {
+  const key = MAP_FILE[tier];
+  if (mapCache[key]) return mapCache[key];
+  mapCache[key] = new Promise((resolve) => {
+    const done = () => {
+      const m = window.SSC_MAPS && window.SSC_MAPS[key];
+      if (!m) { delete mapCache[key]; resolve(null); return; }
+      const names = ['enceladus', 'europa', 'jupiter', 'saturn', 'rings'];
+      Promise.all(names.map((n) => new Promise((r) => {
+        const img = new Image();
+        img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => r(img));
+        img.onerror = () => r(null);
+        img.src = m[n];
+      }))).then((imgs) => {
+        const out = { stripes: m.stripes };
+        names.forEach((n, i) => { out[n] = imgs[i]; });
+        resolve(out);
+      });
+    };
+    if (window.SSC_MAPS && window.SSC_MAPS[key]) { done(); return; }
+    const s = document.createElement('script');
+    s.src = `maps/maps-${key}.js`;
+    s.onload = done;
+    s.onerror = () => { delete mapCache[key]; resolve(null); };
+    document.head.appendChild(s);
+  });
+  return mapCache[key];
+}
+
+/** Turns a moon about its axis so a spot on its map faces a viewer at `toward` (both in the moon's own frame). */
+export function turnToFace(dir, toward) {
+  return Math.atan2(toward.x, toward.z) - Math.atan2(dir.x, dir.z);
+}
+
 export function canvasTexture(canvas) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -132,30 +179,44 @@ export function canvasTexture(canvas) {
   return t;
 }
 
-// ---- banded giant planet in the background ----
-export function makeGiant({ radius, colors, turbulence, sun, seed }) {
+// ---- giant planet in the background ----
+// mode 0: bands drawn from noise (used only if the maps file is missing); 1: a full map (Jupiter, from Cassini);
+// 2: one colour per latitude (Saturn, measured from a Cassini portrait), with a little noise so the bands ripple.
+export function makeGiant({ radius, colors = ['#888', '#aaa', '#777', '#bbb'], turbulence = 0.05, sun, seed = 1, map = null, bands = null, flatten = 1 }) {
+  const mode = map ? 1 : bands ? 2 : 0;
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uSun: { value: sun.clone().normalize() },
       uC0: { value: new THREE.Color(colors[0]) }, uC1: { value: new THREE.Color(colors[1]) },
       uC2: { value: new THREE.Color(colors[2]) }, uC3: { value: new THREE.Color(colors[3]) },
       uTurb: { value: turbulence }, uSeed: { value: seed },
+      uMap: { value: map || bands }, uMode: { value: mode },
     },
-    vertexShader: `varying vec3 vN; varying vec3 vP; varying vec3 vWN;
-      void main(){ vP = position; vN = normalize(normalMatrix * normal); vWN = normalize(mat3(modelMatrix) * normal);
+    vertexShader: `varying vec3 vN; varying vec3 vP; varying vec3 vWN; varying vec2 vUv;
+      void main(){ vP = position; vUv = uv; vN = normalize(normalMatrix * normal); vWN = normalize(mat3(modelMatrix) * normal);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform vec3 uSun, uC0, uC1, uC2, uC3; uniform float uTurb, uSeed; varying vec3 vN; varying vec3 vP; varying vec3 vWN;
+    fragmentShader: `uniform vec3 uSun, uC0, uC1, uC2, uC3; uniform float uTurb, uSeed; uniform int uMode; uniform sampler2D uMap;
+      varying vec3 vN; varying vec3 vP; varying vec3 vWN; varying vec2 vUv;
       float h(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
       float n(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y),
                    mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
       void main(){
         vec3 p = normalize(vP);
-        float w = n(p * 3.0 + uSeed) * 0.6 + n(p * 9.0 + uSeed) * 0.3;
-        float y = p.y + uTurb * (w - 0.45);
-        float b = 0.5 + 0.5 * sin(y * 26.0) * 0.6 + 0.5 * sin(y * 61.0 + 1.3) * 0.25;
-        vec3 col = mix(mix(uC0, uC1, smoothstep(0.2, 0.6, b)), mix(uC2, uC3, smoothstep(0.4, 0.9, b)), smoothstep(-0.5, 0.5, sin(y * 9.0)));
-        col *= 0.85 + 0.3 * n(p * 24.0 + uSeed * 2.0);
+        vec3 col;
+        if (uMode == 1) {
+          col = texture2D(uMap, vUv).rgb;
+        } else if (uMode == 2) {
+          float w = n(p * vec3(4.0, 22.0, 4.0) + uSeed) - 0.5;
+          float lat = asin(clamp(p.y + 0.012 * w, -1.0, 1.0));
+          col = texture2D(uMap, vec2(0.5, 0.5 + lat / 3.14159265)).rgb * (0.96 + 0.08 * n(p * 40.0 + uSeed));
+        } else {
+          float w = n(p * 3.0 + uSeed) * 0.6 + n(p * 9.0 + uSeed) * 0.3;
+          float y = p.y + uTurb * (w - 0.45);
+          float b = 0.5 + 0.5 * sin(y * 26.0) * 0.6 + 0.5 * sin(y * 61.0 + 1.3) * 0.25;
+          col = mix(mix(uC0, uC1, smoothstep(0.2, 0.6, b)), mix(uC2, uC3, smoothstep(0.4, 0.9, b)), smoothstep(-0.5, 0.5, sin(y * 9.0)));
+          col *= 0.85 + 0.3 * n(p * 24.0 + uSeed * 2.0);
+        }
         float lit = max(dot(normalize(vWN), uSun), 0.0);
         float limb = pow(max(dot(normalize(vN), vec3(0.0, 0.0, 1.0)), 0.0), 0.35);
         gl_FragColor = vec4(col * (0.02 + 1.05 * lit) * limb, 1.0);
@@ -163,7 +224,9 @@ export function makeGiant({ radius, colors, turbulence, sun, seed }) {
         #include <colorspace_fragment>
       }`,
   });
-  return new THREE.Mesh(new THREE.SphereGeometry(radius, 96, 64), mat);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 128, 80), mat);
+  mesh.scale.y = flatten;
+  return mesh;
 }
 
 // ---- layered moon with a wedge cut away ----
@@ -189,6 +252,87 @@ export function setCut(layers, planes, on) {
   for (const l of layers) {
     for (const m of [l.userData.inMat, l.userData.outMat]) { m.clippingPlanes = on ? planes : []; m.needsUpdate = true; }
   }
+}
+
+// ---- the faces of the cut, like an orange with a wedge taken out ----
+// Two flat half-rings per layer, one on each cut plane, textured in the shader: ice (pale, faintly layered,
+// with cracks), water (deep blue, darker with depth, slowly shimmering), rock (grainy, with lighter specks).
+// The faces are fixed in the world, like the cut. Thicknesses are drawn for clarity, not to scale.
+export const CAP = { ice: 0, water: 1, rock: 2 };
+export function makeCaps(parts, sun) {
+  const group = new THREE.Group();
+  const mats = [];
+  for (const part of parts) {
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uKind: { value: part.kind }, uIn: { value: part.rIn }, uOut: { value: part.rOut },
+        uSun: { value: sun.clone().normalize() }, uTime: { value: 0 }, uSeed: { value: part.seed || 1 },
+      },
+      vertexShader: `varying vec3 vW; varying vec3 vNW;
+        void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vNW = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `uniform int uKind; uniform float uIn, uOut, uTime, uSeed; uniform vec3 uSun; varying vec3 vW; varying vec3 vNW;
+        float h(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+        float n(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y),
+                     mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
+        float fbm(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * n(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+        void main(){
+          vec3 p = vW + uSeed * 3.1;
+          float r = length(vW);
+          float d = clamp((r - uIn) / max(uOut - uIn, 1e-3), 0.0, 1.0);   // 0 at the bottom of the layer, 1 at its top
+          vec3 col; float glow = 0.0;
+          if (uKind == 0) {
+            // ice: blue-white, deeper blue lower down, faint layers that follow the surface, and thin cracks
+            col = mix(vec3(0.40, 0.60, 0.78), vec3(0.76, 0.86, 0.92), smoothstep(0.0, 1.0, d));
+            float layers = sin(r * 140.0 + fbm(p * 6.0) * 6.0);
+            col *= 0.94 + 0.05 * layers;
+            col *= 0.9 + 0.18 * fbm(p * 18.0);
+            float crack = abs(fbm(p * vec3(5.0, 3.0, 5.0)) - 0.5);
+            col = mix(col, vec3(0.36, 0.55, 0.72), (1.0 - smoothstep(0.0, 0.012, crack)) * 0.7);
+            col += vec3(0.05) * step(0.9, n(p * 90.0));                 // small bubbles in the ice
+            glow = 0.04;
+          } else if (uKind == 1) {
+            // water: darker with depth; light ripples drifting slowly through it
+            col = mix(vec3(0.015, 0.09, 0.22), vec3(0.06, 0.32, 0.56), pow(d, 0.8));
+            vec3 q = p * 5.0 + vec3(0.0, uTime * 0.10, uTime * 0.04);
+            col *= 0.78 + 0.45 * smoothstep(0.3, 0.75, fbm(q)) * (0.4 + 0.6 * d);   // soft, drifting light
+            col += vec3(0.25, 0.35, 0.4) * step(0.94, n(p * 120.0 + vec3(0.0, uTime * 0.2, 0.0))) * 0.25;   // specks drifting in the water
+            glow = 0.3;
+          } else {
+            // rock: grainy brown-grey, darker pores and lighter mineral specks
+            float g = fbm(p * 10.0);
+            col = mix(vec3(0.17, 0.14, 0.11), vec3(0.42, 0.34, 0.26), smoothstep(0.25, 0.75, g));
+            col *= 0.88 + 0.24 * n(p * 70.0);
+            col = mix(col, vec3(0.62, 0.56, 0.47), step(0.9, n(p * 80.0 + 3.0)) * 0.45);
+            col = mix(col, vec3(0.08, 0.06, 0.05), step(0.88, n(p * 45.0 + 9.0)) * 0.5);
+            col *= 0.75 + 0.25 * d;
+            glow = 0.04;
+          }
+          vec3 nrm = normalize(gl_FrontFacing ? vNW : -vNW);
+          float lit = 0.28 + 0.6 * max(dot(nrm, uSun), 0.0);
+          gl_FragColor = vec4(col * (lit + glow), 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+      side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+    });
+    mats.push(mat);
+    const segs = 96;
+    // the face on the plane z = 0 (x ≥ 0), and the face on the plane x = 0 (z ≥ 0)
+    const g = new THREE.RingGeometry(Math.max(part.rIn, 1e-4), part.rOut, segs, 1, -Math.PI / 2, Math.PI);
+    const a = new THREE.Mesh(g, mat);
+    const b = new THREE.Mesh(g, mat);
+    b.rotation.y = -Math.PI / 2;
+    group.add(a, b);
+  }
+  return {
+    group,
+    setKind(i, kind) { mats[i].uniforms.uKind.value = kind; },
+    update(t) { for (const m of mats) m.uniforms.uTime.value = t; },
+    dispose() { group.children.forEach((m) => m.geometry.dispose()); mats.forEach((m) => m.dispose()); },
+  };
 }
 
 // ---- labels over the 3D view ----

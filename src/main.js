@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TIERS, ORDER, BENCH, ADAPT, webglAvailable, createRenderer, createPost } from './engine.js';
 import { t, val, fmt, esc, reviewMode, CONFIG } from './text.js';
-import { makeStars, makeClipPlanes, createLabels } from './common.js';
+import { makeStars, makeClipPlanes, createLabels, loadMaps } from './common.js';
 import { createEnceladus } from './enceladus.js';
 import { createEuropa } from './europa.js';
 
@@ -89,7 +89,7 @@ viewport.addEventListener('keydown', (e) => {
 const view = { cut: false, labels: true, plume: true, field: true, ocean: true, paused: reducedMotion };
 const samples = [];
 let worldKey = 'enceladus', world = null, stars = null;
-let tierKey = null, auto = true, renderScale = 1, busy = false;
+let tierKey = null, auto = true, renderScale = 1, busy = false, maps = null;
 let started = false;
 
 // ---------------------------------------------------------------- worlds
@@ -100,8 +100,9 @@ function buildWorld(key, keepCamera) {
   labels.clear();
   worldKey = key;
   world = key === 'enceladus'
-    ? createEnceladus({ T, sun: SUN, planes })
-    : createEuropa({ T, sun: SUN, planes, period: val('europa.field_reversal').value });
+    ? createEnceladus({ T, sun: SUN, planes, maps })
+    : createEuropa({ T, sun: SUN, planes, maps, period: val('europa.field_reversal').value });
+  $('map-credit').textContent = world.realMap ? t(`worlds.${key}.map_credit`) : t('view.map_drawn');
   scene.add(world.root);
   world.setCut(view.cut);
   if (world.setPlume) world.setPlume(view.plume);
@@ -152,9 +153,11 @@ function applySize() {
 }
 new ResizeObserver(() => tierKey && applySize()).observe(viewport);
 
-function setTier(key) {
+async function setTier(key) {
   if (busy) return;
   busy = true;
+  // the surface maps for this tier are loaded the first time it is used
+  maps = await loadMaps(key);
   const T = TIERS[key];
   tierKey = key;
   renderScale = T.scale;
@@ -191,7 +194,7 @@ function setStatus(s) { statusText = s; $('start-status').textContent = s; $('ru
 function pickTier(k) {
   if (k === 'auto') {
     auto = true; savePrefs({ ...prefs, tier: 'auto' });
-    setTier('medium'); runBenchmark(false);
+    setTier('medium').then(() => runBenchmark(false));
     return;
   }
   auto = false; savePrefs({ ...prefs, tier: k });
@@ -233,15 +236,15 @@ async function runBenchmark(first) {
     // fast: try each higher tier in turn, keeping it only if it stays fast
     while (ORDER.indexOf(tierKey) < ORDER.length - 1) {
       const prev = tierKey;
-      setTier(ORDER[ORDER.indexOf(tierKey) + 1]);
+      await setTier(ORDER[ORDER.indexOf(tierKey) + 1]);
       await sleep(800);
       const ms2 = await measure(BENCH.frames);
-      if (ms2 === null || ms2 > BENCH.keepHigh) { setTier(prev); break; }
+      if (ms2 === null || ms2 > BENCH.keepHigh) { await setTier(prev); break; }
       ms = ms2;
       if (ms2 >= BENCH.fast) break;
     }
   } else if (ms !== null && ms > BENCH.slow && ORDER.indexOf(tierKey) > 0) {
-    setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
+    await setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
     await sleep(800);
     const ms2 = await measure(BENCH.frames);   // report the speed of the tier it settled on
     if (ms2 !== null) ms = ms2;
@@ -516,7 +519,7 @@ function about() {
   const rev = reviewMode();
   const made = rev ? t('about.made_by_review') : t('about.made_by', { author: CONFIG.author, affiliation: CONFIG.affiliation });
   $('dlg-about-title').textContent = t('about.title');
-  $('about-body').innerHTML = [t('about.what'), t('about.scale'), t('about.values'), made, t('about.ai'), t('about.licence')]
+  $('about-body').innerHTML = [t('about.what'), t('about.scale'), t('about.values'), t('about.maps'), made, t('about.ai'), t('about.licence')]
     .map((s) => `<p>${esc(s)}</p>`).join('') + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
@@ -554,6 +557,7 @@ function frame(ts) {
   if (benchmarking && !document.hidden) frameTimes.push(dt * 1000);
   controls.update();
   const moving = !view.paused || !started;
+  if (!world) return;
   world.update(dt, moving, renderer.getPixelRatio());
   if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
   labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight);
@@ -583,12 +587,17 @@ auto = !urlTier && !savedTier;
 const urlWorld = ['enceladus', 'europa'].includes(params.get('world')) ? params.get('world') : null;
 
 worldButtons();
-setTier(startTier);
 renderer.setAnimationLoop(frame);
-refreshTierButtons();
-if (urlWorld) start(urlWorld);
-else if (auto) runBenchmark(true);
-else setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) }));
+for (const b of $('start-worlds').querySelectorAll('button')) b.disabled = true;   // until the first world is ready
+setTier(startTier).then(() => {
+  for (const b of $('start-worlds').querySelectorAll('button')) b.disabled = false;
+  refreshTierButtons();
+  if (urlWorld) start(urlWorld);
+  else if (auto) runBenchmark(true);
+  else setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) }));
+  window.__ssc.ready = true;
+});
 
 // for automated checks
-window.__ssc = { setTier, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, get tier() { return tierKey; }, get fps() { return fps; } };
+window.__ssc = { setTier, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, ready: false,
+  get tier() { return tierKey; }, get fps() { return fps; }, get realMaps() { return !!(world && world.realMap); } };
