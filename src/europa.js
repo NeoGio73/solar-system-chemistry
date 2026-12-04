@@ -178,6 +178,22 @@ export function createEuropa({ T, sun, planes, period, maps }) {
     }
   }
 
+  // the ice–ocean close-up: a point on the cut face (the plane z = 0, the one facing the camera) where the ocean
+  // meets the ice shell, marked by a soft pale glow while the cut is open and the ocean is shown
+  const iceOceanPt = new THREE.Vector3(Math.cos(-0.55), Math.sin(-0.55), 0).multiplyScalar(0.88).setZ(0.004);
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(225,245,255,1)'); gr.addColorStop(0.4, 'rgba(150,205,240,0.5)'); gr.addColorStop(1, 'rgba(150,205,240,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+  })();
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.position.copy(iceOceanPt); glow.scale.setScalar(0.14); glow.visible = false;
+  root.add(glow);
+  let cutOn = false, oceanOn = true;
+  const showGlow = () => { glow.visible = cutOn && oceanOn; };
+
   const tmpV = new THREE.Vector3();
   // label points on the wedge's cut face (the plane x = 0), at each layer's depth, spread along the face
   const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
@@ -189,6 +205,8 @@ export function createEuropa({ T, sun, planes, period, maps }) {
     galileo: (out) => out.set(-1.5, 1.2, -0.55),
     induced: (out) => out.copy(arrowDirs[1]).multiplyScalar(1.55),
     ice: wedge(0.95), ocean: wedge(0.79), core: wedge(0.34),
+    iceOcean: (out) => out.copy(iceOceanPt),
+    iceOceanNormal: (out) => out.set(0, 0, 1),
   };
 
   trace(); updateArrows();
@@ -196,7 +214,7 @@ export function createEuropa({ T, sun, planes, period, maps }) {
   return {
     root, layers, anchors,
     camera: CAMERA,
-    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; },
+    setCut(on) { setCut(layers, planes, on); caps.group.visible = on; cutOn = on; showGlow(); },
     realMap: real,
     setField(on) { showField = on; lines.visible = on; updateArrows(); },
     setInside(isOcean) {
@@ -206,6 +224,7 @@ export function createEuropa({ T, sun, planes, period, maps }) {
       oceanMat.roughness = isOcean ? 0.3 : 0.7;
       ocean.userData.inMat.color.set(isOcean ? 0x1a5590 : 0xc4d8e4);
       caps.setKind(1, isOcean ? CAP.water : CAP.ice);
+      oceanOn = isOcean; showGlow();
       trace(); updateArrows();
     },
     hours: () => phase % (2 * period),
@@ -213,6 +232,7 @@ export function createEuropa({ T, sun, planes, period, maps }) {
     fieldShown: () => showField,
     update(dt, moving) {
       if (!moving) return;
+      glow.scale.setScalar(0.13 + 0.025 * Math.sin(phase * 0.7));
       moon.rotation.y += dt * 0.03;
       capTime += dt; caps.update(capTime);
       phase += dt * (period / 6);   // one reversal every 6 s on screen
@@ -220,7 +240,7 @@ export function createEuropa({ T, sun, planes, period, maps }) {
     },
     dispose() {
       root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); } });
-      map.dispose(); caps.dispose();
+      map.dispose(); caps.dispose(); glowTex.dispose();
       if (jupMap) jupMap.dispose();
     },
   };

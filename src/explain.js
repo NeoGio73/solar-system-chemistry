@@ -217,7 +217,7 @@ export function explainHTML(path, v, vars) {
   // physics for older students, folded until opened
   const phys = steps(base, 'p', 'pf', vars);
   if (phys) {
-    rows.push(`<details class="ex-further"><summary><span class="ex-head-in">${esc(t('explain.head_further'))}</span> <span class="ex-tag">${esc(t('explain.further_note'))}</span></summary>${phys}</details>`);
+    rows.push(`<details class="ex-further"><summary><span class="ex-head-in">${esc(t('explain.head_further'))}</span> <span class="ex-tag">${esc(has(`${base}.further_note`) ? t(`${base}.further_note`) : t('explain.further_note'))}</span></summary>${phys}</details>`);
   }
   if (FORMULAS[`${base}.uses_examples`]) rows.push(`<p class="small muted">${esc(t('explain.example_note'))}</p>`);
   const wd = words(base, v);

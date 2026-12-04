@@ -290,7 +290,8 @@
         "s5": "Only a few thousand formula units: a nanoparticle, far too small to see with a light microscope.",
         "s6": "Where the hydrogen comes from: iron in the rock gives up electrons (it is oxidized), and hydrogen from water takes them (it is reduced) and leaves as H₂ gas. On Earth this happens where seawater meets hot, iron-rich rock.",
         "p1": "How did grains from the seafloor reach Cassini? They rose through the ocean, were frozen into ice grains in the spray, and were thrown out into Saturn's E ring. There they were freed from the ice and caught by Cassini's dust analyser.",
-        "assume": "The worked grain uses a round radius inside the measured range, and the density of amorphous silica."
+        "assume": "The worked grain uses a round radius inside the measured range, and the density of amorphous silica.",
+        "further_note": "for older students"
       }
     },
     "earth": {
@@ -370,6 +371,30 @@
       "recording": {
         "why": "Space is silent: there is no air to carry sound. Juno's Waves instrument measured radio-frequency waves in the plasma, the thin gas of charged particles, around Europa. Those waves are far too high-pitched to hear, so the team shifted them down into the range of hearing and sped up the playback. The pitch rises and falls with the density of charged particles near Europa.",
         "s1": "A plasma is the fourth state of matter: a gas in which some atoms or molecules have lost electrons, so it holds ions and free electrons. Like salt water, it conducts electricity, because it has charges that can move."
+      },
+      "ice_ocean": {
+        "why": "This is where Europa's ocean touches the underside of its ice shell. Nothing has sampled it yet, so most of what we know here is inferred. But there are clues on the surface: salt and carbon dioxide are concentrated in Tara Regio, young, broken-up chaos terrain where material from the ocean seems to have reached the surface. What happens at this boundary decides what from the ocean can reach the surface, and what from the surface can reach the ocean.",
+        "ev_m1": "Sodium chloride on the surface, concentrated in Tara Regio (Hubble Space Telescope).",
+        "ev_m2": "Carbon dioxide ice on the surface, also concentrated in Tara Regio (James Webb Space Telescope).",
+        "ev_m3": "Europa's magnetic field changes as Jupiter's field sweeps past, as expected for a layer of salt water under the ice (Galileo).",
+        "ev_i1": "The salt and the carbon came up from the ocean: both teams found no better explanation for where they are.",
+        "ev_i2": "Pockets of liquid water inside the ice, {lens} below chaos terrain, from the shapes of the surface in Galileo images.",
+        "ev_i3": "The base of the ice pushes salt out as it freezes, as sea ice does on Earth.",
+        "ev_u1": "How thick the ice is. Europa Clipper's radar will measure it after the spacecraft arrives in {year}.",
+        "ev_u2": "Which salts the ocean holds, and how salty it is.",
+        "s1": "Water molecules fit into the hexagonal crystal lattice of ice; sodium and chloride ions do not. So when salt water freezes, the ice is nearly pure water, and the ions stay behind in the liquid, which gets saltier:",
+        "f1": "\\text{H}_2\\text{O}(l)\\ \\xrightarrow{\\text{freezing}}\\ \\text{H}_2\\text{O}(s)\\qquad \\text{Na}^+(aq),\\ \\text{Cl}^-(aq)\\ \\text{stay in the liquid}",
+        "s2": "Saltier water freezes at a lower temperature (freezing-point depression), so the brine trapped between the crystals stays liquid below the freezing point of pure water. How salty must a brine pocket be to stay liquid at {T}? Each NaCl gives two particles, Na⁺ and Cl⁻, so i = 2:",
+        "f2": "\\begin{gathered}\\Delta T_f=[[earth.fresh_freezing]]\\ ^\\circ\\text{C}-([[examples.brine_temperature]]\\ ^\\circ\\text{C})=[[worked.brine_dtf]]\\ ^\\circ\\text{C}\\\\[6pt]m=\\dfrac{\\Delta T_f}{i\\,K_f}=\\dfrac{[[worked.brine_dtf]]\\ \\cancel{^\\circ\\text{C}}}{2\\times[[chemistry.kf_water]]\\ \\dfrac{\\cancel{^\\circ\\text{C}}\\,\\text{kg}}{\\text{mol}}}=[[worked.brine_molality]]\\ \\dfrac{\\text{mol}}{\\text{kg}}\\end{gathered}",
+        "s3": "In one kilogram of water, moles of NaCl to grams, then percent by mass:",
+        "f3": "\\begin{gathered}1\\ \\cancel{\\text{kg water}}\\times\\dfrac{[[worked.brine_molality]]\\ \\cancel{\\text{mol}}}{1\\ \\cancel{\\text{kg water}}}\\times\\dfrac{[[chemistry.molar_mass_nacl]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.brine_nacl_g]]\\ \\text{g NaCl}\\\\[6pt]\\dfrac{[[worked.brine_nacl_g]]\\ \\cancel{\\text{g}}}{1000\\ \\cancel{\\text{g}}+[[worked.brine_nacl_g]]\\ \\cancel{\\text{g}}}\\times 100\\ \\%=[[worked.brine_percent]]\\ \\%\\end{gathered}",
+        "s4": "Compared with Earth's seawater:",
+        "f4": "\\dfrac{[[worked.brine_percent]]\\ \\cancel{\\%}}{[[worked.seawater_percent]]\\ \\cancel{\\%}}=[[worked.brine_over_sea]]\\ \\text{times as salty}",
+        "s5": "On Earth, brine like this drains out of sea ice and, being denser than the water around it, sinks. At the base of Europa's shell the same should happen, and pockets of water higher in the ice could carry ocean salt toward the surface.",
+        "p1": "Why isn't the ice salty? A growing crystal takes in only the molecules that fit its lattice and leaves others in the liquid. It is the same reason recrystallization purifies a solid in the laboratory.",
+        "p2": "There is a limit. A sodium chloride brine cannot stay liquid at every temperature: below {eut}, its eutectic temperature, ice and salt both come out as solids. Earth's seawater is a mixture of salts and keeps a little liquid brine much colder than that. Which salts Europa's ocean holds is not known yet.",
+        "assume": "The worked brine uses a round temperature, treats NaCl as the only salt, and uses the ideal-solution formula ΔTf = i·Kf·m, which is only an estimate at this concentration.",
+        "further_note": "more chemistry, for older students"
       }
     },
     "pic": {
@@ -586,6 +611,26 @@
         "term": "formula unit",
         "match": "formula unit, formula units",
         "define": "The smallest repeating group in an ionic compound or network solid, such as one SiO₂."
+      },
+      "brine": {
+        "term": "brine",
+        "match": "brine, brines",
+        "define": "Water with a lot of salt dissolved in it, much saltier than seawater."
+      },
+      "eutectic": {
+        "term": "eutectic temperature",
+        "match": "eutectic",
+        "define": "The lowest temperature at which a mixture such as salt and water can stay liquid; below it, everything freezes."
+      },
+      "lattice": {
+        "term": "crystal lattice",
+        "match": "lattice",
+        "define": "The regular, repeating arrangement of particles in a crystal."
+      },
+      "recryst": {
+        "term": "recrystallization",
+        "match": "recrystallization",
+        "define": "Purifying a solid by dissolving it and letting it crystallize again; impurities stay in the liquid."
       }
     }
   },
@@ -611,6 +656,24 @@
     "lbl_precip": "as it cools, silica comes out as tiny grains",
     "lbl_h2": "water + iron in rock → H₂ gas",
     "describe": "Close-up of the seafloor of Enceladus, not to scale. At the bottom is rock. From a crack in the rock, hot water rises into the colder ocean. Small dots, dissolved silica, rise with the hot water; as the water cools, they gather into larger round silica grains. Pairs of small circles, hydrogen gas, rise from the rock where water reacts with iron in it.",
-    "describe_hint": "A button on the cut face, “{label}”, opens a close-up of the seafloor."
+    "describe_hint": "A button on the cut face, “{label}”, opens a close-up of the seafloor.",
+    "open_ice": "Ice meets ocean: zoom in",
+    "title_ice": "Close-up: where Europa's ocean meets its ice",
+    "scale_ice": "Drawn at the scale of molecules and ions, far smaller than the 3D view, and not to scale. The ice is many kilometres thick; here it is squeezed into a strip.",
+    "legend_water": "water molecule, H₂O",
+    "legend_na": "sodium ion, Na⁺ (small, +)",
+    "legend_cl": "chloride ion, Cl⁻ (large, −)",
+    "legend_ice": "ice crystal (hexagon)",
+    "lbl_surface": "surface: salt and CO₂ seen at Tara Regio",
+    "lbl_ice_pure": "ice: nearly pure water",
+    "lbl_lens": "a pocket of water inside the ice? (inferred)",
+    "lbl_front": "freezing front: water joins the ice",
+    "lbl_pushed": "Na⁺ and Cl⁻ do not fit: pushed out",
+    "lbl_pockets": "brine pockets: very salty, still liquid",
+    "lbl_sinks": "salty brine is denser: it sinks",
+    "lbl_ocean": "salty ocean",
+    "describe_ice": "Close-up of the boundary between Europa's ocean and its ice shell, not to scale. Ice made of hexagonal crystals fills the top; the salty ocean is at the bottom. Water molecules, small dots, join the ice at the freezing front. Sodium ions, small circles marked plus, and chloride ions, larger circles marked minus, do not fit into the ice: they collect just below the front, in brine pockets trapped between the crystals, and in streams of salty brine that sink back into the ocean. Higher in the ice is a pocket of liquid water, which is inferred, not seen. At the very top is the surface, where salt and carbon dioxide have been seen at Tara Regio.",
+    "describe_hint_ice": "A button on the cut face, “{label}”, opens a close-up of the boundary between the ocean and the ice.",
+    "legend_inferred": "dashed outline: inferred, not seen"
   }
 }

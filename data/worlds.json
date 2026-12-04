@@ -214,6 +214,47 @@
       "source": "NASA/JPL-Caltech/SwRI/University of Iowa; Juno Waves audio, University of Iowa Radio and Plasma Wave Group (CC BY 3.0)",
       "url": "https://space.physics.uiowa.edu/plasma-wave/juno/audio/202209/jno-E45-LFRH-Europa-fuh-22-272-0836-1006-blk.html",
       "status": "sourced"
+    },
+    "ice_ocean": {
+      "value": "Salt water freezing onto the underside of the ice shell, and ocean material reaching the surface",
+      "unit": "",
+      "what": "What is known about the boundary between Europa's ocean and its ice shell, and how ocean material reaches the surface",
+      "source": "Trumbo, S. K., Brown, M. E. & Hand, K. P. 2019, Science Advances 5, eaaw7123; Villanueva, G. L. et al. 2023, Science 381, 1305–1308; Trumbo, S. K. & Brown, M. E. 2023, Science 381, 1308–1311; Schmidt, B. E. et al. 2011, Nature 479, 502–505",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-finds-carbon-source-on-surface-of-jupiters-moon-europa",
+      "status": "sourced"
+    },
+    "co2_tara": {
+      "value": "Carbon dioxide ice, concentrated in Tara Regio",
+      "unit": "",
+      "what": "Carbon dioxide seen by the James Webb Space Telescope on Europa's surface, most of it in the young chaos terrain of Tara Regio; both teams conclude the carbon comes from inside Europa, probably the ocean",
+      "source": "Villanueva, G. L. et al. 2023, \"Endogenous CO2 ice mixture on the surface of Europa and no detection of plume activity\", Science 381, 1305–1308; Trumbo, S. K. & Brown, M. E. 2023, \"The distribution of CO2 on Europa indicates an internal source of carbon\", Science 381, 1308–1311",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-finds-carbon-source-on-surface-of-jupiters-moon-europa",
+      "status": "sourced"
+    },
+    "water_lenses": {
+      "value": 3,
+      "unit": "km",
+      "qualifier": "as shallow as",
+      "what": "Depth of the lenses of liquid water inside the ice shell that may lie beneath chaos terrain such as Thera Macula (from Galileo images)",
+      "source": "Schmidt, B. E., Blankenship, D. D., Patterson, G. W. & Schenk, P. M. 2011, \"Active formation of 'chaos terrain' over shallow subsurface water on Europa\", Nature 479, 502–505",
+      "url": "https://www.doi.org/10.1038/NATURE10608",
+      "status": "sourced"
+    },
+    "clipper_radar": {
+      "value": "Europa Clipper's ice-penetrating radar (REASON) will measure how thick the ice is and look for water inside it",
+      "unit": "",
+      "what": "What the next mission will measure at the ice–ocean boundary",
+      "source": "NASA Science, Europa Clipper instruments: REASON",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-reason",
+      "status": "sourced"
+    },
+    "clipper_arrival": {
+      "value": 2030,
+      "unit": "",
+      "what": "Year Europa Clipper is expected to arrive at Jupiter",
+      "source": "University of Texas Institute for Geophysics, \"NASA Europa Mission Set to Launch with UT Austin Instrument\" (2024)",
+      "url": "https://www.jsg.utexas.edu/news/?p=23215",
+      "status": "sourced"
     }
   },
   "jupiter": {
@@ -329,6 +370,14 @@
       "url": "https://home.hvl.no/ansatte/gste/ftp/MAS124_Intro_Marinteknikk/Laborasjon/Water_density_ITTC.pdf",
       "status": "sourced",
       "sig": 6
+    },
+    "sea_ice_brine": {
+      "value": "When seawater freezes, the ice crystals push the salt out: the crystals are nearly fresh water, and very salty water is trapped between them in brine pockets",
+      "unit": "",
+      "what": "What happens to the salt when seawater freezes on Earth",
+      "source": "National Snow and Ice Data Center, \"Science of Sea Ice\"",
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "status": "sourced"
     }
   },
   "chemistry": {
@@ -463,6 +512,15 @@
       "url": "https://cameochemicals.noaa.gov/chemical/25061",
       "status": "sourced",
       "sig": 2
+    },
+    "nacl_eutectic": {
+      "value": -21.1,
+      "unit": "°C",
+      "what": "Eutectic temperature of sodium chloride and water: the coldest a NaCl brine stays liquid; below it, salt and ice both come out as solids",
+      "source": "Stewart, K. D., Palm, W., Shakespeare, C. J. & Kraitzman, N. 2023, \"The Sensitivity of Sea Ice Brine Fraction to the Freezing Temperature and Orientation\", arXiv:2310.07072",
+      "url": "https://arxiv.org/abs/2310.07072",
+      "status": "sourced",
+      "sig": 3
     }
   },
   "constants": {
@@ -578,6 +636,13 @@
       "unit": "nm",
       "what": "Radius of the silica grain in the worked example",
       "note": "A round value inside the measured range (enceladus.silica_radius).",
+      "status": "model"
+    },
+    "brine_temperature": {
+      "value": -10,
+      "unit": "°C",
+      "what": "Temperature of the brine pocket in the worked example",
+      "note": "A round temperature colder than seawater's freezing point and warmer than the NaCl–water eutectic.",
       "status": "model"
     }
   },
@@ -1029,6 +1094,51 @@
       "unit": "SiO₂ units",
       "what": "SiO₂ formula units in the example grain",
       "formula": "chemistry.density_silica*4/3*3.141592653589793*(examples.silica_radius*1e-7)**3/chemistry.molar_mass_sio2*constants.avogadro",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "brine_dtf": {
+      "value": 10,
+      "unit": "°C",
+      "what": "How far below the freezing point of pure water the brine pocket is",
+      "formula": "earth.fresh_freezing - examples.brine_temperature",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "brine_molality": {
+      "value": 2.69,
+      "unit": "mol/kg",
+      "what": "Molality of NaCl that keeps a brine liquid at the example temperature (ideal-solution estimate, i = 2)",
+      "formula": "(earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "brine_nacl_g": {
+      "value": 157,
+      "unit": "g NaCl",
+      "what": "Mass of NaCl dissolved in 1 kg of water in that brine",
+      "formula": "(earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "brine_percent": {
+      "value": 13.6,
+      "unit": "% by mass",
+      "what": "Salt in that brine, as percent by mass",
+      "formula": "100*(earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl/(1000 + (earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "brine_over_sea": {
+      "value": 3.9,
+      "unit": "times",
+      "what": "How many times saltier the brine is than Earth's seawater (by mass percent)",
+      "formula": "100*(earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl/(1000 + (earth.fresh_freezing - examples.brine_temperature)/(2*chemistry.kf_water)*chemistry.molar_mass_nacl)/(earth.seawater_salinity/10)",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"

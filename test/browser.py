@@ -35,6 +35,27 @@ with sync_playwright() as p:
         pg.wait_for_timeout(wait)
         if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'{q}: the NASA/USGS maps did not load')
 
+    def zoom_check(w, n_evidence, shot):
+        # a close-up: a button on the cut face flies in and opens the box; closing flies back
+        hs = pg.locator('button.hotspot')
+        if not hs.is_visible(): problems.append(f'{w}: no close-up button on the cut face'); return
+        hs.click()
+        dz = pg.locator('#dlg-zoom')
+        try: dz.wait_for(state='visible', timeout=6000)
+        except Exception: problems.append(f'{w}: the close-up did not open'); return
+        pg.wait_for_timeout(600)
+        if not dz.locator('canvas').count(): problems.append(f'{w} close-up: no picture')
+        if dz.locator('.katex-error').count(): problems.append(f'{w} close-up: a formula did not render')
+        if dz.locator('.ev-tag').count() != n_evidence: problems.append(f'{w} close-up: evidence list incomplete')
+        if '{' in dz.inner_text() or '[[' in dz.inner_text(): problems.append(f'{w} close-up: an unfilled placeholder')
+        dz.screenshot(path=str(out / f'{shot}.png'))
+        pg.evaluate("document.getElementById('zoom-body').scrollTop = 1e6"); pg.wait_for_timeout(200)
+        dz.screenshot(path=str(out / f'{shot}-end.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+        if dz.is_visible(): problems.append(f'{w} close-up: Escape did not close it')
+        try: hs.wait_for(state='visible', timeout=6000)
+        except Exception: problems.append(f'{w} close-up: the button did not come back after closing')
+
     go('?tier=low', world=False)
     pg.wait_for_timeout(2500)
     pg.screenshot(path=str(out / '1-start.png'))
@@ -43,26 +64,7 @@ with sync_playwright() as p:
         pg.screenshot(path=str(out / f'2-enceladus-{tier}.png'))
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
     pg.screenshot(path=str(out / '3-enceladus-cut.png'))
-    # the seafloor close-up: a button on the cut face flies in and opens the box; closing flies back
-    hs = pg.locator('button.hotspot')
-    if not hs.is_visible(): problems.append('enceladus: no seafloor button on the cut face')
-    else:
-        hs.click()
-        dz = pg.locator('#dlg-zoom')
-        try: dz.wait_for(state='visible', timeout=6000)
-        except Exception: pass
-        pg.wait_for_timeout(600)
-        if not dz.is_visible(): problems.append('enceladus: the seafloor close-up did not open')
-        else:
-            if not dz.locator('canvas').count(): problems.append('close-up: no picture')
-            if dz.locator('.katex-error').count(): problems.append('close-up: a formula did not render')
-            if dz.locator('.ev-tag').count() != 6: problems.append('close-up: evidence list incomplete')
-            if '{' in dz.inner_text(): problems.append('close-up: an unfilled {placeholder}')
-            dz.screenshot(path=str(out / '3b-seafloor-closeup.png'))
-            pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
-            if dz.is_visible(): problems.append('close-up: Escape did not close it')
-            try: hs.wait_for(state='visible', timeout=6000)
-            except Exception: problems.append('close-up: the button did not come back after closing')
+    zoom_check('enceladus', 6, '3b-seafloor-closeup')
     pg.get_by_role('tab', name='Samples').click()
     for _ in range(4): pg.get_by_role('button', name='Sample near the vents').click()
     for _ in range(3): pg.get_by_role('button', name='Sample in the E ring').click()
@@ -72,6 +74,7 @@ with sync_playwright() as p:
     pg.screenshot(path=str(out / '5-europa.png'))
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
     pg.screenshot(path=str(out / '5b-europa-cut-ocean.png'))
+    zoom_check('europa', 8, '5c-europa-ice-closeup')
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(300)
     pg.get_by_role('tab', name='Try it').click()
     pg.locator('#tab-samples').get_by_role('radio', name='Solid ice only').click()
@@ -80,6 +83,7 @@ with sync_playwright() as p:
     pg.screenshot(path=str(out / '6-europa-ice.png'))
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
     pg.screenshot(path=str(out / '7-europa-cut.png'))
+    if pg.locator('button.hotspot').is_visible(): problems.append('europa: ice-ocean button shown with no ocean')
     pg.get_by_role('button', name='About', exact=True).click(); pg.wait_for_timeout(300)
     pg.screenshot(path=str(out / '8-about.png'))
     pg.keyboard.press('Escape')
