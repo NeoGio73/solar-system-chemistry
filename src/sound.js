@@ -26,18 +26,19 @@ function build() {
   mood = ctx.createGain(); mood.gain.value = 1; mood.connect(master);
 
   // the drone: two soft tones a fifth apart through a slowly opening and closing low-pass filter
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 4; lp.connect(mood);
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; lp.Q.value = 3; lp.connect(mood);
   const lfo = ctx.createOscillator(); lfo.frequency.value = 0.045;
-  const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 260; lfo.connect(lfoAmt).connect(lp.frequency); lfo.start();
-  const droneGain = ctx.createGain(); droneGain.gain.value = 0.16; droneGain.connect(lp);
-  const tones = [0, 1.5].map((ratio, i) => {
-    const o = ctx.createOscillator(); o.type = i ? 'triangle' : 'sine';
+  const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 600; lfo.connect(lfoAmt).connect(lp.frequency); lfo.start();
+  const droneGain = ctx.createGain(); droneGain.gain.value = 0.09; droneGain.connect(lp);
+  // pitched where laptop and phone speakers can play it, with harmonics (sawtooth) so it carries
+  const tones = [1, 1.5, 2.005].map((ratio, i) => {
+    const o = ctx.createOscillator(); o.type = i === 1 ? 'triangle' : 'sawtooth';
     o.connect(droneGain); o.start(); return { o, ratio };
   });
   // a faint wind of brown noise behind it
   const wind = ctx.createBufferSource(); wind.buffer = noiseBuffer(ctx, 6, true); wind.loop = true;
   const windF = ctx.createBiquadFilter(); windF.type = 'lowpass'; windF.frequency.value = 300;
-  const windG = ctx.createGain(); windG.gain.value = 0.05;
+  const windG = ctx.createGain(); windG.gain.value = 0.08;
   wind.connect(windF).connect(windG).connect(mood); wind.start();
 
   // the spray: band-passed white noise that breathes slowly
@@ -47,7 +48,7 @@ function build() {
   hiss.connect(hissF).connect(hissG).connect(mood); hiss.start();
 
   // the field hum: a low tone whose loudness and pitch follow the swinging field
-  const hum = ctx.createOscillator(); hum.type = 'sine'; hum.frequency.value = 98;
+  const hum = ctx.createOscillator(); hum.type = 'triangle'; hum.frequency.value = 196;
   const humG = ctx.createGain(); humG.gain.value = 0;
   hum.connect(humG).connect(mood); hum.start();
 
@@ -58,9 +59,9 @@ function build() {
 // each world gets its own key: a colder, higher drone at Enceladus, a deeper one at Europa
 function tune() {
   if (!nodes) return;
-  const base = world === 'enceladus' ? 61.7 : 49;
+  const base = world === 'enceladus' ? 130.8 : 98;
   const t = ctx.currentTime;
-  for (const { o, ratio } of nodes.tones) o.frequency.setTargetAtTime(base * (ratio || 1), t, 1.5);
+  for (const { o, ratio } of nodes.tones) o.frequency.setTargetAtTime(base * ratio, t, 1.5);
   if (world !== 'enceladus') nodes.hissG.gain.setTargetAtTime(0, t, 0.5);
   if (world !== 'europa') nodes.humG.gain.setTargetAtTime(0, t, 0.5);
 }
@@ -73,18 +74,18 @@ export const sound = {
     if (on && !ctx) build();
     if (!ctx) return;
     if (on && ctx.state === 'suspended') ctx.resume();
-    master.gain.setTargetAtTime(on ? 0.55 : 0, ctx.currentTime, 0.4);
+    master.gain.setTargetAtTime(on ? 0.7 : 0, ctx.currentTime, 0.4);
     if (!on && clip) { clip.pause(); clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.3); }
   },
   setWorld(k) { world = k; tune(); },
   /** The spray's hiss, at Enceladus only. */
-  plume(visible) { if (nodes && world === 'enceladus') nodes.hissG.gain.setTargetAtTime(visible ? 0.035 : 0, ctx.currentTime, 0.6); },
+  plume(visible) { if (nodes && world === 'enceladus') nodes.hissG.gain.setTargetAtTime(visible ? 0.09 : 0, ctx.currentTime, 0.6); },
   /** The field hum at Europa: s is the swinging part of the field, from −1 to 1. */
   field(s, visible) {
     if (!nodes || world !== 'europa') return;
     const t = ctx.currentTime;
-    nodes.humG.gain.setTargetAtTime(visible ? 0.05 + 0.07 * Math.abs(s) : 0, t, 0.2);
-    nodes.hum.frequency.setTargetAtTime(98 * (1 + 0.06 * s), t, 0.2);
+    nodes.humG.gain.setTargetAtTime(visible ? 0.06 + 0.12 * Math.abs(s) : 0, t, 0.2);
+    nodes.hum.frequency.setTargetAtTime(196 * (1 + 0.06 * s), t, 0.2);
   },
   /**
    * Plays a real recording (a data: URL), with the mood sound turned down while it plays. Sound is switched on
