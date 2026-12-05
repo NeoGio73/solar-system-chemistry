@@ -570,8 +570,14 @@ function about() {
   const rev = reviewMode();
   const made = rev ? t('about.made_by_review') : t('about.made_by', { author: CONFIG.author, affiliation: CONFIG.affiliation });
   $('dlg-about-title').textContent = t('about.title');
-  $('about-body').innerHTML = [t('about.what'), t('about.scale'), t('about.values'), t('about.maps'), t('about.sound'), made, t('about.ai'), t('about.licence')]
-    .map((s) => `<p>${esc(s)}</p>`).join('') + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
+  const para = (list) => list.map((s) => `<p>${esc(s)}</p>`).join('');
+  // "What this model leaves out": the simplifications, with sources for the one that is a science claim
+  const link = (path, label) => { const v = val(path); return `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(label)}</a>`; };
+  const leaves = `<h3>${esc(t('about.leaves_head'))}</h3><ul class="leaves">`
+    + ['scale', 'nacl', 'grains', 'europa', 'heat'].map((k) => `<li>${esc(t('about.leaves.' + k))}</li>`).join('')
+    + `</ul><p class="small">${t('about.leaves.sources', { europa: link('europa.ocean_heat', t('worlds.europa.name')), enceladus: link('enceladus.ocean_heat', t('worlds.enceladus.name')) })}</p>`;
+  $('about-body').innerHTML = para([t('about.what'), t('about.scale'), t('about.values')]) + leaves
+    + para([t('about.maps'), t('about.sound'), made, t('about.ai'), t('about.licence')]) + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
 $('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg-graphics').showModal(); });

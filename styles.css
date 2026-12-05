@@ -209,3 +209,4 @@ dialog form { margin-top: 16px; }
   .tab-body { overflow: visible; }
   .tabs { position: sticky; top: 0; z-index: 5; background: var(--panel); }
 }
+.leaves { margin: 4px 0 6px; padding-left: 20px; } .leaves li { margin: 3px 0; } #about-body h3 { font-size: 15px; margin: 14px 0 4px; }

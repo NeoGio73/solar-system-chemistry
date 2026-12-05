@@ -160,6 +160,14 @@
       "source": "Postberg, F., Zou, Z., Sekine, Y., Koga, M., Schmidt, J., Fox-Powell, M., Klenner, F., Hillier, J. K., Khawaja, N. & Srama, R. 2025, \"Salt diversity observed in Enceladus' ice grains suggest a complex plume formation process from the subsurface ocean\", EPSC-DPS Joint Meeting 2025, EPSC-DPS2025-618",
       "url": "https://meetingorganizer.copernicus.org/EPSC-DPS2025/EPSC-DPS2025-618.html",
       "status": "sourced"
+    },
+    "ocean_heat": {
+      "value": "Flexing of the icy crust alone would let the ocean freeze within about 30 million years; tidal friction in the porous rocky core can supply the missing heat",
+      "unit": "",
+      "what": "Why Enceladus's ocean does not freeze",
+      "source": "NASA JPL, \"Powering Saturn's Active Ocean Moon\" (2017), on Choblet, G. et al. 2017, Nature Astronomy 1, 841–847",
+      "url": "https://www.jpl.nasa.gov/news/powering-saturns-active-ocean-moon/",
+      "status": "sourced"
     }
   },
   "europa": {
@@ -271,6 +279,14 @@
       "what": "Year Europa Clipper is expected to arrive at Jupiter",
       "source": "University of Texas Institute for Geophysics, \"NASA Europa Mission Set to Launch with UT Austin Instrument\" (2024)",
       "url": "https://www.jsg.utexas.edu/news/?p=23215",
+      "status": "sourced"
+    },
+    "ocean_heat": {
+      "value": "Tidal heating, as Jupiter's gravity stretches and squeezes Europa, keeps its ocean liquid",
+      "unit": "",
+      "what": "Why Europa's ocean does not freeze",
+      "source": "NASA Science, \"Studying How Tides Affect the Interiors of Planets and Moons\"",
+      "url": "https://science.nasa.gov/science-research/planetary-science/astrobiology/studying-how-tides-affect-the-interiors-of-planets-and-moons",
       "status": "sourced"
     }
   },

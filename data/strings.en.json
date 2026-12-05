@@ -186,6 +186,15 @@
     "what": "A browser tool for learning solution chemistry from the oceans of Enceladus and Europa. It runs on any computer with a web browser and sends nothing anywhere.",
     "scale": "The 3D views are not to scale. Sizes, distances and layer thicknesses are drawn so they can be seen.",
     "values": "Every value shown has a source. Select \"About this value\" beside it to see where it comes from.",
+    "leaves_head": "What this model leaves out",
+    "leaves": {
+      "scale": "The 3D scenes are not to scale.",
+      "nacl": "The calculations treat all the salt as NaCl. The grains also hold carbonates and other salts.",
+      "grains": "Spray grains may not be exactly as salty as the ocean below.",
+      "europa": "Europa's ocean salinity has not been measured; only its conductivity and the salt on its surface are known.",
+      "heat": "Salt lowers the freezing point only a little. Heat from inside the moons, made by tides as Jupiter's and Saturn's gravity stretches and squeezes them, does most of the work of keeping the oceans liquid.",
+      "sources": "Sources for the heat: {europa} · {enceladus}"
+    },
     "maps": "Pictures: Enceladus is Cassini's global colour map (NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute); its colours are enhanced, reaching into ultraviolet and infrared. Europa is the USGS Voyager and Galileo global mosaic (USGS Astrogeology, NASA/JPL); it is black and white, so the colour is added. Jupiter is Cassini's map from its December 2000 flyby (NASA/JPL/Space Science Institute). Saturn's band colours are measured from Cassini's October 2004 portrait, from the southern half, and repeated in the north; its rings are Cassini's natural-colour scan from the C ring to the F ring (both NASA/JPL/Space Science Institute). The faces of the cutaway are drawn, not photographed.",
     "sound": "Sound: space is silent, so there is nothing to hear out there. Sound is off when the tool opens. When it is on, the background (a drone, the hiss of the spray, the hum of Jupiter's swinging field) is mood sound made by this tool, not a recording. Like sounds in a game, the hiss comes from the cracks and the hum from Europa, so they get louder as you move in and shift as you turn the view. The Listen cards play real recordings: radio and plasma waves measured by Cassini (NASA/JPL) and Juno (NASA/JPL-Caltech/SwRI/University of Iowa), turned into sound by the mission teams.",
     "made_by": "Made by {author}, {affiliation}.",
