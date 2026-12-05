@@ -50,13 +50,14 @@ const formulas = {
         }
       };
       walk(strings.explain, 'explain');
+      walk(strings.acids.prelab, 'acids.prelab');   // the lesson 2 pre-lab
       return { contents: JSON.stringify(out), loader: 'json', watchFiles: [`${ROOT}/data/strings.en.json`, `${ROOT}/data/worlds.json`] };
     });
   },
 };
 
 // lesson 1 (app.js) and lesson 2 (acids/acids.js), each one classic script with the data inside
-for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js']]) {
+for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js'], ['src/prelab.js', 'acids/prelab/prelab.js']]) {
   await esbuild.build({
     entryPoints: [`${ROOT}/${entry}`],
     bundle: true,

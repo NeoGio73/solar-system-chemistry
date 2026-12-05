@@ -397,6 +397,7 @@ function showSource(title, path, v) {
   $('source-body').scrollTop = 0;
   $('dlg-source').showModal();
 }
+const minus = (s) => String(s).replace(/^-/, '−');   // a true minus sign
 const num = (path) => { const v = val(path); return `${numText(v)}${v.unit ? ' ' + v.unit : ''}`; };
 const pct = (path, n = 2) => `${Number((val(path).value * 100).toPrecision(n))} %`;
 
@@ -412,7 +413,7 @@ function renderData() {
       card(C('venus_altitude'), 'venus.cloud_altitude'),
       card(C('venus_how'), 'venus.acid_how_known', val('venus.acid_how_known').value, () => { done.s2 = true; renderProcedure(); }),
       card(C('venus_no_ph'), 'worked.venus_molality', A('cards.venus_no_ph_text', { pct: `${val('examples.venus_acid_g').value / val('examples.droplet_basis_g').value * 100} %`, m: num('worked.venus_molality') })));
-    if (org) list.push(card(C('venus_h0'), 'chemistry.h0_98', A('cards.venus_h0_text', { h75: numText(val('chemistry.h0_75')), h98: numText(val('chemistry.h0_98')), h100: numText(val('chemistry.h0_100')) })),
+    if (org) list.push(card(C('venus_h0'), 'chemistry.h0_98', A('cards.venus_h0_text', { h75: minus(numText(val('chemistry.h0_75'))), h98: minus(numText(val('chemistry.h0_98'))), h100: minus(numText(val('chemistry.h0_100'))) })),
       card(C('venus_amino'), 'venus.amino_acids_in_acid', val('venus.amino_acids_in_acid').value));
     list.push(card(C('venus_debate'), 'venus.acid_debate', val('venus.acid_debate').value));
   } else if (worldKey === 'mars') {

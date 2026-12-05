@@ -202,6 +202,22 @@ with sync_playwright() as p:
                 if cut: pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(700)
                 for msg in pg.evaluate(LAYOUT): problems.append(f'lesson 2 {size} {w}{" cutaway" if cut else ""}: {msg}')
             pg.screenshot(path=str(out / f'L2-9-{size}-{w}.png'))
+    # the lesson 2 pre-lab, at both levels: text filled, formulas drawn, every question answers back
+    pg.set_viewport_size({'width': 1100, 'height': 900})
+    pre = (base2.rsplit('/', 1)[0] + '/prelab/index.html')
+    for lv, nq in (('', 4), ('?level=organic', 6)):
+        pg.goto(pre + lv)
+        pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+        txt = pg.inner_text('body')
+        if '{' in txt or '[[' in txt or 'acids.' in txt: problems.append(f'pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
+        if pg.locator('.katex-error').count(): problems.append(f'pre-lab {lv or "intro"}: a formula did not render')
+        if pg.locator('.q').count() != nq: problems.append(f'pre-lab {lv or "intro"}: expected {nq} questions')
+        for q in pg.locator('.q').all():
+            q.locator('.options button[data-right=true]').click()
+        if pg.locator('.feedback b.right').count() != nq: problems.append(f'pre-lab {lv or "intro"}: not every right answer was marked right')
+        pg.locator('.jump').first.click()
+        if 'M' not in pg.inner_text('#readout'): problems.append('pre-lab: the scale explorer readout is empty')
+        pg.screenshot(path=str(out / f'L2-5-prelab{lv.replace("?", "-").replace("=", "-")}.png'), full_page=True)
     b.close()
 
 if server: server.terminate()

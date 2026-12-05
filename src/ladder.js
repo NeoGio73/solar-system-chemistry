@@ -25,7 +25,7 @@ export function ladderSVG(level) {
     + txt(x(neutral), 14, A('neutral', { t: `${numText(val('chemistry.reference_temperature'))} ${val('chemistry.reference_temperature').unit}` }), { anchor: 'middle', fill: C.ink2, size: 10.5 });
   // Venus: off the bottom of the scale
   const vNote = level === 'organic'
-    ? A('venus_off_organic', { h75: numText(val('chemistry.h0_75')), h98: numText(val('chemistry.h0_98')) })
+    ? A('venus_off_organic', { h75: numText(val('chemistry.h0_75')).replace('-', '−'), h98: numText(val('chemistry.h0_98')).replace('-', '−') })
     : A('venus_off');
   b += txt(8, rows.venus + 4, esc(t('acids.worlds.venus.name')));
   b += `<line x1="${x(1.6)}" y1="${rows.venus}" x2="${X0 - 2}" y2="${rows.venus}" stroke="${C.venus}" stroke-width="3"/>`

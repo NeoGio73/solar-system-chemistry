@@ -901,6 +901,136 @@
         "temperature": "All constants are the textbook values at {t}; the oceans of Earth and Enceladus are colder."
       },
       "maps": "The surface maps are NASA, USGS and JAXA images; the credits are in THIRD-PARTY-NOTICES.md. The Venus surface map is a radar image, shown in grey; it is not what Venus looks like to the eye."
+    },
+    "prelab": {
+      "_about": "The lesson 2 pre-lab (acids/prelab/index.html), laid out like the pre-labs of the owner's CHM1020 virtual labs. Keys f1, f2 … are formulas in TeX, made into HTML with KaTeX when the page is built; [[path]] fills a value from data/worlds.json.",
+      "title": "Pre-lab review · Acid Clouds and Alkaline Oceans",
+      "eyebrow": "Pre-lab review · Acid Clouds and Alkaline Oceans",
+      "hook": "One scale, four worlds",
+      "dek": "About ten minutes. Read it before the simulation, try the scale explorer, then check yourself with the questions at the end.",
+      "dek_organic": "About fifteen minutes at the organic level. Read it before the simulation, try the scale explorer, then check yourself with the questions at the end.",
+      "open": "Open the simulation →",
+      "level_note": "You are reading the {level} level.",
+      "switch_organic": "Switch to the organic level",
+      "switch_intro": "Switch to the intro level",
+      "what": {
+        "head": "What pH tells you",
+        "p1": "Acids add hydronium ions (H₃O⁺) to water; bases add hydroxide ions (OH⁻) or take H⁺ away. pH counts the hydronium ions, backwards: the more H₃O⁺, the lower the pH.",
+        "f1": "\\text{pH} = -\\log\\,[\\text{H}_3\\text{O}^+]",
+        "p2": "In any water solution the two ions are tied together by the ion product of water, Kw. At {t}, Kw is {kw}, so neutral water has pH 7. Above 7 a solution is basic, below 7 it is acidic.",
+        "f2": "K_w = [\\text{H}_3\\text{O}^+][\\text{OH}^-] = [[chemistry.kw_25c]]\\ \\text{mol}^2/\\text{L}^2"
+      },
+      "ten": {
+        "head": "Every step is ten times",
+        "p1": "Each step down the pH scale means ten times more H₃O⁺. Even 0.1 of a pH unit matters: Earth's surface ocean fell from pH {then} in {year} to {now} today.",
+        "f1": "\\frac{10^{-[[earth.ocean_ph]]}\\ \\cancel{\\text{mol/L}}}{10^{-[[earth.ocean_ph_preindustrial]]}\\ \\cancel{\\text{mol/L}}} = 10^{0.1} = [[worked.acidification_ratio]]",
+        "p2": "That is {pct} more H₃O⁺ in the same volume of seawater."
+      },
+      "explore": {
+        "head": "Explore the scale",
+        "help": "Move the slider (or use the arrow keys) to change the pH. The readout gives [H₃O⁺] and [OH⁻] at {t}. The buttons jump to the worlds of this lesson.",
+        "slider": "pH",
+        "readout": "pH {ph}: [H₃O⁺] = {h} M, [OH⁻] = {oh} M. {kind}",
+        "acidic": "Acidic.",
+        "basic": "Basic.",
+        "neutral": "Neutral.",
+        "mars": "Mars soil",
+        "earth": "Earth's ocean",
+        "enceladus": "Enceladus ocean"
+      },
+      "known": {
+        "head": "Measured or inferred?",
+        "p1": "Only two of the four values in this lesson were measured. The others are worked out from other measurements, so they carry more doubt, and scientists can disagree about them.",
+        "measured": "measured",
+        "inferred": "inferred",
+        "venus": "Venus: the acid strength of the cloud droplets comes from how the droplets bend light, compared with laboratory acid.",
+        "mars": "Mars: the Phoenix lander mixed soil with water in a small beaker and read the pH with a sensor.",
+        "earth": "Earth: ships and buoys measure the pH of seawater directly.",
+        "enceladus": "Enceladus: the pH of the hidden ocean is worked out from the salts and gases in its spray. The estimates range from {low} to {high}."
+      },
+      "limits": {
+        "head": "When pH stops working",
+        "p1": "The pH scale is made for dilute solutions in water. Venus's cloud droplets are mostly acid, with little water. A droplet of {pct} sulfuric acid by mass has a molality of {m}:",
+        "f1": "[[examples.venus_acid_g]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}\\times\\frac{1\\ \\text{mol H}_2\\text{SO}_4}{[[chemistry.molar_mass_h2so4]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}} = [[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4",
+        "f2": "\\frac{[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}{[[worked.venus_water_g]]\\ \\cancel{\\text{g water}}}\\times\\frac{1000\\ \\cancel{\\text{g water}}}{1\\ \\text{kg water}} = [[worked.venus_molality]]\\ \\frac{\\text{mol H}_2\\text{SO}_4}{\\text{kg water}}",
+        "p2": "At that strength there is too little water for [H₃O⁺] to mean what it means in a dilute solution, so the simulation shows Venus below the bottom of the pH scale.",
+        "organic_head": "Hammett acidity",
+        "o1": "Chemists measure acidity in concentrated acid with the Hammett acidity function, H₀. A weak base B is dissolved in the acid, and the share of it that picks up a proton (BH⁺) is measured with its colour. H₀ continues the pH scale below zero.",
+        "o2": "For {p75} sulfuric acid by mass H₀ is {h75}; for {p98}, {h98}; for pure acid, {h100}. A more negative H₀ means a stronger acid. These are not pH values: an H₀ of {h100} does not mean 10¹² mol/L of H₃O⁺.",
+        "pf1": "H_0 = \\text{p}K_{\\text{BH}^+} + \\log\\frac{[\\text{B}]}{[\\text{BH}^+]}"
+      },
+      "charge": {
+        "head": "Charge states",
+        "p1": "Whether an acid group keeps its proton depends on the pH and its pKa. The fraction still protonated is:",
+        "f1": "f_{\\text{HA}} = \\frac{1}{1+10^{\\,\\text{pH}-\\text{p}K_a}}",
+        "p2": "Glycine's amino group has pK₂ = {pk2} (Lehninger). In Earth's ocean, at pH {earth}, {fe} of the amino groups are −NH₃⁺ and glycine is a zwitterion. At Enceladus's pH {enc}, only {fenc} are, so glycine is mostly the −1 anion:",
+        "f2": "f_{\\text{NH}_3^+} = \\frac{1}{1+10^{\\,[[enceladus.ocean_ph_2025_best]]-[[chemistry.glycine_pk2]]}} = [[worked.glycine_nh3_enceladus]]",
+        "p3": "Carboxylic acids such as acetic acid (pKa {pka}) are almost entirely ionised on Mars, Earth and Enceladus alike."
+      },
+      "sim": {
+        "head": "In the simulation",
+        "p1": "The same numbered steps sit beside the 3D view. Each step number turns green, with a tick, when the step is done."
+      },
+      "check": {
+        "head": "Check yourself",
+        "help": "Not graded, and nothing is saved. Pick an answer to see whether it is right and why; you can change your answer as often as you like.",
+        "right": "Right.",
+        "wrong": "Not quite.",
+        "try": "Try another answer.",
+        "score": "{n} of {total} right so far.",
+        "q1": {
+          "q": "Earth's ocean is at pH {earth}; Enceladus's ocean is estimated at pH {enc}. Which holds more H₃O⁺ per liter, and by about how much?",
+          "why": "Earth's pH is lower, so it has more H₃O⁺. The pH values differ by {diff}, and 10 raised to that power is about {ratio}.",
+          "a1": "Earth's ocean, about {ratio} times more",
+          "a2": "Enceladus's ocean, about {ratio} times more",
+          "a3": "Earth's ocean, about 2.5 times more",
+          "a4": "They hold the same"
+        },
+        "q2": {
+          "q": "Earth's surface ocean went from pH {then} to {now}. What happened to [H₃O⁺]?",
+          "why": "A drop of 0.1 pH unit multiplies [H₃O⁺] by 10 to the power 0.1, which is about {ratio}.",
+          "a1": "It rose by about {pct}",
+          "a2": "It fell by about 10 %",
+          "a3": "It rose by about 1 %",
+          "a4": "It rose ten times"
+        },
+        "q3": {
+          "q": "Which of these pH values was measured directly?",
+          "why": "Phoenix read the pH with a sensor in its beaker. Enceladus's pH is worked out from the spray, and Venus's acid strength from how the droplets bend light.",
+          "a1": "The Mars soil solution (Phoenix)",
+          "a2": "Enceladus's ocean",
+          "a3": "Venus's cloud droplets",
+          "a4": "All three"
+        },
+        "q4": {
+          "q": "Why does the simulation put Venus's cloud droplets below the bottom of the pH scale?",
+          "why": "A droplet of {pct} sulfuric acid by mass has a molality of {m}; pH is made for dilute solutions in water.",
+          "a1": "They are mostly acid with little water, so the dilute-solution pH scale does not apply",
+          "a2": "They are neutral",
+          "a3": "They contain no acid at all",
+          "a4": "No one has studied them"
+        },
+        "q5": {
+          "q": "At Enceladus's pH {enc}, glycine's amino group (pK₂ = {pk2}) is mostly:",
+          "why": "The pH is above the pKa, so most amino groups lose the proton; only {f} keep it.",
+          "a1": "−NH₂, without the extra proton",
+          "a2": "−NH₃⁺, with the extra proton",
+          "a3": "Half and half",
+          "a4": "Gone: glycine breaks apart"
+        },
+        "q6": {
+          "q": "Sulfuric acid at {p98} has H₀ = {h98}; at {p75} it has H₀ = {h75}. Which is the stronger acid?",
+          "why": "A more negative H₀ means a stronger acid, just as a lower pH does.",
+          "a1": "The {p98} acid",
+          "a2": "The {p75} acid",
+          "a3": "They are the same",
+          "a4": "H₀ cannot compare them"
+        },
+        "ready": "Ready? Open the simulation and work through the numbered steps."
+      },
+      "sources": {
+        "head": "Sources"
+      }
     }
   }
 }

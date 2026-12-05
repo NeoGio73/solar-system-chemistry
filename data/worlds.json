@@ -792,7 +792,8 @@
       "source": "University of Freiburg, \"Solvent-Independent Unifying Acidity\" table of water–sulfuric acid mixtures; H0 values from Hammett, L. P. & Deyrup, A. J. 1932, J. Am. Chem. Soc. 54, 2721",
       "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
       "status": "sourced",
-      "sig": 3
+      "sig": 3,
+      "mass_percent": 75
     },
     "h0_98": {
       "value": -10.44,
@@ -801,7 +802,8 @@
       "source": "University of Freiburg, \"Solvent-Independent Unifying Acidity\" table of water–sulfuric acid mixtures; H0 values from Hammett, L. P. & Deyrup, A. J. 1932, J. Am. Chem. Soc. 54, 2721",
       "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
       "status": "sourced",
-      "sig": 4
+      "sig": 4,
+      "mass_percent": 98
     },
     "h0_100": {
       "value": -11.93,
@@ -810,7 +812,8 @@
       "source": "University of Freiburg, \"Solvent-Independent Unifying Acidity\" table of water–sulfuric acid mixtures; H0 values from Hammett, L. P. & Deyrup, A. J. 1932, J. Am. Chem. Soc. 54, 2721",
       "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
       "status": "sourced",
-      "sig": 4
+      "sig": 4,
+      "mass_percent": 100
     },
     "reference_temperature": {
       "value": 25,
