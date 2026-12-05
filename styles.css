@@ -210,3 +210,16 @@ dialog form { margin-top: 16px; }
   .tabs { position: sticky; top: 0; z-index: 5; background: var(--panel); }
 }
 .leaves { margin: 4px 0 6px; padding-left: 20px; } .leaves li { margin: 3px 0; } #about-body h3 { font-size: 15px; margin: 14px 0 4px; }
+/* lesson 2: the numbered procedure (step numbers turn green, with a tick, when done), the pH ladder, the level chips */
+.procedure { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.procedure .step { display: flex; gap: 10px; align-items: flex-start; }
+.procedure .n { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.procedure .step.done .n { border-color: var(--good); background: var(--good); color: var(--ground); }
+.procedure .what { padding-top: 3px; }
+.procedure .sr-done { color: var(--good); font-size: 13px; }
+.pic.ladder { width: 100%; height: auto; margin-top: 8px; }
+.ladder-legend { list-style: none; padding: 0; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink2); }
+.ladder-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.level-pick { margin-right: 2px; }
+a.btn { text-decoration: none; }
+.start-card #level-note { margin-top: 2px; }

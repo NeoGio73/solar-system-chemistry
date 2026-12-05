@@ -1,4 +1,4 @@
-// Builds app.js: one classic script with three.js, the code and the data files inside it, so the tool opens
+// Builds app.js (lesson 1) and acids/acids.js (lesson 2): each one classic script with three.js, the code and the data files inside it, so the tool opens
 // straight from a folder (index.html double-clicked) as well as from a web server. Run with: npm run build
 //
 // The formulas of the "About this value" boxes (data/strings.en.json, explain section; keys f1, f2 … and
@@ -55,14 +55,17 @@ const formulas = {
   },
 };
 
-await esbuild.build({
-  entryPoints: [`${ROOT}/src/main.js`],
-  bundle: true,
-  minify: true,
-  format: 'iife',
-  target: 'es2020',
-  outfile: `${ROOT}/app.js`,
-  legalComments: 'eof',
-  logLevel: 'info',
-  plugins: [formulas],
-});
+// lesson 1 (app.js) and lesson 2 (acids/acids.js), each one classic script with the data inside
+for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js']]) {
+  await esbuild.build({
+    entryPoints: [`${ROOT}/${entry}`],
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    target: 'es2020',
+    outfile: `${ROOT}/${outfile}`,
+    legalComments: 'eof',
+    logLevel: 'info',
+    plugins: [formulas],
+  });
+}

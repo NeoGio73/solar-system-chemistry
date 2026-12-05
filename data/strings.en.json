@@ -741,5 +741,166 @@
     "describe_spray": "Close-up of a crack in Enceladus's south pole where the spray starts, not to scale. Ice walls rise on both sides to the surface at the top. At the bottom is salty water. Water vapour, small dots, rises fast from the water. Bubbles burst at the surface and throw up droplets that freeze into salt-rich grains, drawn as diamonds; most of these big grains fall back. Higher up, vapour condenses into small round salt-poor grains, which escape out of the top of the crack.",
     "describe_hint_spray": "A second button, “{label}”, opens a close-up of the crack where the spray starts.",
     "swipe": "Swipe the picture sideways to see all of it."
+  },
+  "acids": {
+    "_about": "Lesson 2, Acid Clouds and Alkaline Oceans (acids/index.html and acids/prelab/). Numbers come from data/worlds.json through the {placeholders}.",
+    "title": "Acid Clouds and Alkaline Oceans",
+    "subtitle": "Ocean Worlds · lesson 2",
+    "start": {
+      "eyebrow": "Ocean Worlds · lesson 2",
+      "lead": "Four worlds on one pH scale: acid clouds on Venus, mildly basic soil on Mars, Earth's ocean, and the alkaline ocean of Enceladus. Read the pre-lab first, then choose a world.",
+      "choose": "Choose a world",
+      "prelab": "Read the pre-lab",
+      "level": "Level",
+      "level_note_intro": "Intro level: pH, [H₃O⁺], [OH⁻] and what each value rests on.",
+      "level_note_organic": "Organic level: adds pKa, charge states, Hammett acidity and the organic molecules found on these worlds."
+    },
+    "level": {
+      "intro": "Intro",
+      "organic": "Organic",
+      "label": "Level"
+    },
+    "top": {
+      "prelab": "Pre-lab"
+    },
+    "worlds": {
+      "venus": {
+        "name": "Venus",
+        "host": "planet",
+        "pick": "Clouds of sulfuric acid",
+        "map_credit": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: drawn for this tool",
+        "map_credit_clouds": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: Akatsuki UVI maps pieced together (JAXA)"
+      },
+      "mars": {
+        "name": "Mars",
+        "host": "planet",
+        "pick": "Soil the Phoenix lander tested",
+        "map_credit": "Surface: Viking colour mosaic MDIM 2.1 (NASA/JPL/USGS, NASA Ames)"
+      },
+      "earth": {
+        "name": "Earth",
+        "host": "planet",
+        "pick": "An ocean slowly turning more acidic",
+        "map_credit": "Surface: Blue Marble Next Generation, April 2004 (NASA Earth Observatory)"
+      },
+      "enceladus": {
+        "name": "Enceladus",
+        "host": "moon of Saturn",
+        "pick": "An alkaline ocean under ice",
+        "map_credit": "Surface: Cassini map, enhanced colour (NASA/JPL-Caltech/SSI/LPI)"
+      }
+    },
+    "labels": {
+      "venus": "Venus",
+      "clouds": "Cloud deck: droplets of sulfuric acid",
+      "air": "Clear, hot air below the clouds",
+      "ground": "Rocky surface",
+      "mars": "Mars",
+      "phoenix": "Phoenix landing site",
+      "pole": "North polar ice cap",
+      "earth": "Earth",
+      "ocean": "Surface ocean"
+    },
+    "tabs": {
+      "data": "Data",
+      "ladder": "pH ladder",
+      "procedure": "Procedure",
+      "describe": "Text view"
+    },
+    "intro": {
+      "venus": "Venus is wrapped in a deck of clouds made of droplets of concentrated sulfuric acid. No probe has dipped a pH meter into one: the acid strength is inferred from how the droplets bend light.",
+      "mars": "In 2008 the Phoenix lander scooped soil near the north pole of Mars, mixed it with water in a small beaker and measured the pH. It is the only pH ever measured on another planet.",
+      "earth": "Earth's surface ocean is slightly basic. As it takes up carbon dioxide from the air, its pH is slowly falling.",
+      "enceladus": "Salts and gases in the spray of Enceladus let scientists work out the pH of the ocean under its ice. It is a model result, not a measurement, and the estimates differ."
+    },
+    "cards": {
+      "venus_acid": "Acid in the cloud droplets",
+      "venus_altitude": "Height of the cloud deck",
+      "venus_how": "How it is known",
+      "venus_no_ph": "Why no pH for Venus?",
+      "venus_no_ph_text": "These droplets are mostly acid with little water, so the pH scale, made for dilute solutions in water, does not apply. A droplet of {pct} acid by mass has a molality of {m}.",
+      "venus_h0": "Hammett acidity (H₀)",
+      "venus_h0_text": "H₀ continues the pH scale into concentrated acid: {h75} for 75 % sulfuric acid, {h98} for 98 %, {h100} for pure acid. A more negative H₀ means a stronger acid.",
+      "venus_debate": "Another view",
+      "venus_amino": "Amino acids in sulfuric acid",
+      "mars_ph": "pH of the soil solution",
+      "mars_how": "How it was measured",
+      "mars_how_text": "One part soil to {ratio} parts water, by volume, at {temp}.",
+      "mars_buffer": "What sets the pH",
+      "mars_perchlorate": "Perchlorate in the soil",
+      "mars_perchlorate_text": "{mm} in the soil solution, or {mass}. Perchlorate is the conjugate base of a very strong acid, so it does not make the soil acidic.",
+      "mars_organics": "Organic molecules on Mars",
+      "earth_ph": "Surface ocean pH today",
+      "earth_1860": "Surface ocean pH in 1860",
+      "earth_change": "How much more acidic",
+      "earth_change_text": "From pH {then} to {now}: {pct} more H₃O⁺ in the same volume of seawater.",
+      "earth_2024": "Measured global mean, 2024",
+      "enc_best": "Best estimate (2025)",
+      "enc_2025": "Range from phosphates (2025)",
+      "enc_2015": "Estimate from carbonates (2015)",
+      "enc_range": "All published estimates",
+      "enc_carbonate": "Carbonate or bicarbonate?",
+      "enc_carbonate_text": "At pH {ph}, [CO₃²⁻]/[HCO₃⁻] = {enc}; in Earth's ocean it is {earth}.",
+      "enc_organics": "Organic molecules in the spray",
+      "glycine": "Glycine's amino group",
+      "glycine_earth_text": "In Earth's ocean, {f} of glycine's amino groups carry H⁺ (−NH₃⁺): glycine is mostly the zwitterion, net charge 0.",
+      "glycine_enc_text": "At Enceladus's pH {ph}, only {f} of the amino groups carry H⁺: glycine is mostly the −1 anion.",
+      "bennu": "Amino acids from asteroid Bennu",
+      "acetate": "Acetic acid in the soil solution",
+      "acetate_text": "At pH {ph}, {f} of acetic acid is present as acetate (CH₃COO⁻): carboxylic acids are ionised here."
+    },
+    "ladder": {
+      "head": "Four worlds on one pH scale",
+      "help": "Shapes show what kind of value each is: a filled circle is a measurement, a bar is a range of model estimates, a diamond is a best estimate, an open circle is a past value.",
+      "axis": "pH",
+      "acidic": "more acidic",
+      "basic": "more basic",
+      "neutral": "neutral at {t}",
+      "venus_off": "below the bottom of the scale",
+      "venus_off_organic": "below the scale: H₀ {h75} to {h98}",
+      "mars": "Mars soil (Phoenix)",
+      "earth": "Earth's ocean today",
+      "enceladus": "Enceladus ocean",
+      "legend_measured": "measured",
+      "legend_range": "range of estimates",
+      "legend_best": "best estimate",
+      "legend_past": "past value",
+      "alt": "A vertical pH scale. Mars soil at pH {mars}; Earth's ocean at {earth} today and {earth1860} in 1860; Enceladus's ocean estimated between {enc_low} and {enc_high}, best estimate {enc_best}; Venus's cloud droplets below the bottom of the scale.",
+      "organics_head": "Organic molecules found beyond Earth"
+    },
+    "procedure": {
+      "head": "Procedure",
+      "help": "Work through the steps in order. Each step number turns green, with a tick, when it is done.",
+      "done": "done",
+      "s1": "Open Venus. Turn on the cutaway and find the cloud deck.",
+      "s2": "On the Data tab, read how strong the acid in the droplets is, and open “{link}” to see how it is known.",
+      "s3": "Open Mars. Find the Phoenix landing site and read the pH of the soil solution.",
+      "s4": "Open Earth. Compare the surface ocean pH today with the pH in {year}.",
+      "s5": "Open Enceladus. Read the estimates of its ocean pH and which one the worksheet uses.",
+      "s6": "Open the pH ladder and find all four worlds on it.",
+      "end": "All steps done. Answer the worksheet questions with the values you read."
+    },
+    "describe": {
+      "venus": "Venus, drawn as a ball of pale yellow cloud. The cloud deck is made of droplets of sulfuric acid.",
+      "venus_cut_on": "The cutaway is open: from the outside in, the cloud deck, the clear hot air below it, and the rocky surface, whose map is a radar image.",
+      "venus_cut_off": "The cutaway is closed.",
+      "mars": "Mars, a reddish planet, turning slowly. A glowing marker shows the Phoenix landing site in the far north, near the polar ice cap.",
+      "earth": "Earth, turning slowly, with the Pacific Ocean facing you at the start.",
+      "enceladus": "Enceladus, a small icy moon, with spray rising from cracks near its south pole. Its ocean lies under the ice.",
+      "enceladus_cut_on": "The cutaway is open: the ice shell, the salty ocean and the rocky core.",
+      "enceladus_cut_off": "The cutaway is closed."
+    },
+    "about": {
+      "title": "About this lesson",
+      "what": "Lesson 2 of Ocean Worlds puts four worlds on one pH scale and asks what each value rests on: a measurement, a model or an inference. Every number comes from the sources linked under Show source.",
+      "leaves_head": "What this model leaves out",
+      "leaves": {
+        "scale": "Sizes, distances and layer thicknesses are drawn for clarity, not to scale.",
+        "venus": "The droplets are drawn as one even deck; their acid strength changes with height.",
+        "mars": "The Phoenix value is for soil mixed with water in the lander's beaker, not for liquid water on Mars.",
+        "temperature": "All constants are the textbook values at {t}; the oceans of Earth and Enceladus are colder."
+      },
+      "maps": "The surface maps are NASA, USGS and JAXA images; the credits are in THIRD-PARTY-NOTICES.md. The Venus surface map is a radar image, shown in grey; it is not what Venus looks like to the eye."
+    }
   }
 }

@@ -4,7 +4,7 @@
 - every {placeholder} in the strings file is filled somewhere in the code, and no string is empty
 - the author's name appears only in data/config.json (so a review copy can hide it)
 - no number with a unit is typed into src/ (science belongs in data/)
-- app.js is up to date with src/ and data/ (rebuilds and compares)
+- app.js and acids/acids.js are up to date with src/ and data/ (rebuilds and compares)
 """
 import json, re, subprocess, sys, pathlib, hashlib
 
@@ -65,7 +65,7 @@ for path, s in walk_strings(strings):
     if not isinstance(s, str) or not s.strip(): errors.append(f'strings {path}: empty')
 
 author = config['author']
-for f in list((ROOT / 'src').glob('*.js')) + [ROOT / 'index.html', ROOT / 'data/strings.en.json', ROOT / 'data/worlds.json']:
+for f in list((ROOT / 'src').glob('*.js')) + [ROOT / 'index.html', ROOT / 'acids/index.html', ROOT / 'data/strings.en.json', ROOT / 'data/worlds.json']:
     if author.split()[-1] in f.read_text(): errors.append(f'{f.relative_to(ROOT)}: names the author (keep it in data/config.json only)')
 
 UNIT = re.compile(r"""['"`][^'"`\n]*\b\d+(\.\d+)?\s?(km|nm|mmol|mol|g/|kg|%|h\b|K\b|°C)""")
@@ -74,11 +74,14 @@ for f in (ROOT / 'src').glob('*.js'):
         if UNIT.search(line) and not line.strip().startswith(('//', '/*', '*')):
             errors.append(f'{f.relative_to(ROOT)}:{i}: a number with a unit in code; move it to data/worlds.json')
 
-before = hashlib.sha256((ROOT / 'app.js').read_bytes()).hexdigest() if (ROOT / 'app.js').exists() else ''
+BUNDLES = ['app.js', 'acids/acids.js']
+digest = lambda f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() if (ROOT / f).exists() else ''
+before = {f: digest(f) for f in BUNDLES}
 r = subprocess.run(['node', 'tools/build.mjs'], cwd=ROOT, capture_output=True, text=True)
 if r.returncode: errors.append('build failed:\n' + r.stderr)
-elif hashlib.sha256((ROOT / 'app.js').read_bytes()).hexdigest() != before:
-    errors.append('app.js was out of date; it has been rebuilt, so commit the new app.js')
+else:
+    for f in BUNDLES:
+        if digest(f) != before[f]: errors.append(f'{f} was out of date; it has been rebuilt, so commit the new {f}')
 
 print('\n'.join(errors) if errors else 'check passed')
 sys.exit(1 if errors else 0)

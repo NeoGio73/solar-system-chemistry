@@ -135,16 +135,22 @@ export function imageTexture(img, srgb = true) {
 // The surface maps (from NASA and USGS images; see THIRD-PARTY-NOTICES.md) live in maps/maps-<tier>.js, one
 // classic script per graphics tier, so the tool still opens from a folder. Each is loaded the first time its tier
 // is used. If a file is missing the scenes fall back to maps drawn at start.
+// Lesson 2 has its own files (maps/acids-<tier>.js, window.SSC_MAPS_ACIDS), read with the `set` option.
 const MAP_FILE = { ultra: 'ultra', high: 'high', medium: 'medium', low: 'medium' };
+const MAP_SETS = {
+  ocean: { global: 'SSC_MAPS', file: 'maps', names: ['enceladus', 'europa', 'jupiter', 'saturn', 'rings'] },
+  acids: { global: 'SSC_MAPS_ACIDS', file: 'acids', names: ['venus', 'venus_clouds', 'mars', 'earth', 'enceladus'] },
+};
 const mapCache = {};
-export function loadMaps(tier) {
-  const key = MAP_FILE[tier];
-  if (mapCache[key]) return mapCache[key];
-  mapCache[key] = new Promise((resolve) => {
+export function loadMaps(tier, { set = 'ocean', base = '' } = {}) {
+  const S = MAP_SETS[set];
+  const key = MAP_FILE[tier], ck = `${set}-${key}`;
+  if (mapCache[ck]) return mapCache[ck];
+  mapCache[ck] = new Promise((resolve) => {
     const done = () => {
-      const m = window.SSC_MAPS && window.SSC_MAPS[key];
-      if (!m) { delete mapCache[key]; resolve(null); return; }
-      const names = ['enceladus', 'europa', 'jupiter', 'saturn', 'rings'];
+      const m = window[S.global] && window[S.global][key];
+      if (!m) { delete mapCache[ck]; resolve(null); return; }
+      const names = S.names.filter((n) => m[n]);
       Promise.all(names.map((n) => new Promise((r) => {
         const img = new Image();
         img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => r(img));
@@ -156,14 +162,14 @@ export function loadMaps(tier) {
         resolve(out);
       });
     };
-    if (window.SSC_MAPS && window.SSC_MAPS[key]) { done(); return; }
+    if (window[S.global] && window[S.global][key]) { done(); return; }
     const s = document.createElement('script');
-    s.src = `maps/maps-${key}.js`;
+    s.src = `${base}maps/${S.file}-${key}.js`;
     s.onload = done;
-    s.onerror = () => { delete mapCache[key]; resolve(null); };
+    s.onerror = () => { delete mapCache[ck]; resolve(null); };
     document.head.appendChild(s);
   });
-  return mapCache[key];
+  return mapCache[ck];
 }
 
 /** Turns a moon about its axis so a spot on its map faces a viewer at `toward` (both in the moon's own frame). */
@@ -258,7 +264,7 @@ export function setCut(layers, planes, on) {
 // Two flat half-rings per layer, one on each cut plane, textured in the shader: ice (pale, faintly layered,
 // with cracks), water (deep blue, darker with depth, slowly shimmering), rock (grainy, with lighter specks).
 // The faces are fixed in the world, like the cut. Thicknesses are drawn for clarity, not to scale.
-export const CAP = { ice: 0, water: 1, rock: 2 };
+export const CAP = { ice: 0, water: 1, rock: 2, cloud: 3, air: 4 };
 export function makeCaps(parts, sun) {
   const group = new THREE.Group();
   const mats = [];
@@ -299,6 +305,17 @@ export function makeCaps(parts, sun) {
             col *= 0.78 + 0.45 * smoothstep(0.3, 0.75, fbm(q)) * (0.4 + 0.6 * d);   // soft, drifting light
             col += vec3(0.25, 0.35, 0.4) * step(0.94, n(p * 120.0 + vec3(0.0, uTime * 0.2, 0.0))) * 0.25;   // specks drifting in the water
             glow = 0.3;
+          } else if (uKind == 3) {
+            // cloud deck (lesson 2, Venus): pale yellow haze, denser lower down, with fine drifting droplets
+            col = mix(vec3(0.78, 0.66, 0.36), vec3(0.95, 0.89, 0.70), smoothstep(0.0, 1.0, d));
+            col *= 0.86 + 0.22 * fbm(p * 7.0 + vec3(uTime * 0.05, 0.0, 0.0));
+            col += vec3(0.10, 0.09, 0.05) * step(0.93, n(p * 140.0 + vec3(uTime * 0.12, 0.0, 0.0)));
+            glow = 0.12;
+          } else if (uKind == 4) {
+            // clear lower atmosphere (lesson 2, Venus): thick, hot and orange-brown, darker towards the ground
+            col = mix(vec3(0.36, 0.17, 0.06), vec3(0.62, 0.38, 0.16), smoothstep(0.0, 1.0, d));
+            col *= 0.92 + 0.12 * fbm(p * 4.0);
+            glow = 0.1;
           } else {
             // rock: grainy brown-grey, darker pores and lighter mineral specks
             float g = fbm(p * 10.0);

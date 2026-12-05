@@ -475,7 +475,8 @@
       "source": "World Meteorological Organization, \"Monitoring Ocean Carbon and Ocean Acidification\"",
       "url": "https://wmo.int/node/25059",
       "status": "sourced",
-      "sig": 2
+      "sig": 2,
+      "date": "1860"
     },
     "ocean_ph_1985": {
       "value": 8.11,
@@ -810,6 +811,15 @@
       "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
       "status": "sourced",
       "sig": 4
+    },
+    "reference_temperature": {
+      "value": 25,
+      "unit": "°C",
+      "what": "Temperature at which the textbook constants (Ka, Kw) are given; pH 7 is neutral only at this temperature",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
     }
   },
   "constants": {
@@ -1797,6 +1807,24 @@
       "source": "Freissinet, C. et al. 2025, PNAS, doi:10.1073/pnas.2420580122; NASA, \"NASA's Curiosity Rover Detects Largest Organic Molecules Found on Mars\" (24 March 2025)",
       "url": "https://science.nasa.gov/missions/mars-science-laboratory/nasas-curiosity-rover-detects-largest-organic-molecules-found-on-mars/",
       "status": "sourced"
+    },
+    "phoenix_lat": {
+      "value": 68.22,
+      "unit": "° N",
+      "what": "Latitude of the Phoenix landing site",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced",
+      "sig": 4
+    },
+    "phoenix_lon": {
+      "value": 234.25,
+      "unit": "° E",
+      "what": "Longitude of the Phoenix landing site (areocentric, east)",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced",
+      "sig": 5
     }
   },
   "bennu": {
