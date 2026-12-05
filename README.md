@@ -1,5 +1,7 @@
 # Ocean Worlds: the chemistry of the solar system
 
+<a href="https://neogio73.github.io/solar-system-chemistry/"><img src="images/enceladus-spray.jpg" alt="Enceladus in the 3D view, with the spray of ice grains rising from its south pole and Saturn behind; tagged Not to scale." width="100%"></a>
+
 A browser tool for learning solution chemistry from the hidden oceans of Saturn's moon Enceladus and
 Jupiter's moon Europa. It is the materials for the astroEDU activity "Salty Oceans Under Ice" (ages 16–19,
 secondary and first-year university chemistry), and is built to carry later lessons on other worlds.
@@ -10,12 +12,18 @@ secondary and first-year university chemistry), and is built to carry later less
 - **Europa, "An ocean that conducts":** Jupiter's magnetic field sweeping past Europa, the field a
   conducting salty ocean makes in response (switch the inside between ocean and solid ice), a conductivity
   check (pure water, ice, salt water), and the sodium chloride Hubble found in young chaos terrain.
-
 - **Close-ups inside the moons:** with the cutaway open, buttons on the cut face fly in to three boundaries,
   drawn at the scale of molecules: Enceladus's seafloor (silica grains and hydrogen from hot water and rock),
   the crack where Enceladus's spray starts (evaporation, salt-rich and salt-poor grains), and Europa's
   ice–ocean boundary (salt pushed out of freezing ice into brine). Each lists its evidence as measured,
   inferred or not known yet, and works a solutions problem with full dimensional analysis.
+
+<p>
+<a href="https://neogio73.github.io/solar-system-chemistry/"><img src="images/enceladus-cutaway.jpg" alt="Cutaway of Enceladus showing the ice shell, salty ocean and rocky core, with the two close-up buttons on the cut face." width="32%"></a>
+<a href="https://neogio73.github.io/solar-system-chemistry/"><img src="images/seafloor-closeup.jpg" alt="The seafloor close-up: hot water dissolving silica from the rock, silica grains forming as it cools, and hydrogen gas, with the evidence tagged as measured." width="32%"></a>
+<a href="https://neogio73.github.io/solar-system-chemistry/"><img src="images/europa-field.jpg" alt="Europa with Jupiter's magnetic field lines, the field made by its ocean, the Galileo spacecraft's path, and Jupiter behind." width="32%"></a>
+</p>
+<p><em>Screenshots from the tool (click to open it). Surface maps: NASA, JPL and USGS; see THIRD-PARTY-NOTICES.md.</em></p>
 
 Every value shown comes from `data/worlds.json`, with its unit, source, link and status. The 3D views are
 not to scale and say so. Nothing about the student is stored or sent; the only thing kept in the browser

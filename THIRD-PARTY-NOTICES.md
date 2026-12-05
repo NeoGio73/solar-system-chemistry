@@ -39,3 +39,9 @@ audible by the mission teams; they are only resized and evened out in level:
   Iowa; audio by the University of Iowa Radio and Plasma Wave Group, licensed CC BY 3.0
   (https://creativecommons.org/licenses/by/3.0/).
   https://space.physics.uiowa.edu/plasma-wave/juno/audio/202209/jno-E45-LFRH-Europa-fuh-22-272-0836-1006-blk.html
+
+## Pictures in the README
+
+The pictures in `images/` are screenshots of this tool. The surface maps of Enceladus, Europa, Jupiter and
+Saturn seen in them are the NASA, JPL and USGS images credited above, which are in the public domain; the
+rest of each picture is this project's own work, under the licences in this repository.
