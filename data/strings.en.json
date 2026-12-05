@@ -322,6 +322,9 @@
         "p1": "Why does the water evaporate so fast? A liquid boils when its vapour pressure matches the pressure above it. Above the water in the crack there is almost no pressure, so the water boils even though it is near its freezing point. Dissolved salt lowers the vapour pressure a little: a colligative property, like the lowering of the freezing point.",
         "further_note": "more chemistry, for older students",
         "assume": "The worked grain uses a round size inside the measured range and the example salt content, treats the grain's density as that of ice, and counts all the salt as NaCl."
+      },
+      "ocean_ph_2025_best": {
+        "why": "Phosphate takes different forms at different pH. The ratio of HPO₄²⁻ to PO₄³⁻ in the ice grains works like a pH indicator, and this is the authors' best estimate from it. It is a model result, not a measurement."
       }
     },
     "earth": {
@@ -681,6 +684,56 @@
         "term": "vapour pressure",
         "match": "vapour pressure",
         "define": "The pressure of the gas above a liquid when they are in balance; it rises with temperature."
+      }
+    },
+    "worked": {
+      "venus_molality": {
+        "why": "Molality counts moles of solute per kilogram of solvent. It shows how little water there is in a Venus droplet, far too little for the dilute-solution pH scale.",
+        "s1": "Take a droplet of known mass and split it into acid and water with the percent by mass. Change grams of acid to moles:",
+        "f1": "[[examples.venus_acid_g]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol H}_2\\text{SO}_4}{[[chemistry.molar_mass_h2so4]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}}=[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4",
+        "s2": "Divide by the kilograms of water:",
+        "f2": "\\dfrac{[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}{[[worked.venus_water_g]]\\ \\cancel{\\text{g water}}}\\times\\dfrac{1000\\ \\cancel{\\text{g water}}}{1\\ \\text{kg water}}=[[worked.venus_molality]]\\ \\dfrac{\\text{mol H}_2\\text{SO}_4}{\\text{kg water}}",
+        "assume": "The weakest acid in the measured range is used, so this is the least extreme droplet."
+      },
+      "acidification_percent": {
+        "why": "Each pH unit is a factor of ten in [H₃O⁺], so even a drop of 0.1 is a large change.",
+        "s1": "Compare [H₃O⁺] today with [H₃O⁺] in 1860:",
+        "f1": "\\dfrac{10^{-[[earth.ocean_ph]]}\\ \\cancel{\\text{mol/L}}}{10^{-[[earth.ocean_ph_preindustrial]]}\\ \\cancel{\\text{mol/L}}}=10^{0.1}=[[worked.acidification_ratio]]",
+        "s2": "Turn the factor into a percent rise, the figure the World Meteorological Organization reports:",
+        "f2": "\\left([[worked.acidification_ratio]]-1\\right)\\times 100\\ \\% = [[worked.acidification_percent]]\\ \\%"
+      },
+      "carbonate_ratio_enceladus": {
+        "why": "The bicarbonate ion is a weak acid. Which form wins, HCO₃⁻ or CO₃²⁻, depends on how much H₃O⁺ is around.",
+        "s1": "From the Ka expression, the ratio of the two forms is Ka divided by [H₃O⁺]. At Enceladus's pH:",
+        "f1": "\\dfrac{[\\text{CO}_3^{2-}]}{[\\text{HCO}_3^-]}=\\dfrac{K_a}{[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_hco3]]\\ \\cancel{\\text{mol/L}}}{[[worked.enceladus_h3o]]\\ \\cancel{\\text{mol/L}}}=[[worked.carbonate_ratio_enceladus]]",
+        "s2": "In Earth's ocean, with far more H₃O⁺, the same ratio is small, so bicarbonate wins there:",
+        "f2": "\\dfrac{[[chemistry.ka_hco3]]\\ \\cancel{\\text{mol/L}}}{[[worked.earth_h3o]]\\ \\cancel{\\text{mol/L}}}=[[worked.carbonate_ratio_earth]]",
+        "assume": "Ka is the textbook value for room temperature; Enceladus's ocean is colder."
+      },
+      "glycine_nh3_enceladus": {
+        "why": "An amino group keeps its extra proton (−NH₃⁺) when the pH is below its pKa and loses it when the pH is above. The share still protonated sets glycine's charge.",
+        "s1": "With pK₂ of glycine's amino group from Lehninger, at Enceladus's pH:",
+        "f1": "f_{\\text{NH}_3^+}=\\dfrac{1}{1+10^{\\,\\text{pH}-\\text{p}K_2}}=\\dfrac{1}{1+10^{\\,[[enceladus.ocean_ph_2025_best]]-[[chemistry.glycine_pk2]]}}=[[worked.glycine_nh3_enceladus]]"
+      },
+      "glycine_nh3_earth": {
+        "why": "Below its pKa, an amino group keeps its extra proton, so in Earth's ocean glycine is mostly the zwitterion.",
+        "s1": "At Earth's ocean pH:",
+        "f1": "f_{\\text{NH}_3^+}=\\dfrac{1}{1+10^{\\,[[earth.ocean_ph]]-[[chemistry.glycine_pk2]]}}=[[worked.glycine_nh3_earth]]"
+      },
+      "acetate_fraction_mars": {
+        "why": "A carboxylic acid gives up its proton when the pH is well above its pKa, so it is present as the carboxylate ion.",
+        "s1": "The share present as acetate at the Phoenix soil pH:",
+        "f1": "f_{\\text{A}^-}=\\dfrac{K_a}{K_a+[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_acetic]]}{[[chemistry.ka_acetic]]+10^{-[[mars.soil_ph]]}}=[[worked.acetate_fraction_mars]]"
+      }
+    },
+    "mars": {
+      "soil_ph": {
+        "why": "This is the only pH ever measured on another planet. The lander's Wet Chemistry Laboratory mixed a scoop of soil with water and read the pH with a sensor; carbonate in the soil holds it slightly basic."
+      }
+    },
+    "venus": {
+      "cloud_acid": {
+        "why": "No probe has measured a droplet's acidity directly. Light bends by a different amount in acids of different strength, so the strength is found by comparing how Venus's droplets bend light with laboratory spectra of sulfuric acid."
       }
     }
   },
