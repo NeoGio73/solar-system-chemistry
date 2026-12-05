@@ -23,7 +23,7 @@ Read this at the start of every session, before changing any code.
 9. **Graphics tiers** (Ultra, High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
    in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository).
 10. **Before every commit:** `npm run build`, `python3 tools/check.py`, and `python3 test/browser.py`.
-    Commit `app.js` with the change.
+    Commit `app.js` (and `acids/acids.js`, `acids/prelab/prelab.js`) with the change.
 11. **Git:** author name `NeoGio73`, email as in the owner's other repositories. Keep the co-author and
     session lines at the end of each commit message. Do not change repository settings or enable hosting.
 
@@ -54,3 +54,11 @@ After any change, the browser test must show no three.js warnings at any tier.
 - `maps/maps-<tier>.js`: the NASA and USGS surface maps as data: URLs, one classic script per tier (Low uses
   Medium), loaded the first time a tier is used. Built by `python3 tools/maps.py <folder of downloaded images>`;
   the list of images and every change made to them is at the top of that script. Credits: THIRD-PARTY-NOTICES.md.
+- Lesson 2, Acid Clouds and Alkaline Oceans (branch `lesson2-data` until it is shared): `acids/index.html` runs
+  `acids/acids.js`, built from `src/acids.js` (start screen, four worlds, panel with Data, pH ladder, numbered
+  Procedure and Text view; `?level=organic`, never stored). Scenes: `src/planets.js` (Venus with the cloud-deck
+  cutaway, Mars with the Phoenix site, Earth) and `src/enceladus.js`. The ladder is `src/ladder.js`. The pre-lab is
+  `acids/prelab/index.html` with `acids/prelab/prelab.js` from `src/prelab.js` and its own light style sheet, laid
+  out like the owner's CHM1020 pre-labs. Words in `acids` of `strings.en.json`; maps in `maps/acids-<tier>.js`,
+  built by `python3 tools/maps_acids.py <downloads> <lesson 1 images>`. Lesson 1 must stay unchanged while
+  astroEDU reviews it.

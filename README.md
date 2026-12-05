@@ -29,6 +29,14 @@ Every value shown comes from `data/worlds.json`, with its unit, source, link and
 not to scale and say so. Nothing about the student is stored or sent; the only thing kept in the browser
 is the graphics choice.
 
+## Lesson 2: Acid Clouds and Alkaline Oceans
+
+Four worlds on one pH scale: the sulfuric-acid clouds of Venus, the soil the Phoenix lander tested on Mars,
+Earth's ocean and the alkaline ocean of Enceladus. Open `acids/index.html` (pre-lab: `acids/prelab/index.html`).
+It has an intro level and an organic level (`?level=organic`: Hammett acidity, charge states, organic molecules
+found beyond Earth), a pH ladder drawn from the data, and a numbered procedure whose step numbers turn green as
+each step is done.
+
 ## Using it
 
 - **Online:** <https://neogio73.github.io/solar-system-chemistry/>
@@ -47,8 +55,8 @@ other tools; students can change it there or with the Graphics button. Address o
 - "About this value" boxes: words and formulas (TeX) in the `explain` section of `data/strings.en.json`;
   worked results in `data/worlds.json` under `worked`, each with the formula `tools/check.py` recomputes.
 - Code: `src/`. It holds no science values; `tools/check.py` fails if a number with a unit appears there.
-- Build: `npm install`, then `npm run build` writes `app.js` (one script with three.js, the code and the
-  data inside, so the tool opens from a folder). Commit `app.js` with every change.
+- Build: `npm install`, then `npm run build` writes `app.js`, `acids/acids.js` and `acids/prelab/prelab.js` (each
+  one script with the code and the data inside, so the tool opens from a folder). Commit them with every change.
 - Surface maps: real NASA and USGS maps of Enceladus, Europa, Jupiter and Saturn's rings live in `maps/`
   (one script per graphics tier, loaded when that tier is first used). To rebuild them, download the images
   listed at the top of `tools/maps.py` into one folder and run `python3 tools/maps.py <that folder>`
