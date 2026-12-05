@@ -28,6 +28,21 @@ educational use with credit. The maps are resized; what else is changed is liste
 
 The star field and the faces of the cutaway are drawn by the code.
 
+## Images for lesson 2, Acid Clouds and Alkaline Oceans (in maps/acids-*.js, built by tools/maps_acids.py)
+Resized; what else is changed is listed in tools/maps_acids.py. The Enceladus map is the one credited above.
+
+- Venus surface: Venus Magellan Global C3-MDIR Mosaic 2025m. USGS Astrogeology Science Center; NASA/JPL.
+  Radar brightness, shown in grey; public domain.
+  https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m
+- Mars: Mars Viking Colorized Global Mosaic (MDIM 2.1), the 1 km reduction "Mars_Viking_MDIM21_ClrMosaic_1km.jpg"
+  on Wikimedia Commons. NASA/JPL/USGS; colorized by NASA Ames. Public domain.
+  https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m
+- Earth: Blue Marble Next Generation with Topography and Bathymetry, April 2004. NASA Earth Observatory
+  (Reto Stöckli). https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry
+- Venus cloud tops (when built): Akatsuki UVI longitude-latitude map data v1.1, 365 nm. Murakami, S. et al.,
+  JAXA Data Archives and Transmission System, doi:10.17597/isas.darts/vco-00016; CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Several maps are pieced together; see tools/maps_acids.py.
+
 ## Sounds (in sounds/, built by tools/sounds.py)
 Space is silent. The background sound (drone, spray hiss, field hum) is made by the code with the Web Audio
 API and is not a recording. The Listen cards play these real recordings of radio and plasma waves, made
