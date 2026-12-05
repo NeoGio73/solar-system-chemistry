@@ -942,13 +942,6 @@
       "status": "model",
       "sig": 1
     },
-    "enceladus_ph": {
-      "value": 11,
-      "unit": "",
-      "what": "Enceladus ocean pH used in the lesson 2 worked examples",
-      "note": "Inside the published estimates (about 11 to 12 in 2015; 10.1 to 11.6 in 2025); the range of 8 to 12 is shown beside it. Chosen with the teacher on 5 December 2026.",
-      "status": "model"
-    },
     "venus_acid_g": {
       "value": 75,
       "unit": "g H₂SO₄",
@@ -1525,16 +1518,16 @@
       "status": "calculated"
     },
     "enceladus_h3o": {
-      "value": 1e-11,
+      "value": 2.5e-11,
       "unit": "mol/L",
-      "what": "[H₃O⁺] in Enceladus's ocean at the example pH",
-      "formula": "10**(-examples.enceladus_ph)",
+      "what": "[H₃O⁺] in Enceladus's ocean at pH 10.6, the 2025 best estimate",
+      "formula": "10**(-enceladus.ocean_ph_2025_best)",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
     },
     "earth_over_enceladus": {
-      "value": 790,
+      "value": 320.0,
       "unit": "",
       "what": "How many times more H₃O⁺ per liter Earth's ocean holds than Enceladus's",
       "formula": "worked.earth_h3o/worked.enceladus_h3o",
@@ -1543,18 +1536,18 @@
       "status": "calculated"
     },
     "enceladus_oh": {
-      "value": 0.001,
+      "value": 0.0004,
       "unit": "mol/L",
-      "what": "[OH⁻] in Enceladus's ocean at the example pH, using Kw at 25 °C",
+      "what": "[OH⁻] in Enceladus's ocean at pH 10.6, using Kw at 25 °C",
       "formula": "chemistry.kw_25c/worked.enceladus_h3o",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
     },
     "enceladus_oh_0c": {
-      "value": 0.00011,
+      "value": 4.5e-05,
       "unit": "mol/L",
-      "what": "[OH⁻] at the example pH if the water is at 0 °C (the \"Did you know?\" box)",
+      "what": "[OH⁻] at pH 10.6 if the water is at 0 °C (the \"Did you know?\" box)",
       "formula": "chemistry.kw_0c/worked.enceladus_h3o",
       "source": "Worked out here",
       "sig": 2,
@@ -1615,9 +1608,9 @@
       "status": "calculated"
     },
     "carbonate_ratio_enceladus": {
-      "value": 4.7,
+      "value": 1.9,
       "unit": "",
-      "what": "[CO₃²⁻]/[HCO₃⁻] in Enceladus's ocean at the example pH",
+      "what": "[CO₃²⁻]/[HCO₃⁻] in Enceladus's ocean at pH 10.6",
       "formula": "chemistry.ka_hco3/worked.enceladus_h3o",
       "source": "Worked out here",
       "sig": 2,
@@ -1633,9 +1626,9 @@
       "status": "calculated"
     },
     "phosphate_ratio_enceladus": {
-      "value": 24,
+      "value": 60.0,
       "unit": "",
-      "what": "[HPO₄²⁻]/[PO₄³⁻] in Enceladus's ocean at the example pH",
+      "what": "[HPO₄²⁻]/[PO₄³⁻] in Enceladus's ocean at pH 10.6",
       "formula": "worked.enceladus_h3o/chemistry.ka_hpo4",
       "source": "Worked out here",
       "sig": 2,
@@ -1651,10 +1644,10 @@
       "status": "calculated"
     },
     "glycine_nh3_enceladus": {
-      "value": 0.038,
+      "value": 0.091,
       "unit": "",
-      "what": "Fraction of glycine's amino groups protonated (−NH₃⁺) in Enceladus's ocean at the example pH",
-      "formula": "1/(1 + 10**(examples.enceladus_ph - chemistry.glycine_pk2))",
+      "what": "Fraction of glycine's amino groups protonated (−NH₃⁺) in Enceladus's ocean at pH 10.6",
+      "formula": "1/(1 + 10**(enceladus.ocean_ph_2025_best - chemistry.glycine_pk2))",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
