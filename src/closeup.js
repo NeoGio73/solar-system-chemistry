@@ -20,10 +20,10 @@ function setup(canvas) {
 
 function labeller(ctx) {
   return function label(text, x, y, color, align = 'left') {
-    ctx.font = '600 12.5px "Barlow Semi Condensed", sans-serif';
+    ctx.font = '600 15px "Barlow Semi Condensed", sans-serif';
     ctx.textAlign = align;
     const w = ctx.measureText(text).width, x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
-    ctx.fillStyle = 'rgba(11,14,17,0.72)'; ctx.fillRect(x0 - 5, y - 13, w + 10, 18);
+    ctx.fillStyle = 'rgba(11,14,17,0.72)'; ctx.fillRect(x0 - 5, y - 15, w + 10, 21);
     ctx.fillStyle = color; ctx.fillText(text, x, y);
   };
 }
@@ -121,7 +121,7 @@ export function createSeafloor(canvas, vars, reducedMotion) {
       ctx.beginPath(); ctx.arc(m.x - 3, m.y, 3, 0, Math.PI * 2); ctx.arc(m.x + 3, m.y, 3, 0, Math.PI * 2); ctx.fill();
     }
     label(t('zoom.lbl_rock'), 14, H - 12, '#d8c7b0');
-    label(t('zoom.lbl_hot', vars), VENT + 16, ROCK - 30, '#f0b07a');
+    label(t('zoom.lbl_hot', vars), VENT + 16, ROCK - 38, '#f0b07a');
     label(t('zoom.lbl_cool'), W - 14, 22, '#a9d8f0', 'right');
     label(t('zoom.lbl_dissolve'), VENT + 16, ROCK - 10, '#d9e6ee');
     label(t('zoom.lbl_precip'), 14, coolY - 40, '#ffffff');
