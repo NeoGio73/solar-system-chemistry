@@ -1,5 +1,5 @@
 {
-  "_about": "Every science value the tool shows. Each entry has a value (or low and high), a unit, a source with a link, and a status: sourced (taken from the source), calculated (worked out here from sourced values), model (a choice made for the simulation, with the reason in note). Nothing scientific is typed into src/. Checked against the sources on 4 December 2026.",
+  "_about": "Every science value the tool shows. Each entry has a value (or low and high), a unit, a source with a link, and a status: sourced (taken from the source), calculated (worked out here from sourced values), model (a choice made for the simulation, with the reason in note). Nothing scientific is typed into src/. Checked against the sources on 4 December 2026; lesson 2 values added 5 December 2026.",
   "enceladus": {
     "salt_rich_grain_salt": {
       "low": 0.5,
@@ -167,6 +167,52 @@
       "what": "Why Enceladus's ocean does not freeze",
       "source": "NASA JPL, \"Powering Saturn's Active Ocean Moon\" (2017), on Choblet, G. et al. 2017, Nature Astronomy 1, 841–847",
       "url": "https://www.jpl.nasa.gov/news/powering-saturns-active-ocean-moon/",
+      "status": "sourced"
+    },
+    "ocean_ph_2015": {
+      "low": 11,
+      "high": 12,
+      "qualifier": "about",
+      "unit": "",
+      "what": "pH of Enceladus's ocean from carbonate salts and CO₂ in the plume (model)",
+      "source": "Glein, C. R., Baross, J. A. & Waite, J. H. 2015, Geochimica et Cosmochimica Acta 162, 202–219 (arXiv:1502.01946)",
+      "url": "https://arxiv.org/abs/1502.01946",
+      "status": "sourced"
+    },
+    "ocean_ph_2025": {
+      "low": 10.1,
+      "high": 11.6,
+      "unit": "",
+      "what": "pH of Enceladus's ocean from the ratio of HPO₄²⁻ to PO₄³⁻ in plume ice grains (model)",
+      "source": "Glein, C. R. & Truong, N. 2025, Icarus 441, 116717, doi:10.1016/j.icarus.2025.116717 (arXiv:2506.20937)",
+      "url": "https://arxiv.org/abs/2506.20937",
+      "status": "sourced"
+    },
+    "ocean_ph_2025_best": {
+      "value": 10.6,
+      "qualifier": "about",
+      "unit": "",
+      "what": "Best estimate of Enceladus's ocean pH from phosphates",
+      "source": "Glein, C. R. & Truong, N. 2025, Icarus 441, 116717, doi:10.1016/j.icarus.2025.116717 (arXiv:2506.20937)",
+      "url": "https://arxiv.org/abs/2506.20937",
+      "status": "sourced",
+      "sig": 3
+    },
+    "ocean_ph_range": {
+      "low": 8,
+      "high": 12,
+      "unit": "",
+      "what": "Range of published estimates of Enceladus's ocean pH, from weakly to strongly alkaline",
+      "source": "Summary in arXiv:2512.19183 (Raman spectroscopy of salt deposits from a simulated Enceladus ocean), citing Glein et al. 2015, Fifer et al. and others",
+      "url": "https://arxiv.org/pdf/2512.19183",
+      "status": "sourced"
+    },
+    "organics_fresh": {
+      "value": "Aliphatic and cyclic esters and ethers, some with C=C double bonds, in ice grains minutes old from the plume",
+      "unit": "",
+      "what": "Organic molecules in fresh plume grains (Cassini Cosmic Dust Analyzer, flyby E5)",
+      "source": "Khawaja, N. et al. 2025, Nature Astronomy; NASA JPL, \"NASA Cassini Study Finds Organics 'Fresh' From Ocean of Enceladus\" (18 November 2025)",
+      "url": "https://www.jpl.nasa.gov/news/nasa-cassini-study-finds-organics-fresh-from-ocean-of-enceladus/",
       "status": "sourced"
     }
   },
@@ -411,6 +457,43 @@
       "source": "National Snow and Ice Data Center, \"Science of Sea Ice\"",
       "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
       "status": "sourced"
+    },
+    "ocean_ph": {
+      "value": 8.1,
+      "qualifier": "about",
+      "unit": "",
+      "what": "Mean pH of Earth's surface ocean today",
+      "source": "Jiang, L.-Q. et al. 2023, \"Acidification of the global surface ocean: what we have learned from observations\", Oceanography 36 (NOAA PMEL and AOML)",
+      "url": "https://tos.org/oceanography/article/acidification-of-the-global-surface-ocean-what-we-have-learned-from-observations",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ocean_ph_preindustrial": {
+      "value": 8.2,
+      "unit": "",
+      "what": "Mean pH of Earth's surface ocean in 1860, before industrial CO₂",
+      "source": "World Meteorological Organization, \"Monitoring Ocean Carbon and Ocean Acidification\"",
+      "url": "https://wmo.int/node/25059",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ocean_ph_1985": {
+      "value": 8.11,
+      "unit": "",
+      "what": "Global mean surface seawater pH in 1985",
+      "source": "European Environment Agency, \"Ocean acidification\" indicator",
+      "url": "https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification",
+      "status": "sourced",
+      "sig": 3
+    },
+    "ocean_ph_2024": {
+      "value": 8.04,
+      "unit": "",
+      "what": "Global mean surface seawater pH in 2024",
+      "source": "European Environment Agency, \"Ocean acidification\" indicator",
+      "url": "https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification",
+      "status": "sourced",
+      "sig": 3
     }
   },
   "chemistry": {
@@ -563,6 +646,170 @@
       "url": "https://cameo.mfa.org/wiki/Ice",
       "status": "sourced",
       "sig": 3
+    },
+    "atomic_weight_s": {
+      "value": 32.06,
+      "unit": "g/mol",
+      "what": "Atomic weight of sulfur",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 4
+    },
+    "molar_mass_h2so4": {
+      "value": 98.07,
+      "unit": "g/mol",
+      "what": "Molar mass of sulfuric acid, H₂SO₄",
+      "formula": "2*chemistry.atomic_weight_h + chemistry.atomic_weight_s + 4*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "kw_25c": {
+      "value": 1e-14,
+      "unit": "mol²/L²",
+      "what": "Ion product of water, Kw, at 25 °C (the textbook convention; pH 7 is neutral)",
+      "source": "Dornshuld, E., Chemistry (Mississippi State University), 5.3 Auto-ionization of Water",
+      "url": "https://dornshuld.chemistry.msstate.edu/books/chemistry/auto-ionization-of-water.html",
+      "status": "sourced",
+      "sig": 2
+    },
+    "kw_0c": {
+      "value": 1.12e-15,
+      "unit": "mol²/L²",
+      "what": "Ion product of water, Kw, at 0 °C (pKw 14.95)",
+      "source": "OpenStax Chemistry 2e, Appendix E, Water Properties, Table 3 (Kw and pKw at different temperatures)",
+      "url": "https://pressbooks.online.ucf.edu/chemistryfundamentals/chapter/water-properties-2/",
+      "status": "sourced",
+      "sig": 3
+    },
+    "neutral_ph_0c": {
+      "value": 7.47,
+      "unit": "",
+      "what": "pH of pure water at 0 °C",
+      "source": "Dornshuld, E., Chemistry (Mississippi State University), 5.3 Auto-ionization of Water, table of Kw, pKw and pH of pure water",
+      "url": "https://dornshuld.chemistry.msstate.edu/books/chemistry/auto-ionization-of-water.html",
+      "status": "sourced",
+      "sig": 3
+    },
+    "ka_acetic": {
+      "value": 1.8e-05,
+      "unit": "mol/L",
+      "what": "Ka of acetic acid, CH₃CO₂H at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ka_h2co3": {
+      "value": 4.3e-07,
+      "unit": "mol/L",
+      "what": "Ka of carbonic acid, H₂CO₃ (first ionization) at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ka_hco3": {
+      "value": 4.7e-11,
+      "unit": "mol/L",
+      "what": "Ka of the bicarbonate ion, HCO₃⁻ (second ionization of carbonic acid) at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ka_h3po4": {
+      "value": 0.0075,
+      "unit": "mol/L",
+      "what": "Ka of phosphoric acid, H₃PO₄ at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ka_h2po4": {
+      "value": 6.2e-08,
+      "unit": "mol/L",
+      "what": "Ka of the dihydrogen phosphate ion, H₂PO₄⁻ at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ka_hpo4": {
+      "value": 4.2e-13,
+      "unit": "mol/L",
+      "what": "Ka of the hydrogen phosphate ion, HPO₄²⁻ at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "ka_hso4": {
+      "value": 0.012,
+      "unit": "mol/L",
+      "what": "Ka of the hydrogen sulfate ion, HSO₄⁻ at 25 °C",
+      "source": "OpenStax Chemistry 2e, Appendix H, Ionization Constants of Weak Acids (Ka at 25 °C)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "status": "sourced",
+      "sig": 2
+    },
+    "glycine_pk1": {
+      "value": 2.34,
+      "unit": "",
+      "what": "pK₁ of glycine (α-carboxyl group)",
+      "source": "Nelson, D. L., Cox, M. M. & Hoskins, A. A., Lehninger Principles of Biochemistry, 8th ed. (Macmillan Learning, 2021), Table 3-1",
+      "url": "https://www.macmillanlearning.com/lehninger",
+      "status": "sourced",
+      "sig": 3
+    },
+    "glycine_pk2": {
+      "value": 9.6,
+      "unit": "",
+      "what": "pK₂ of glycine (α-amino group)",
+      "source": "Nelson, D. L., Cox, M. M. & Hoskins, A. A., Lehninger Principles of Biochemistry, 8th ed. (Macmillan Learning, 2021), Table 3-1",
+      "url": "https://www.macmillanlearning.com/lehninger",
+      "status": "sourced",
+      "sig": 3
+    },
+    "glycine_pi": {
+      "value": 5.97,
+      "unit": "",
+      "what": "Isoelectric point (pI) of glycine",
+      "formula": "(chemistry.glycine_pk1 + chemistry.glycine_pk2)/2",
+      "source": "Nelson, D. L., Cox, M. M. & Hoskins, A. A., Lehninger Principles of Biochemistry, 8th ed. (Macmillan Learning, 2021), Table 3-1",
+      "url": "https://www.macmillanlearning.com/lehninger",
+      "status": "calculated",
+      "sig": 3
+    },
+    "h0_75": {
+      "value": -6.55,
+      "unit": "",
+      "what": "Hammett acidity, H₀, of 75 % sulfuric acid by mass (H₀ replaces pH in concentrated acid)",
+      "source": "University of Freiburg, \"Solvent-Independent Unifying Acidity\" table of water–sulfuric acid mixtures; H0 values from Hammett, L. P. & Deyrup, A. J. 1932, J. Am. Chem. Soc. 54, 2721",
+      "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
+      "status": "sourced",
+      "sig": 3
+    },
+    "h0_98": {
+      "value": -10.44,
+      "unit": "",
+      "what": "Hammett acidity, H₀, of 98 % sulfuric acid by mass (H₀ replaces pH in concentrated acid)",
+      "source": "University of Freiburg, \"Solvent-Independent Unifying Acidity\" table of water–sulfuric acid mixtures; H0 values from Hammett, L. P. & Deyrup, A. J. 1932, J. Am. Chem. Soc. 54, 2721",
+      "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
+      "status": "sourced",
+      "sig": 4
+    },
+    "h0_100": {
+      "value": -11.93,
+      "unit": "",
+      "what": "Hammett acidity, H₀, of 100 % sulfuric acid by mass (H₀ replaces pH in concentrated acid)",
+      "source": "University of Freiburg, \"Solvent-Independent Unifying Acidity\" table of water–sulfuric acid mixtures; H0 values from Hammett, L. P. & Deyrup, A. J. 1932, J. Am. Chem. Soc. 54, 2721",
+      "url": "https://uni-freiburg.de/ppm/startseite/unified-acidity/",
+      "status": "sourced",
+      "sig": 4
     }
   },
   "constants": {
@@ -694,6 +941,27 @@
       "note": "A round value inside the measured size range (enceladus.salt_rich_grain_size), whether that range gives radius or diameter.",
       "status": "model",
       "sig": 1
+    },
+    "enceladus_ph": {
+      "value": 11,
+      "unit": "",
+      "what": "Enceladus ocean pH used in the lesson 2 worked examples",
+      "note": "Inside the published estimates (about 11 to 12 in 2015; 10.1 to 11.6 in 2025); the range of 8 to 12 is shown beside it. Chosen with the teacher on 5 December 2026.",
+      "status": "model"
+    },
+    "venus_acid_g": {
+      "value": 75,
+      "unit": "g H₂SO₄",
+      "what": "Sulfuric acid in 100 g of the example Venus droplet (75 % by mass, the low end of the measured range)",
+      "note": "100 g is a basis for the calculation; 75 % is the weakest acid in the published range, so the result is the least extreme.",
+      "status": "model"
+    },
+    "droplet_basis_g": {
+      "value": 100,
+      "unit": "g",
+      "what": "Mass of the example droplet solution (a basis for the calculation)",
+      "note": "A round basis that turns percent by mass into grams.",
+      "status": "model"
     }
   },
   "worked": {
@@ -1246,6 +1514,323 @@
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
+    },
+    "earth_h3o": {
+      "value": 7.94e-09,
+      "unit": "mol/L",
+      "what": "[H₃O⁺] in Earth's surface ocean at pH 8.1",
+      "formula": "10**(-earth.ocean_ph)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "enceladus_h3o": {
+      "value": 1e-11,
+      "unit": "mol/L",
+      "what": "[H₃O⁺] in Enceladus's ocean at the example pH",
+      "formula": "10**(-examples.enceladus_ph)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "earth_over_enceladus": {
+      "value": 790,
+      "unit": "",
+      "what": "How many times more H₃O⁺ per liter Earth's ocean holds than Enceladus's",
+      "formula": "worked.earth_h3o/worked.enceladus_h3o",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "enceladus_oh": {
+      "value": 0.001,
+      "unit": "mol/L",
+      "what": "[OH⁻] in Enceladus's ocean at the example pH, using Kw at 25 °C",
+      "formula": "chemistry.kw_25c/worked.enceladus_h3o",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "enceladus_oh_0c": {
+      "value": 0.00011,
+      "unit": "mol/L",
+      "what": "[OH⁻] at the example pH if the water is at 0 °C (the \"Did you know?\" box)",
+      "formula": "chemistry.kw_0c/worked.enceladus_h3o",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "acidification_ratio": {
+      "value": 1.26,
+      "unit": "",
+      "what": "Factor by which H₃O⁺ in the surface ocean has grown since 1860",
+      "formula": "10**(earth.ocean_ph_preindustrial - earth.ocean_ph)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "acidification_percent": {
+      "value": 26,
+      "unit": "%",
+      "what": "Rise in H₃O⁺ in the surface ocean since 1860",
+      "formula": "(worked.acidification_ratio - 1)*100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "venus_water_g": {
+      "value": 25,
+      "unit": "g",
+      "what": "Water in 100 g of the example droplet",
+      "formula": "examples.droplet_basis_g - examples.venus_acid_g",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "venus_acid_mol": {
+      "value": 0.765,
+      "unit": "mol H₂SO₄",
+      "what": "Moles of sulfuric acid in 100 g of the example droplet",
+      "formula": "examples.venus_acid_g/chemistry.molar_mass_h2so4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_molality": {
+      "value": 30.6,
+      "unit": "mol/kg",
+      "what": "Molality of sulfuric acid in a 75 % droplet",
+      "formula": "worked.venus_acid_mol/(worked.venus_water_g/1000)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "carbonate_ratio_earth": {
+      "value": 0.0059,
+      "unit": "",
+      "what": "[CO₃²⁻]/[HCO₃⁻] in Earth's ocean at pH 8.1",
+      "formula": "chemistry.ka_hco3/worked.earth_h3o",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "carbonate_ratio_enceladus": {
+      "value": 4.7,
+      "unit": "",
+      "what": "[CO₃²⁻]/[HCO₃⁻] in Enceladus's ocean at the example pH",
+      "formula": "chemistry.ka_hco3/worked.enceladus_h3o",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "phosphate_ratio_earth": {
+      "value": 19000.0,
+      "unit": "",
+      "what": "[HPO₄²⁻]/[PO₄³⁻] in Earth's ocean at pH 8.1",
+      "formula": "worked.earth_h3o/chemistry.ka_hpo4",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "phosphate_ratio_enceladus": {
+      "value": 24,
+      "unit": "",
+      "what": "[HPO₄²⁻]/[PO₄³⁻] in Enceladus's ocean at the example pH",
+      "formula": "worked.enceladus_h3o/chemistry.ka_hpo4",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "glycine_nh3_earth": {
+      "value": 0.969,
+      "unit": "",
+      "what": "Fraction of glycine's amino groups protonated (−NH₃⁺) in Earth's ocean",
+      "formula": "1/(1 + 10**(earth.ocean_ph - chemistry.glycine_pk2))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "glycine_nh3_enceladus": {
+      "value": 0.038,
+      "unit": "",
+      "what": "Fraction of glycine's amino groups protonated (−NH₃⁺) in Enceladus's ocean at the example pH",
+      "formula": "1/(1 + 10**(examples.enceladus_ph - chemistry.glycine_pk2))",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "acetate_fraction_mars": {
+      "value": 0.999,
+      "unit": "",
+      "what": "Fraction of acetic acid present as acetate at the Phoenix soil pH",
+      "formula": "chemistry.ka_acetic/(chemistry.ka_acetic + 10**(-mars.soil_ph))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    }
+  },
+  "venus": {
+    "_about": "Venus: the sulfuric-acid cloud deck. Added for lesson 2, Acid Clouds and Alkaline Oceans.",
+    "cloud_altitude": {
+      "low": 47,
+      "high": 70,
+      "unit": "km",
+      "what": "Altitude of Venus's dense cloud deck",
+      "source": "Dai, L., Titov, D. V., Shao, W. D., Zhang, X., Cui, J. & Fan, S. 2025, \"Venus Cloud Research: Progress and Perspectives\", Space Science Reviews (arXiv:2506.06164)",
+      "url": "https://arxiv.org/html/2506.06164v1",
+      "status": "sourced"
+    },
+    "cloud_acid": {
+      "low": 75,
+      "high": 98,
+      "unit": "% H₂SO₄ by mass",
+      "what": "Sulfuric acid in Venus's cloud droplets; the rest is mostly water",
+      "source": "Dai, L., Titov, D. V., Shao, W. D., Zhang, X., Cui, J. & Fan, S. 2025, \"Venus Cloud Research: Progress and Perspectives\", Space Science Reviews (arXiv:2506.06164)",
+      "url": "https://arxiv.org/html/2506.06164v1",
+      "status": "sourced"
+    },
+    "cloud_acid_upper": {
+      "value": 77,
+      "unit": "% H₂SO₄ by mass",
+      "qualifier": "about",
+      "what": "Acid strength of droplets in the upper clouds",
+      "source": "Dai, L., Titov, D. V., Shao, W. D., Zhang, X., Cui, J. & Fan, S. 2025, \"Venus Cloud Research: Progress and Perspectives\", Space Science Reviews (arXiv:2506.06164)",
+      "url": "https://arxiv.org/html/2506.06164v1",
+      "status": "sourced"
+    },
+    "cloud_acid_base": {
+      "value": 98,
+      "unit": "% H₂SO₄ by mass",
+      "qualifier": "about",
+      "what": "Acid strength of droplets near the cloud base, after they settle and lose water",
+      "source": "Dai, L., Titov, D. V., Shao, W. D., Zhang, X., Cui, J. & Fan, S. 2025, \"Venus Cloud Research: Progress and Perspectives\", Space Science Reviews (arXiv:2506.06164)",
+      "url": "https://arxiv.org/html/2506.06164v1",
+      "status": "sourced"
+    },
+    "acid_how_known": {
+      "value": "Inferred from the refractive index of the droplets, measured in visible and near-infrared light and compared with laboratory spectra of sulfuric acid solutions; no probe has measured a droplet's acidity directly",
+      "unit": "",
+      "what": "How the acid strength of Venus's clouds is known",
+      "source": "Dai, L., Titov, D. V., Shao, W. D., Zhang, X., Cui, J. & Fan, S. 2025, \"Venus Cloud Research: Progress and Perspectives\", Space Science Reviews (arXiv:2506.06164)",
+      "url": "https://arxiv.org/html/2506.06164v1",
+      "status": "sourced"
+    },
+    "acid_debate": {
+      "value": "Some researchers propose that ammonia or mineral dust partly neutralises some droplets, which would make them far less acidic (pH about 1 in one model); this is a model, not a measurement",
+      "unit": "",
+      "what": "A minority view on Venus's cloud acidity",
+      "source": "Bains, W. et al. 2021, PNAS 118, e2110889118 (\"Production of ammonia makes Venusian clouds habitable and explains observed cloud-level chemical anomalies\")",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719887",
+      "status": "sourced"
+    },
+    "amino_acids_in_acid": {
+      "value": "In the laboratory, the backbones of 19 of 20 protein amino acids stayed intact for four weeks in 81 % and 98 % sulfuric acid",
+      "unit": "",
+      "what": "Amino acids in Venus-strength sulfuric acid (laboratory test; nothing measured on Venus)",
+      "source": "Seager, M. D., Seager, S., Bains, W. & Petkowski, J. J. 2024, Astrobiology 24, 386–396, doi:10.1089/ast.2023.0082",
+      "url": "https://arxiv.org/abs/2401.01441",
+      "status": "sourced"
+    }
+  },
+  "mars": {
+    "_about": "Mars: Phoenix lander soil chemistry and Curiosity organics. Added for lesson 2.",
+    "phoenix_site": {
+      "value": "68.22° N, 234.25° E",
+      "unit": "latitude, longitude (areocentric)",
+      "what": "Phoenix landing site, Vastitas Borealis",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced"
+    },
+    "soil_ph": {
+      "value": 7.7,
+      "uncertainty": 0.3,
+      "unit": "",
+      "what": "pH of Phoenix soil mixed with water in the lander's Wet Chemistry Laboratory (2008)",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://planetary.chem.tufts.edu/Phoenix/WetChemLab.html",
+      "status": "sourced",
+      "sig": 2
+    },
+    "soil_ph_buffer": {
+      "value": "Carbonate buffering sets the pH of the soil solution",
+      "unit": "",
+      "what": "What controls the pH of the Phoenix soil solution",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced"
+    },
+    "soil_ratio": {
+      "value": "1 : 25",
+      "unit": "soil : solution, by volume",
+      "what": "How much soil went into the lander's beaker of water",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced"
+    },
+    "soil_temperature": {
+      "value": 8.4,
+      "uncertainty": 0.3,
+      "unit": "°C",
+      "what": "Temperature of the solution when the Rosy Red soil sample was added",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced",
+      "sig": 2
+    },
+    "perchlorate": {
+      "value": 2.7,
+      "uncertainty": 1,
+      "unit": "mM",
+      "what": "Perchlorate in the Rosy Red soil solution, the main anion",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "status": "sourced",
+      "sig": 2
+    },
+    "perchlorate_mass": {
+      "low": 0.4,
+      "high": 0.6,
+      "unit": "% ClO₄⁻ by mass of soil",
+      "what": "Perchlorate leached from each Phoenix soil sample",
+      "source": "Hecht, M. H. et al. 2009, Science 325, 64–67",
+      "url": "https://experts.arizona.edu/en/publications/detection-of-perchlorate-and-the-soluble-chemistry-of-martian-soi/",
+      "status": "sourced"
+    },
+    "organics": {
+      "value": "Decane, undecane and dodecane (chains of 10, 11 and 12 carbon atoms), the largest organic molecules found on Mars, possibly fragments of fatty acids",
+      "unit": "",
+      "what": "Organic molecules found by Curiosity in the Cumberland mudstone, Gale crater",
+      "source": "Freissinet, C. et al. 2025, PNAS, doi:10.1073/pnas.2420580122; NASA, \"NASA's Curiosity Rover Detects Largest Organic Molecules Found on Mars\" (24 March 2025)",
+      "url": "https://science.nasa.gov/missions/mars-science-laboratory/nasas-curiosity-rover-detects-largest-organic-molecules-found-on-mars/",
+      "status": "sourced"
+    }
+  },
+  "bennu": {
+    "_about": "Asteroid Bennu: OSIRIS-REx sample organics. Added for lesson 2 (organic level).",
+    "amino_acids": {
+      "value": 33,
+      "unit": "amino acids",
+      "what": "Amino acids found in the Bennu sample, including 14 of the 20 used in proteins; chiral ones racemic or nearly so",
+      "source": "Glavin, D. P. et al. 2025, Nature Astronomy, doi:10.1038/s41550-024-02472-9; NASA news release, 29 January 2025",
+      "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/",
+      "status": "sourced"
+    },
+    "protein_amino_acids": {
+      "value": 14,
+      "unit": "of the 20 protein amino acids",
+      "what": "Protein amino acids found in the Bennu sample",
+      "source": "Glavin, D. P. et al. 2025, Nature Astronomy, doi:10.1038/s41550-024-02472-9",
+      "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/",
+      "status": "sourced"
+    },
+    "nucleobases": {
+      "value": 5,
+      "unit": "of 5 nucleobases",
+      "what": "Nucleobases of DNA and RNA found in the Bennu sample (all five)",
+      "source": "Glavin, D. P. et al. 2025, Nature Astronomy, doi:10.1038/s41550-024-02472-9",
+      "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/",
+      "status": "sourced"
     }
   }
 }
