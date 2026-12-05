@@ -15,8 +15,10 @@ if mode == 'http':
     server = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     base = 'http://127.0.0.1:8765/index.html'
+    base2 = 'http://127.0.0.1:8765/acids/index.html'
 else:
     base = (ROOT / 'index.html').as_uri()
+    base2 = (ROOT / 'acids' / 'index.html').as_uri()
 
 problems = []
 with sync_playwright() as p:
@@ -145,6 +147,61 @@ with sync_playwright() as p:
                 if cut: pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(700)
                 for msg in pg.evaluate(LAYOUT): problems.append(f'{size} {w}{" cutaway" if cut else ""}: {msg}')
             pg.screenshot(path=str(out / f'9-{size}-{w}.png'))
+
+    # ---------------- lesson 2, Acid Clouds and Alkaline Oceans (acids/index.html)
+    pg.set_viewport_size({'width': 1400, 'height': 850})
+    def go2(q, wait=1500, world=True):
+        pg.goto(base2 + q)
+        pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
+        pg.wait_for_timeout(wait)
+        if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 2 {q}: the NASA/USGS maps did not load')
+    def unfilled(where, sel):
+        txt = pg.locator(sel).inner_text()
+        if '{' in txt or '[[' in txt or 'acids.' in txt: problems.append(f'lesson 2 {where}: an unfilled placeholder or a missing text')
+    go2('?tier=low', world=False)
+    pg.screenshot(path=str(out / 'L2-1-start.png'))
+    pg.get_by_role('button', name='Venus Clouds of sulfuric acid').click(); pg.wait_for_timeout(1500)
+    for w in ['venus', 'mars', 'earth', 'enceladus']:
+        pg.evaluate(f"window.__ssc.enterWorld('{w}')"); pg.wait_for_timeout(1500)
+        if not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 2 {w}: the maps did not load')
+        if w == 'venus':
+            pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(800)
+            if pg.locator('.lbl:visible').count() < 3: problems.append('lesson 2 venus: the cutaway labels are missing')
+            pg.locator('#tab-data button.src').first.click(); pg.wait_for_timeout(250); pg.keyboard.press('Escape')
+        pg.screenshot(path=str(out / f'L2-2-{w}.png'))
+        unfilled(w, '#tab-data')
+        btns = pg.locator('#tab-data button.src')
+        for i in range(btns.count()):
+            btns.nth(i).click(); pg.wait_for_timeout(200)
+            if pg.locator('#source-body .katex-error').count(): problems.append(f'lesson 2 {w} box {i + 1}: a formula did not render')
+            # a sourced value links to its source; a worked one says it was worked out here
+            if not pg.locator('#source-body a').count() and 'Worked out here' not in pg.locator('#source-body').inner_text():
+                problems.append(f'lesson 2 {w} box {i + 1}: no link to the source')
+            pg.keyboard.press('Escape'); pg.wait_for_timeout(120)
+    pg.get_by_role('tab', name='pH ladder').click(); pg.wait_for_timeout(300)
+    if not pg.locator('#tab-ladder svg.ladder[aria-label]').count(): problems.append('lesson 2: no pH ladder')
+    unfilled('ladder', '#tab-ladder')
+    pg.locator('#tab-ladder').screenshot(path=str(out / 'L2-3-ladder.png'))
+    pg.get_by_role('tab', name='Procedure').click(); pg.wait_for_timeout(300)
+    if pg.locator('#tab-procedure .step.done').count() != 6: problems.append(f'lesson 2: {pg.locator("#tab-procedure .step.done").count()} of 6 steps marked done after doing all six')
+    unfilled('procedure', '#tab-procedure')
+    pg.locator('#tab-procedure').screenshot(path=str(out / 'L2-4-procedure.png'))
+    go2('?tier=low&world=venus&level=organic')
+    if not pg.locator('#tab-data .card', has_text='Hammett').count(): problems.append('lesson 2 organic: no Hammett acidity card')
+    unfilled('organic venus', '#tab-data')
+    go2('?review=1&tier=low&world=mars')
+    pg.get_by_role('button', name='About', exact=True).click()
+    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 2 review mode shows the author name')
+    unfilled('about', '#about-body')
+    pg.keyboard.press('Escape')
+    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+        pg.set_viewport_size({'width': vw, 'height': vh})
+        for w in ['venus', 'mars', 'earth', 'enceladus']:
+            go2(f'?tier=low&world={w}', 1200)
+            for cut in ((False, True) if w in ('venus', 'enceladus') else (False,)):
+                if cut: pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(700)
+                for msg in pg.evaluate(LAYOUT): problems.append(f'lesson 2 {size} {w}{" cutaway" if cut else ""}: {msg}')
+            pg.screenshot(path=str(out / f'L2-9-{size}-{w}.png'))
     b.close()
 
 if server: server.terminate()
