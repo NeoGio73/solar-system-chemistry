@@ -1,0 +1,24 @@
+# On every push and pull request: install the pinned build tools, then run tools/check.py, which checks every
+# value in data/worlds.json (sources, units, worked formulas recomputed), rebuilds app.js, and fails if the
+# committed app.js was out of date. The browser test (npm test) stays a local step before each commit: it needs
+# a real browser and takes several minutes in software graphics.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: python3 tools/check.py

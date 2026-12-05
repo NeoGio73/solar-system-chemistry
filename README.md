@@ -48,7 +48,8 @@ other tools; students can change it there or with the Graphics button. Address o
 - Sound: off when the tool opens. The background is mood sound made in the browser; the Listen card plays
   real Cassini and Juno recordings from `sounds/sounds.js`. To rebuild it, download the two files listed at
   the top of `tools/sounds.py` and run `python3 tools/sounds.py <that folder>` (needs ffmpeg).
-- Check before every commit: `python3 tools/check.py`.
+- Check before every commit: `python3 tools/check.py`. GitHub runs the same check on every push and pull
+  request (`.github/workflows/check.yml`), and fails if `app.js` was not rebuilt.
 - Browser test: `npm test` (or `python3 test/browser.py file <folder for screenshots>`) opens every view,
   saves screenshots, and fails on console errors, three.js warnings, or labels and buttons that are clipped or
   overlap at phone and tablet sizes. Needs Python Playwright; it uses Chrome if installed at
