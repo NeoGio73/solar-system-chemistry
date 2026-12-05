@@ -189,3 +189,23 @@ dialog form { margin-top: 16px; }
   .zoom-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .zoom-stage canvas { width: 600px; max-width: none; }
 }
+.lbl.moved::after { display: none; }
+.hotspot.flip { transform: translate(calc(-100% + 13.5px), -50%); padding: 6px 26px 6px 12px; }
+.hotspot.flip::before { left: auto; right: 9px; }
+/* phones and tablets (the stacked layout): the view controls sit under the 3D view, not over it, so the whole
+   scene shows */
+@media (max-width: 900px) {
+  .scene { height: auto; display: flex; flex-direction: column; }
+  .viewport { position: relative; inset: auto; height: 52vh; flex: none; }
+  .scene > .view-controls { position: static; padding: 10px 12px; border-top: 1px solid var(--hair); background: var(--ground); }
+}
+#start-worlds .btn[aria-pressed="true"] { outline: 2px solid var(--accent, #8fd3ff); outline-offset: 2px; }
+/* phones and tablets: the whole page scrolls (the 3D view, its controls, then the panel at full length), rather
+   than the panel scrolling inside a small box under the scene; the tab strip stays pinned at the top while you read */
+@media (max-width: 900px) {
+  #app { height: auto; min-height: 100dvh; }
+  .stage { flex: none; }
+  .panel { flex: none; }
+  .tab-body { overflow: visible; }
+  .tabs { position: sticky; top: 0; z-index: 5; background: var(--panel); }
+}

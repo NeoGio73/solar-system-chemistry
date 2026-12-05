@@ -23,8 +23,7 @@ is the graphics choice.
 
 ## Using it
 
-- **Online:** open the GitHub Pages address (`https://neogio73.github.io/solar-system-chemistry/`, once
-  Pages is turned on).
+- **Online:** <https://neogio73.github.io/solar-system-chemistry/>
 - **Offline:** download the repository as a ZIP, unzip it, and double-click `index.html`. Everything is in
   the folder; nothing is fetched from the internet.
 
@@ -50,8 +49,11 @@ other tools; students can change it there or with the Graphics button. Address o
   real Cassini and Juno recordings from `sounds/sounds.js`. To rebuild it, download the two files listed at
   the top of `tools/sounds.py` and run `python3 tools/sounds.py <that folder>` (needs ffmpeg).
 - Check before every commit: `python3 tools/check.py`.
-- Browser test (needs Python Playwright and Chrome): `python3 test/browser.py file /tmp/shots` opens every
-  view, saves screenshots and fails on console errors or three.js warnings.
+- Browser test: `npm test` (or `python3 test/browser.py file <folder for screenshots>`) opens every view,
+  saves screenshots, and fails on console errors, three.js warnings, or labels and buttons that are clipped or
+  overlap at phone and tablet sizes. Needs Python Playwright; it uses Chrome if installed at
+  `/usr/bin/google-chrome`, the browser named in `CHROME` if set, and otherwise Playwright's own Chromium
+  (`python3 -m playwright install chromium`, on Windows, macOS or Linux).
 
 ## Credits and licences
 

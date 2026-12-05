@@ -12,7 +12,8 @@
     "status_chosen": "Graphics: {tier} (chosen)",
     "graphics": "Graphics",
     "auto": "Auto",
-    "no_webgl": "This browser cannot show the 3D view (WebGL is off or not supported). Try another browser, or ask your instructor for the worksheet version."
+    "no_webgl": "This browser cannot show the 3D view (WebGL is off or not supported). Try another browser, or ask your instructor for the worksheet version.",
+    "queued": "{world} chosen: it opens as soon as the check is done."
   },
   "tiers": {
     "ultra": "Ultra",
@@ -51,7 +52,6 @@
     "inside_ocean": "Salty ocean",
     "inside_ice": "Solid ice only",
     "pause": "Pause motion",
-    "resume": "Resume motion",
     "controls": "View controls",
     "rotate_help": "3D view. Drag, or use the arrow keys, to turn it; scroll, or use + and −, to zoom. The Text view tab describes what is shown.",
     "map_drawn": "Surface: drawn for this tool",

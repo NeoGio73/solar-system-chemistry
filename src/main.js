@@ -192,7 +192,11 @@ function refreshTierButtons() {
 }
 
 let statusText = '';
-function setStatus(s) { statusText = s; $('start-status').textContent = s; $('run-status').textContent = s; }
+function setStatus(s) {
+  statusText = s;
+  const shown = pendingStart ? `${s} ${t('start.queued', { world: t(`worlds.${pendingStart}.name`) })}` : s;
+  $('start-status').textContent = shown; $('run-status').textContent = s;
+}
 
 function pickTier(k) {
   if (k === 'auto') {
@@ -225,9 +229,19 @@ async function measure(frames) {
   return s[Math.floor(s.length * 0.5)] * 0.5 + s.reduce((a, b) => a + b, 0) / s.length * 0.5;
 }
 
+// While the first world loads and the graphics are checked, the world buttons still take a click: the choice is
+// marked and announced, and the world opens as soon as the check is done (no click is lost, none is needed twice).
+let startLocked = true, pendingStart = null;
 function lockStart(locked) {
-  for (const b of $('start-worlds').querySelectorAll('button')) b.disabled = locked;
+  startLocked = locked;
   if (locked) setStatus(t('start.checking'));
+  else if (pendingStart) { const k = pendingStart; pendingStart = null; start(k); }
+}
+function chooseStart(k) {
+  if (!startLocked) { start(k); return; }
+  pendingStart = k;
+  for (const b of $('start-worlds').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.world === k));
+  setStatus(statusText);
 }
 
 async function runBenchmark(first) {
@@ -274,9 +288,9 @@ function worldButtons() {
   if (!sw.childElementCount) {
     for (const k of ['enceladus', 'europa']) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn primary';
+      b.type = 'button'; b.className = 'btn primary'; b.dataset.world = k;
       b.innerHTML = `<span class="w">${esc(t(`worlds.${k}.name`))}</span><span class="h">${esc(t(`worlds.${k}.pick`))}</span>`;
-      b.addEventListener('click', () => start(k));
+      b.addEventListener('click', () => chooseStart(k));
       sw.append(b);
     }
   }
@@ -305,12 +319,8 @@ function viewControls() {
     box.append(toggle(t('view.field'), 'field', (on) => world.setField(on)));
     box.append(insideGroup('view'));
   }
-  const pause = document.createElement('button');
-  pause.type = 'button'; pause.className = 'chip';
-  const setP = () => { pause.textContent = view.paused ? t('view.resume') : t('view.pause'); };
-  setP();
-  pause.addEventListener('click', () => { view.paused = !view.paused; setP(); });
-  box.append(pause);
+  // a toggle chip like the others: a fixed label, ticked (aria-pressed) while motion is paused
+  box.append(toggle(t('view.pause'), 'paused'));
   // sound starts off every time; the About box and the Listen card say what is real and what is mood
   const snd = toggle(t('view.sound'), 'sound', (on) => { sound.set(on); if (on) { sound.setWorld(worldKey); sound.plume(view.plume); } renderListen(); });
   snd.title = t('view.sound_note');
@@ -645,10 +655,27 @@ function updateHotspot() {
     }
     z.button.hidden = !show;
     if (show) {
-      z.button.style.left = ((hsPos.x + 1) / 2 * viewport.clientWidth).toFixed(1) + 'px';
+      // the ring sits on the point; near the right edge the text goes to the ring's left, so it stays in view
+      const W = viewport.clientWidth, x = (hsPos.x + 1) / 2 * W;
+      z.button.classList.toggle('flip', x - 13.5 + z.button.offsetWidth > W - 6);
+      z.button.style.left = x.toFixed(1) + 'px';
       z.button.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px';
     }
   }
+}
+// what the 3D labels must not cover: the corner text, the view controls when they sit on the scene, and the
+// close-up buttons, as rectangles in the view's own pixels
+const AVOID = ['.world-title', '#scale-tag', '#map-credit', '#view-controls'].map((q) => document.querySelector(q));
+function labelAvoid() {
+  const v = viewport.getBoundingClientRect(), out = [];
+  const add = (el) => {
+    if (!el || el.hidden || !el.offsetParent || !el.textContent.trim()) return;
+    const r = el.getBoundingClientRect();
+    if (r.width && r.height && r.bottom > v.top && r.top < v.bottom) out.push({ x: r.left - v.left, y: r.top - v.top, r: r.right - v.left, b: r.bottom - v.top });
+  };
+  AVOID.forEach(add);
+  for (const list of Object.values(ZOOMS)) for (const z of list) add(z.button);
+  return out;
 }
 function flyTo(pos, target, seconds, done) {
   if (reducedMotion || seconds <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); done && done(); return; }
@@ -743,8 +770,8 @@ function frame(ts) {
     if (world.swing) { sound.field(world.swing(), world.fieldShown()); sound.placeHum([0, 0, 0]); }
   }
   if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
-  labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight);
   updateHotspot();
+  labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight, labelAvoid());
   post.render();
 
   // in Auto, lower the render scale, then the tier, if the frame rate stays low
@@ -772,13 +799,12 @@ const urlWorld = ['enceladus', 'europa'].includes(params.get('world')) ? params.
 
 worldButtons();
 renderer.setAnimationLoop(frame);
-for (const b of $('start-worlds').querySelectorAll('button')) b.disabled = true;   // until the first world is ready
+setStatus(t('start.checking'));   // the world buttons take a click from now on (see chooseStart)
 setTier(startTier).then(() => {
-  for (const b of $('start-worlds').querySelectorAll('button')) b.disabled = false;
   refreshTierButtons();
-  if (urlWorld) start(urlWorld);
+  if (urlWorld) { startLocked = false; pendingStart = null; start(urlWorld); }
   else if (auto) runBenchmark(true);
-  else setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) }));
+  else { setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) })); lockStart(false); }
   window.__ssc.ready = true;
 });
 

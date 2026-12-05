@@ -1,6 +1,8 @@
-"""Opens the tool in headless Chrome and takes screenshots of each view; fails on console errors or
-three.js warnings. Usage: python3 test/browser.py [file|http] [outdir]
-Needs Python Playwright and a Chrome; WebGL runs in software (SwiftShader), so frame rates are low here."""
+"""Opens the tool in headless Chrome and takes screenshots of each view; fails on console errors, three.js
+warnings, and labels or buttons that are clipped or overlap at phone and tablet sizes.
+Usage: python3 test/browser.py [file|http] [outdir]   (or: npm test)
+Needs Python Playwright and a Chrome or Chromium (see CHROME below); WebGL runs in software (SwiftShader), so
+frame rates are low here."""
 import sys, os, subprocess, time, pathlib
 from playwright.sync_api import sync_playwright
 
@@ -18,7 +20,9 @@ else:
 
 problems = []
 with sync_playwright() as p:
-    exe = os.environ.get('CHROME', '/usr/bin/google-chrome')
+    # Chrome: $CHROME if set, else the system Chrome on Linux, else Playwright's own Chromium (any platform;
+    # install it once with `python3 -m playwright install chromium`)
+    exe = os.environ.get('CHROME') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
     b = p.chromium.launch(executable_path=exe, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 1400, 'height': 850})
     def on_console(m):
@@ -117,9 +121,30 @@ with sync_playwright() as p:
     go('?review=1&tier=low&world=europa', 1500)
     pg.get_by_role('button', name='About', exact=True).click()
     if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('review mode shows the author name')
-    pg.set_viewport_size({'width': 420, 'height': 860}); pg.wait_for_timeout(800)
     pg.keyboard.press('Escape')
-    pg.screenshot(path=str(out / '9-phone.png'))
+    # phone and tablet layouts: no 3D label or close-up button may stick out of the view or overlap another
+    # label, button or the corner text, with the cutaway off and on, in both worlds
+    LAYOUT = """() => {
+      const vp = document.getElementById('viewport').getBoundingClientRect(), out = [];
+      const shown = (e) => e.offsetParent !== null && getComputedStyle(e).display !== 'none' && !e.hidden && e.textContent.trim();
+      const box = (e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 30), hud: e.classList.contains('hud'), x: r.left, y: r.top, r: r.right, b: r.bottom }; };
+      const items = [...document.querySelectorAll('.lbl, button.hotspot, .viewport .hud')].filter(shown).map(box);
+      for (const a of items) if (!a.hud && (a.x < vp.left - 0.5 || a.r > vp.right + 0.5 || a.y < vp.top - 0.5 || a.b > vp.bottom + 0.5)) out.push('clipped: ' + a.t);
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], c = items[j];
+        if (a.hud && c.hud) continue;
+        if (Math.min(a.r, c.r) - Math.max(a.x, c.x) > 0.5 && Math.min(a.b, c.b) - Math.max(a.y, c.y) > 0.5) out.push(`overlap: "${a.t}" / "${c.t}"`);
+      }
+      return out;
+    }"""
+    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+        pg.set_viewport_size({'width': vw, 'height': vh})
+        for w in ['enceladus', 'europa']:
+            go(f'?tier=low&world={w}', 1500)
+            for cut in (False, True):
+                if cut: pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(700)
+                for msg in pg.evaluate(LAYOUT): problems.append(f'{size} {w}{" cutaway" if cut else ""}: {msg}')
+            pg.screenshot(path=str(out / f'9-{size}-{w}.png'))
     b.close()
 
 if server: server.terminate()

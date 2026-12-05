@@ -350,21 +350,59 @@ export function createLabels(container, camera) {
       items.push({ el, pos, normal: opts.normal, when: opts.when });
     },
     clear() { for (const it of items) it.el.remove(); items.length = 0; },
-    update(show, w, h) {
+    // Place the labels each frame. A label sits above its point (a flat one is centred on it), then is kept
+    // inside the view, off the corner text and buttons given in `avoid` (rectangles in view pixels), and off
+    // the labels already placed: it slides down (or up) past whatever it would cover. A label that had to move
+    // loses its pointer line, since it no longer sits right on its point.
+    update(show, w, h, avoid = []) {
+      const PAD = 4, GAP = 3, placed = [];
+      const vis = [];
       for (const it of items) {
-        let vis = show && (!it.when || it.when());
-        if (vis) {
+        let on = show && (!it.when || it.when());
+        if (on) {
           it.pos(v);
           if (it.normal) {
             it.normal(n);
             toCam.copy(camera.position).sub(v).normalize();
-            if (n.dot(toCam) < 0.15) vis = false;
+            if (n.dot(toCam) < 0.15) on = false;
           }
           v.project(camera);
-          if (v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05) vis = false;
+          if (v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05) on = false;
         }
-        it.el.style.display = vis ? '' : 'none';
-        if (vis) it.el.style.left = ((v.x + 1) / 2 * w).toFixed(1) + 'px', it.el.style.top = ((1 - v.y) / 2 * h).toFixed(1) + 'px';
+        it.el.style.display = on ? '' : 'none';
+        if (on) { it.ax = (v.x + 1) / 2 * w; it.ay = (1 - v.y) / 2 * h; vis.push(it); }
+      }
+      vis.sort((a, b) => a.ay - b.ay);
+      const hit = (r, o) => r.x < o.r && r.r > o.x && r.y < o.b && r.b > o.y;
+      for (const it of vis) {
+        const flat = it.el.classList.contains('flat');
+        const bw = it.el.offsetWidth, bh = it.el.offsetHeight;
+        const y0 = flat ? it.ay - bh / 2 : it.ay - bh;
+        let x = Math.min(Math.max(it.ax - bw / 2, PAD), w - PAD - bw);
+        let y = Math.min(Math.max(y0, PAD), h - PAD - bh);
+        // search one way only, so a label never bounces between two obstacles: first in the direction of its
+        // own point, past everything in the way, then the other way; if neither fits it stays where it was
+        const free = (yy) => { const r = { x, y: yy, r: x + bw, b: yy + bh }; return avoid.find((a) => hit(r, a)) || placed.find((a) => hit(r, a)); };
+        const search = (dir) => {
+          let yy = y;
+          for (let k = 0; k < 12; k++) {
+            const o = free(yy);
+            if (!o) return yy;
+            yy = dir > 0 ? o.b + GAP : o.y - GAP - bh;
+            if (yy < PAD || yy + bh > h - PAD) return null;
+          }
+          return null;
+        };
+        if (free(y)) {
+          const first = it.ay - bh / 2 >= y ? 1 : -1;
+          const got = search(first) ?? search(-first);
+          if (got != null) y = got;
+        }
+        placed.push({ x, y, r: x + bw, b: y + bh });
+        const moved = Math.abs(x - (it.ax - bw / 2)) > 1 || Math.abs(y - y0) > 1;
+        it.el.classList.toggle('moved', moved);
+        it.el.style.left = (x + bw / 2).toFixed(1) + 'px';
+        it.el.style.top = (flat ? y + bh / 2 : y + bh).toFixed(1) + 'px';
       }
     },
   };
