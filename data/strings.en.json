@@ -1115,8 +1115,8 @@
         "alt": "Two half-reactions on a scale of reduction potentials, peroxide high and iron(III) lower, with the gap between them marked.",
         "s1": "The cell potential, peroxide reduced and iron(II) oxidised:",
         "f1": "E^\\circ_{\\text{cell}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
-        "s2": "Free energy, with n = 2 mol of electrons per mole of H₂O₂ and 1 V = 1 J/C:",
-        "f2": "\\Delta G^\\circ=-nFE^\\circ=-2\\ \\cancel{\\text{mol e}^-}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ}",
+        "s2": "Free energy, with n = 2 mol of electrons for each mole of reaction as written (one mole of H₂O₂) and 1 V = 1 J/C:",
+        "f2": "\\Delta G^\\circ=-nFE^\\circ=-2\\ \\dfrac{\\cancel{\\text{mol e}^-}}{\\text{mol}}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ/mol}",
         "assume": "Standard conditions (25 °C, 1 mol/L); Europa's ocean is far from them, so this shows the idea, not the real value."
       },
       "io_core_volume_pct": {
@@ -2241,7 +2241,7 @@
         "p2": "Pair two half-reactions: the one with the higher E° is reduced, the other is reversed and oxidised. For hydrogen peroxide oxidising iron(II):",
         "f1": "E^\\circ_{\\text{cell}}=E^\\circ_{\\text{reduced}}-E^\\circ_{\\text{oxidised}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
         "p3": "A positive cell potential means the reaction can release energy. The free energy, with n moles of electrons moved and Faraday's constant F, is:",
-        "f2": "\\Delta G^\\circ=-nFE^\\circ_{\\text{cell}}=-2\\ \\cancel{\\text{mol e}^-}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ}",
+        "f2": "\\Delta G^\\circ=-nFE^\\circ_{\\text{cell}}=-2\\ \\dfrac{\\cancel{\\text{mol e}^-}}{\\text{mol}}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ/mol}",
         "p4": "These values hold at standard conditions (25 °C, 1 mol/L); Europa's ocean is far from them, so they show the idea, not the real energy there."
       },
       "sim": {
