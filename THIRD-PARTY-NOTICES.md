@@ -51,12 +51,12 @@ Resized; what else is changed is listed in tools/maps_acids.py. The Enceladus ma
 Resized; what else is changed is listed in tools/maps_redox.py. Mars is the lesson 2 map and Europa the lesson 1
 map, both credited above.
 
-- Io: Io Galileo SSI / Voyager Global Mosaic, colour merge, 1 km ("Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif").
-  USGS Astrogeology Science Center; NASA/JPL. False colour, kept as published; public domain.
+- Io: Io Galileo SSI / Voyager Global Mosaic, color merge, 1 km ("Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif").
+  USGS Astrogeology Science Center; NASA/JPL. False color, kept as published; public domain.
   https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif
 - Titan: Titan Cassini ISS Global Mosaic, 938 nm, 4 km ("Titan_ISS_P19658_Mosaic_Global_4km.tif"). Cassini ISS
   Team; NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology Science Center. Near-infrared brightness seen
-  through the haze, shown in grey; rows with no data near the poles filled with the grey of the nearest rows.
+  through the haze, shown in gray; rows with no data near the poles filled with the gray of the nearest rows.
   Public domain. https://planetarymaps.usgs.gov/mosaic/Titan_ISS_P19658_Mosaic_Global_4km.tif
 
 ## Sounds (in sounds/, built by tools/sounds.py)
