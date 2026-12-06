@@ -25,6 +25,45 @@ const arrow = (x1, y1, x2, y2, col, w = 2) => {
 };
 const ion = (x, y, r, fill, label, dark) => circle(x, y, r, fill) + text(x, y + 4.5, label, { anchor: 'middle', size: 12, fill: dark ? '#0B0E11' : C.ink, weight: 600 });
 
+// a pH axis across the box: acidic left, basic right, neutral marked; bands [lo, hi, label] and marks [pH, label]
+const phAxis = (h, from, to, bands, marks) => {
+  const x = (v) => 30 + (v - from) / (to - from) * (W - 60), y = 50;
+  let out = `<line x1="${x(from)}" y1="${y}" x2="${x(to)}" y2="${y}" stroke="${C.ink2}" stroke-width="2"/>`;
+  for (let v = Math.ceil(from); v <= to; v++) out += `<line x1="${x(v)}" y1="${y - 4}" x2="${x(v)}" y2="${y + 4}" stroke="${C.ink2}"/>` + text(x(v), y + 18, String(v), { anchor: 'middle', fill: C.ink2, size: 11 });
+  if (from <= 7 && to >= 7) out += `<line x1="${x(7)}" y1="${y - 8}" x2="${x(7)}" y2="${y + 8}" stroke="${C.ink}" stroke-width="2"/>` + text(x(7), y + 31, P('neutral7'), { anchor: 'middle', fill: C.ink, size: 11 });
+  out += text(30, 16, P('acidic'), { fill: C.amber, size: 11 }) + text(W - 30, 16, P('basic'), { anchor: 'end', fill: C.accent, size: 11 });
+  bands.forEach(([lo, hi, label], k) => {
+    out += `<rect x="${x(lo)}" y="${y - 7}" width="${Math.max(2, x(hi) - x(lo))}" height="14" fill="${C.accent}" opacity="${0.25 + 0.2 * k}"/>`;
+    if (label) out += text((x(lo) + x(hi)) / 2, y + 48 + k * 16, label, { anchor: 'middle', fill: C.accent, size: 11 });
+  });
+  marks.forEach(([v, label, col], k) => {
+    out += diamond(x(v), y, 7, col || C.ink) + text(x(v), y - 14, label, { anchor: 'middle', fill: col || C.ink, size: 12 });
+  });
+  return out;
+};
+// a split bar: two parts of one whole, each drawn to its share, with a label under each end
+const splitBar = (y, share, colA, colB, labelA, labelB) => {
+  const x0 = 20, bw = W - 40, aw = Math.max(2, Math.min(bw - 2, bw * share));
+  return `<rect x="${x0}" y="${y}" width="${aw}" height="24" fill="${colA}"/><rect x="${x0 + aw}" y="${y}" width="${bw - aw}" height="24" fill="${colB}"/>`
+    + text(x0, y + 42, labelA, { fill: colA === '#15181b' ? C.ink : colA, size: 12 }) + text(x0 + bw, y + 42, labelB, { anchor: 'end', fill: colB, size: 12 });
+};
+// the ocean's pH at three sourced dates, as points on a line
+const oceanLine = (alt) => {
+  const pts = ['ocean_ph_preindustrial', 'ocean_ph_1985', 'ocean_ph_2024'].map((k) => val('earth.' + k));
+  const yr = (v) => Number(v.date), lo = 8.0, hi = 8.25;
+  const x = (v) => 50 + (yr(v) - yr(pts[0])) / (yr(pts[2]) - yr(pts[0])) * (W - 110), y = (v) => 20 + (hi - v.value) / (hi - lo) * 100;
+  return svg(150, `<polyline points="${pts.map((v) => `${x(v)},${y(v)}`).join(' ')}" fill="none" stroke="${C.accent}" stroke-width="2"/>`
+    + pts.map((v) => circle(x(v), y(v), 5, C.accent) + text(x(v), y(v) - 10, numText(v), { anchor: 'middle', size: 12 })
+      + text(x(v), 142, v.date, { anchor: 'middle', fill: C.ink2, size: 12 })).join('')
+    + text(14, 20, P('ph'), { fill: C.ink2, size: 12 }), alt);
+};
+const pct = (f) => `${Number((f * 100).toPrecision(3))} %`;
+// glycine's amino groups at a world's pH: the share still −NH₃⁺
+const glycineBar = (path, alt) => {
+  const f = val(path).value;
+  return svg(80, splitBar(14, f, C.amber, C.accent, `${P('nh3plus')}: ${pct(f)}`, `${P('nh2')}: ${pct(1 - f)}`), alt);
+};
+
 const PICTURES = {
   // a bar for the melted grain: the salt's slice drawn to its share
   'enceladus.salt_rich_grain_salt'(alt) {
@@ -35,6 +74,282 @@ const PICTURES = {
       + `<rect x="${x0}" y="28" width="${sw}" height="30" fill="${C.amber}"/>`
       + diamond(x0 + sw / 2, 72, 6, C.amber) + text(x0 + 12, 76, esc(withUnit('worked.salt_mass')), { fill: C.amber })
       + text(x0 + bw, 76, esc(`${numText(val('worked.water_mass'))} g ${t('explain.pic.water')}`), { anchor: 'end' }), alt);
+  },
+  // ---- lesson 2, Venus. Acid is amber with diamonds, water blue; every number comes from the data
+  // the example droplet at each end of the measured range, split by mass into acid and water
+  'venus.cloud_acid'(alt) {
+    const v = val('venus.cloud_acid'), g = val('examples.droplet_basis_g').value;
+    const x0 = 20, bw = W - 40;
+    const bar = (y, pct) => {
+      const aw = bw * pct / 100, acid = `${g * pct / 100} g`, water = `${g - g * pct / 100} g`;
+      return text(x0, y - 8, P(pct === v.low ? 'drop75' : 'drop98', { p: `${pct} %` }), { fill: C.ink2 })
+        + `<rect x="${x0}" y="${y}" width="${aw}" height="26" fill="${C.amber}"/>`
+        + `<rect x="${x0 + aw}" y="${y}" width="${bw - aw}" height="26" fill="${C.water}"/>`
+        + diamond(x0 + 14, y + 13, 6, '#0B0E11') + text(x0 + 26, y + 18, P('acid_mass', { g: acid }), { fill: '#0B0E11' })
+        + text(x0 + bw, y + 44, P('water_mass', { g: water }), { anchor: 'end', fill: C.accent });
+    };
+    return svg(150, bar(26, v.low) + bar(98, v.high), alt);
+  },
+  // Venus's air from the ground up: the deck shaded, the VEGA balloons' height inside it
+  'venus.cloud_altitude'(alt) {
+    const top = val('venus.cloud_top').value, base = val('venus.cloud_base').value, vg = val('venus.vega_altitude');
+    const y = (km) => 230 - km * 2.6, x0 = 120, cw = 90;
+    const mid = (vg.low + vg.high) / 2;
+    return svg(244, `<rect x="${x0}" y="${y(top + 8)}" width="${cw}" height="${y(0) - y(top + 8)}" fill="#1b232b"/>`
+      + `<rect x="${x0}" y="${y(top)}" width="${cw}" height="${y(base) - y(top)}" fill="${C.amber}" opacity="0.75"/>`
+      + `<rect x="${x0}" y="${y(0)}" width="${cw}" height="8" fill="${C.rock}"/>`
+      + [0, base, top].map((km) => `<line x1="${x0 - 6}" y1="${y(km)}" x2="${x0}" y2="${y(km)}" stroke="${C.ink2}"/>`
+        + text(x0 - 10, y(km) + 4, `${km} km`, { anchor: 'end', fill: C.ink2, size: 12 })).join('')
+      + circle(x0 + cw / 2, y(mid) - 7, 7, C.ink) + `<line x1="${x0 + cw / 2}" y1="${y(mid)}" x2="${x0 + cw / 2}" y2="${y(mid) + 8}" stroke="${C.ink}"/>`
+      + text(x0 + cw + 14, y((base + top) / 2) - 18, P('deck'), { fill: C.amber })
+      + arrow(x0 + cw + 70, y(mid) + 4, x0 + cw / 2 + 12, y(mid) - 5, C.ink, 1.5)
+      + text(x0 + cw + 74, y(mid) + 8, P('vega', { h: fmt(vg) }))
+      + text(x0 + cw + 14, y(0) + 6, P('ground'), { fill: C.rock }), alt);
+  },
+  // the same ray entering water and a Venus droplet, bent by the angles worked out from the refractive indices
+  'venus.acid_how_known'(alt) {
+    const i = val('examples.ray_angle').value * Math.PI / 180;
+    const panel = (cx, path, label, fill) => {
+      const r = val(path).value * Math.PI / 180, L = 86, sy = 96;
+      return `<rect x="${cx - 100}" y="${sy}" width="200" height="90" fill="${fill}" opacity="0.55"/>`
+        + `<line x1="${cx}" y1="${sy - 80}" x2="${cx}" y2="${sy + 88}" stroke="${C.line}" stroke-dasharray="4 4"/>`
+        + arrow(cx - L * Math.sin(i), sy - L * Math.cos(i), cx, sy, C.ink, 2)
+        + arrow(cx, sy, cx + L * Math.sin(r), sy + L * Math.cos(r), C.ink, 2)
+        + text(cx + L * Math.sin(r) + 6, sy + L * Math.cos(r) - 2, `${numText(val(path))}°`, { size: 12 })
+        + text(cx, 214, label, { anchor: 'middle', fill: C.ink2, size: 12 });
+    };
+    return svg(224, text(20, 16, P('ray') + ` · ${val('examples.ray_angle').value}°`, { fill: C.ink2, size: 12 })
+      + panel(125, 'worked.ray_water_deg', P('in_water', { n: numText(val('chemistry.n_water')) }), C.water)
+      + panel(355, 'worked.ray_venus_deg', P('in_venus', { n: numText(val('venus.droplet_n')) }), C.amber), alt);
+  },
+  // two droplets: acid as measured, and the proposal in which ammonia has turned it into ammonium hydrogen sulfate
+  'venus.acid_debate'(alt) {
+    const pts = [[-34, -30], [6, -40], [38, -18], [-46, 6], [-10, -4], [28, 14], [-30, 34], [10, 36], [46, 34], [-8, 58], [44, -44], [-50, -38]];
+    const drop = (cx, mixed) => circle(cx, 100, 74, '#1b232b', C.line) + pts.map(([dx, dy], k) => {
+      const x = cx + dx * 0.95, y = 100 + dy * 0.95;
+      if (!mixed) return diamond(x, y, 8, C.amber);
+      return k % 2 ? `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="${C.accent}"/>`
+        : diamond(x, y, 8, C.amber) + `<line x1="${x - 4}" y1="${y}" x2="${x + 4}" y2="${y}" stroke="#0B0E11" stroke-width="2"/>`;
+    }).join('');
+    const key = (x, shape, label) => shape + text(x + 14, 222, label, { size: 12 });
+    return svg(232, drop(120, false) + drop(360, true)
+      + text(120, 196, P('plain'), { anchor: 'middle', fill: C.ink2, size: 12 }) + text(360, 196, P('neutral'), { anchor: 'middle', fill: C.ink2, size: 12 })
+      + key(30, diamond(30, 218, 6, C.amber), P('h2so4')) + key(170, `<rect x="164" y="212" width="12" height="12" fill="${C.accent}"/>`, P('nh4'))
+      + key(300, diamond(300, 218, 6, C.amber) + `<line x1="297" y1="218" x2="303" y2="218" stroke="#0B0E11" stroke-width="2"/>`, P('hso4')), alt);
+  },
+  // glycine after it gains H⁺ in the acid: the formal charge circled, the backbone bracketed
+  'venus.amino_acids_in_acid'(alt) {
+    const y = 70, xs = [110, 190, 270];
+    const atom = (x, s) => text(x, y + 6, s, { anchor: 'middle', size: 20, weight: 600 });
+    return svg(150, text(xs[0] - 12, y + 6, 'H₃', { anchor: 'end', size: 20, weight: 600 }) + atom(xs[0], 'N') + atom(xs[1], 'C') + atom(xs[2], 'C')
+      + `<line x1="${xs[0] + 14}" y1="${y}" x2="${xs[1] - 14}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`
+      + `<line x1="${xs[1] + 14}" y1="${y}" x2="${xs[2] - 14}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`
+      + text(xs[1], y - 22, 'H₂', { anchor: 'middle', size: 14 })
+      + `<line x1="${xs[2] + 12}" y1="${y - 8}" x2="${xs[2] + 34}" y2="${y - 26}" stroke="${C.ink}" stroke-width="2"/>`
+      + `<line x1="${xs[2] + 16}" y1="${y - 4}" x2="${xs[2] + 38}" y2="${y - 22}" stroke="${C.ink}" stroke-width="2"/>`
+      + text(xs[2] + 46, y - 26, 'O', { size: 18, weight: 600 })
+      + `<line x1="${xs[2] + 14}" y1="${y + 6}" x2="${xs[2] + 36}" y2="${y + 22}" stroke="${C.ink}" stroke-width="2"/>`
+      + text(xs[2] + 40, y + 34, 'OH', { size: 18, weight: 600 })
+      + `<circle cx="${xs[0] + 14}" cy="${y - 18}" r="8" fill="none" stroke="${C.amber}" stroke-width="1.5"/>`
+      + text(xs[0] + 14, y - 13.5, '+', { anchor: 'middle', fill: C.amber, size: 14, weight: 700 })
+      + text(xs[0] + 30, y - 34, P('amine_gains'), { fill: C.amber, size: 12 })
+      + `<path d="M${xs[0] - 8} ${y + 26}V${y + 34}H${xs[2] + 8}V${y + 26}" fill="none" stroke="${C.accent}"/>`
+      + text((xs[0] + xs[2]) / 2, y + 52, P('backbone'), { anchor: 'middle', fill: C.accent, size: 12 }), alt);
+  },
+  // a VEGA balloon in the deck: the envelope's size and the deck's base and top from the data
+  'venus.vega_balloons'(alt) {
+    const top = val('venus.cloud_top').value, base = val('venus.cloud_base').value, vg = val('venus.vega_altitude');
+    const y = (km) => 220 - (km - base + 4) * 6.4, mid = (vg.low + vg.high) / 2, cx = 200;
+    return svg(232, `<rect x="40" y="${y(top)}" width="400" height="${y(base) - y(top)}" fill="${C.amber}" opacity="0.25"/>`
+      + [base, top].map((km) => `<line x1="40" y1="${y(km)}" x2="440" y2="${y(km)}" stroke="${C.amber}" stroke-dasharray="5 4"/>`
+        + text(446, y(km) + 4, `${km} km`, { fill: C.ink2, size: 12 })).join('')
+      + text(46, y(top) + 16, P('deck'), { fill: C.amber, size: 12 })
+      + circle(cx, y(mid) - 30, 24, C.ice) + `<line x1="${cx}" y1="${y(mid) - 6}" x2="${cx}" y2="${y(mid) + 22}" stroke="${C.ink}"/>`
+      + `<rect x="${cx - 7}" y="${y(mid) + 22}" width="14" height="22" fill="${C.line}"/>`
+      + text(cx + 34, y(mid) - 34, P('envelope', { d: withUnit('venus.vega_diameter') }), { size: 12 })
+      + text(cx + 16, y(mid) + 38, P('gondola'), { fill: C.ink2, size: 12 })
+      + text(cx - 34, y(mid) - 26, fmt(vg), { anchor: 'end', fill: C.ink2, size: 12 }), alt);
+  },
+  // the example droplet split into acid and water, and the same acid per kilogram of water
+  'worked.venus_molality'(alt) {
+    const g = val('examples.droplet_basis_g').value, a = val('examples.venus_acid_g').value;
+    const x0 = 20, bw = W - 40, aw = bw * a / g;
+    return svg(112, text(x0, 18, P('droplet_100', { g: withUnit('examples.droplet_basis_g') }), { fill: C.ink2 })
+      + `<rect x="${x0}" y="28" width="${aw}" height="28" fill="${C.amber}"/>`
+      + `<rect x="${x0 + aw}" y="28" width="${bw - aw}" height="28" fill="${C.water}"/>`
+      + diamond(x0 + 14, 42, 6, '#0B0E11') + text(x0 + 26, 47, esc(withUnit('worked.venus_acid_mol')), { fill: '#0B0E11' })
+      + text(x0 + aw + 8, 47, P('water_mass', { g: withUnit('worked.venus_water_g') }), { fill: C.ink })
+      + text(x0, 86, P('per_kg_water', { m: withUnit('worked.venus_molality') }), { fill: C.amber }), alt);
+  },
+  // pH 7 down past 0 into negative H₀, with three strengths of sulfuric acid marked
+  'chemistry.h0_98'(alt) {
+    const x = (v) => 40 + (7 - v) * 21, yl = 60;
+    const marks = ['h0_75', 'h0_98', 'h0_100'].map((k) => val('chemistry.' + k));
+    const minus = (s) => String(s).replace('-', '−');
+    return svg(140, `<line x1="${x(7)}" y1="${yl}" x2="${x(-12.5)}" y2="${yl}" stroke="${C.ink2}" stroke-width="2"/>`
+      + `<rect x="${x(7)}" y="${yl - 6}" width="${x(0) - x(7)}" height="12" fill="${C.accent}" opacity="0.4"/>`
+      + `<rect x="${x(0)}" y="${yl - 6}" width="${x(-12.5) - x(0)}" height="12" fill="${C.amber}" opacity="0.4"/>`
+      + text(x(3.5), yl - 14, P('ph_scale'), { anchor: 'middle', fill: C.accent, size: 12 })
+      + text(x(-6), yl - 14, P('h0_scale'), { anchor: 'middle', fill: C.amber, size: 12 })
+      + [7, 0].map((v) => `<line x1="${x(v)}" y1="${yl - 10}" x2="${x(v)}" y2="${yl + 10}" stroke="${C.ink}"/>` + text(x(v), yl + 26, String(v), { anchor: 'middle', size: 12 })).join('')
+      + text(x(7), yl + 42, P('neutral_water'), { anchor: 'middle', fill: C.ink2, size: 11 })
+      + marks.map((m, k) => diamond(x(m.value), yl, 7, C.amber)
+        + text(x(m.value), yl + 26 + (k % 2) * 30, `${m.mass_percent} %: ${minus(numText(m))}`, { anchor: 'middle', size: 12 })).join(''), alt);
+  },
+  // the activity series as a row, cut at hydrogen; the symbols are read from the data's own sentence
+  'chemistry.activity_series'(alt) {
+    const sentence = val('chemistry.activity_series').value.split('. ')[0];
+    const [up, down] = sentence.split(/below hydrogen/);
+    const sym = (s) => (s.match(/\b[A-Z][a-z]?\b/g) || []);
+    const above = sym(up), below = sym(down);
+    const step = (W - 60) / (above.length + below.length + 1);
+    const chip = (k, s, col) => `<rect x="${30 + k * step}" y="40" width="${step - 6}" height="30" rx="3" fill="${col}"/>`
+      + text(30 + k * step + (step - 6) / 2, 60, s, { anchor: 'middle', fill: '#0B0E11', weight: 600 });
+    const hx = 30 + above.length * step + (step - 6) / 2;
+    return svg(108, above.map((s, k) => chip(k, s, C.amber)).join('')
+      + `<line x1="${hx}" y1="28" x2="${hx}" y2="84" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/>` + text(hx, 100, P('hydrogen'), { anchor: 'middle', weight: 600 })
+      + below.map((s, k) => chip(above.length + 1 + k, s, C.rock)).join('')
+      + text(30, 24, P('above_h'), { fill: C.amber, size: 12 }) + text(W - 30, 24, P('below_h'), { anchor: 'end', fill: C.ink2, size: 12 }), alt);
+  },
+  // steel under a skin of iron(II) sulfate, with the acid above
+  'chemistry.iron_conc_acid'(alt) {
+    return svg(150, `<rect x="60" y="20" width="360" height="56" fill="${C.amber}" opacity="0.45"/>`
+      + text(70, 40, P('conc_acid'), { fill: C.amber, size: 12 })
+      + `<rect x="60" y="76" width="360" height="12" fill="${C.ink2}"/>`
+      + `<rect x="60" y="88" width="360" height="44" fill="${C.line}"/>`
+      + text(70, 116, P('steel'), { size: 13 })
+      + arrow(110, 50, 110, 74, C.ink, 1.5) + arrow(400, 50, 400, 74, C.ink, 1.5)
+      + text(255, 64, P('shields'), { anchor: 'middle', fill: C.ink, size: 12 })
+      + text(426, 86, P('layer'), { fill: C.ink2, size: 12 }), alt);
+  },
+  // copper gives two electrons to the sulfur of the acid, which leaves as SO₂
+  'chemistry.copper_conc_acid'(alt) {
+    return svg(150, ion(70, 70, 22, '#c07a4a', 'Cu') + arrow(98, 70, 150, 70, C.ink, 1.5) + ion(180, 70, 22, '#3fa0b8', 'Cu²⁺')
+      + text(125, 110, P('loses'), { anchor: 'middle', fill: C.ink2, size: 12 })
+      + arrow(210, 50, 300, 50, C.amber, 1.5) + text(255, 40, P('two_e'), { anchor: 'middle', fill: C.amber, size: 12 })
+      + diamond(330, 70, 18, C.amber) + text(330, 112, P('h2so4'), { anchor: 'middle', size: 12 })
+      + arrow(352, 70, 392, 70, C.ink, 1.5) + circle(420, 70, 20, 'none', C.ink) + text(420, 75, 'SO₂', { anchor: 'middle', size: 12 })
+      + text(375, 134, P('gains'), { anchor: 'middle', fill: C.ink2, size: 12 })
+      + text(420, 40, P('so2_gas'), { anchor: 'middle', fill: C.ink2, size: 11 }), alt);
+  },
+  // the example sugar: the carbon left drawn to its share, the rest taken by the acid as water
+  'chemistry.sugar_dehydration'(alt) {
+    const g = val('examples.sugar_g').value, c = val('worked.char_c_g').value;
+    const x0 = 20, bw = W - 40, cw = bw * c / g;
+    return svg(104, text(x0, 18, P('sugar', { g: withUnit('examples.sugar_g') }), { fill: C.ink2 })
+      + `<rect x="${x0}" y="28" width="${cw}" height="28" fill="#15181b" stroke="${C.ink2}"/>`
+      + `<rect x="${x0 + cw}" y="28" width="${bw - cw}" height="28" fill="${C.water}" opacity="0.6"/>`
+      + text(x0 + 8, 47, 'C', { weight: 700 })
+      + text(x0, 78, P('carbon', { g: withUnit('worked.char_c_g') }), { size: 12 })
+      + text(x0 + bw, 78, P('water_out'), { anchor: 'end', fill: C.accent, size: 12 }), alt);
+  },
+  // ---- lesson 2, Mars
+  'mars.soil_ph'(alt) {
+    const v = val('mars.soil_ph');
+    return svg(100, phAxis(100, 0, 14, [[v.value - v.uncertainty, v.value + v.uncertainty, P('uncert')]], [[v.value, P('phoenix', { ph: numText(v) }), C.rock]]), alt);
+  },
+  // the beaker drawn to its two volumes
+  'mars.soil_ratio'(alt) {
+    const sol = val('mars.wcl_solution_ml').value, soil = val('mars.wcl_soil_cm3').value;
+    const bw = 160, h = 150, sh = h * soil / sol, x0 = 160, yb = 170;
+    return svg(190, `<path d="M${x0} ${yb - h - 10}V${yb}H${x0 + bw}V${yb - h - 10}" fill="none" stroke="${C.ink2}" stroke-width="2"/>`
+      + `<rect x="${x0 + 2}" y="${yb - h}" width="${bw - 4}" height="${h - sh}" fill="${C.water}" opacity="0.7"/>`
+      + `<rect x="${x0 + 2}" y="${yb - sh}" width="${bw - 4}" height="${sh}" fill="${C.rock}"/>`
+      + text(x0 + bw + 14, yb - h / 2, P('beaker', { v: withUnit('mars.wcl_solution_ml') }), { fill: C.accent, size: 12 })
+      + arrow(x0 + bw + 70, yb - 4, x0 + bw - 6, yb - sh / 2, C.rock, 1.5)
+      + text(x0 + bw + 74, yb, P('soil', { v: withUnit('mars.wcl_soil_cm3') }), { fill: C.rock, size: 12 }), alt);
+  },
+  // the carbonate buffer: how many bicarbonate ions there are for each carbonate ion at the soil's pH
+  'mars.soil_ph_buffer'(alt) {
+    const r = val('worked.carbonate_ratio_mars').value;
+    return svg(150, `<path d="M90 110L390 70" stroke="${C.ink2}" stroke-width="4"/><path d="M240 90l-14 34h28z" fill="${C.line}"/>`
+      + diamond(118, 86, 14, C.accent) + text(118, 60, P('co3'), { anchor: 'middle', fill: C.accent })
+      + Array.from({ length: 6 }, (_, k) => circle(310 + (k % 3) * 24, 30 + Math.floor(k / 3) * 22, 10, C.amber)).join('')
+      + text(334, 90, P('hco3'), { anchor: 'middle', fill: C.amber }), alt).replace('</svg>',
+      text(W / 2, 144, P('per_co3', { n: Math.round(1 / r) }), { anchor: 'middle', fill: C.ink2, size: 12 }) + '</svg>');
+  },
+  // the perchlorate ion: Cl in the middle, four O around it, the charge circled
+  'mars.perchlorate'(alt) {
+    const cx = 200, cy = 80, d = 46;
+    const os = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    return svg(170, os.map(([dx, dy]) => `<line x1="${cx}" y1="${cy}" x2="${cx + dx * d}" y2="${cy + dy * d}" stroke="${C.ink2}" stroke-width="2"/>`).join('')
+      + os.map(([dx, dy]) => ion(cx + dx * d, cy + dy * d, 15, '#c0504d', 'O')).join('')
+      + ion(cx, cy, 19, '#5ab552', 'Cl', true)
+      + `<circle cx="${cx + 78}" cy="${cy - 40}" r="10" fill="none" stroke="${C.amber}" stroke-width="1.5"/>` + text(cx + 78, cy - 35, '−', { anchor: 'middle', fill: C.amber, weight: 700 })
+      + text(300, 80, P('clo4_cl'), { fill: C.ink, size: 12 }) + text(300, 100, P('ox'), { fill: C.ink2, size: 12 }), alt);
+  },
+  // decane as a zigzag of ten carbons
+  'mars.organics'(alt) {
+    const n = 10, x0 = 60, dx = 38;
+    const pts = Array.from({ length: n }, (_, k) => [x0 + k * dx, k % 2 ? 50 : 80]);
+    return svg(120, `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="2"/>`
+      + pts.map(([x, y]) => circle(x, y, 5, C.ink2)).join('')
+      + text(W / 2, 112, P('carbons', { n }), { anchor: 'middle', fill: C.ink2, size: 12 }), alt);
+  },
+  'worked.acetate_fraction_mars'(alt) {
+    const f = val('worked.acetate_fraction_mars').value;
+    return svg(80, splitBar(14, f, C.accent, C.amber, `${P('acetate')}: ${pct(f)}`, `${P('acetic')}: ${pct(1 - f)}`), alt);
+  },
+  // ---- lesson 2, Earth
+  'earth.ocean_ph'(alt) {
+    const v = val('earth.ocean_ph');
+    return svg(100, phAxis(100, 0, 14, [], [[v.value, P('ocean_now', { ph: numText(v) }), C.accent]]), alt);
+  },
+  // the ocean's pH from 1860 to 2024, three sourced points
+  'earth.ocean_ph_preindustrial'(alt) { return oceanLine(alt); },
+  'earth.ocean_ph_2024'(alt) { return oceanLine(alt); },
+  // H₃O⁺ in 1860 and today, bars drawn to their concentrations
+  'worked.acidification_percent'(alt) {
+    const a = val('worked.earth_h3o_1860'), b = val('worked.earth_h3o');
+    const s = (W - 200) / b.value;
+    return svg(96, text(20, 30, P('h3o_1860', { c: withUnit('worked.earth_h3o_1860') }), { fill: C.ink2, size: 12 }) + `<rect x="190" y="18" width="${a.value * s}" height="18" fill="${C.amber}" opacity="0.6"/>`
+      + text(20, 70, P('h3o_now', { c: withUnit('worked.earth_h3o') }), { fill: C.ink2, size: 12 }) + `<rect x="190" y="58" width="${b.value * s}" height="18" fill="${C.amber}"/>`, alt);
+  },
+  'worked.glycine_nh3_earth'(alt) { return glycineBar('worked.glycine_nh3_earth', alt); },
+  // 20 squares for the protein amino acids, the found ones filled; 5 for the nucleobases
+  'bennu.amino_acids'(alt) {
+    const found = val('bennu.protein_amino_acids').value, bases = val('bennu.nucleobases').value;
+    const sq = (x, y, on) => `<rect x="${x}" y="${y}" width="16" height="16" rx="2" fill="${on ? C.accent : 'none'}" stroke="${C.accent}"/>`;
+    return svg(110, text(20, 18, P('protein_aa'), { fill: C.ink2, size: 12 }) + Array.from({ length: 20 }, (_, k) => sq(20 + k * 22, 26, k < found)).join('')
+      + text(20, 70, P('bases'), { fill: C.ink2, size: 12 }) + Array.from({ length: 5 }, (_, k) => sq(20 + k * 22, 78, k < bases)).join('')
+      + `<rect x="200" y="80" width="12" height="12" fill="${C.accent}"/>` + text(218, 91, P('found'), { size: 12 })
+      + `<rect x="350" y="80" width="12" height="12" fill="none" stroke="${C.accent}"/>` + text(368, 91, P('not_found'), { size: 12 }), alt);
+  },
+  // ---- lesson 2, Enceladus
+  'enceladus.ocean_ph_2025_best'(alt) {
+    const e = val('enceladus.ocean_ph_2025_best'), o = val('earth.ocean_ph');
+    return svg(100, phAxis(100, 0, 14, [], [[o.value, P('earth', { ph: numText(o) }), C.accent], [e.value, P('enceladus', { ph: numText(e) }), C.ice]]), alt);
+  },
+  'enceladus.ocean_ph_2025'(alt) {
+    const r = val('enceladus.ocean_ph_2025'), b = val('enceladus.ocean_ph_2025_best'), q = val('worked.phosphate_ratio_enceladus').value;
+    return svg(170, phAxis(100, 6, 14, [[r.low, r.high, P('est2025')]], [[b.value, numText(b), C.ice]])
+      + splitBar(112, q / (q + 1), C.accent, C.amber, P('hpo4'), P('po4'))
+      + text(W / 2, 168, P('per_po4', { n: numText(val('worked.phosphate_ratio_enceladus')) }), { anchor: 'middle', fill: C.ink2, size: 12 }), alt);
+  },
+  'enceladus.ocean_ph_2015'(alt) {
+    const r = val('enceladus.ocean_ph_2015'), q = val('worked.carbonate_ratio_ph11').value;
+    return svg(170, phAxis(100, 6, 14, [[r.low, r.high, P('est2015')]], [])
+      + splitBar(112, q / (q + 1), C.accent, C.amber, P('co3'), P('hco3')), alt);
+  },
+  'enceladus.ocean_ph_range'(alt) {
+    const all = val('enceladus.ocean_ph_range'), a = val('enceladus.ocean_ph_2015'), b = val('enceladus.ocean_ph_2025');
+    return svg(140, phAxis(140, 6, 14, [[all.low, all.high, P('all_est')], [b.low, b.high, P('est2025')], [a.low, a.high, P('est2015')]], []), alt);
+  },
+  // carbonate against bicarbonate, Earth beside Enceladus
+  'worked.carbonate_ratio_enceladus'(alt) {
+    const e = val('worked.carbonate_ratio_enceladus').value, o = val('worked.carbonate_ratio_earth').value;
+    return svg(150, text(20, 16, P('earth', { ph: numText(val('earth.ocean_ph')) }), { fill: C.ink2, size: 12 }) + splitBar(24, o / (o + 1), C.accent, C.amber, P('co3'), P('hco3'))
+      + text(20, 92, P('enceladus', { ph: numText(val('enceladus.ocean_ph_2025_best')) }), { fill: C.ink2, size: 12 }) + splitBar(100, e / (e + 1), C.accent, C.amber, P('co3'), P('hco3')), alt);
+  },
+  'worked.glycine_nh3_enceladus'(alt) { return glycineBar('worked.glycine_nh3_enceladus', alt); },
+  // the two functional groups in the fresh grains
+  'enceladus.organics_fresh'(alt) {
+    const at = (x, y, s, col) => text(x, y + 6, s, { anchor: 'middle', size: 18, weight: 600, fill: col || C.ink });
+    const bond = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.ink}" stroke-width="2"/>`;
+    return svg(140, at(40, 80, 'R') + bond(52, 80, 80, 80) + at(92, 80, 'C') + bond(104, 80, 132, 80) + at(144, 80, 'O', '#e06c62') + bond(156, 80, 184, 80) + at(198, 80, 'R′')
+      + bond(89, 66, 89, 40) + bond(95, 66, 95, 40) + at(92, 30, 'O', '#e06c62') + text(120, 124, P('ester'), { anchor: 'middle', fill: C.ink2, size: 12 })
+      + at(300, 80, 'R') + bond(312, 80, 340, 80) + at(352, 80, 'O', '#e06c62') + bond(364, 80, 392, 80) + at(406, 80, 'R′')
+      + text(352, 124, P('ether'), { anchor: 'middle', fill: C.ink2, size: 12 }), alt);
   },
   // Venus from centre to cloud tops, twice: as the cutaway draws it, and to scale (the air a sliver at the end)
   'worked.venus_air_height_pct'(alt) {

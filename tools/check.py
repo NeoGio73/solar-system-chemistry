@@ -41,6 +41,8 @@ def lookup(path):
     node = worlds
     for k in path.split('.'): node = node[k]
     return node['value']
+# the only functions a formula may use
+MATH = {k: getattr(math, k) for k in ('sin', 'asin', 'radians', 'degrees', 'log10', 'sqrt', 'pi')}
 def sig_round(x, n):
     return 0 if x == 0 else round(x, -int(math.floor(math.log10(abs(x)))) + n - 1)
 for path, v in walk_values(worlds):
@@ -48,7 +50,7 @@ for path, v in walk_values(worlds):
     if not f: continue
     try:
         expr = re.sub(r'\b([a-z_]+\.[a-z_0-9]+)\b', lambda m: repr(lookup(m.group(1))), f)
-        got = eval(expr, {'__builtins__': {}}, {})
+        got = eval(expr, {'__builtins__': {}}, MATH)
     except Exception as e:
         errors.append(f'{path}: formula fails ({e})'); continue
     n = v.get('sig', 3)
