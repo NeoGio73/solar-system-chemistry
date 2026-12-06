@@ -62,3 +62,9 @@ After any change, the browser test must show no three.js warnings at any tier.
   out like the owner's CHM1020 pre-labs. Words in `acids` of `strings.en.json`; maps in `maps/acids-<tier>.js`,
   built by `python3 tools/maps_acids.py <downloads> <lesson 1 images>`. Lesson 1 must stay unchanged while
   astroEDU reviews it.
+- During the astroEDU review of lesson 1, `main` carries lesson 2 (`acids/acids.js`, `acids/prelab/prelab.js`) and
+  lesson 3 (`redox/`, `maps/redox-*.js`) as built on the `lesson3` branch, whose sources (`src/shell.js` and the
+  rest) are not on `main` yet. So `npm run build` on `main` would put back the older lesson 2: after building on
+  `main` (for example, for a change astroEDU asks for in lesson 1), restore them with
+  `git checkout lesson3 -- acids/acids.js acids/prelab/prelab.js` before committing. This ends when `lesson3` is
+  merged into `main` after the review.
