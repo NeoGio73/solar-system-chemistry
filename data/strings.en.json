@@ -463,7 +463,13 @@
       "fresh": "pure water",
       "grain_fp": "example grain",
       "sea_est": "seawater, estimate",
-      "sea_meas": "seawater, measured"
+      "sea_meas": "seawater, measured",
+      "as_drawn": "As drawn in the cutaway",
+      "to_scale": "To scale",
+      "rock": "rock",
+      "air_clouds": "air and clouds",
+      "centre": "centre",
+      "cloud_tops": "cloud tops"
     },
     "core": "core",
     "head_further": "Going further",
@@ -724,6 +730,27 @@
         "why": "A carboxylic acid gives up its proton when the pH is well above its pKa, so it is present as the carboxylate ion.",
         "s1": "The share present as acetate at the Phoenix soil pH:",
         "f1": "f_{\\text{A}^-}=\\dfrac{K_a}{K_a+[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_acetic]]}{[[chemistry.ka_acetic]]+10^{-[[mars.soil_ph]]}}=[[worked.acetate_fraction_mars]]"
+      },
+      "venus_air_height_pct": {
+        "alt": "Two bars from Venus's centre to its cloud tops. In the bar drawn as in the cutaway, the air and clouds take up two-fifths of the length. In the bar drawn to scale, they are a sliver at the end, too thin to see inside.",
+        "why": "A cutaway has to draw the air and clouds thick enough to see inside. This works out how deep they really are, compared with the size of the planet.",
+        "s1": "Divide the height of the cloud tops by the radius of Venus, and change to a percent:",
+        "f1": "\\dfrac{[[venus.cloud_top]]\\ \\cancel{\\text{km}}}{[[venus.radius]]\\ \\cancel{\\text{km}}}\\times100\\ \\%=[[worked.venus_air_height_pct]]\\ \\%",
+        "s2": "Picture Venus drawn on a screen. Its radius is half the width, so the cloud tops sit this far above the ground:",
+        "f2": "\\dfrac{[[examples.venus_screen_px]]\\ \\text{px}}{2}\\times\\dfrac{[[venus.cloud_top]]\\ \\cancel{\\text{km}}}{[[venus.radius]]\\ \\cancel{\\text{km}}}=[[worked.venus_true_px]]\\ \\text{px}",
+        "s3": "The cutaway draws the ground at a fraction of the radius it draws for the cloud tops. The air and clouds fill the rest, which as a percent of the ground radius is:",
+        "f3": "\\dfrac{(1-[[examples.venus_drawn_ground]])\\ \\cancel{\\text{drawn radius}}}{[[examples.venus_drawn_ground]]\\ \\cancel{\\text{drawn radius}}}\\times100\\ \\%=[[worked.venus_drawn_air_pct]]\\ \\%",
+        "s4": "So the cutaway draws the air and clouds about this many times too deep:",
+        "f4": "\\dfrac{[[worked.venus_drawn_air_pct]]\\ \\cancel{\\%}}{[[worked.venus_air_height_pct]]\\ \\cancel{\\%}}=[[worked.venus_drawn_factor]]",
+        "assume": "The drawing ends at the cloud tops. Thinner haze and air go higher still, so the whole atmosphere is a little deeper than this rim.",
+        "further_note": "Thick in mass, not in height",
+        "p1": "Venus's air is thick in a different way. Compare the masses of the two atmospheres:",
+        "pf1": "\\dfrac{[[venus.atmosphere_mass]]\\ \\cancel{\\text{kg}}}{[[earth.atmosphere_mass]]\\ \\cancel{\\text{kg}}}=[[worked.venus_air_mass_ratio]]",
+        "p2": "and the pressure on the ground:",
+        "pf2": "\\dfrac{[[venus.surface_pressure]]\\ \\cancel{\\text{bar}}}{[[earth.surface_pressure]]\\ \\cancel{\\text{bar}}}=[[worked.venus_pressure_ratio]]",
+        "p3": "The scale height is the rise over which the pressure falls by a factor of e (about 2.7). Venus's is only about twice Earth's:",
+        "pf3": "\\dfrac{[[venus.scale_height]]\\ \\cancel{\\text{km}}}{[[earth.scale_height]]\\ \\cancel{\\text{km}}}=[[worked.venus_scale_height_ratio]]",
+        "p4": "So Venus's air is about ninety times heavier than Earth's but only about twice as tall: it is denser, not deeper."
       }
     },
     "mars": {
@@ -892,7 +919,8 @@
       "phoenix": "Phoenix landing site",
       "pole": "North polar ice cap",
       "earth": "Earth",
-      "ocean": "Surface ocean"
+      "ocean": "Surface ocean",
+      "rim": "Air and clouds to scale: a thin rim, clouds {km} up"
     },
     "tabs": {
       "data": "Data",
@@ -909,6 +937,8 @@
     "cards": {
       "venus_acid": "Acid in the cloud droplets",
       "venus_altitude": "Height of the cloud deck",
+      "venus_thickness": "How deep is the air?",
+      "venus_thickness_text": "The cloud tops are about {top} up, only {pct} of Venus's {r} radius. The cutaway draws the air and clouds about {f} times deeper, so you can see inside. Venus's air is thick in a different way: it has about {m} times the mass of Earth's air and presses on the ground with {p} (Earth: {pe}), yet its scale height is only about {sh} times Earth's.",
       "venus_how": "How it is known",
       "venus_no_ph": "Why no pH for Venus?",
       "venus_no_ph_text": "These droplets are mostly acid with little water, so the pH scale, made for dilute solutions in water, does not apply. A droplet of {pct} acid by mass has a molality of {m}.",
@@ -972,7 +1002,7 @@
       "head": "Procedure",
       "help": "Work through the steps in order. Each step number turns green, with a tick, when it is done.",
       "done": "done",
-      "s1": "Open Venus. Turn on the cutaway and find the cloud deck.",
+      "s1": "Open Venus. Turn on the cutaway and find the cloud deck. Then press “{button}” to see how deep the air and clouds really are.",
       "s2": "On the Data tab, read how strong the acid in the droplets is, and open “{link}” to see how it is known.",
       "s3": "Open Mars. Find the Phoenix landing site and read the pH of the soil solution.",
       "s4": "Open Earth. Compare the surface ocean pH today with the pH in {year}.",
@@ -988,7 +1018,8 @@
       "earth": "Earth, turning slowly, with the Pacific Ocean facing you at the start.",
       "enceladus": "Enceladus, a small icy moon, with spray rising from cracks near its south pole. Its ocean lies under the ice.",
       "enceladus_cut_on": "The cutaway is open: the ice shell, the salty ocean and the rocky core.",
-      "enceladus_cut_off": "The cutaway is closed."
+      "enceladus_cut_off": "The cutaway is closed.",
+      "venus_true_on": "True thickness is on: the air and clouds have shrunk to their real depth, a rim only {pct} of Venus's radius deep, too thin to see inside. The usual view draws them about {f} times deeper."
     },
     "about": {
       "title": "About this lesson",
@@ -1157,6 +1188,9 @@
       "describe": "Close-up inside a sulfuric acid droplet in Venus's clouds, not to scale. The droplet's curved surface runs across the top. Inside, diamonds are whole sulfuric acid molecules; a diamond joined to a triangle and a small circle is a hydrated ion pair, H₃O⁺·HSO₄⁻·H₂O; lone small circles are water molecules. Two buttons switch between a droplet from the upper clouds, with mostly ion pairs, and one from the cloud base, with mostly whole acid molecules.",
       "describe_hint": "A button on the cut face, “{label}”, opens a close-up inside a cloud droplet.",
       "close": "Back to Venus"
+    },
+    "true_scale": {
+      "button": "True thickness"
     }
   },
   "prelab": {

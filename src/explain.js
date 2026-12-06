@@ -36,6 +36,26 @@ const PICTURES = {
       + diamond(x0 + sw / 2, 72, 6, C.amber) + text(x0 + 12, 76, esc(withUnit('worked.salt_mass')), { fill: C.amber })
       + text(x0 + bw, 76, esc(`${numText(val('worked.water_mass'))} g ${t('explain.pic.water')}`), { anchor: 'end' }), alt);
   },
+  // Venus from centre to cloud tops, twice: as the cutaway draws it, and to scale (the air a sliver at the end)
+  'worked.venus_air_height_pct'(alt) {
+    const x0 = 20, bw = W - 40;
+    const g = val('examples.venus_drawn_ground').value;
+    const R = val('venus.radius').value, top = val('venus.cloud_top').value;
+    const bar = (y, rock, label) => {
+      const rw = bw * rock, aw = Math.max(2, bw - rw);
+      return text(x0, y - 8, label, { fill: C.ink2 })
+        + `<rect x="${x0}" y="${y}" width="${rw}" height="24" fill="${C.rock}"/>`
+        + `<rect x="${x0 + bw - aw}" y="${y}" width="${aw}" height="24" fill="${C.amber}"/>`
+        + text(x0 + 8, y + 17, P('rock'), { fill: '#0B0E11' });
+    };
+    const yT = 116;
+    return svg(196, bar(30, g, P('as_drawn'))
+      + text(x0 + bw * (1 + g) / 2, 71, P('air_clouds'), { anchor: 'middle', fill: C.amber })
+      + bar(yT, R / (R + top), P('to_scale'))
+      + arrow(x0 + bw - 70, yT + 42, x0 + bw - 3, yT + 27, C.amber, 1.5)
+      + text(x0 + bw - 76, yT + 47, P('air_clouds'), { anchor: 'end', fill: C.amber })
+      + text(x0, 188, P('centre'), { fill: C.ink2, size: 12 }) + text(x0 + bw, 188, P('cloud_tops'), { anchor: 'end', fill: C.ink2, size: 12 }), alt);
+  },
   // the three salts and the ions each gives
   'enceladus.salts_found'(alt) {
     const groups = [

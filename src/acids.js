@@ -127,12 +127,13 @@ viewport.addEventListener('keydown', (e) => {
 });
 
 // ---------------------------------------------------------------- state
-const view = { cut: false, labels: true, plume: true, paused: reducedMotion };
+const view = { cut: false, labels: true, plume: true, paused: reducedMotion, trueScale: false };
 let worldKey = 'venus', world = null, stars = null;
 let tierKey = null, auto = true, renderScale = 1, busy = false, maps = null, oceanMaps = null;
 let started = false;
 // the numbered procedure: which steps are done in this visit (kept in memory only)
 const done = { s1: false, s2: false, s3: false, s4: false, s5: false, s6: false };
+let seenTrue = false;   // step 1 also asks for the true thickness
 
 // ---------------------------------------------------------------- worlds
 function buildWorld(key, keepCamera) {
@@ -141,7 +142,7 @@ function buildWorld(key, keepCamera) {
   if (world) { scene.remove(world.root); world.dispose(); }
   labels.clear();
   worldKey = key;
-  if (key === 'venus') world = createVenus({ T, sun: SUN, planes, maps });
+  if (key === 'venus') world = createVenus({ T, sun: SUN, planes, maps, reducedMotion });
   else if (key === 'mars') world = createMars({ T, maps });
   else if (key === 'earth') world = createEarth({ T, maps });
   else world = createEnceladus({ T, sun: SUN, planes, maps: maps ? { ...(oceanMaps || {}), ...maps } : oceanMaps });
@@ -149,6 +150,7 @@ function buildWorld(key, keepCamera) {
   $('map-credit').textContent = world.realMap ? A(`worlds.${key}.${credit}`) : t('view.map_drawn');
   scene.add(world.root);
   world.setCut(view.cut);
+  if (world.setTrueScale) world.setTrueScale(view.trueScale, true);
   if (world.setPlume) world.setPlume(view.plume);
   if (!keepCamera) {
     camera.position.fromArray(world.camera.pos);
@@ -162,8 +164,10 @@ function addLabels() {
   const An = world.anchors, cut = () => view.cut;
   if (worldKey === 'venus') {
     labels.add(A('labels.venus'), An.planet, { flat: true });
-    labels.add(A('labels.clouds'), An.clouds, { when: cut });
-    labels.add(A('labels.air'), An.air, { when: cut });
+    const drawn = () => view.cut && !view.trueScale;
+    labels.add(A('labels.clouds'), An.clouds, { when: drawn });
+    labels.add(A('labels.air'), An.air, { when: drawn });
+    labels.add(A('labels.rim', { km: fmt(val('venus.cloud_altitude')) }), An.rim, { when: () => view.cut && view.trueScale });
     labels.add(A('labels.ground'), An.ground, { when: cut });
   } else if (worldKey === 'mars') {
     labels.add(A('labels.mars'), An.planet, { flat: true });
@@ -332,7 +336,7 @@ function worldButtons() {
 
 function toggle(label, key, onChange) {
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = label;
+  b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.view = key;
   b.setAttribute('aria-pressed', String(view[key]));
   b.addEventListener('click', () => {
     view[key] = !view[key];
@@ -347,6 +351,16 @@ function viewControls() {
   const box = $('view-controls');
   box.innerHTML = '';
   if (worldKey === 'venus' || worldKey === 'enceladus') box.append(toggle(t('view.cutaway'), 'cut', (on) => { world.setCut(on); progress(); }));
+  // True thickness opens the cutaway too: the thin rim is only seen on the cut face
+  if (worldKey === 'venus') box.append(toggle(A('true_scale.button'), 'trueScale', (on) => {
+    world.setTrueScale(on);
+    if (on && !view.cut) {
+      view.cut = true; world.setCut(true);
+      box.querySelector('[data-view="cut"]').setAttribute('aria-pressed', 'true');
+    }
+    if (on) seenTrue = true;
+    progress();
+  }));
   box.append(toggle(t('view.labels'), 'labels'));
   if (worldKey === 'enceladus') box.append(toggle(t('view.plume'), 'plume', (on) => world.setPlume(on)));
   box.append(toggle(t('view.pause'), 'paused'));
@@ -412,6 +426,10 @@ function renderData() {
   if (worldKey === 'venus') {
     list.push(card(C('venus_acid'), 'venus.cloud_acid', null, () => { done.s2 = true; renderProcedure(); }),
       card(C('venus_altitude'), 'venus.cloud_altitude'),
+      card(C('venus_thickness'), 'worked.venus_air_height_pct', A('cards.venus_thickness_text', {
+        top: num('venus.cloud_top'), r: num('venus.radius'), pct: num('worked.venus_air_height_pct'),
+        f: val('worked.venus_drawn_factor').value, m: val('worked.venus_air_mass_ratio').value,
+        p: num('venus.surface_pressure'), pe: num('earth.surface_pressure'), sh: val('worked.venus_scale_height_ratio').value })),
       card(C('venus_how'), 'venus.acid_how_known', val('venus.acid_how_known').value, () => { done.s2 = true; renderProcedure(); }),
       card(C('venus_no_ph'), 'worked.venus_molality', A('cards.venus_no_ph_text', { pct: `${val('examples.venus_acid_g').value / val('examples.droplet_basis_g').value * 100} %`, m: num('worked.venus_molality') })));
     if (org) list.push(card(C('venus_h0'), 'chemistry.h0_98', A('cards.venus_h0_text', { h75: minus(numText(val('chemistry.h0_75'))), h98: minus(numText(val('chemistry.h0_98'))), h100: minus(numText(val('chemistry.h0_100'))) })),
@@ -464,7 +482,7 @@ function renderLadder() {
 
 // the numbered procedure beside the 3D view: each step number turns green, with a tick, when its step is done
 function progress() {
-  if (worldKey === 'venus' && view.cut) done.s1 = true;
+  if (worldKey === 'venus' && view.cut && seenTrue) done.s1 = true;
   if (worldKey === 'mars') done.s3 = true;
   if (worldKey === 'earth') done.s4 = true;
   if (worldKey === 'enceladus') done.s5 = true;
@@ -473,7 +491,7 @@ function progress() {
 function renderProcedure() {
   const box = $('tab-procedure');
   const keys = Object.keys(done);
-  const vars = { link: t('panel.show_source'), year: val('earth.ocean_ph_preindustrial').date };
+  const vars = { link: t('panel.show_source'), year: val('earth.ocean_ph_preindustrial').date, button: A('true_scale.button') };
   // the number itself turns green; a tick and the word "done" say the same without colour
   const items = keys.map((k, i) => `<li class="step${done[k] ? ' done' : ''}"><span class="n" aria-hidden="true">${i + 1}</span>`
     + `<span class="what">${esc(A('procedure.' + k, vars))}${done[k] ? ` <span class="sr-done">✓ ${esc(A('procedure.done'))}</span>` : ''}</span></li>`).join('');
@@ -485,7 +503,8 @@ function renderProcedure() {
 function describe() {
   const parts = [A('describe.' + worldKey)];
   if (worldKey === 'venus' || worldKey === 'enceladus') parts.push(A(`describe.${worldKey}_${view.cut ? 'cut_on' : 'cut_off'}`));
-  if (worldKey === 'venus' && view.cut) parts.push(A('zoom.describe_hint', { label: A('zoom.open') }));
+  if (worldKey === 'venus' && view.cut && view.trueScale) parts.push(A('describe.venus_true_on', { pct: num('worked.venus_air_height_pct'), f: val('worked.venus_drawn_factor').value }));
+  if (worldKey === 'venus' && view.cut && !view.trueScale) parts.push(A('zoom.describe_hint', { label: A('zoom.open') }));
   parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ');
 }
@@ -553,7 +572,7 @@ const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.V
 let zoomOpen = false, closeup = null, fly = null, saved = null;
 function updateHotspot() {
   const An = world && world.anchors;
-  let show = started && !zoomOpen && view.cut && worldKey === 'venus' && !!An && !!An[ZOOM.anchor];
+  let show = started && !zoomOpen && view.cut && !view.trueScale && worldKey === 'venus' && !!An && !!An[ZOOM.anchor];
   if (show) {
     An[ZOOM.anchor](hsPos); An[ZOOM.normal](hsN);
     if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
@@ -701,4 +720,4 @@ setTier(startTier).then(() => {
 
 // for automated checks
 window.__ssc = { setTier, openZoom: () => openZoom(), zoomShown: () => !hot.hidden, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, done, ready: false, setLevel, selectTab: (i) => selectTab(i),
-  get tier() { return tierKey; }, get fps() { return fps; }, get realMaps() { return !!(world && world.realMap); }, get level() { return level; } };
+  get tier() { return tierKey; }, get fps() { return fps; }, get trueScale() { return !!(world && world.trueScale); }, get realMaps() { return !!(world && world.realMap); }, get level() { return level; } };

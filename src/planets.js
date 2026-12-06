@@ -1,7 +1,8 @@
 // Lesson 2 (Acid Clouds and Alkaline Oceans): Venus with its sulfuric-acid cloud deck, Mars with the Phoenix landing
 // site, and Earth with its ocean. Drawn for clarity, not to scale: the cloud deck and the air under it are far
-// thicker here than on Venus, and every layer thickness is a drawing choice. The surface maps are NASA, USGS and
-// JAXA images (maps/acids-<tier>.js); without them a plain colour stands in.
+// thicker here than on Venus, and every layer thickness is a drawing choice. The "True thickness" button shrinks
+// Venus's air and clouds to their real depth (radius and cloud heights from data/worlds.json), a thin rim.
+// The surface maps are NASA, USGS and JAXA images (maps/acids-<tier>.js); without them a plain colour stands in.
 import * as THREE from 'three';
 import { dirFromLonLat, noiseCanvas, upscale, canvasTexture, imageTexture, layer, setCut, makeCaps, CAP } from './common.js';
 import { val } from './text.js';
@@ -38,7 +39,7 @@ function dispose(root, extra) {
   extra.forEach((x) => x && x.dispose());
 }
 
-export function createVenus({ T, sun, planes, maps }) {
+export function createVenus({ T, sun, planes, maps, reducedMotion }) {
   const root = new THREE.Group();
   const planet = new THREE.Group();
   planet.rotation.x = 0.25;
@@ -46,7 +47,10 @@ export function createVenus({ T, sun, planes, maps }) {
 
   const surfMap = maps && maps.venus ? imageTexture(maps.venus) : null;
   const cloudMap = maps && maps.venus_clouds ? imageTexture(maps.venus_clouds) : canvasTexture(drawnClouds(Math.min(T.tex, 2048)));
-  const R_GROUND = 0.6, R_CLOUD_BASE = 0.8;
+  // drawn radii (a drawing choice), and the true ones with the cloud tops at radius 1
+  const R_GROUND = val('examples.venus_drawn_ground').value, R_CLOUD_BASE = val('examples.venus_drawn_cloud_base').value;
+  const R = val('venus.radius').value, top = val('venus.cloud_altitude').high, base = val('venus.cloud_altitude').low;
+  const TRUE_GROUND = R / (R + top), TRUE_CLOUD_BASE = (R + base) / (R + top);
   const clouds = layer({ radius: 1, seg: T.seg, outside: new THREE.MeshStandardMaterial({ map: cloudMap, roughness: 0.9, emissive: 0x2a2010 }), insideColor: 0xe9dcae, planes });
   const air = layer({ radius: R_CLOUD_BASE, seg: T.seg, outside: new THREE.MeshStandardMaterial({ color: 0x9a5a26, roughness: 0.95 }), insideColor: 0x7a4418, planes });
   const ground = layer({ radius: R_GROUND, seg: T.seg, outside: new THREE.MeshStandardMaterial({ map: surfMap, color: surfMap ? 0xffffff : 0x8a6a4a, roughness: 0.95 }), insideColor: 0x5a4636, planes });
@@ -60,13 +64,33 @@ export function createVenus({ T, sun, planes, maps }) {
   ], sun);
   root.add(caps.group);
 
-  // a point on the cut face in the middle of the cloud deck, kept for a droplet close-up to come
+  // a point on the cut face in the middle of the cloud deck, for the droplet close-up (drawn view only)
   const dropPt = new THREE.Vector3(Math.cos(0.5), Math.sin(0.5), 0).multiplyScalar((1 + R_CLOUD_BASE) / 2).setZ(0.004);
 
-  const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r);
+  // True thickness: k runs from 0 (drawn) to 1 (true depth). The rock and air spheres are scaled, and the flat
+  // faces of the cut are rebuilt with the new radii.
+  let k = 0, kTo = 0, rG = R_GROUND, rC = R_CLOUD_BASE;
+  const ease = (x) => x * x * (3 - 2 * x);
+  function applyK() {
+    const e = ease(k);
+    rG = R_GROUND + (TRUE_GROUND - R_GROUND) * e;
+    rC = R_CLOUD_BASE + (TRUE_CLOUD_BASE - R_CLOUD_BASE) * e;
+    ground.scale.setScalar(rG / R_GROUND);
+    air.scale.setScalar(rC / R_CLOUD_BASE);
+    const radii = [[rC, 1], [rG, rC], [0, rG]];
+    radii.forEach(([rIn, rOut], i) => {
+      const a = caps.group.children[2 * i], b = caps.group.children[2 * i + 1];
+      a.geometry.dispose();
+      a.geometry = b.geometry = new THREE.RingGeometry(Math.max(rIn, 1e-4), rOut, 96, 1, -Math.PI / 2, Math.PI);
+      a.material.uniforms.uIn.value = rIn; a.material.uniforms.uOut.value = rOut;
+    });
+  }
+
+  const wedge = (r) => (out) => out.set(0.02, 0.9, 0.44).normalize().multiplyScalar(r());
   const anchors = {
     planet: (out) => out.set(-0.8, 1.15, 0.3),
-    clouds: wedge(0.9), air: wedge(0.7), ground: wedge(0.32),
+    clouds: wedge(() => (1 + rC) / 2), air: wedge(() => (rC + rG) / 2), ground: wedge(() => rG * 0.53),
+    rim: wedge(() => 1),
     droplet: (out) => out.copy(dropPt),
     dropletNormal: (out) => out.set(0, 0, 1),
   };
@@ -76,8 +100,15 @@ export function createVenus({ T, sun, planes, maps }) {
     camera: { pos: [1.4, 1.0, 4.6], target: [0, 0, 0] },
     realMap: !!surfMap, cloudMap: !!(maps && maps.venus_clouds),
     setCut(on) { setCut(layers, planes, on); caps.group.visible = on; },
+    // instant: jump straight there (on a rebuild, or when motion is reduced)
+    setTrueScale(on, instant) {
+      kTo = on ? 1 : 0;
+      if (instant || reducedMotion) { k = kTo; applyK(); }
+    },
+    get trueScale() { return k > 0.5; },
     update(dt, moving) {
       if (moving) { time += dt; planet.rotation.y += dt * 0.03; }
+      if (k !== kTo) { k = kTo > k ? Math.min(kTo, k + dt / 1.4) : Math.max(kTo, k - dt / 1.4); applyK(); }
       caps.update(time);
     },
     dispose() { dispose(root, [caps]); },

@@ -74,7 +74,7 @@ if (org) {
     + para(E('charge.p2', { pk2: V.pk2, earth: V.earth, fe: V.fe, enc: V.enc, fenc: V.fenc })) + math('charge.f2')
     + para(E('charge.p3', { pka: (-Math.log10(val('chemistry.ka_acetic').value)).toFixed(2) }))));
 }
-const steps = ['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => `<li>${esc(t('acids.procedure.' + k, { link: t('panel.show_source'), year: V.year }))}</li>`).join('');
+const steps = ['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => `<li>${esc(t('acids.procedure.' + k, { link: t('panel.show_source'), year: V.year, button: t('acids.true_scale.button') }))}</li>`).join('');
 out.push(section('metals', ++n, P('metals.head'), para(E('metals.p1')) + math('metals.f1') + para(E('metals.p2'))));
 out.push(section('sim', ++n, P('sim.head'), para(E('sim.p1')) + `<ol class="procedure-list">${steps}</ol>`));
 
