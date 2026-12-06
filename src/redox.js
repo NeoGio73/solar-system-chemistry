@@ -33,6 +33,8 @@ $('start-lead').textContent = R('start.lead');
 $('start-choose').textContent = R('start.choose');
 $('start-graphics').textContent = t('start.graphics');
 $('start-level').textContent = R('start.level');
+$('btn-prelab').textContent = R('top.prelab');
+$('start-prelab').textContent = R('start.prelab');
 $('btn-graphics').textContent = t('top.graphics');
 $('btn-about').textContent = t('top.about');
 $('dlg-graphics-title').textContent = t('top.graphics');
@@ -44,6 +46,7 @@ $('scale-tag').title = t('view.not_to_scale_note');
 $('world-pick').setAttribute('aria-label', t('top.world'));
 $('view-controls').setAttribute('aria-label', t('view.controls'));
 
+function prelabHref() { return `prelab/index.html${level === 'organic' ? '?level=organic' : ''}`; }
 function setLevel(k) {
   level = k;
   const u = new URL(location.href);
@@ -67,6 +70,7 @@ function levelButtons() {
     bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
   }
   $('level-note').textContent = R('start.level_note_' + level);
+  $('btn-prelab').href = prelabHref(); $('start-prelab').href = prelabHref();
 }
 
 // ---------------------------------------------------------------- state

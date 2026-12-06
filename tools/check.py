@@ -67,7 +67,7 @@ for path, s in walk_strings(strings):
     if not isinstance(s, str) or not s.strip(): errors.append(f'strings {path}: empty')
 
 author = config['author']
-for f in list((ROOT / 'src').glob('*.js')) + [ROOT / 'index.html', ROOT / 'acids/index.html', ROOT / 'acids/prelab/index.html', ROOT / 'prelab/index.html', ROOT / 'data/strings.en.json', ROOT / 'data/worlds.json']:
+for f in list((ROOT / 'src').glob('*.js')) + [ROOT / 'index.html', ROOT / 'acids/index.html', ROOT / 'acids/prelab/index.html', ROOT / 'prelab/index.html', ROOT / 'redox/index.html', ROOT / 'redox/prelab/index.html', ROOT / 'data/strings.en.json', ROOT / 'data/worlds.json']:
     if author.split()[-1] in f.read_text(): errors.append(f'{f.relative_to(ROOT)}: names the author (keep it in data/config.json only)')
 
 UNIT = re.compile(r"""['"`][^'"`\n]*\b\d+(\.\d+)?\s?(km|nm|mmol|mol|g/|kg|%|h\b|K\b|°C)""")
@@ -76,7 +76,7 @@ for f in (ROOT / 'src').glob('*.js'):
         if UNIT.search(line) and not line.strip().startswith(('//', '/*', '*')):
             errors.append(f'{f.relative_to(ROOT)}:{i}: a number with a unit in code; move it to data/worlds.json')
 
-BUNDLES = ['app.js', 'acids/acids.js', 'acids/prelab/prelab.js', 'prelab/prelab.js', 'redox/redox.js']
+BUNDLES = ['app.js', 'acids/acids.js', 'acids/prelab/prelab.js', 'prelab/prelab.js', 'redox/redox.js', 'redox/prelab/prelab.js']
 digest = lambda f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() if (ROOT / f).exists() else ''
 before = {f: digest(f) for f in BUNDLES}
 r = subprocess.run(['node', 'tools/build.mjs'], cwd=ROOT, capture_output=True, text=True)

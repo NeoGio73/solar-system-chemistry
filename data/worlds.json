@@ -1245,6 +1245,212 @@
       "url": "https://iupac.qmul.ac.uk/AtWt/",
       "sig": 5,
       "status": "calculated"
+    },
+    "ox_checker": {
+      "value": [
+        {
+          "formula": "Fe₂O₃",
+          "charge": 0,
+          "known": [
+            {
+              "el": "O",
+              "n": 3,
+              "ox": -2,
+              "rule": "o"
+            }
+          ],
+          "find": {
+            "el": "Fe",
+            "n": 2
+          },
+          "ox": 3,
+          "world": "mars"
+        },
+        {
+          "formula": "ClO₄⁻",
+          "charge": -1,
+          "known": [
+            {
+              "el": "O",
+              "n": 4,
+              "ox": -2,
+              "rule": "o"
+            }
+          ],
+          "find": {
+            "el": "Cl",
+            "n": 1
+          },
+          "ox": 7,
+          "world": "mars"
+        },
+        {
+          "formula": "H₂O₂",
+          "charge": 0,
+          "known": [
+            {
+              "el": "H",
+              "n": 2,
+              "ox": 1,
+              "rule": "h"
+            }
+          ],
+          "find": {
+            "el": "O",
+            "n": 2
+          },
+          "ox": -1,
+          "world": "europa"
+        },
+        {
+          "formula": "H₂SO₄",
+          "charge": 0,
+          "known": [
+            {
+              "el": "H",
+              "n": 2,
+              "ox": 1,
+              "rule": "h"
+            },
+            {
+              "el": "O",
+              "n": 4,
+              "ox": -2,
+              "rule": "o"
+            }
+          ],
+          "find": {
+            "el": "S",
+            "n": 1
+          },
+          "ox": 6,
+          "world": "europa"
+        },
+        {
+          "formula": "FeS",
+          "charge": 0,
+          "known": [
+            {
+              "el": "S",
+              "n": 1,
+              "ox": -2,
+              "rule": "sulfide"
+            }
+          ],
+          "find": {
+            "el": "Fe",
+            "n": 1
+          },
+          "ox": 2,
+          "world": "io"
+        },
+        {
+          "formula": "S₈",
+          "charge": 0,
+          "known": [],
+          "find": {
+            "el": "S",
+            "n": 8
+          },
+          "ox": 0,
+          "world": "io"
+        },
+        {
+          "formula": "SO",
+          "charge": 0,
+          "known": [
+            {
+              "el": "O",
+              "n": 1,
+              "ox": -2,
+              "rule": "o"
+            }
+          ],
+          "find": {
+            "el": "S",
+            "n": 1
+          },
+          "ox": 2,
+          "world": "io"
+        },
+        {
+          "formula": "SO₂",
+          "charge": 0,
+          "known": [
+            {
+              "el": "O",
+              "n": 2,
+              "ox": -2,
+              "rule": "o"
+            }
+          ],
+          "find": {
+            "el": "S",
+            "n": 1
+          },
+          "ox": 4,
+          "world": "io"
+        },
+        {
+          "formula": "CH₄",
+          "charge": 0,
+          "known": [
+            {
+              "el": "H",
+              "n": 4,
+              "ox": 1,
+              "rule": "h"
+            }
+          ],
+          "find": {
+            "el": "C",
+            "n": 1
+          },
+          "ox": -4,
+          "world": "titan"
+        },
+        {
+          "formula": "C₂H₂",
+          "charge": 0,
+          "known": [
+            {
+              "el": "H",
+              "n": 2,
+              "ox": 1,
+              "rule": "h"
+            }
+          ],
+          "find": {
+            "el": "C",
+            "n": 2
+          },
+          "ox": -1,
+          "world": "titan"
+        },
+        {
+          "formula": "CO₂",
+          "charge": 0,
+          "known": [
+            {
+              "el": "O",
+              "n": 2,
+              "ox": -2,
+              "rule": "o"
+            }
+          ],
+          "find": {
+            "el": "C",
+            "n": 1
+          },
+          "ox": 4,
+          "world": "europa"
+        }
+      ],
+      "unit": "",
+      "what": "Compounds from lesson 3 for the pre-lab's oxidation-number checker: the atoms whose oxidation numbers a rule gives, and the one worked out from the charge",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
     }
   },
   "constants": {

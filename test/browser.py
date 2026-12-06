@@ -297,6 +297,7 @@ with sync_playwright() as p:
             go3(f'?tier={tier}&world={w}', 1200)
     go3('?tier=low', world=False)
     pg.screenshot(path=str(out / 'L3-1-start.png'))
+    if not pg.inner_text('#start-prelab') or 'prelab/index.html' not in (pg.get_attribute('#start-prelab', 'href') or ''): problems.append('lesson 3: no link to the pre-lab on the start screen')
     pg.locator('#start-worlds button[data-world=mars]').click(); pg.wait_for_timeout(1500)
     for lv in ('intro', 'organic'):
         for w in ('mars', 'europa', 'io', 'titan'):
@@ -362,6 +363,24 @@ with sync_playwright() as p:
                 if cut: pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(700)
                 for msg in pg.evaluate(LAYOUT): problems.append(f'lesson 3 {size} {w}{" cutaway" if cut else ""}: {msg}')
             pg.screenshot(path=str(out / f'L3-8-{size}-{w}.png'))
+    # the lesson 3 pre-lab, at both levels and widths: text filled, formulas drawn, the checker and every question answer back
+    pre3 = base3.rsplit('/', 1)[0] + '/prelab/index.html'
+    for lv, nq in (('', 4), ('?level=organic', 6)):
+        for vw in (1100, 390):
+            pg.set_viewport_size({'width': vw, 'height': 900})
+            pg.goto(pre3 + lv)
+            pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+            txt = pg.inner_text('body')
+            if '{' in txt or '[[' in txt or 'redox.' in txt: problems.append(f'lesson 3 pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
+            if pg.locator('.katex-error').count(): problems.append(f'lesson 3 pre-lab {lv or "intro"}: a formula did not render')
+            if pg.locator('.q').count() != nq: problems.append(f'lesson 3 pre-lab {lv or "intro"}: expected {nq} questions')
+            for q in pg.locator('.q').all():
+                q.locator('.options button[data-right=true]').click()
+            if pg.locator('.feedback b.right').count() != nq: problems.append(f'lesson 3 pre-lab {lv or "intro"}: not every right answer was marked right')
+            pg.locator('.jump').first.click()
+            if not pg.locator('#ox-steps li').count() or not pg.inner_text('#readout'): problems.append('lesson 3 pre-lab: the oxidation-number checker is empty')
+            if pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'): problems.append(f'lesson 3 pre-lab at {vw} px: the page scrolls sideways')
+            pg.screenshot(path=str(out / f'L3-9-prelab{lv.replace("?", "-").replace("=", "-")}-{vw}.png'), full_page=True)
     b.close()
 
 if server: server.terminate()

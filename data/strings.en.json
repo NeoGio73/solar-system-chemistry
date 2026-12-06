@@ -1971,7 +1971,8 @@
       "choose": "Choose a world",
       "level": "Level",
       "level_note_intro": "Intro level: oxidation numbers, oxidising and reducing agents, and balancing redox reactions.",
-      "level_note_organic": "Organic level: adds standard reduction potentials, cell potentials and free energy, and the oxidation levels of carbon."
+      "level_note_organic": "Organic level: adds standard reduction potentials, cell potentials and free energy, and the oxidation levels of carbon.",
+      "prelab": "Read the pre-lab"
     },
     "level": {
       "intro": "Intro",
@@ -2154,6 +2155,159 @@
       "lbl_ice": "ice",
       "describe": "Close-up of Europa's surface ice, not to scale. Fast particles streak in from above and split water molecules (small circles); the pieces join as hydrogen peroxide (pairs of diamonds). A switch adds carbon dioxide molecules (bars), and more peroxide forms.",
       "close": "Back to Europa"
+    },
+    "top": {
+      "prelab": "Pre-lab"
+    },
+    "prelab": {
+      "_about": "The lesson 3 pre-lab (redox/prelab/index.html), laid out like lesson 2's. Keys f1, f2 … are formulas in TeX, made into HTML with KaTeX when the page is built; [[path]] fills a value from data/worlds.json.",
+      "title": "Pre-lab review · Rust, Peroxide and Hydrogen",
+      "eyebrow": "Pre-lab review · Rust, Peroxide and Hydrogen",
+      "hook": "Who gives electrons, and who takes them",
+      "dek": "About ten minutes. Read it before the simulation, try the oxidation-number checker, then check yourself with the questions at the end.",
+      "dek_organic": "About fifteen minutes at the organic level. Read it before the simulation, try the oxidation-number checker, then check yourself with the questions at the end.",
+      "open": "Open the simulation →",
+      "level_note": "You are reading the {level} level.",
+      "switch_organic": "Switch to the organic level",
+      "switch_intro": "Switch to the intro level",
+      "transfer": {
+        "head": "Oxidation and reduction",
+        "p1": "In a redox reaction, electrons move from one atom to another. The atom that loses electrons is oxidised; the atom that gains them is reduced. The two always happen together: electrons lost by one are gained by the other.",
+        "p2": "When iron rusts, each iron atom loses three electrons and each oxygen atom gains two:",
+        "f1": "\\begin{gathered}\\text{Fe}\\longrightarrow\\text{Fe}^{3+}+3\\,e^-\\qquad\\text{(oxidation)}\\\\\\text{O}_2+4\\,e^-\\longrightarrow2\\,\\text{O}^{2-}\\qquad\\text{(reduction)}\\end{gathered}",
+        "p3": "Twelve electrons balance both: four iron atoms give twelve, three O₂ molecules take twelve. That is why the equation reads 4 Fe + 3 O₂ → 2 Fe₂O₃."
+      },
+      "rules": {
+        "head": "Oxidation numbers",
+        "p1": "An oxidation number is the charge an atom would have if every bond in the compound were ionic. It is bookkeeping: it lets you follow electrons in molecules such as SO₂ or CH₄, where nothing is a true ion.",
+        "l1": "An element on its own (Fe, O₂, S₈) is 0.",
+        "l2": "A simple ion is its charge: Fe³⁺ is +3, Cl⁻ is −1.",
+        "l3": "Oxygen is usually −2; in peroxides such as H₂O₂ it is −1.",
+        "l4": "Hydrogen is +1 with nonmetals.",
+        "l5": "Sulfur bonded only to a metal, as in FeS, is −2.",
+        "l6": "The oxidation numbers add up to the charge of the whole: 0 for a compound, the ion's charge for an ion.",
+        "p2": "Chlorine in perchlorate, the salt in Mars's soil, works out like this:",
+        "f1": "x+4(-2)=-1\\ \\Rightarrow\\ x=+7",
+        "p3": "If an atom's oxidation number goes up in a reaction, it was oxidised; if it goes down, it was reduced."
+      },
+      "checker": {
+        "head": "Try the oxidation-number checker",
+        "help": "Pick a compound from the lesson. The checker uses the rules to fill in the atoms it knows, then works out the last one from the charge.",
+        "pick": "Compounds from the lesson",
+        "charge0": "the whole compound has no charge, so the sum is 0",
+        "charge": "the ion has a charge of {q}, so the sum is {q}",
+        "step_known": "{n} {el} at {ox} each ({rule}) gives {sum}.",
+        "step_none": "{formula} is an element on its own, so every atom is 0.",
+        "step_sum": "The sum must be the charge: {why}.",
+        "step_solve": "{n} {el} must make up the rest: {n} × x = {rest}, so x = {ox}.",
+        "result": "{el} in {formula} is {ox}. Found on {world}.",
+        "rule_o": "oxygen rule",
+        "rule_h": "hydrogen rule",
+        "rule_sulfide": "sulfur bonded to a metal",
+        "world": {
+          "mars": "Mars",
+          "europa": "Europa",
+          "io": "Io",
+          "titan": "Titan"
+        }
+      },
+      "agents": {
+        "head": "Oxidising and reducing agents",
+        "p1": "The substance that takes electrons is the oxidising agent: it causes the oxidation and is itself reduced. The substance that gives electrons is the reducing agent. On Europa, peroxide made by radiation can oxidise sulfur dioxide from Io's volcanoes:",
+        "f1": "\\overset{+4}{\\text{S}}\\text{O}_2+\\text{H}_2\\overset{-1}{\\text{O}}_2\\longrightarrow\\text{H}_2\\overset{+6}{\\text{S}}\\,\\overset{-2}{\\text{O}}_4",
+        "p2": "Sulfur goes from +4 to +6, so SO₂ is oxidised and is the reducing agent. Oxygen in the peroxide goes from −1 to −2, so H₂O₂ is reduced and is the oxidising agent."
+      },
+      "battery": {
+        "head": "A battery in an ocean",
+        "p1": "An oxidant and a fuel that have not yet reacted store energy, like the two ends of a battery. On Earth, microbes near seafloor vents live on hydrogen and carbon dioxide; carbon takes eight electrons from four H₂ molecules:",
+        "f1": "\\overset{+4}{\\text{C}}\\text{O}_2+4\\,\\overset{0}{\\text{H}}_2\\longrightarrow\\overset{-4}{\\text{C}}\\text{H}_4+2\\,\\overset{+1}{\\text{H}}_2\\text{O}",
+        "p2": "Cassini found H₂ in the spray of Enceladus, so one end of that battery is there. On Europa, radiation makes oxidants at the surface; whether they reach the ocean is not known yet. Titan is the other extreme: plenty of fuel, such as methane and hydrogen, and almost no oxidant."
+      },
+      "known": {
+        "head": "Measured or inferred?",
+        "p1": "Some values in this lesson were measured; others are worked out from measurements, or come from a model, and carry more doubt.",
+        "measured": "measured",
+        "inferred": "inferred",
+        "mars": "Mars: rovers measured hematite, Fe₂O₃, in the rocks and soil.",
+        "europa": "Europa: the James Webb Space Telescope measured hydrogen peroxide on the surface.",
+        "delivery": "Europa: whether surface oxidants reach the ocean comes from a model of the ice shell.",
+        "io": "Io: telescopes measured an atmosphere mostly of SO₂.",
+        "core": "Io: its iron and iron sulfide core is inferred from Galileo's gravity measurements.",
+        "titan": "Titan: hydrogen flowing down and vanishing at the surface comes from a model of hydrogen measured in the air."
+      },
+      "potential": {
+        "head": "Reduction potentials",
+        "p1": "Oxidation numbers say who gains and who loses electrons, but not how strongly. A standard reduction potential, E°, measured in volts against hydrogen at 0 V, ranks how hard a half-reaction pulls electrons in. The higher E°, the stronger the oxidising agent.",
+        "p2": "Pair two half-reactions: the one with the higher E° is reduced, the other is reversed and oxidised. For hydrogen peroxide oxidising iron(II):",
+        "f1": "E^\\circ_{\\text{cell}}=E^\\circ_{\\text{reduced}}-E^\\circ_{\\text{oxidised}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
+        "p3": "A positive cell potential means the reaction can release energy. The free energy, with n moles of electrons moved and Faraday's constant F, is:",
+        "f2": "\\Delta G^\\circ=-nFE^\\circ_{\\text{cell}}=-2\\ \\cancel{\\text{mol e}^-}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ}",
+        "p4": "These values hold at standard conditions (25 °C, 1 mol/L); Europa's ocean is far from them, so they show the idea, not the real energy there."
+      },
+      "sim": {
+        "head": "In the simulation",
+        "p1": "The same numbered steps sit beside the 3D view. Each step number turns green, with a tick, when the step is done."
+      },
+      "check": {
+        "head": "Check yourself",
+        "help": "Not graded, and nothing is saved. Pick an answer to see whether it is right and why; you can change your answer as often as you like.",
+        "right": "Right.",
+        "wrong": "Not quite.",
+        "try": "Try another answer.",
+        "score": "{n} of {total} right so far.",
+        "ready": "Ready? Open the simulation and work through the numbered steps.",
+        "q1": {
+          "q": "What is the oxidation number of chlorine in perchlorate, ClO₄⁻?",
+          "why": "Four oxygens at −2 make −8, and the ion's charge is −1, so chlorine is +7.",
+          "a1": "+7",
+          "a2": "−1",
+          "a3": "+8",
+          "a4": "+4"
+        },
+        "q2": {
+          "q": "When iron rusts, 4 Fe + 3 O₂ → 2 Fe₂O₃, which element is oxidised?",
+          "why": "Iron goes from 0 to +3: it loses electrons, so it is oxidised. Oxygen goes from 0 to −2 and is reduced.",
+          "a1": "Iron, from 0 to +3",
+          "a2": "Oxygen, from 0 to −2",
+          "a3": "Both",
+          "a4": "Neither: no charges change"
+        },
+        "q3": {
+          "q": "What is the oxidation number of oxygen in hydrogen peroxide, H₂O₂?",
+          "why": "Two hydrogens at +1 make +2; the molecule has no charge, so the two oxygens share −2, and each is −1.",
+          "a1": "−1",
+          "a2": "−2",
+          "a3": "0",
+          "a4": "+1"
+        },
+        "q4": {
+          "q": "What does the lesson say about life on Titan?",
+          "why": "Hydrogen and acetylene seem to be missing at the surface. Life is one suggested cause, and the scientist who proposed it says other causes are more likely.",
+          "a1": "It is one possible cause of the missing hydrogen and acetylene, not the likeliest",
+          "a2": "The Huygens probe found it",
+          "a3": "The missing hydrogen proves it",
+          "a4": "It has been ruled out"
+        },
+        "q5": {
+          "q": "E° is {eh} for H₂O₂ and {ef} for Fe³⁺/Fe²⁺. What is E°cell when peroxide oxidises iron(II)?",
+          "why": "The peroxide is reduced and iron is oxidised: E°cell = {eh} − {ef} = {cell}.",
+          "a1": "{cell}",
+          "a2": "{sum}",
+          "a3": "−{cell}",
+          "a4": "{ef}"
+        },
+        "q6": {
+          "q": "A reaction has a positive E°cell. What is the sign of ΔG°?",
+          "why": "ΔG° = −nFE°; n and F are positive, so a positive E°cell gives a negative ΔG°: the reaction can release energy.",
+          "a1": "Negative: the reaction can release energy",
+          "a2": "Positive: it needs energy",
+          "a3": "Zero",
+          "a4": "It cannot be told from E°"
+        }
+      },
+      "sources": {
+        "head": "Sources"
+      }
     }
   }
 }
