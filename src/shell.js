@@ -233,7 +233,7 @@ export function createShell(o) {
   // ---------------------------------------------------------------- view toggles, cards, source boxes, tabs
   function toggle(label, key, onChange) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = label;
+    b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.view = key;
     b.setAttribute('aria-pressed', String(view[key]));
     b.addEventListener('click', () => {
       view[key] = !view[key];
