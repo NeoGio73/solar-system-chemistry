@@ -968,6 +968,14 @@
       "what": "Mass of the example droplet solution (a basis for the calculation)",
       "note": "A round basis that turns percent by mass into grams.",
       "status": "model"
+    },
+    "dilute_density": {
+      "value": 1.0,
+      "unit": "g/mL",
+      "what": "Density assumed for a dilute salt solution in the worked example",
+      "note": "A dilute salt solution is close to the density of water, so 100 g takes up about 100 mL; the lesson 1 worksheet makes the same assumption.",
+      "sig": 3,
+      "status": "model"
     }
   },
   "worked": {
@@ -1670,6 +1678,33 @@
       "unit": "",
       "what": "Fraction of acetic acid present as acetate at the Phoenix soil pH",
       "formula": "chemistry.ka_acetic/(chemistry.ka_acetic + 10**(-mars.soil_ph))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "grain_volume_l": {
+      "value": 0.1,
+      "unit": "L",
+      "what": "Volume of the melted example grain, at the assumed density",
+      "formula": "examples.basis_mass/examples.dilute_density/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "grain_molarity": {
+      "value": 0.171,
+      "unit": "mol/L",
+      "what": "Molarity of NaCl in the melted example grain",
+      "formula": "examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/(examples.basis_mass/examples.dilute_density/1000)",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "grain_ion_molarity": {
+      "value": 0.342,
+      "unit": "mol/L",
+      "what": "Molarity of all the ions (Na⁺ and Cl⁻) in the melted example grain",
+      "formula": "2*examples.basis_mass*examples.salt_percent/100/chemistry.molar_mass_nacl/(examples.basis_mass/examples.dilute_density/1000)",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"

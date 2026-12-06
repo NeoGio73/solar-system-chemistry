@@ -1,4 +1,4 @@
-/* The lesson 2 pre-lab: a light, printable page in the style of the owner's CHM1020 pre-labs. */
+/* The pre-lab pages (prelab/ and acids/prelab/): a light, printable page in the style of the owner's CHM1020 pre-labs. */
 :root {
   --paper: #ffffff; --wash: #f3f6f4; --ink: #17211e; --ink-soft: #4b5854; --ink-faint: #74807c;
   --rule: #c7d1cc; --enamel: #1c4c9a; --enamel-deep: #153a78; --enamel-wash: #e9eff9;
@@ -61,3 +61,7 @@ p { margin: 0 0 12px; }
 .sources ul { padding-left: 1.2em; font-size: 0.92rem; }
 .bottom-link { margin-top: 36px; }
 @media print { .lab-button, .jumps, .slider-row { display: none; } }
+.tester { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.bulb { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink-soft); background: #e9ecea; }
+.bulb.lit { border-color: #b07a00; background: radial-gradient(circle at 40% 35%, #fff7c2, #f3c623 60%, #d99a00); box-shadow: 0 0 14px #f3c62399; }
+.jump[aria-pressed=true] { border-color: var(--enamel); background: var(--enamel-wash); }

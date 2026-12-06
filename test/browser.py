@@ -218,6 +218,27 @@ with sync_playwright() as p:
         pg.locator('.jump').first.click()
         if 'M' not in pg.inner_text('#readout'): problems.append('pre-lab: the scale explorer readout is empty')
         pg.screenshot(path=str(out / f'L2-5-prelab{lv.replace("?", "-").replace("=", "-")}.png'), full_page=True)
+    # the lesson 1 pre-lab, a page of its own: text filled, formulas drawn, the tester and every question answer back
+    pre1 = base2.rsplit('/', 2)[0] + '/prelab/index.html'
+    for vw in (1100, 390):
+        pg.set_viewport_size({'width': vw, 'height': 900})
+        pg.goto(pre1)
+        pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+        txt = pg.inner_text('body')
+        if '{' in txt or '[[' in txt or 'prelab.' in txt or 'explain.' in txt: problems.append('lesson 1 pre-lab: an unfilled placeholder or a missing text')
+        if pg.locator('.katex-error').count(): problems.append('lesson 1 pre-lab: a formula did not render')
+        if pg.locator('.math-block .katex').count() < 9: problems.append('lesson 1 pre-lab: a formula is missing')
+        if pg.locator('.q').count() != 6: problems.append('lesson 1 pre-lab: expected 6 questions')
+        for q in pg.locator('.q').all():
+            q.locator('.options button[data-right=true]').click()
+        if pg.locator('.feedback b.right').count() != 6: problems.append('lesson 1 pre-lab: not every right answer was marked right')
+        pg.locator('.sample[data-sample=salt]').click()
+        if 'lit' not in pg.inner_text('#tester-readout') or not pg.locator('#bulb.lit').count(): problems.append('lesson 1 pre-lab: salt water did not light the bulb')
+        pg.locator('.sample[data-sample=ice]').click()
+        if 'dark' not in pg.inner_text('#tester-readout'): problems.append('lesson 1 pre-lab: ice lit the bulb')
+        wide = pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1')
+        if wide: problems.append(f'lesson 1 pre-lab at {vw} px: the page scrolls sideways')
+        pg.screenshot(path=str(out / f'L1-prelab-{vw}.png'), full_page=True)
     b.close()
 
 if server: server.terminate()

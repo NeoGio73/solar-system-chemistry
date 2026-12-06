@@ -1085,5 +1085,149 @@
         "head": "Sources"
       }
     }
+  },
+  "prelab": {
+    "_about": "The lesson 1 pre-lab (prelab/index.html): words here, numbers from worlds.json through the {placeholders}; keys f1, f2, ... are formulas, made into HTML with KaTeX at build time, with [[path]] for values.",
+    "title": "Pre-lab review · Salty Oceans Under Ice",
+    "eyebrow": "Pre-lab review · Ocean Worlds, lesson 1",
+    "hook": "Oceans nobody has seen",
+    "dek": "About fifteen minutes. Read it before the simulation, try the conductivity check, then check yourself with the questions at the end.",
+    "open": "Open the simulation →",
+    "under": {
+      "head": "Two hidden oceans",
+      "p1": "Enceladus, a small moon of Saturn, and Europa, a moon of Jupiter, are covered in ice. No spacecraft has drilled through it, yet scientists are confident that salty liquid water lies underneath. Each clue below was either measured directly or inferred: worked out from other measurements with a model.",
+      "measured": "measured",
+      "inferred": "inferred",
+      "spray": "Enceladus: Cassini flew through the spray from cracks at the south pole and caught salt-rich ice grains, {salt} sodium salts.",
+      "field": "Europa: Galileo's magnetometer measured a magnetic field coming from Europa itself.",
+      "ocean": "Europa's ocean: a layer that conducts electricity, such as salt water under the ice, best explains that field.",
+      "salt": "Europa's surface: Hubble saw the colour of sodium chloride in young terrain, most likely from the inside."
+    },
+    "conc": {
+      "head": "From percent to moles",
+      "p1": "Percent by mass is the grams of solute in every 100 grams of mixture. Take {mass} of melted grain that is {pct} NaCl:",
+      "p2": "The molar mass turns grams into moles:",
+      "f1": "[[worked.salt_mass]]\\ \\cancel{\\text{g NaCl}}\\times\\dfrac{1\\ \\text{mol NaCl}}{[[chemistry.molar_mass_nacl]]\\ \\cancel{\\text{g NaCl}}}=[[worked.nacl_mol]]\\ \\text{mol NaCl}",
+      "p3": "Molarity is moles of solute per liter of solution. A dilute salt solution is close to the density of water, {d}, so the melt takes up:",
+      "f2": "[[examples.basis_mass]]\\ \\cancel{\\text{g}}\\times\\dfrac{1\\ \\cancel{\\text{mL}}}{[[examples.dilute_density]]\\ \\cancel{\\text{g}}}\\times\\dfrac{1\\ \\text{L}}{1000\\ \\cancel{\\text{mL}}}=[[worked.grain_volume_l]]\\ \\text{L}",
+      "p4": "So the molarity is:",
+      "f3": "\\dfrac{[[worked.nacl_mol]]\\ \\text{mol NaCl}}{[[worked.grain_volume_l]]\\ \\text{L}}=[[worked.grain_molarity]]\\ \\text{mol/L}"
+    },
+    "ions": {
+      "head": "Ions carry the current",
+      "p1": "Sodium chloride is a strong electrolyte: in water it comes apart completely into ions.",
+      "p2": "Each mole of NaCl gives two moles of ions, so the melt above holds {ions} of ions. An electric current in water is ions moving. Pure water has very few ions, and in ice the ions cannot move.",
+      "help": "Pick a sample to see whether it lights the bulb of a conductivity tester.",
+      "water": "Pure water",
+      "ice": "Ice",
+      "salt": "Salt water (NaCl)",
+      "lit": "lit",
+      "dark": "dark",
+      "water_why": "Pure water has almost no ions to carry the current.",
+      "ice_why": "Ice is a solid: its ions are held in place and cannot carry the current.",
+      "salt_why": "NaCl is a strong electrolyte: Na⁺ and Cl⁻ ions move freely and carry the current.",
+      "readout": "{sample}: the bulb is {state}. {why}"
+    },
+    "field": {
+      "head": "A salty ocean answers back",
+      "p1": "Jupiter's magnetic field is tilted {tilt} from its spin axis. Jupiter turns once every {rot}, while Europa takes {orb} to go round it. Seen from Europa, Jupiter turns once every {syn}:",
+      "f1": "\\begin{gathered}\\dfrac{1\\ \\text{turn}}{[[jupiter.rotation_period]]\\ \\text{h}}-\\dfrac{1\\ \\text{turn}}{[[worked.europa_period_h]]\\ \\text{h}}=[[worked.relative_rate]]\\ \\text{turns/h}\\\\[6pt]\\dfrac{1\\ \\cancel{\\text{turn}}}{[[worked.relative_rate]]\\ \\cancel{\\text{turns}}/\\text{h}}=[[worked.synodic]]\\ \\text{h}\\end{gathered}",
+      "p2": "So the field at Europa swings one way and back, reversing about every {half}. A changing magnetic field drives electric currents in anything that conducts, and those currents make a field of their own that pushes back against the change. This is electromagnetic induction, the physics of a wireless phone charger.",
+      "p3": "Galileo found Europa making just such a field. Ice barely conducts, so the currents must flow in a salty liquid layer: an ocean.",
+      "p4": "That field fades fast with distance r from Europa's centre, as 1/r³, so Galileo had to fly close: {alt} above a moon of radius {r}. At that height the field is this share of its strength at the surface:",
+      "f2": "\\left(\\dfrac{[[europa.radius]]\\ \\cancel{\\text{km}}}{[[worked.flyby_distance]]\\ \\cancel{\\text{km}}}\\right)^{3}\\times 100\\ \\%=[[worked.flyby_field_share]]\\ \\%"
+    },
+    "escape": {
+      "head": "Gravity sorts the grains",
+      "p1": "To leave Enceladus for good, a grain must reach the escape speed, v = √(2GM/R):",
+      "f1": "v=\\sqrt{\\dfrac{2\\,([[worked.gm_si|3]]\\ \\text{m}^{\\cancel{3}}/\\text{s}^{2})}{[[worked.radius_m|4]]\\ \\cancel{\\text{m}}}}=\\sqrt{[[worked.escape_squared|3]]\\ \\text{m}^{2}/\\text{s}^{2}}=[[enceladus.escape_speed]]\\ \\text{m/s}",
+      "p2": "Salt-rich grains are frozen droplets of the ocean. They are bigger and slower, and most fall back. Near the vents, {vent} is in salt-rich grains; out in Saturn's E ring, {poor} are almost pure ice that grew from vapour."
+    },
+    "light": {
+      "head": "Seeing salt from far away",
+      "p1": "Salt is white, but radiation around Jupiter damages salt crystals so that they absorb blue light near {band}. Hubble saw that dip in the light from young terrain on Europa. One photon of that light carries this much energy:",
+      "p2": "Per mole of photons, that is {kjmol}."
+    },
+    "heat": {
+      "head": "Why don't the oceans freeze?",
+      "p1": "Dissolved particles lower the freezing point: ΔTf = i Kf m, with i = 2 for NaCl because each unit gives two ions. For the example grain, with a molality of {m}:",
+      "f1": "\\Delta T_f=i\\,K_f\\,m=2\\times[[chemistry.kf_water]]\\ \\dfrac{^\\circ\\text{C}\\,\\cancel{\\text{kg}}}{\\cancel{\\text{mol}}}\\times[[worked.grain_molality]]\\ \\dfrac{\\cancel{\\text{mol}}}{\\cancel{\\text{kg}}}=[[worked.grain_dtf]]\\ ^\\circ\\text{C}",
+      "p2": "Less than a degree is far too little on worlds whose surfaces are far below freezing. Most of the heat comes from tides, as the giant planets' gravity stretches and squeezes each moon.",
+      "europa": "Europa: {text}.",
+      "enceladus": "Enceladus: {text}."
+    },
+    "precip": {
+      "head": "Why phosphate stays dissolved",
+      "p1": "Cassini also found phosphate in Enceladus's grains, {phos} in the ocean. On Earth, calcium takes phosphate out of water as a solid:",
+      "p2": "Enceladus's ocean is rich in carbonate, which takes the calcium first, so the phosphate stays in solution:"
+    },
+    "sim": {
+      "head": "In the simulation",
+      "p1": "Work in pairs, with the worksheet beside the tool. You will:",
+      "a": "read the salt in Cassini's grains and collect your own practice readings (Part A);",
+      "b": "test which samples conduct, and switch Europa's inside between ocean and ice (Part B);",
+      "c": "use solubility rules to see why phosphate stays dissolved (Part C);",
+      "d": "plan how to make your own Enceladus ocean in the lab (Part D)."
+    },
+    "check": {
+      "head": "Check yourself",
+      "help": "Not graded, and nothing is saved. Pick an answer to see whether it is right and why; you can change your answer as often as you like.",
+      "right": "Right.",
+      "wrong": "Not quite.",
+      "try": "Try another answer.",
+      "score": "{n} of {total} right so far.",
+      "ready": "Ready? Open the simulation and work through the worksheet.",
+      "q1": {
+        "q": "Which of these was measured directly, not inferred?",
+        "why": "Cassini's dust analyser measured the grains it flew through. Europa's ocean is inferred from its magnetic field.",
+        "a1": "The salt in Enceladus's spray grains",
+        "a2": "Europa's ocean",
+        "a3": "How deep Enceladus's ocean is",
+        "a4": "What Europa's ocean floor is made of"
+      },
+      "q2": {
+        "q": "Why does salt water conduct electricity while ice does not?",
+        "why": "A current in water is ions moving. In liquid salt water Na⁺ and Cl⁻ move freely; in a solid they are held in place.",
+        "a1": "In salt water the ions can move; in ice they are held in place",
+        "a2": "Ice has no atoms that can carry charge",
+        "a3": "Salt water is warmer",
+        "a4": "Ice contains no sodium"
+      },
+      "q3": {
+        "q": "Why did Galileo's reading point to a salty ocean on Europa?",
+        "why": "A changing field drives currents only in something that conducts. Salt water conducts; ice barely does.",
+        "a1": "Europa made a field of its own as Jupiter's field swung past, as a conducting layer would",
+        "a2": "Galileo saw water through cracks in the ice",
+        "a3": "Europa has a strong, steady field of its own, like Earth's",
+        "a4": "Europa is warmer than Jupiter"
+      },
+      "q4": {
+        "q": "Most salt-rich grains fall back onto Enceladus. Why?",
+        "why": "Only grains faster than the escape speed, {v}, leave. The small salt-poor grains escape to the E ring.",
+        "a1": "They are bigger and slower, so most do not reach the escape speed",
+        "a2": "Salt makes them magnetic",
+        "a3": "They melt on the way up",
+        "a4": "Saturn's gravity pulls them down"
+      },
+      "q5": {
+        "q": "What keeps these oceans liquid?",
+        "why": "Salt lowers the freezing point by less than a degree here; heat from tides does most of the work.",
+        "a1": "Heat from tides, with salt helping a little",
+        "a2": "Salt alone",
+        "a3": "Sunlight through the ice",
+        "a4": "The weight of the ice alone"
+      },
+      "q6": {
+        "q": "In a carbonate-rich ocean, why can phosphate build up?",
+        "why": "Calcium carbonate settles out, leaving little calcium to take phosphate out of the water as calcium phosphate.",
+        "a1": "Carbonate removes calcium first, so calcium phosphate cannot form",
+        "a2": "Phosphate reacts with carbonate and dissolves",
+        "a3": "Sodium phosphate is insoluble",
+        "a4": "Carbonate makes the water acidic"
+      }
+    },
+    "sources": {
+      "head": "Sources"
+    }
   }
 }

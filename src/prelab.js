@@ -4,7 +4,8 @@
 // numbers from data/worlds.json; the formulas were made into HTML with KaTeX when the page was built.
 //   ?level=organic   adds Hammett acidity and charge states (never stored)
 import FORMULAS from 'virtual:formulas';
-import { t, val, fmt, esc, numText, reviewMode, CONFIG } from './text.js';
+import { t, val, esc, numText } from './text.js';
+import { $, section, para, quizHTML, wireQuiz, sourcesHTML } from './prelabkit.js';
 
 const params = new URLSearchParams(location.search);
 const level = params.get('level') === 'organic' ? 'organic' : 'intro';
@@ -32,9 +33,6 @@ const V = {
 };
 V.diff = (val('enceladus.ocean_ph_2025_best').value - val('earth.ocean_ph').value).toFixed(1);
 
-const $ = (id) => document.getElementById(id);
-const section = (id, n, head, body) => `<section id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title"><span class="step" aria-hidden="true">${n}</span>${esc(head)}</h2>${body}</section>`;
-const para = (s) => `<p class="prose">${s}</p>`;
 const math = (k) => `<div class="math-block">${F(k)}</div>`;
 
 // ---- masthead
@@ -84,22 +82,12 @@ out.push(section('sim', ++n, P('sim.head'), para(E('sim.p1')) + `<ol class="proc
 const QS = [['q1', [2, 1, 3, 4]], ['q2', [1, 3, 2, 4]], ['q3', [3, 2, 1, 4]], ['q4', [2, 4, 1, 3]]];
 if (org) QS.push(['q5', [2, 1, 3, 4]], ['q6', [2, 1, 4, 3]]);
 const QV = { ...V, ratio: V.ratio, f: V.fenc };
-out.push(section('check', ++n, P('check.head'),
-  `<p class="prose soft">${E('check.help')}</p><ol class="quiz">`
-  + QS.map(([q, order], qi) => `<li class="q" data-q="${q}"><p class="q-text" id="qt${qi}">${E(`check.${q}.q`, QV)}</p>`
-    + `<div class="options" role="group" aria-labelledby="qt${qi}">`
-    + order.map((i) => `<button type="button" data-right="${i === 1}">${E(`check.${q}.a${i}`, q === 'q2' ? { ...QV, pct: V.pct } : QV)}</button>`).join('')
-    + `</div><p class="feedback" aria-live="polite"></p></li>`).join('')
-  + `</ol><p class="score" id="score" aria-live="polite"></p><p class="prose">${E('check.ready')}</p>`));
+const qText = (k, v) => E(k, { ...QV, ...(k.startsWith('check.q2.') ? { pct: V.pct } : {}), ...v });
+out.push(section('check', ++n, P('check.head'), quizHTML(QS, qText) + `<p class="prose">${E('check.ready')}</p>`));
 
 // ---- sources: every value the page uses, linked
-const SRC = ['chemistry.kw_25c', 'earth.ocean_ph', 'earth.ocean_ph_preindustrial', 'mars.soil_ph', 'enceladus.ocean_ph_2025_best', 'enceladus.ocean_ph_range',
-  'venus.cloud_acid', 'chemistry.atomic_weight_s', ...(org ? ['chemistry.h0_98', 'chemistry.glycine_pk2', 'chemistry.ka_acetic'] : [])];
-const seen = new Set();
-const srcList = SRC.map((p) => val(p)).filter((v) => !seen.has(v.url) && seen.add(v.url))
-  .map((v) => `<li>${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.source)}</a>` : esc(v.source)}</li>`).join('');
-out.push(`<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">${E('sources.head')}</h2><ul>${srcList}</ul>`
-  + (reviewMode() ? '' : `<p class="soft small">${esc(t('about.made_by', { author: CONFIG.author, affiliation: CONFIG.affiliation }))}</p>`) + '</section>');
+out.push(sourcesHTML(['chemistry.kw_25c', 'earth.ocean_ph', 'earth.ocean_ph_preindustrial', 'mars.soil_ph', 'enceladus.ocean_ph_2025_best',
+  'enceladus.ocean_ph_range', 'venus.cloud_acid', 'chemistry.atomic_weight_s', ...(org ? ['chemistry.h0_98', 'chemistry.glycine_pk2', 'chemistry.ka_acetic'] : [])], P('sources.head')));
 $('sections').innerHTML = out.join('');
 
 // ---- the scale explorer
@@ -117,18 +105,5 @@ document.querySelectorAll('.jump').forEach((b) => b.addEventListener('click', ()
 showPH(Number(slider.value));
 
 // ---- the questions
-const state = {};
-document.querySelectorAll('.q').forEach((li) => {
-  const fb = li.querySelector('.feedback'), q = li.dataset.q;
-  li.querySelectorAll('.options button').forEach((btn) => btn.addEventListener('click', () => {
-    const right = btn.dataset.right === 'true';
-    state[q] = right;
-    li.querySelectorAll('.options button').forEach((b) => { b.removeAttribute('data-state'); b.setAttribute('aria-pressed', String(b === btn)); });
-    btn.setAttribute('data-state', right ? 'right' : 'wrong');
-    fb.innerHTML = `<b class="${right ? 'right' : 'wrong'}">${E(right ? 'check.right' : 'check.wrong')}</b> `
-      + (right ? E(`check.${q}.why`, { ...QV, ratio: q === 'q2' ? V.acid_ratio : V.ratio }) : E('check.try'));
-    const got = Object.values(state).filter(Boolean).length;
-    $('score').textContent = P('check.score', { n: got, total: QS.length });
-  }));
-});
+wireQuiz(QS.length, qText, (q) => E(`check.${q}.why`, { ...QV, ratio: q === 'q2' ? V.acid_ratio : V.ratio }));
 window.__prelab = { ready: true, level };
