@@ -822,7 +822,7 @@
         "host": "planet",
         "pick": "Clouds of sulfuric acid",
         "map_credit": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: drawn for this tool",
-        "map_credit_clouds": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: Akatsuki UVI maps pieced together (JAXA)"
+        "map_credit_clouds": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: Akatsuki ultraviolet maps from late August 2023, pieced together, contrast raised and tinted yellow (JAXA/ISAS)"
       },
       "mars": {
         "name": "Mars",

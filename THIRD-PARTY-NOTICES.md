@@ -39,9 +39,13 @@ Resized; what else is changed is listed in tools/maps_acids.py. The Enceladus ma
   https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m
 - Earth: Blue Marble Next Generation with Topography and Bathymetry, April 2004. NASA Earth Observatory
   (Reto Stöckli). https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry
-- Venus cloud tops (when built): Akatsuki UVI longitude-latitude map data v1.1, 365 nm. Murakami, S. et al.,
-  JAXA Data Archives and Transmission System, doi:10.17597/isas.darts/vco-00016; CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). Several maps are pieced together; see tools/maps_acids.py.
+- Venus cloud tops: Akatsuki UVI longitude-latitude map data v1.1, 365 nm, nine maps from 29 August to
+  2 September 2023 (orbit 257). Murakami, S. et al., JAXA Data Archives and Transmission System,
+  doi:10.17597/isas.darts/vco-00016; CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: the
+  maps are shifted to follow the clouds' 4.2-day turn and pieced together, each map's brightness trend across
+  the disk is divided out, the contrast of the cloud features is raised 2.5 times, the latitudes beyond about
+  55 degrees (not seen well) are filled with an even tone, and the ultraviolet brightness is tinted pale
+  yellow. See tools/maps_acids.py.
 
 ## Sounds (in sounds/, built by tools/sounds.py)
 Space is silent. The background sound (drone, spray hiss, field hum) is made by the code with the Web Audio
