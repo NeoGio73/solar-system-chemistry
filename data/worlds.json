@@ -2860,16 +2860,16 @@
       "value": 0.0134,
       "unit": "mol O₂",
       "what": "Moles of O₂ needed to rust the example iron part completely to Fe₂O₃",
-      "formula": "worked.fe_mol*3/4",
+      "formula": "examples.metal_part_g/chemistry.atomic_weight_fe*3/4",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
     },
     "rust_o2_g": {
-      "value": 0.429,
+      "value": 0.43,
       "unit": "g O₂",
       "what": "Mass of O₂ needed to rust the example iron part completely",
-      "formula": "worked.rust_o2_mol*chemistry.molar_mass_o2",
+      "formula": "examples.metal_part_g/chemistry.atomic_weight_fe*3/4*chemistry.molar_mass_o2",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
@@ -2878,7 +2878,7 @@
       "value": 1.43,
       "unit": "g Fe₂O₃",
       "what": "Mass of rust made from the example iron part",
-      "formula": "worked.fe_mol/2*chemistry.molar_mass_fe2o3",
+      "formula": "examples.metal_part_g/chemistry.atomic_weight_fe/2*chemistry.molar_mass_fe2o3",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
@@ -2896,7 +2896,7 @@
       "value": 0.232,
       "unit": "g H₂",
       "what": "Hydrogen needed to turn the example acetylene into methane",
-      "formula": "worked.c2h2_mol*3*chemistry.molar_mass_h2",
+      "formula": "examples.acetylene_g/chemistry.molar_mass_c2h2*3*chemistry.molar_mass_h2",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
@@ -2905,7 +2905,7 @@
       "value": 1.23,
       "unit": "g CH₄",
       "what": "Methane made from the example acetylene",
-      "formula": "worked.c2h2_mol*2*chemistry.molar_mass_ch4",
+      "formula": "examples.acetylene_g/chemistry.molar_mass_c2h2*2*chemistry.molar_mass_ch4",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
@@ -2914,7 +2914,7 @@
       "value": 12.8,
       "unit": "kJ",
       "what": "Energy released by the example acetylene reacting with hydrogen",
-      "formula": "worked.c2h2_mol*titan.life_energy",
+      "formula": "examples.acetylene_g/chemistry.molar_mass_c2h2*titan.life_energy",
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
@@ -2932,16 +2932,16 @@
       "value": 0.028,
       "unit": "mol H₂O₂",
       "what": "Moles of hydrogen peroxide in the example Europa ice",
-      "formula": "worked.ice_water_mol*europa.h2o2_abundance/100",
+      "formula": "examples.ice_kg*1000/chemistry.molar_mass_h2o*europa.h2o2_abundance/100",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
     },
     "ice_h2o2_g": {
-      "value": 0.95,
+      "value": 0.94,
       "unit": "g H₂O₂",
       "what": "Mass of hydrogen peroxide in the example Europa ice",
-      "formula": "worked.ice_h2o2_mol*chemistry.molar_mass_h2o2",
+      "formula": "examples.ice_kg*1000/chemistry.molar_mass_h2o*europa.h2o2_abundance/100*chemistry.molar_mass_h2o2",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
@@ -3055,19 +3055,19 @@
       "status": "calculated"
     },
     "h2_down_mol": {
-      "value": 17000.0,
+      "value": 16600,
       "unit": "mol/s",
       "what": "Hydrogen flowing down to Titan's surface, in moles per second",
       "formula": "titan.h2_down/constants.avogadro",
       "source": "Worked out here",
-      "sig": 2,
+      "sig": 3,
       "status": "calculated"
     },
     "h2_down_kg": {
-      "value": 34,
+      "value": 33,
       "unit": "kg/s",
       "what": "Hydrogen flowing down to Titan's surface, in kilograms per second",
-      "formula": "worked.h2_down_mol*chemistry.molar_mass_h2/1000",
+      "formula": "titan.h2_down/constants.avogadro*chemistry.molar_mass_h2/1000",
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
