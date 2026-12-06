@@ -2370,5 +2370,234 @@
       "describe": "Close-up of a soil grain on Mars, cut in half, not to scale. Iron(II) ions (round dots) fill the rock; oxygen molecules (pairs of red circles) drift in the air around it. Iron(II) ions near the surface give up electrons (yellow streaks) and become iron(III) (diamonds), so a rind of rust grows inward. A switch adds water (blue dots), and the rind grows faster.",
       "close": "Back to Mars"
     }
+  },
+  "light": {
+    "spectro": {
+      "intro": "Every element gives off and takes in its own set of wavelengths. They come from its electrons moving between energy levels, so the lines are a fingerprint of the atom.",
+      "el": {
+        "h": "hydrogen",
+        "he": "helium",
+        "li": "lithium",
+        "na": "sodium",
+        "k": "potassium",
+        "ca": "calcium"
+      },
+      "head_atom": "1 · The atom",
+      "pick_element": "Pick an element",
+      "config_ground": "Ground-state electron configuration",
+      "config_excited": "Excited state: one electron lifted",
+      "h_excited": "electron lifted to the n = {n} level",
+      "orbital_alt": "Orbital diagram: {config}. The electron that moves is outlined with a dashed box.",
+      "mover_key": "Each box is an orbital; each arrow is an electron. The electron that moves is outlined with a dashed box.",
+      "qn_head": "Quantum numbers of the electron that moves:",
+      "qn": "n = {n}, l = {l} (a {sub} orbital), m_l = {ml}, m_s = +½ or −½",
+      "qn_bohr": "n = {n} (the Bohr model uses n only)",
+      "ml_0": "0",
+      "ml_1": "−1, 0 or +1",
+      "ml_2": "−2, −1, 0, +1 or +2",
+      "ie_line": "First ionization energy of {name}: {ev} eV, which is {kj} kJ/mol (energy to remove its outer electron completely).",
+      "head_levels": "2 · The energy levels",
+      "ladder_h": "Hydrogen's levels from the Bohr model. Pick a higher level to lift the electron, then a lower one to let it fall. A longer drop gives a shorter, bluer wavelength.",
+      "ladder_h_gen": "Hydrogen's levels from the Bohr model, E = −k/n², with k = {k} J (numbers at left in units of 10⁻¹⁹ J). Pick a higher level to lift the electron, then a lower one to let it fall.",
+      "ladder_na": "Sodium's levels as measured (NIST). Pick a higher level to lift the outer electron, then a lower one to let it fall.",
+      "ladder_alt": "Energy levels of {name}, lowest at the bottom. The electron is shown as a dot on its level; the last move is an arrow.",
+      "higher_energy": "higher energy",
+      "h_limit": "n = ∞: electron removed (ionized)",
+      "na_limit": "electron removed (ionized)",
+      "h_energy_head": "E (10⁻¹⁹ J)",
+      "photon": "light given off",
+      "move_to": "Move the electron to:",
+      "start_hint": "Pick a higher level to lift the electron, as a collision in a flame or an aurora would. Then pick a lower one: as it falls, the atom gives off light.",
+      "no_ladder": "Only hydrogen's and sodium's levels are drawn here. The lines of {name} come from the same kind of jumps between its own levels.",
+      "lifted": "The electron took in energy and moved up from {from} to {to}. Now pick a lower level to let it fall.",
+      "dropped": "The electron fell from {from} to {to} and gave off light of {nm} nm ({region}).",
+      "region_uv": "ultraviolet",
+      "region_vis": "visible",
+      "region_ir": "infrared",
+      "energy_line": "Energy of one photon: E = hc/λ = ({h} J·s)({c} m/s) / ({lam} m) = {E} J",
+      "mole_line": "Energy of a mole of these photons: ({E} J/photon)({NA} photons/mol) = {kj} kJ/mol",
+      "off_strip": "This line lies beyond the strip, farther into the infrared.",
+      "no_drop": "No strong line matches a fall from {from} straight to {to}: sodium's outer electron changes l by exactly 1 when it gives off light. Try another level.",
+      "head_spectrum": "3 · The spectrum",
+      "mode": "How the lines are shown",
+      "mode_emission": "Emission",
+      "mode_absorption": "Absorption",
+      "about_emission": "Emission: a hot gas gives off only its own wavelengths, so they show as bright lines on black.",
+      "about_absorption": "Absorption: the same atoms in front of a bright source take out the same wavelengths, so they show as dark lines in a rainbow.",
+      "made_key": "The triangle marks the line you just made.",
+      "strip_source": "Lines: NIST Handbook of Basic Atomic Spectroscopic Data (wavelengths in air above 200 nm). Ultraviolet and infrared lines are drawn white with stripes, since the eye cannot see them; the strip squeezes both ends to give the visible room.",
+      "uv": "ultraviolet",
+      "visible": "visible",
+      "ir": "infrared",
+      "axis_nm": "wavelength (nm)",
+      "strip_alt": "Spectrum of {name}, shown as {mode}. Lines at {list} nm.",
+      "head_match": "Match the fingerprint",
+      "match_intro": "These are the emission lines of an unknown element. Compare them with the elements above and name it.",
+      "match_pick": "Name the unknown element",
+      "unknown_alt": "Unknown element: lines at {list} nm.",
+      "match_yes": "Yes: these are the lines of {name}.",
+      "match_no": "Not {name}: compare the lines one by one, by their wavelengths.",
+      "match_next": "Next unknown",
+      "match_count": "Unknowns named so far: {n}",
+      "describe": "Spectroscope: {name}, configuration {config}. Its lines, shown as {mode}, are at {list}."
+    },
+    "_about": "Lesson 4, Fingerprints in the Light (light/index.html): the words of its page. The spectroscope's words are under spectro.",
+    "title": "Fingerprints in the Light",
+    "subtitle": "Ocean Worlds · Lesson 4",
+    "start": {
+      "eyebrow": "Ocean Worlds · lesson 4",
+      "lead": "Every measurement in lessons 1 to 3 was made by reading light. Each element gives off and takes in its own wavelengths, set by its electrons. Read the fingerprints in sunlight, in Io's glow, on Europa's ice, in Jupiter's aurora and through Titan's haze.",
+      "choose": "Choose a world",
+      "level": "Level",
+      "level_note_intro": "Intro level: wavelength and energy, electron configurations and orbital diagrams, and emission and absorption lines.",
+      "level_note_general": "General chemistry level: adds frequency, the energy of a mole of photons, the Bohr model of hydrogen, quantum numbers and ionization energies.",
+      "prelab": "Read the pre-lab"
+    },
+    "level": {
+      "intro": "Intro",
+      "general": "General chemistry",
+      "label": "Level"
+    },
+    "top": {
+      "prelab": "Pre-lab"
+    },
+    "tabs": {
+      "data": "Data",
+      "spectro": "Spectroscope",
+      "procedure": "Procedure",
+      "describe": "Text view"
+    },
+    "worlds": {
+      "sun": {
+        "name": "Sun",
+        "host": "our star",
+        "pick": "Dark lines and a new element"
+      },
+      "io": {
+        "name": "Io",
+        "host": "moon of Jupiter",
+        "pick": "A cloud of glowing sodium",
+        "map_credit": "Surface: Galileo SSI and Voyager color-merged mosaic (USGS Astrogeology; NASA/JPL), false color, brighter than to the eye"
+      },
+      "europa": {
+        "name": "Europa",
+        "host": "moon of Jupiter",
+        "pick": "Salt read from reflected sunlight",
+        "map_credit": "Surface: Voyager and Galileo mosaic (USGS Astrogeology; NASA/JPL), black and white with color added"
+      },
+      "jupiter": {
+        "name": "Jupiter",
+        "host": "planet",
+        "pick": "Hydrogen glowing in the aurora",
+        "map_credit": "Clouds: Cassini's best map of Jupiter, PIA07782 (NASA/JPL/Space Science Institute)"
+      },
+      "titan": {
+        "name": "Titan",
+        "host": "moon of Saturn",
+        "pick": "Seeing through a window in the haze",
+        "map_credit": "Surface: Cassini ISS mosaic at 938 nm, seen through the haze (NASA/JPL-Caltech/SSI; USGS), shown in gray"
+      }
+    },
+    "sun_drawn": "Drawn: the Sun's surface and glow; the ribbon's dark lines sit at their measured wavelengths.",
+    "labels": {
+      "sun": "Sun",
+      "surface": "glowing surface (photosphere)",
+      "spectrum": "sunlight spread out, with dark lines",
+      "io": "Io",
+      "plume": "volcanic plume",
+      "sodium": "sodium cloud (glows yellow)",
+      "europa": "Europa",
+      "tara": "Tara Regio: salt seen here",
+      "jupiter": "Jupiter",
+      "aurora": "aurora (ultraviolet, drawn in violet)",
+      "titan": "Titan",
+      "haze": "haze (methane absorbs)",
+      "window": "surface seen at 938 nm"
+    },
+    "view": {
+      "spectrum": "Spread light",
+      "plume": "Plume",
+      "aurora": "Aurora",
+      "haze": "Haze"
+    },
+    "intro": {
+      "sun": "Sunlight spread into its colors is crossed by dark lines. Atoms in the Sun's outer layers take out their own wavelengths, so the lines say what the Sun is made of.",
+      "io": "Io glows: a cloud of sodium atoms around it gives off sodium's yellow light, and gas over its volcanoes glows in the infrared. Bright lines on a dark sky are emission.",
+      "europa": "Europa shines only by reflected sunlight. Salt on its ice takes out some wavelengths, so the reflected light has a dip: absorption read from a billion kilometers away.",
+      "jupiter": "Jupiter's aurora glows in the ultraviolet, as hydrogen's electrons fall back to the lowest level. Earth's air absorbs that light, so it is seen from space.",
+      "titan": "Methane in Titan's haze absorbs most near-infrared light. A few wavelengths slip through, and through one of these windows Cassini mapped the surface."
+    },
+    "cards": {
+      "sun_lines": "Dark lines in sunlight",
+      "sun_lines_text": "Hydrogen (C {c} and F {f}), sodium (D2 {d2} and D1 {d1}), iron (E {e}) and ionized calcium (H {h} and K {k}). Lines A and B ({a} and {b}) come from oxygen in Earth's own air.",
+      "sun_helium": "A new element, found in the Sun",
+      "sun_helium_line": "Helium's yellow line",
+      "sun_helium_line_text": "Janssen recorded it at {nm}, close to sodium's D lines but not at them. It was bright, not dark: he saw it at the Sun's edge during an eclipse.",
+      "sun_earth": "Helium found on Earth",
+      "sun_earth_text": "Not until {year}, when its line was seen in lava from Mount Vesuvius.",
+      "sun_bohr": "Hydrogen's red line from the Bohr model",
+      "sun_bohr_text": "From n = 3 to n = 2: {nm} by the Bohr model; measured: {meas}.",
+      "io_sodium": "Io's yellow glow",
+      "io_photon": "Energy of one photon of sodium's light",
+      "io_photon_text": "Sodium's yellow D2 line, {nm}: each photon carries {j}.",
+      "io_mole": "Energy of a mole of these photons",
+      "io_mole_text": "Sodium's yellow light: {kj}.",
+      "io_so": "Infrared glow over a volcano",
+      "io_so_text": "SO glows at {um}. Each photon carries {j}, less than a photon of yellow light: longer wavelength, lower energy.",
+      "io_ie": "Sodium's ionization energy",
+      "io_ie_text": "{ev}, or {kj}: the energy to take sodium's 3s electron away completely.",
+      "eu_salt": "Salt's dip in the blue",
+      "eu_salt_text": "Hubble saw reflected light dip near {nm} in Tara Regio: the mark of salt (sodium chloride) changed by radiation.",
+      "eu_freq": "Frequency of light at the dip",
+      "eu_freq_text": "Light of {nm} oscillates {hz}.",
+      "eu_co2": "Carbon dioxide in the same place",
+      "jup_aurora": "Hydrogen's ultraviolet line",
+      "jup_aurora_text": "The aurora's brightest light is hydrogen's Lyman-alpha line at {nm}, from electrons falling from n = 2 to n = 1, with bands of H₂.",
+      "jup_io": "What powers the aurora",
+      "jup_space": "Seen from space only",
+      "jup_bohr": "The Lyman-alpha line from the Bohr model",
+      "jup_bohr_text": "From n = 2 to n = 1: {nm} by the Bohr model; measured: {meas}.",
+      "jup_ie": "Hydrogen's ionization energy",
+      "jup_ie_text": "{ev}, or {kj}: the energy to lift hydrogen's electron from n = 1 right out of the atom.",
+      "titan_window": "A window through the haze",
+      "titan_methane": "Methane near the surface",
+      "titan_methane_text": "{pct} of the air near the surface is methane. Methane absorbs most near-infrared light, except in a few narrow windows."
+    },
+    "procedure": {
+      "head": "Procedure",
+      "help": "Work through the steps in order. Each step number turns green, with a tick, when it is done.",
+      "done": "done",
+      "s1": "Open the Sun. Read the card on helium's yellow line: was the new line bright or dark, and where was it seen?",
+      "s2": "Open the Spectroscope. Pick sodium, read its configuration, and make its yellow line by moving the 3s electron.",
+      "s3": "Open Io. Read the card on Io's yellow glow and the energy of one photon of it.",
+      "s4": "Open Europa. Read the card on salt's dip and say what took the missing light out.",
+      "s5": "Open Jupiter. Read the card on why the aurora is seen from space only, and say why.",
+      "s6": "Open the Spectroscope's \"match the fingerprint\" task and name two unknown elements.",
+      "end": "All steps done. Answer the worksheet questions with the values you read."
+    },
+    "describe": {
+      "sun": "The Sun, drawn as a glowing globe with a dark-edged disk. Below it, sunlight is spread from violet to red, crossed by dark lines at hydrogen's, sodium's, iron's and calcium's wavelengths.",
+      "sun_spectrum_off": "The spread-out sunlight is hidden.",
+      "io": "Io, a yellow and orange moon, with a volcanic plume rising from its surface.",
+      "europa": "Europa, a pale moon crossed by reddish cracks; Tara Regio, where salt was seen, is marked.",
+      "jupiter": "Jupiter, banded in cream and brown.",
+      "jupiter_aurora_on": "An oval of auroral light circles each magnetic pole, drawn in violet because its real light is ultraviolet.",
+      "jupiter_aurora_off": "The aurora is hidden.",
+      "titan": "Titan, a moon wrapped in orange haze.",
+      "titan_haze_on": "The haze hides the surface, as it does to the eye.",
+      "titan_haze_off": "With the haze removed, the gray surface mapped at 938 nm shows: bright uplands and dark dunes."
+    },
+    "about": {
+      "title": "About this lesson",
+      "what": "Lesson 4 of Ocean Worlds shows how light carries chemistry across space: every atom gives off and takes in its own wavelengths, set by its electron configuration. Every number comes from the sources linked under Show source.",
+      "leaves_head": "What this model leaves out",
+      "leaves": {
+        "scale": "Sizes and distances are drawn for clarity, not to scale.",
+        "sun": "The Sun's surface and glow are drawn; only the dark lines in its ribbon are placed at measured wavelengths.",
+        "aurora": "Jupiter's aurora is ultraviolet; it is drawn in violet so it can be seen, and its shape is simplified.",
+        "levels": "The spectroscope draws energy levels for hydrogen (Bohr model) and sodium (measured) only; other atoms have many more levels."
+      },
+      "maps": "The surface maps are NASA and USGS images; the credits are in THIRD-PARTY-NOTICES.md. The Sun is drawn, with no image."
+    }
   }
 }

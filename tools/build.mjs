@@ -58,8 +58,8 @@ const formulas = {
   },
 };
 
-// lesson 1 (app.js), lesson 2 (acids/acids.js) and lesson 3 (redox/redox.js), each one classic script with the data inside
-for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js'], ['src/prelab.js', 'acids/prelab/prelab.js'], ['src/prelab-ocean.js', 'prelab/prelab.js'], ['src/redox.js', 'redox/redox.js'], ['src/prelab-redox.js', 'redox/prelab/prelab.js']]) {
+// lesson 1 (app.js), lesson 2 (acids/acids.js), lesson 3 (redox/redox.js) and lesson 4 (light/light.js), each one classic script with the data inside
+for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js'], ['src/prelab.js', 'acids/prelab/prelab.js'], ['src/prelab-ocean.js', 'prelab/prelab.js'], ['src/redox.js', 'redox/redox.js'], ['src/prelab-redox.js', 'redox/prelab/prelab.js'], ['src/light.js', 'light/light.js']]) {
   await esbuild.build({
     entryPoints: [`${ROOT}/${entry}`],
     bundle: true,

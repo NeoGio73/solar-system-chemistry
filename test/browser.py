@@ -3,7 +3,7 @@ warnings, and labels or buttons that are clipped or overlap at phone and tablet 
 Usage: python3 test/browser.py [file|http] [outdir]   (or: npm test)
 Needs Python Playwright and a Chrome or Chromium (see CHROME below); WebGL runs in software (SwiftShader), so
 frame rates are low here."""
-import sys, os, subprocess, time, pathlib
+import sys, os, subprocess, time, pathlib, re
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -404,7 +404,94 @@ with sync_playwright() as p:
             if not pg.locator('#ox-steps li').count() or not pg.inner_text('#readout'): problems.append('lesson 3 pre-lab: the oxidation-number checker is empty')
             if pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'): problems.append(f'lesson 3 pre-lab at {vw} px: the page scrolls sideways')
             pg.screenshot(path=str(out / f'L3-9-prelab{lv.replace("?", "-").replace("=", "-")}-{vw}.png'), full_page=True)
+    # ---------------- lesson 4, Fingerprints in the Light (light/index.html)
+    base4 = base2.rsplit('/', 2)[0] + '/light/index.html'
+    pg.set_viewport_size({'width': 1400, 'height': 850})
+    def go4(q, wait=1500, world=True):
+        pg.goto(base4 + q)
+        pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
+        pg.wait_for_timeout(wait)
+        if world and 'world=sun' not in q and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 4 {q}: the NASA/USGS maps did not load')
+    def unfilled4(where, sel):
+        txt = pg.locator(sel).inner_text()
+        if '{' in txt or '[[' in txt or re.search(r'\b(light|explain)\.[a-z_]+\.', txt) or 'NaN' in txt or 'undefined' in txt or 'object Object' in txt: problems.append(f'lesson 4 {where}: an unfilled placeholder, a missing text or NaN')
+    # every tier draws every new world without three.js warnings (the console handler collects them)
+    for tier in ('ultra', 'high', 'medium'):
+        for w in ('sun', 'jupiter'):
+            go4(f'?tier={tier}&world={w}', 1200)
+    go4('?tier=low', world=False)
+    pg.screenshot(path=str(out / 'L4-1-start.png'))
+    for lv in ('intro', 'general'):
+        for w in ('sun', 'io', 'europa', 'jupiter', 'titan'):
+            go4(f'?tier=low&world={w}' + ('&level=general' if lv == 'general' else ''), 1200)
+            unfilled4(f'{lv} {w}', '#tab-data')
+            btns = pg.locator('#tab-data button.src')
+            if not btns.count(): problems.append(f'lesson 4 {lv} {w}: no data cards')
+            for i in range(btns.count()):
+                btns.nth(i).click(); pg.wait_for_timeout(150)
+                body = pg.locator('#source-body')
+                if body.locator('.katex-error').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: a formula did not render')
+                if not body.locator('a').count() and 'Worked out here' not in body.inner_text(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: no link to the source')
+                unfilled4(f'{lv} {w} box {i + 1}', '#source-body')
+                pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+            if lv == 'intro': pg.screenshot(path=str(out / f'L4-2-{w}.png'))
+        # the spectroscope: every element, both strips, the ladder for hydrogen and sodium
+        pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(300)
+        for el in ('h', 'he', 'li', 'na', 'k', 'ca'):
+            pg.locator(f'#tab-spectro [data-act=el][data-key={el}]').click(); pg.wait_for_timeout(100)
+            if pg.locator('#tab-spectro svg.strip').count() != 2: problems.append(f'lesson 4 {lv} spectroscope {el}: the spectrum strips are missing')
+            if el in ('h', 'na') and not pg.locator('#tab-spectro svg.eladder').count(): problems.append(f'lesson 4 {lv} spectroscope {el}: no energy ladder')
+            if el != 'h' and not pg.locator('#tab-spectro svg.orbitals').count(): problems.append(f'lesson 4 {lv} spectroscope {el}: no orbital diagram')
+            unfilled4(f'{lv} spectroscope {el}', '#tab-spectro')
+        pg.locator('#tab-spectro [data-act=el][data-key=h]').click()
+        pg.locator('#tab-spectro .chip[data-id=n3]').click(); pg.locator('#tab-spectro .chip[data-id=n2]').click(); pg.wait_for_timeout(150)
+        if '656 nm' not in pg.inner_text('#tab-spectro .sp-readout'): problems.append(f'lesson 4 {lv} spectroscope: hydrogen n = 3 to 2 did not give 656 nm')
+        if lv == 'general' and 'kJ/mol' not in pg.inner_text('#tab-spectro .sp-readout'): problems.append('lesson 4 general spectroscope: no energy per mole')
+        pg.locator('#tab-spectro [data-act=el][data-key=na]').click()
+        pg.locator('#tab-spectro .chip[data-id="4s"]').click(); pg.locator('#tab-spectro .chip[data-id="3s"]').click(); pg.wait_for_timeout(150)
+        if 'No strong line' not in pg.inner_text('#tab-spectro .sp-readout'): problems.append(f'lesson 4 {lv} spectroscope: a drop from 4s straight to 3s was not refused')
+        pg.locator('#tab-spectro [data-act=mode][data-mode=absorption]').click(); pg.wait_for_timeout(100)
+        unfilled4(f'{lv} spectroscope after moves', '#tab-spectro')
+        pg.locator('#panel').screenshot(path=str(out / f'L4-3-spectro-{lv}.png'))
+    # the procedure: each of the six steps, done in turn, turns its number green
+    go4('?tier=low&world=sun')
+    pg.locator('#tab-data .card', has_text="Helium's yellow line").locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
+    pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(200)
+    pg.locator('#tab-spectro [data-act=el][data-key=na]').click()
+    pg.locator('#tab-spectro .chip[data-id="3p"]').click(); pg.locator('#tab-spectro .chip[data-id="3s"]').click()
+    for n in range(2):
+        unknown = pg.evaluate('window.__ssc.spectro.state.unknown')
+        pg.locator(f'#tab-spectro [data-act=guess][data-key={unknown}]').click(); pg.wait_for_timeout(100)
+        if '✓' not in pg.inner_text('#tab-spectro'): problems.append('lesson 4 match the fingerprint: a right answer was not marked right')
+        pg.locator('#tab-spectro [data-act=next]').click(); pg.wait_for_timeout(100)
+    pg.get_by_role('tab', name='Data').click()
+    for w, title in (('io', 'Energy of one photon'), ('europa', "Salt's dip"), ('jupiter', 'Seen from space only')):
+        pg.evaluate(f"window.__ssc.enterWorld('{w}')"); pg.wait_for_timeout(1200)
+        pg.locator('#tab-data .card', has_text=title).locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
+    pg.get_by_role('button', name='Aurora').click(); pg.wait_for_timeout(800)
+    if 'hidden' not in pg.evaluate("document.getElementById('describe').textContent"): problems.append('lesson 4 jupiter: the Text view does not say the aurora is hidden')
+    pg.evaluate("window.__ssc.enterWorld('titan')"); pg.wait_for_timeout(1200)
+    pg.get_by_role('button', name='Haze').click(); pg.wait_for_timeout(1500)
+    pg.screenshot(path=str(out / 'L4-4-titan-nohaze.png'))
+    pg.get_by_role('tab', name='Procedure').click(); pg.wait_for_timeout(300)
+    if pg.locator('#tab-procedure .step.done').count() != 6: problems.append(f'lesson 4: {pg.locator("#tab-procedure .step.done").count()} of 6 steps marked done after doing all six')
+    unfilled4('procedure', '#tab-procedure')
+    pg.locator('#tab-procedure').screenshot(path=str(out / 'L4-5-procedure.png'))
+    go4('?review=1&tier=low&world=sun')
+    pg.get_by_role('button', name='About', exact=True).click()
+    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 4 review mode shows the author name')
+    unfilled4('about', '#about-body')
+    pg.keyboard.press('Escape')
+    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+        pg.set_viewport_size({'width': vw, 'height': vh})
+        for w in ('sun', 'io', 'europa', 'jupiter', 'titan'):
+            go4(f'?tier=low&world={w}', 1200)
+            for msg in pg.evaluate(LAYOUT): problems.append(f'lesson 4 {size} {w}: {msg}')
+            pg.screenshot(path=str(out / f'L4-6-{size}-{w}.png'))
+        pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(300)
+        if pg.evaluate("document.getElementById('tab-spectro').scrollWidth > document.getElementById('tab-spectro').clientWidth + 1"): problems.append(f'lesson 4 {size}: the spectroscope is wider than the panel')
     b.close()
+
 
 if server: server.terminate()
 print('\n'.join(problems) if problems else 'no console problems')

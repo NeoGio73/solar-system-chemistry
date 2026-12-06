@@ -441,6 +441,30 @@
       "source": "NASA Space Science Data Coordinated Archive, Jupiter Fact Sheet",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
       "status": "sourced"
+    },
+    "aurora_lya": {
+      "value": 121.567,
+      "unit": "nm",
+      "what": "The brightest auroral emissions on Jupiter are hydrogen's Lyman-alpha line and the bands of H₂ between 90 and 170 nm, all ultraviolet",
+      "source": "Menager, Barthélemy and Lilensten 2010, Astronomy & Astrophysics 509, A56",
+      "url": "https://www.aanda.org/articles/aa/full_html/2010/01/aa12952-09/aa12952-09.html",
+      "status": "sourced"
+    },
+    "aurora_io": {
+      "value": "Charged particles from Io's volcanoes, trapped in Jupiter's magnetic field, help drive ovals of auroral light around both magnetic poles",
+      "unit": "",
+      "what": "What feeds Jupiter's aurora",
+      "source": "NASA, Hubble Space Telescope: Jupiter's northern and southern auroras",
+      "url": "https://science.nasa.gov/asset/hubble/jupiters-northern-and-southern-auroras/",
+      "status": "sourced"
+    },
+    "aurora_space": {
+      "value": "Far-ultraviolet light from Jupiter's aurora is absorbed by Earth's atmosphere, so it can be recorded only from space",
+      "unit": "",
+      "what": "Why the aurora is seen from space",
+      "source": "Space Telescope Science Institute, HST proposal 5217 (Jupiter far-ultraviolet auroral imaging)",
+      "url": "https://www.stsci.edu/hst-program-info/download/hst/list/5217/",
+      "status": "sourced"
     }
   },
   "saturn": {
@@ -1451,6 +1475,14 @@
       "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
       "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
       "status": "sourced"
+    },
+    "bohr_k": {
+      "value": 2.179e-18,
+      "unit": "J",
+      "what": "The constant k in the Bohr model of hydrogen, E = −k/n²",
+      "source": "OpenStax, Chemistry 2e, section 6.2, The Bohr Model",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+      "status": "sourced"
     }
   },
   "constants": {
@@ -1482,7 +1514,7 @@
     "elementary_charge": {
       "value": 1.602176634e-19,
       "unit": "C",
-      "what": "Elementary charge (1 eV = this many joules)",
+      "what": "Elementary charge, e (also the number of joules in one electronvolt)",
       "source": "NIST, CODATA values of the fundamental physical constants (exact in the SI since 2019)",
       "url": "https://physics.nist.gov/cuu/Constants/",
       "status": "sourced"
@@ -3080,6 +3112,87 @@
       "source": "Worked out here",
       "sig": 4,
       "status": "calculated"
+    },
+    "na_photon_j": {
+      "value": 3.37e-19,
+      "unit": "J",
+      "what": "Energy of one photon of sodium's yellow D2 light",
+      "formula": "constants.planck*constants.light_speed/(spectra.na_d2*1e-9)",
+      "sig": 3,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "na_photon_kjmol": {
+      "value": 203,
+      "unit": "kJ/mol",
+      "what": "Energy of a mole of photons of sodium's yellow D2 light",
+      "formula": "constants.planck*constants.light_speed/(spectra.na_d2*1e-9)*constants.avogadro/1000",
+      "sig": 3,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "so_photon_j": {
+      "value": 1.16e-19,
+      "unit": "J",
+      "what": "Energy of one photon of the SO glow over Io's volcano",
+      "formula": "constants.planck*constants.light_speed/(io.so_wavelength*1e-6)",
+      "sig": 3,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "nacl_freq": {
+      "value": 666000000000000.0,
+      "unit": "Hz",
+      "what": "Frequency of light at the salt dip on Europa",
+      "formula": "constants.light_speed/(europa.nacl_band*1e-9)",
+      "sig": 3,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "h_alpha_bohr": {
+      "value": 656,
+      "unit": "nm",
+      "what": "Wavelength of hydrogen's n = 3 to 2 line from the Bohr model",
+      "formula": "constants.planck*constants.light_speed/(chemistry.bohr_k*(1/4-1/9))*1e9",
+      "sig": 3,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "lyman_alpha_bohr": {
+      "value": 122,
+      "unit": "nm",
+      "what": "Wavelength of hydrogen's n = 2 to 1 line from the Bohr model",
+      "formula": "constants.planck*constants.light_speed/(chemistry.bohr_k*(1-1/4))*1e9",
+      "sig": 3,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "h_ie_kjmol": {
+      "value": 1312,
+      "unit": "kJ/mol",
+      "what": "First ionization energy of hydrogen, per mole",
+      "formula": "spectra.h_ie*constants.elementary_charge*constants.avogadro/1000",
+      "sig": 4,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "na_ie_kjmol": {
+      "value": 495.8,
+      "unit": "kJ/mol",
+      "what": "First ionization energy of sodium, per mole",
+      "formula": "spectra.na_ie*constants.elementary_charge*constants.avogadro/1000",
+      "sig": 4,
+      "status": "calculated",
+      "source": "Worked out here"
+    },
+    "na_d_ev": {
+      "value": 2.105,
+      "unit": "eV",
+      "what": "Energy of sodium's 3s to 3p jump in electronvolts",
+      "formula": "constants.planck*constants.light_speed/(spectra.na_d2*1e-9)/constants.elementary_charge",
+      "sig": 4,
+      "status": "calculated",
+      "source": "Worked out here"
     }
   },
   "venus": {
@@ -3562,6 +3675,14 @@
       "url": "https://doi.org/10.1029/2023JE007872",
       "sig": 4,
       "status": "sourced"
+    },
+    "sodium_cloud": {
+      "value": "A cloud of sodium atoms around Io glows in sodium's yellow D lines; it was found in 1972 and is fed, in the end, by Io's volcanoes",
+      "unit": "",
+      "what": "What makes Io glow yellow",
+      "source": "Brown, R. A. 1974, IAU Symposium 65, 527–531 (discovery); Oliversen et al. 2021, Astronomical Journal 162, 196 (volcanic origin)",
+      "url": "https://doi.org/10.1017/S0074180900025766",
+      "status": "sourced"
     }
   },
   "titan": {
@@ -3643,6 +3764,14 @@
       "source": "McKay, C. P. & Smith, H. D. 2005, \"Possibilities for methanogenic life in liquid methane on the surface of Titan\", Icarus 178, 274–276, doi:10.1016/j.icarus.2005.05.018",
       "url": "https://zenodo.org/records/1259025",
       "sig": 2,
+      "status": "sourced"
+    },
+    "window_938": {
+      "value": 938,
+      "unit": "nm",
+      "what": "Cassini's cameras saw Titan's surface through a narrow filter at 938 nm, a \"window\" where methane in the haze absorbs little light",
+      "source": "Perry et al. 2005, NASA Technical Reports Server, \"Processing ISS Images of Titan's Surface\"; USGS 2026, Titan ISS mosaics",
+      "url": "https://ntrs.nasa.gov/citations/20050173947",
       "status": "sourced"
     }
   },
@@ -3771,6 +3900,426 @@
       "what": "Oxidation numbers of chlorine in the Mars soil",
       "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
       "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
+    }
+  },
+  "spectra": {
+    "_about": "Atomic lines, levels and ionization energies for the lesson 4 spectroscope. Each line list keeps the strongest lines a student could see or that the lesson names; close doublets are kept as two lines.",
+    "h": {
+      "value": [
+        {
+          "nm": 121.567,
+          "rel": 1000
+        },
+        {
+          "nm": 410.174,
+          "rel": 15
+        },
+        {
+          "nm": 434.0462,
+          "rel": 30
+        },
+        {
+          "nm": 486.13615,
+          "rel": 60
+        },
+        {
+          "nm": 656.28518,
+          "rel": 180
+        }
+      ],
+      "unit": "nm",
+      "what": "Strong lines of hydrogen: the ultraviolet Lyman-alpha line and the four visible Balmer lines",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral hydrogen (H I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+      "status": "sourced"
+    },
+    "he": {
+      "value": [
+        {
+          "nm": 388.86489,
+          "rel": 300
+        },
+        {
+          "nm": 402.6191,
+          "rel": 50
+        },
+        {
+          "nm": 447.1479,
+          "rel": 200
+        },
+        {
+          "nm": 471.3146,
+          "rel": 30
+        },
+        {
+          "nm": 492.1931,
+          "rel": 20
+        },
+        {
+          "nm": 501.5678,
+          "rel": 100
+        },
+        {
+          "nm": 587.56148,
+          "rel": 500
+        },
+        {
+          "nm": 667.81517,
+          "rel": 200
+        },
+        {
+          "nm": 706.51771,
+          "rel": 100
+        }
+      ],
+      "unit": "nm",
+      "what": "Strong visible lines of helium, with the yellow line near 587.6 nm",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral helium (He I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable2.htm",
+      "status": "sourced"
+    },
+    "li": {
+      "value": [
+        {
+          "nm": 460.2902,
+          "rel": 30
+        },
+        {
+          "nm": 610.3667,
+          "rel": 400
+        },
+        {
+          "nm": 670.7926,
+          "rel": 1000
+        }
+      ],
+      "unit": "nm",
+      "what": "Strong visible lines of lithium, with the red line near 670.8 nm",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral lithium (Li I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable2.htm",
+      "status": "sourced"
+    },
+    "na": {
+      "value": [
+        {
+          "nm": 330.237,
+          "rel": 15
+        },
+        {
+          "nm": 330.298,
+          "rel": 8
+        },
+        {
+          "nm": 588.995,
+          "rel": 1000
+        },
+        {
+          "nm": 589.592,
+          "rel": 500
+        },
+        {
+          "nm": 818.3256,
+          "rel": 60
+        },
+        {
+          "nm": 819.4824,
+          "rel": 110
+        },
+        {
+          "nm": 1138.145,
+          "rel": 5
+        },
+        {
+          "nm": 1140.378,
+          "rel": 12
+        }
+      ],
+      "unit": "nm",
+      "what": "The persistent lines of sodium: a close pair in the ultraviolet, the two yellow D lines, and two pairs in the infrared",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral sodium (Na I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm",
+      "status": "sourced"
+    },
+    "k": {
+      "value": [
+        {
+          "nm": 404.414,
+          "rel": 700
+        },
+        {
+          "nm": 404.721,
+          "rel": 700
+        },
+        {
+          "nm": 766.48991,
+          "rel": 1000
+        },
+        {
+          "nm": 769.89645,
+          "rel": 1000
+        }
+      ],
+      "unit": "nm",
+      "what": "Strong lines of potassium: a violet pair and a deep-red pair",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral potassium (K I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/potassiumtable2.htm",
+      "status": "sourced"
+    },
+    "ca": {
+      "value": [
+        {
+          "nm": 422.6727,
+          "rel": 1000
+        },
+        {
+          "nm": 445.4781,
+          "rel": 600
+        },
+        {
+          "nm": 558.8757,
+          "rel": 500
+        },
+        {
+          "nm": 612.2219,
+          "rel": 600
+        },
+        {
+          "nm": 643.9073,
+          "rel": 700
+        },
+        {
+          "nm": 646.2566,
+          "rel": 700
+        }
+      ],
+      "unit": "nm",
+      "what": "Strong visible lines of calcium, with the violet line near 422.7 nm",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral calcium (Ca I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/calciumtable2.htm",
+      "status": "sourced"
+    },
+    "na_d2": {
+      "value": 588.995,
+      "unit": "nm",
+      "what": "Wavelength of sodium's stronger yellow D line (D2)",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, strong lines of neutral sodium (Na I), air wavelengths above 200 nm (vacuum below), relative intensities as printed",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm",
+      "status": "sourced"
+    },
+    "na_levels": {
+      "value": [
+        {
+          "label": "3s",
+          "l": 0,
+          "cm": 0.0
+        },
+        {
+          "label": "3p",
+          "l": 1,
+          "cm": 16973.368
+        },
+        {
+          "label": "4s",
+          "l": 0,
+          "cm": 25739.991
+        },
+        {
+          "label": "3d",
+          "l": 2,
+          "cm": 29172.839
+        },
+        {
+          "label": "4p",
+          "l": 1,
+          "cm": 30272.58
+        }
+      ],
+      "unit": "1/cm",
+      "what": "Energy levels of sodium's outer electron, measured from the 3s ground state, with l, its angular momentum quantum number. Where a level is a close pair, the member that gives the stronger line is kept (3p J = 3/2, 3d J = 5/2, 4p J = 3/2).",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, energy levels of neutral sodium (Na I)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable5.htm",
+      "status": "sourced"
+    },
+    "na_limit": {
+      "value": 41449.451,
+      "unit": "1/cm",
+      "what": "Ionization limit of sodium, measured from the 3s ground state",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, energy levels of neutral sodium (Na I)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable5.htm",
+      "status": "sourced"
+    },
+    "elements": {
+      "value": [
+        {
+          "key": "h",
+          "sym": "H",
+          "z": 1,
+          "config": "1s¹",
+          "ie": 13.598434599702
+        },
+        {
+          "key": "he",
+          "sym": "He",
+          "z": 2,
+          "config": "1s²",
+          "ie": 24.587389011
+        },
+        {
+          "key": "li",
+          "sym": "Li",
+          "z": 3,
+          "config": "1s² 2s¹",
+          "ie": 5.391714996
+        },
+        {
+          "key": "na",
+          "sym": "Na",
+          "z": 11,
+          "config": "1s² 2s² 2p⁶ 3s¹",
+          "ie": 5.13907696
+        },
+        {
+          "key": "k",
+          "sym": "K",
+          "z": 19,
+          "config": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹",
+          "ie": 4.34066373
+        },
+        {
+          "key": "ca",
+          "sym": "Ca",
+          "z": 20,
+          "config": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²",
+          "ie": 6.113154921
+        }
+      ],
+      "unit": "eV",
+      "what": "Ground-state electron configurations and first ionization energies (in eV) of the spectroscope's elements",
+      "source": "NIST Atomic Spectra Database, ground levels and ionization energies of the neutral atoms",
+      "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-DS+i&units=1&at_num_out=on&el_name_out=on&shells_out=on&level_out=on&e_out=0&unc_out=on&biblio=on",
+      "status": "sourced"
+    },
+    "h_ie": {
+      "value": 13.598434599702,
+      "unit": "eV",
+      "what": "First ionization energy of hydrogen",
+      "source": "NIST Atomic Spectra Database, ground levels and ionization energies of the neutral atoms",
+      "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-DS+i&units=1&at_num_out=on&el_name_out=on&shells_out=on&level_out=on&e_out=0&unc_out=on&biblio=on",
+      "status": "sourced"
+    },
+    "na_ie": {
+      "value": 5.13907696,
+      "unit": "eV",
+      "what": "First ionization energy of sodium",
+      "source": "NIST Atomic Spectra Database, ground levels and ionization energies of the neutral atoms",
+      "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-DS+i&units=1&at_num_out=on&el_name_out=on&shells_out=on&level_out=on&e_out=0&unc_out=on&biblio=on",
+      "status": "sourced"
+    },
+    "na_drops": {
+      "value": [
+        {
+          "from": "3p",
+          "to": "3s"
+        },
+        {
+          "from": "4s",
+          "to": "3p"
+        },
+        {
+          "from": "3d",
+          "to": "3p"
+        },
+        {
+          "from": "4p",
+          "to": "3s"
+        }
+      ],
+      "unit": "",
+      "what": "Drops of sodium's outer electron that give its persistent lines: 3p → 3s (589 nm), 4s → 3p (1140 nm), 3d → 3p (819 nm) and 4p → 3s (330 nm). Each changes l by exactly 1; no strong line matches a drop from 4s or 3d straight to 3s.",
+      "source": "NIST Handbook of Basic Atomic Spectroscopic Data, neutral sodium (Na I): persistent lines (table 2) matched here to the differences between energy levels (table 5)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm",
+      "status": "sourced"
+    }
+  },
+  "sun": {
+    "_about": "The Sun, the light source behind the dark lines (lesson 4).",
+    "helium_1868": {
+      "value": "On 18 August 1868, during a total solar eclipse, Jules Janssen saw a bright yellow line in the spectrum of the Sun's edge; Norman Lockyer saw it independently and named it D3, beside sodium's D1 and D2. No element known on Earth made it: it was helium, named for the Greek word for the Sun.",
+      "unit": "",
+      "what": "How helium was found in the Sun",
+      "source": "Physics Today, \"First observation of helium in the Sun's spectrum\" (18 August 2015); APS News, \"Discovery of Helium\" (August 2014)",
+      "url": "https://physicstoday.aip.org/news/first-observation-of-helium-in-the-suns-spectrum",
+      "status": "sourced"
+    },
+    "helium_line": {
+      "value": 587.49,
+      "unit": "nm",
+      "what": "Wavelength Janssen recorded for the new yellow line (NIST today gives 587.56 nm for helium's yellow line in air)",
+      "source": "Physics Today, \"Helium discovered\" (18 August 2016)",
+      "url": "https://physicstoday.aip.org/news/helium-discovered",
+      "status": "sourced"
+    },
+    "helium_earth": {
+      "value": 1882,
+      "unit": "year",
+      "what": "Year helium's line was first found on Earth, by Luigi Palmieri in lava from Mount Vesuvius",
+      "source": "Physics Today, \"Helium discovered\" (18 August 2016)",
+      "url": "https://physicstoday.aip.org/news/helium-discovered",
+      "status": "sourced"
+    },
+    "fraunhofer": {
+      "value": [
+        {
+          "name": "K",
+          "nm": 393.4,
+          "by": "ca2"
+        },
+        {
+          "name": "H",
+          "nm": 396.8,
+          "by": "ca2"
+        },
+        {
+          "name": "F",
+          "nm": 486.1,
+          "by": "h"
+        },
+        {
+          "name": "E",
+          "nm": 527.0,
+          "by": "fe"
+        },
+        {
+          "name": "D2",
+          "nm": 589.0,
+          "by": "na"
+        },
+        {
+          "name": "D1",
+          "nm": 589.6,
+          "by": "na"
+        },
+        {
+          "name": "C",
+          "nm": 656.3,
+          "by": "h"
+        },
+        {
+          "name": "B",
+          "nm": 686.7,
+          "by": "o2"
+        },
+        {
+          "name": "A",
+          "nm": 759.4,
+          "by": "o2"
+        }
+      ],
+      "unit": "nm",
+      "what": "The strongest dark (Fraunhofer) lines in sunlight and what makes them: hydrogen (C, F), neutral sodium (D1, D2), neutral iron (E) and ionized calcium (H, K) in the Sun's atmosphere; A and B come from oxygen in Earth's own air",
+      "source": "\"Identifying Lines in the Solar Spectrum\", Weber State University astronomy lab (adapted from A. Larson, Learning Astronomy by Doing Astronomy), Table 1",
+      "url": "https://physics.weber.edu/palen/Clearinghouse/labs/Solarspec/sunspec.html",
       "status": "sourced"
     }
   }
