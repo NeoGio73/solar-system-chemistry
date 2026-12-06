@@ -1188,7 +1188,14 @@
         "s1": "Find iron's oxidation number in each oxide; oxygen counts −2 and the sum is zero:",
         "f1": "\\text{FeO}:\\ x+(-2)=0\\Rightarrow x=+2\\qquad\\text{Fe}_2\\text{O}_3:\\ 2x+3(-2)=0\\Rightarrow x=+3",
         "s2": "From +2 to +3 is a loss of one electron per iron: the iron is oxidised.",
-        "f2": "\\text{Fe}^{2+}\\longrightarrow\\text{Fe}^{3+}+e^-"
+        "f2": "\\text{Fe}^{2+}\\longrightarrow\\text{Fe}^{3+}+e^-",
+        "ev_m1": "Orbiters and rovers measure iron oxides across Mars; hematite, Fe₂O₃, is mapped from orbit.",
+        "ev_m2": "The rover Opportunity found hematite-rich spherules at Meridiani Planum.",
+        "ev_m3": "Phoenix measured perchlorate, a strong oxidant, in the soil at this site.",
+        "ev_i1": "The spherules formed in liquid water, long ago.",
+        "ev_i2": "A 2025 study suggests the dust's colour comes from ferrihydrite, an iron(III) oxide that forms with cold water.",
+        "ev_u1": "Which oxidant rusted Mars most: oxygen, water, peroxide or perchlorate.",
+        "ev_u2": "When the rusting happened, and how long it took."
       },
       "hematite": {
         "why": "Hematite often forms in water, so finding it in small round grains told the rover team that water once soaked these rocks.",
@@ -2132,7 +2139,8 @@
       "titan_haze_on": "The haze hides the surface, as it does to the eye.",
       "titan_haze_off": "The haze is turned off, showing the surface map in grey: light uplands, dark dune seas round the equator, and lakes near the north pole.",
       "zoom_hint": "A button at Tara Regio, “{label}”, opens a close-up of the surface ice.",
-      "io_zoom_hint": "On the plume, a button, {label}, opens a close-up of the vent."
+      "io_zoom_hint": "On the plume, a button, {label}, opens a close-up of the vent.",
+      "mars_zoom_hint": "At the Phoenix site, a button, {label}, opens a close-up of a soil grain."
     },
     "about": {
       "title": "About this lesson",
@@ -2342,6 +2350,25 @@
       "lbl_ground": "ground: SO₂ frost and red sulfur",
       "describe": "Close-up of a volcanic vent on Io, not to scale. Gas molecules leave the vent and rise in an umbrella: sulfur dioxide (triangles, the most), sulfur monoxide (squares) and S₂ (pairs of circles). Some S₂ pairs join into longer chains of red circles that fall and colour the ground red; SO₂ falls as white frost. Buttons pick out one gas and give sulfur's oxidation number in it.",
       "close": "Back to Io"
+    },
+    "rustz": {
+      "_about": "The close-up of a soil grain at the Phoenix site on Mars.",
+      "open": "Soil grain: zoom in",
+      "title": "Close-up: a soil grain rusting on Mars",
+      "scale": "Drawn at the scale of ions, far smaller than the 3D view, and not to scale. Mars's air is mostly carbon dioxide with only a trace of oxygen; only the oxygen is drawn. How fast the rust grows is a drawing choice.",
+      "water_label": "Water on the grain?",
+      "water_on": "Wet",
+      "water_off": "Dry",
+      "readout": "{which}: {n} of {total} iron ions oxidised to Fe³⁺ so far.",
+      "legend_fe2": "iron(II), Fe²⁺, in the rock (round dot)",
+      "legend_fe3": "iron(III), Fe³⁺, in rust (diamond)",
+      "legend_o2": "oxygen molecule, O₂ (pair of red circles)",
+      "legend_water": "water molecule (blue dot)",
+      "legend_e": "an electron leaving an iron ion (yellow streak)",
+      "lbl_grain": "soil grain, cut in half",
+      "lbl_air": "air",
+      "describe": "Close-up of a soil grain on Mars, cut in half, not to scale. Iron(II) ions (round dots) fill the rock; oxygen molecules (pairs of red circles) drift in the air around it. Iron(II) ions near the surface give up electrons (yellow streaks) and become iron(III) (diamonds), so a rind of rust grows inward. A switch adds water (blue dots), and the rind grows faster.",
+      "close": "Back to Mars"
     }
   }
 }

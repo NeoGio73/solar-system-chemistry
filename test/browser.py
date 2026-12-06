@@ -320,6 +320,17 @@ with sync_playwright() as p:
         pg.locator('#tab-ladder').screenshot(path=str(out / f'L3-3-ladder-{lv}.png'))
     # the procedure: each of the six steps, done in turn, turns its number green
     go3('?tier=low&world=mars')
+    hs = pg.locator('.hotspot:visible')
+    if not hs.count(): problems.append('lesson 3 mars: no close-up button at the Phoenix site')
+    else:
+        hs.first.evaluate('b => b.click()'); pg.wait_for_selector('#dlg-zoom[open]', timeout=8000); pg.wait_for_timeout(800)
+        unfilled3('grain close-up', '#dlg-zoom')
+        if pg.locator('#dlg-zoom .ev-tag').count() != 7: problems.append('lesson 3 grain close-up: evidence list incomplete')
+        wet = pg.inner_text('#zoom-body [data-water=true]')
+        pg.locator('#zoom-body [data-water=true]').click(); pg.wait_for_timeout(400)
+        if not pg.inner_text('#zoom-readout').startswith(wet): problems.append('lesson 3 grain close-up: the water switch did not change the readout')
+        pg.locator('#dlg-zoom').screenshot(path=str(out / 'L3-4-grain.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
     pg.locator('#tab-data .card', has_text='Perchlorate').locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
     pg.evaluate("window.__ssc.enterWorld('europa')"); pg.wait_for_timeout(1500)
     hs = pg.locator('.hotspot:visible')

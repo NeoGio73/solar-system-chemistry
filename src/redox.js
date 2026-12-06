@@ -17,6 +17,7 @@ import { createTitan } from './titan.js';
 import { redoxLadderSVG } from './redoxladder.js';
 import { createEuropaIce } from './peroxide.js';
 import { createIoVent } from './ioplume.js';
+import { createRustGrain } from './rustgrain.js';
 import { createShell, $, params, reducedMotion } from './shell.js';
 
 const WORLDS = ['mars', 'europa', 'io', 'titan'];
@@ -262,6 +263,7 @@ function describe() {
   if (worldKey === 'titan') parts.push(R(`describe.titan_haze_${view.haze ? 'on' : 'off'}`));
   if (worldKey === 'europa' && !view.cut) parts.push(R('describe.zoom_hint', { label: R('zoom.open') }));
   if (worldKey === 'io' && view.plume && !view.cut) parts.push(R('describe.io_zoom_hint', { label: R('ioz.open') }));
+  if (worldKey === 'mars') parts.push(R('describe.mars_zoom_hint', { label: R('rustz.open') }));
   parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ');
 }
@@ -311,6 +313,38 @@ const iceZoom = shell.addZoom({
   },
 });
 $('dlg-zoom-close').textContent = R('zoom.close');
+
+// ---------------------------------------------------------------- the close-up of a soil grain at the Phoenix site
+const rustZoom = shell.addZoom({
+  anchor: 'site', normal: 'siteNormal', offset: [0.15, 0.15, 0.9], label: R('rustz.open'),
+  visible: () => worldKey === 'mars',
+  show() {
+    $('dlg-zoom-close').textContent = R('rustz.close');
+    const Z = (k, v) => esc(R('rustz.' + k, v));
+    const btn = (on) => `<button type="button" class="btn" data-water="${on}" aria-pressed="${!on}">${Z(on ? 'water_on' : 'water_off')}</button>`;
+    const canvas = shell.zoomBody({ title: R('rustz.title'), describe: R('rustz.describe'), scale: R('rustz.scale'), path: 'mars.red_dust', vars: {},
+      evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_m3', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_u1', 'unknown'], ['ev_u2', 'unknown']],
+      legend: [
+        ['<circle cx="11" cy="7" r="3.6" fill="#9aa8b2"/>', R('rustz.legend_fe2')],
+        ['<path d="M11 2l5 5-5 5-5-5z" fill="#c4532c" stroke="#1a0c06"/>', R('rustz.legend_fe3')],
+        ['<circle cx="8" cy="7" r="3" fill="#e06c62"/><circle cx="14" cy="7" r="3" fill="#e06c62"/>', R('rustz.legend_o2')],
+        ['<circle cx="11" cy="7" r="3" fill="#5fb0e8"/>', R('rustz.legend_water')],
+        ['<path d="M4 11L18 3" stroke="#f2d36b" stroke-width="2"/>', R('rustz.legend_e')],
+      ],
+      extra: `<div class="zoom-row" role="group" aria-label="${Z('water_label')}"><span class="small">${Z('water_label')}</span>${btn(false)}${btn(true)}</div>`
+        + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
+    const closeup = createRustGrain(canvas, reducedMotion || view.paused);
+    const readout = () => { $('zoom-readout').textContent = R('rustz.readout', { which: R(closeup.withWater ? 'rustz.water_on' : 'rustz.water_off'), n: closeup.oxidised, total: closeup.total }); };
+    const timer = setInterval(readout, 500);
+    document.querySelectorAll('#zoom-body [data-water]').forEach((b) => b.addEventListener('click', () => {
+      closeup.setWater(b.dataset.water === 'true');
+      document.querySelectorAll('#zoom-body [data-water]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      readout();
+    }));
+    readout();
+    return { ...closeup, dispose() { clearInterval(timer); closeup.dispose(); }, play: closeup.play, pause: closeup.pause, get running() { return closeup.running; } };
+  },
+});
 
 // ---------------------------------------------------------------- the close-up of a volcanic vent on Io
 const ioZoom = shell.addZoom({
