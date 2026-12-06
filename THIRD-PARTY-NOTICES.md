@@ -50,7 +50,8 @@ Resized; what else is changed is listed in tools/maps_acids.py. The Enceladus ma
 ## Sounds (in sounds/, built by tools/sounds.py)
 Space is silent. The background sound (drone, spray hiss, field hum) is made by the code with the Web Audio
 API and is not a recording. The Listen cards play these real recordings of radio and plasma waves, made
-audible by the mission teams; they are only resized and evened out in level:
+audible by the mission teams; they are only resized and evened out in level, and the Enceladus recording has its
+clicks taken out, its rumble below 200 Hz cut and a small treble lift (details in tools/sounds.py):
 
 - Enceladus: "Sounds of Enceladus", PIA07869, Cassini magnetometer, flybys of 17 February and 9 March 2005.
   NASA/JPL. https://science.nasa.gov/photojournal/sounds-of-enceladus/
