@@ -324,7 +324,42 @@
         "assume": "The worked grain uses a round size inside the measured range and the example salt content, treats the grain's density as that of ice, and counts all the salt as NaCl."
       },
       "ocean_ph_2025_best": {
-        "why": "Phosphate takes different forms at different pH. The ratio of HPO₄²⁻ to PO₄³⁻ in the ice grains works like a pH indicator, and this is the authors' best estimate from it. It is a model result, not a measurement."
+        "why": "Phosphate takes different forms at different pH. The ratio of HPO₄²⁻ to PO₄³⁻ in the ice grains works like a pH indicator, and this is the authors' best estimate from it. It is a model result, not a measurement.",
+        "alt": "A pH scale with Earth's ocean and Enceladus's ocean marked; Enceladus sits much further to the basic side.",
+        "s1": "Change pH to the concentration of H₃O⁺:",
+        "f1": "[\\text{H}_3\\text{O}^+]=10^{-[[enceladus.ocean_ph_2025_best]]}\\ \\text{mol/L}=[[worked.enceladus_h3o]]\\ \\text{mol/L}",
+        "s2": "Compared with Earth's ocean:",
+        "f2": "\\dfrac{[[worked.earth_h3o]]\\ \\cancel{\\text{mol/L}}}{[[worked.enceladus_h3o]]\\ \\cancel{\\text{mol/L}}}=[[worked.earth_over_enceladus]]\\ \\text{times less H}_3\\text{O}^+"
+      },
+      "ocean_ph_2025": {
+        "why": "Phosphate is a pH indicator here: it is HPO₄²⁻ or PO₄³⁻ depending on the pH. The ratio of the two forms in the plume grains points to this range. It is a model result, not a measurement.",
+        "alt": "A pH scale with the 2025 range shaded and its best estimate marked, beside a bar showing how much HPO₄²⁻ there is for each PO₄³⁻ at that pH.",
+        "s1": "The two forms trade an H⁺:",
+        "f1": "\\text{HPO}_4^{2-}+\\text{H}_2\\text{O}\\rightleftharpoons\\text{PO}_4^{3-}+\\text{H}_3\\text{O}^+",
+        "s2": "At the best estimate, the ratio of the two forms is set by [H₃O⁺] and Ka:",
+        "f2": "\\dfrac{[\\text{HPO}_4^{2-}]}{[\\text{PO}_4^{3-}]}=\\dfrac{[\\text{H}_3\\text{O}^+]}{K_a}=\\dfrac{[[worked.enceladus_h3o]]\\ \\cancel{\\text{mol/L}}}{[[chemistry.ka_hpo4]]\\ \\cancel{\\text{mol/L}}}=[[worked.phosphate_ratio_enceladus]]"
+      },
+      "ocean_ph_2015": {
+        "why": "This first estimate came from carbon: the mix of carbonate salts in the ice grains and CO₂ gas in the plume. It came out higher than the later phosphate estimate; both are models.",
+        "alt": "A pH scale with the 2015 range shaded, and at its low end a bar showing more carbonate than bicarbonate.",
+        "s1": "At the low end of this range, carbonate already outnumbers bicarbonate:",
+        "f1": "\\dfrac{[\\text{CO}_3^{2-}]}{[\\text{HCO}_3^-]}=\\dfrac{K_a}{[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_hco3]]\\ \\cancel{\\text{mol/L}}}{10^{-[[enceladus.ocean_ph_2015_low]]}\\ \\cancel{\\text{mol/L}}}=[[worked.carbonate_ratio_ph11]]"
+      },
+      "ocean_ph_range": {
+        "why": "Different methods give different answers, and no probe has measured the ocean directly. All agree it is alkaline; they disagree on how much.",
+        "alt": "A pH scale with the full range of published estimates shaded, and the 2015 and 2025 estimates marked inside it.",
+        "s1": "The range is this many pH units wide:",
+        "f1": "[[enceladus.ocean_ph_range_high]]-[[enceladus.ocean_ph_range_low]]=[[worked.enc_range_units]]\\ \\text{pH units}",
+        "s2": "Each pH unit is a factor of ten in [H₃O⁺], so across the range:",
+        "f2": "10^{[[worked.enc_range_units]]}=[[worked.enc_range_factor]]\\ \\text{times}"
+      },
+      "organics_fresh": {
+        "why": "These grains left the ocean only minutes before Cassini caught them, so the molecules had little time to be changed by radiation in space. They are likely what is in the ocean itself.",
+        "alt": "Two functional groups: an ester, with a carbon double-bonded to one oxygen and single-bonded to another, and an ether, with one oxygen between two carbons.",
+        "s1": "The two functional groups, where R stands for the rest of the molecule:",
+        "f1": "\\text{ester: }\\text{R–}\\overset{\\displaystyle\\text{O}}{\\overset{\\|}{\\text{C}}}\\text{–O–R}^{\\prime}\\qquad\\text{ether: }\\text{R–O–R}^{\\prime}",
+        "s2": "An ester can be made from a carboxylic acid and an alcohol, giving off water:",
+        "f2": "\\text{R–COOH}+\\text{HO–R}^{\\prime}\\longrightarrow\\text{R–COO–R}^{\\prime}+\\text{H}_2\\text{O}"
       }
     },
     "earth": {
@@ -357,6 +392,29 @@
         "s4": "The particles are already counted one by one, so no i is needed:",
         "f4": "\\Delta T_f=[[chemistry.kf_water]]\\ \\dfrac{^\\circ\\text{C}\\,\\cancel{\\text{kg}}}{\\cancel{\\text{mol}}}\\times[[worked.sea_molality]]\\ \\dfrac{\\cancel{\\text{mol}}}{\\cancel{\\text{kg}}}=[[worked.sea_dtf]]\\ ^\\circ\\text{C}\\ \\rightarrow\\ [[worked.sea_fp]]\\ ^\\circ\\text{C}",
         "s5": "The measured value is a little higher. This simple estimate leaves out the other ions in seawater and the way ions affect one another, but it still lands close."
+      },
+      "ocean_ph": {
+        "why": "Seawater is slightly basic. Many sea creatures build shells from calcium carbonate, which forms more easily when the pH is higher; a falling pH makes that harder.",
+        "alt": "A pH scale from acidic to basic, with neutral marked and today's ocean on the basic side.",
+        "s1": "Change pH to the concentration of H₃O⁺:",
+        "f1": "[\\text{H}_3\\text{O}^+]=10^{-[[earth.ocean_ph]]}\\ \\text{mol/L}=[[worked.earth_h3o]]\\ \\text{mol/L}",
+        "s2": "Compared with neutral water, pH 7:",
+        "f2": "\\dfrac{10^{-7}\\ \\cancel{\\text{mol/L}}}{10^{-[[earth.ocean_ph]]}\\ \\cancel{\\text{mol/L}}}=10^{\\,[[earth.ocean_ph]]-7}=[[worked.earth_vs_neutral]]\\ \\text{times less H}_3\\text{O}^+"
+      },
+      "ocean_ph_preindustrial": {
+        "why": "This is the starting point for measuring ocean acidification. Since 1860, the ocean has taken up much of the CO₂ released by burning fuels, and that CO₂ makes carbonic acid.",
+        "alt": "Three points on a line from 1860 to 2024, the ocean pH falling from left to right.",
+        "s1": "[H₃O⁺] in 1860:",
+        "f1": "[\\text{H}_3\\text{O}^+]=10^{-[[earth.ocean_ph_preindustrial]]}\\ \\text{mol/L}=[[worked.earth_h3o_1860]]\\ \\text{mol/L}",
+        "s2": "How CO₂ lowers the pH: it dissolves, forms carbonic acid, and that gives up H⁺:",
+        "f2": "\\text{CO}_2+\\text{H}_2\\text{O}\\longrightarrow\\text{H}_2\\text{CO}_3\\qquad\\text{H}_2\\text{CO}_3+\\text{H}_2\\text{O}\\rightleftharpoons\\text{H}_3\\text{O}^++\\text{HCO}_3^-"
+      },
+      "ocean_ph_2024": {
+        "why": "This is a yearly global average from ships, buoys and floats. The values keep falling year after year, so acidification has not stopped.",
+        "alt": "Three points on a line from 1860 to 2024, the ocean pH falling from left to right.",
+        "s1": "[H₃O⁺] in 2024:",
+        "f1": "[\\text{H}_3\\text{O}^+]=10^{-[[earth.ocean_ph_2024]]}\\ \\text{mol/L}=[[worked.earth_h3o_2024]]\\ \\text{mol/L}",
+        "assume": "The 1860 value is given to only one decimal place, so compare the change with care."
       }
     },
     "europa": {
@@ -469,7 +527,82 @@
       "rock": "rock",
       "air_clouds": "air and clouds",
       "centre": "centre",
-      "cloud_tops": "cloud tops"
+      "cloud_tops": "cloud tops",
+      "drop75": "weakest droplet, {p}",
+      "drop98": "strongest droplet, {p}",
+      "acid_mass": "{g} acid",
+      "water_mass": "{g} water",
+      "ground": "ground",
+      "deck": "cloud deck",
+      "vega": "VEGA balloons, {h}",
+      "in_water": "into water, n = {n}",
+      "in_venus": "into a Venus droplet, n = {n}",
+      "ray": "ray from the air",
+      "plain": "acid as measured",
+      "neutral": "with ammonia (a model)",
+      "nh4": "NH₄⁺",
+      "hso4": "HSO₄⁻",
+      "h2so4": "H₂SO₄",
+      "backbone": "the backbone stays joined",
+      "amine_gains": "gains H⁺",
+      "envelope": "Teflon envelope, {d} across",
+      "gondola": "instruments",
+      "droplet_100": "example droplet, {g}",
+      "per_kg_water": "scaled to 1 kg of water: {m}",
+      "ph_scale": "pH, dilute solutions",
+      "h0_scale": "H₀, concentrated acid",
+      "neutral_water": "neutral water",
+      "above_h": "replace H from acids",
+      "below_h": "do not replace H",
+      "steel": "steel",
+      "layer": "FeSO₄ layer",
+      "conc_acid": "concentrated acid",
+      "shields": "the layer keeps the acid off",
+      "loses": "Cu: 0 → +2, loses 2 e⁻",
+      "gains": "S: +6 → +4, gains 2 e⁻",
+      "so2_gas": "SO₂ gas",
+      "sugar": "sugar, {g}",
+      "carbon": "carbon left, {g}",
+      "water_out": "H and O, taken as water",
+      "hydrogen": "H",
+      "two_e": "2 e⁻",
+      "neutral7": "neutral",
+      "acidic": "acidic",
+      "basic": "basic",
+      "ph": "pH",
+      "phoenix": "Phoenix soil, {ph}",
+      "uncert": "measured range",
+      "beaker": "beaker: {v} of solution",
+      "soil": "{v} of soil",
+      "hco3": "HCO₃⁻",
+      "co3": "CO₃²⁻",
+      "per_co3": "for each CO₃²⁻: {n} HCO₃⁻",
+      "clo4_cl": "Cl, +7",
+      "ox": "O, −2",
+      "carbons": "{n} carbon atoms",
+      "acetate": "acetate, −COO⁻",
+      "acetic": "acetic acid, −COOH",
+      "ocean_now": "today's ocean, {ph}",
+      "ocean_1860": "1860, {ph}",
+      "ocean_2024": "2024, {ph}",
+      "h3o_1860": "1860: {c}",
+      "h3o_now": "today: {c}",
+      "nh3plus": "−NH₃⁺",
+      "nh2": "−NH₂",
+      "found": "found in the sample",
+      "not_found": "not found",
+      "protein_aa": "20 protein amino acids",
+      "bases": "5 nucleobases",
+      "earth": "Earth, {ph}",
+      "enceladus": "Enceladus, {ph}",
+      "est2025": "2025 estimate",
+      "est2015": "2015 estimate",
+      "all_est": "all published estimates",
+      "hpo4": "HPO₄²⁻",
+      "po4": "PO₄³⁻",
+      "per_po4": "for each PO₄³⁻: {n} HPO₄²⁻",
+      "ester": "ester",
+      "ether": "ether"
     },
     "core": "core",
     "head_further": "Going further",
@@ -690,6 +823,76 @@
         "term": "vapour pressure",
         "match": "vapour pressure",
         "define": "The pressure of the gas above a liquid when they are in balance; it rises with temperature."
+      },
+      "refractive": {
+        "term": "refractive index",
+        "match": "refractive index",
+        "define": "How much a material slows light, and so how sharply a ray bends as it enters; higher means more bending."
+      },
+      "hammett": {
+        "term": "Hammett acidity, H₀",
+        "match": "Hammett",
+        "define": "An acidity scale for concentrated acids, where pH stops working; like pH, lower means more acidic."
+      },
+      "neutralise": {
+        "term": "neutralise",
+        "match": "neutralise, neutralises, neutralised",
+        "define": "Make an acid less acidic with a base, which takes H⁺ from it."
+      },
+      "activity": {
+        "term": "activity series",
+        "match": "activity series",
+        "define": "Metals listed from most to least reactive; a metal replaces any element below it from a compound."
+      },
+      "singlerep": {
+        "term": "single-replacement reaction",
+        "match": "single-replacement",
+        "define": "A reaction where one element takes the place of another in a compound: A + BC → AC + B."
+      },
+      "oxnum": {
+        "term": "oxidation number",
+        "match": "oxidation number, oxidation numbers",
+        "define": "The charge an atom would have if all its bonds were ionic; it rises when the atom is oxidised and falls when it is reduced."
+      },
+      "polarise": {
+        "term": "polarised light",
+        "match": "polarise, polarises, polarised",
+        "define": "Light whose waves vibrate more in one direction than in others; droplets polarise the sunlight they scatter."
+      },
+      "dehydrate": {
+        "term": "dehydration",
+        "match": "dehydration",
+        "define": "Removing the elements of water, two H and one O, from a compound."
+      },
+      "buffer": {
+        "term": "buffer",
+        "match": "buffer, buffering, buffers",
+        "define": "A mixture of a weak acid and its base form that holds the pH nearly steady when some acid or base is added."
+      },
+      "pka": {
+        "term": "pKa",
+        "match": "pKa, Ka",
+        "define": "Ka measures how much a weak acid gives up H⁺; pKa = −log Ka. At a pH equal to the pKa, half the acid has given up its H⁺."
+      },
+      "zwitterion": {
+        "term": "zwitterion",
+        "match": "zwitterion",
+        "define": "A molecule with a positive and a negative charge on different atoms, overall neutral."
+      },
+      "racemic": {
+        "term": "racemic",
+        "match": "racemic",
+        "define": "Made of equal amounts of a molecule and its mirror image; life on Earth uses mostly one of the two."
+      },
+      "ester": {
+        "term": "ester, ether",
+        "match": "ester, esters, ether, ethers",
+        "define": "An ester has the group −C(=O)−O−; an ether has a single oxygen between two carbons, −C−O−C−."
+      },
+      "alkane": {
+        "term": "alkane",
+        "match": "alkane, alkanes, decane",
+        "define": "A chain of carbon atoms with only single bonds and hydrogens, formula CₙH₂ₙ₊₂."
       }
     },
     "worked": {
@@ -699,14 +902,16 @@
         "f1": "[[examples.venus_acid_g]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol H}_2\\text{SO}_4}{[[chemistry.molar_mass_h2so4]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}}=[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4",
         "s2": "Divide by the kilograms of water:",
         "f2": "\\dfrac{[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}{[[worked.venus_water_g]]\\ \\cancel{\\text{g water}}}\\times\\dfrac{1000\\ \\cancel{\\text{g water}}}{1\\ \\text{kg water}}=[[worked.venus_molality]]\\ \\dfrac{\\text{mol H}_2\\text{SO}_4}{\\text{kg water}}",
-        "assume": "The weakest acid in the measured range is used, so this is the least extreme droplet."
+        "assume": "The weakest acid in the measured range is used, so this is the least extreme droplet.",
+        "alt": "A bar for the example droplet: three-quarters acid and one quarter water, with the moles of acid marked, and the same acid scaled to one kilogram of water."
       },
       "acidification_percent": {
         "why": "Each pH unit is a factor of ten in [H₃O⁺], so even a drop of 0.1 is a large change.",
         "s1": "Compare [H₃O⁺] today with [H₃O⁺] in 1860:",
         "f1": "\\dfrac{10^{-[[earth.ocean_ph]]}\\ \\cancel{\\text{mol/L}}}{10^{-[[earth.ocean_ph_preindustrial]]}\\ \\cancel{\\text{mol/L}}}=10^{0.1}=[[worked.acidification_ratio]]",
         "s2": "Turn the factor into a percent rise, the figure the World Meteorological Organization reports:",
-        "f2": "\\left([[worked.acidification_ratio]]-1\\right)\\times 100\\ \\% = [[worked.acidification_percent]]\\ \\%"
+        "f2": "\\left([[worked.acidification_ratio]]-1\\right)\\times 100\\ \\% = [[worked.acidification_percent]]\\ \\%",
+        "alt": "Two bars of H₃O⁺ concentration, 1860 and today; the bar for today is about a quarter taller."
       },
       "carbonate_ratio_enceladus": {
         "why": "The bicarbonate ion is a weak acid. Which form wins, HCO₃⁻ or CO₃²⁻, depends on how much H₃O⁺ is around.",
@@ -714,22 +919,27 @@
         "f1": "\\dfrac{[\\text{CO}_3^{2-}]}{[\\text{HCO}_3^-]}=\\dfrac{K_a}{[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_hco3]]\\ \\cancel{\\text{mol/L}}}{[[worked.enceladus_h3o]]\\ \\cancel{\\text{mol/L}}}=[[worked.carbonate_ratio_enceladus]]",
         "s2": "In Earth's ocean, with far more H₃O⁺, the same ratio is small, so bicarbonate wins there:",
         "f2": "\\dfrac{[[chemistry.ka_hco3]]\\ \\cancel{\\text{mol/L}}}{[[worked.earth_h3o]]\\ \\cancel{\\text{mol/L}}}=[[worked.carbonate_ratio_earth]]",
-        "assume": "Ka is the textbook value for room temperature; Enceladus's ocean is colder."
+        "assume": "Ka is the textbook value for room temperature; Enceladus's ocean is colder.",
+        "alt": "Two pairs of bars: in Earth's ocean, bicarbonate far outweighs carbonate; in Enceladus's ocean, carbonate is the larger."
       },
       "glycine_nh3_enceladus": {
         "why": "An amino group keeps its extra proton (−NH₃⁺) when the pH is below its pKa and loses it when the pH is above. The share still protonated sets glycine's charge.",
         "s1": "With pK₂ of glycine's amino group from Lehninger, at Enceladus's pH:",
-        "f1": "f_{\\text{NH}_3^+}=\\dfrac{1}{1+10^{\\,\\text{pH}-\\text{p}K_2}}=\\dfrac{1}{1+10^{\\,[[enceladus.ocean_ph_2025_best]]-[[chemistry.glycine_pk2]]}}=[[worked.glycine_nh3_enceladus]]"
+        "f1": "f_{\\text{NH}_3^+}=\\dfrac{1}{1+10^{\\,\\text{pH}-\\text{p}K_2}}=\\dfrac{1}{1+10^{\\,[[enceladus.ocean_ph_2025_best]]-[[chemistry.glycine_pk2]]}}=[[worked.glycine_nh3_enceladus]]",
+        "alt": "A bar for glycine's amino groups in Enceladus's ocean: most have lost their extra H⁺ and are −NH₂."
       },
       "glycine_nh3_earth": {
         "why": "Below its pKa, an amino group keeps its extra proton, so in Earth's ocean glycine is mostly the zwitterion.",
         "s1": "At Earth's ocean pH:",
-        "f1": "f_{\\text{NH}_3^+}=\\dfrac{1}{1+10^{\\,[[earth.ocean_ph]]-[[chemistry.glycine_pk2]]}}=[[worked.glycine_nh3_earth]]"
+        "f1": "f_{\\text{NH}_3^+}=\\dfrac{1}{1+10^{\\,[[earth.ocean_ph]]-[[chemistry.glycine_pk2]]}}=[[worked.glycine_nh3_earth]]",
+        "alt": "A bar for glycine's amino groups in Earth's ocean: almost all are −NH₃⁺, with a sliver as −NH₂."
       },
       "acetate_fraction_mars": {
         "why": "A carboxylic acid gives up its proton when the pH is well above its pKa, so it is present as the carboxylate ion.",
         "s1": "The share present as acetate at the Phoenix soil pH:",
-        "f1": "f_{\\text{A}^-}=\\dfrac{K_a}{K_a+[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_acetic]]}{[[chemistry.ka_acetic]]+10^{-[[mars.soil_ph]]}}=[[worked.acetate_fraction_mars]]"
+        "f1": "f_{\\text{A}^-}=\\dfrac{K_a}{K_a+[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_acetic]]}{[[chemistry.ka_acetic]]+10^{-[[mars.soil_ph]]}}=[[worked.acetate_fraction_mars]]",
+        "alt": "A bar for acetic acid in the Phoenix soil solution: almost all of it is acetate, with a sliver left as acetic acid.",
+        "s2": "So at the soil's pH almost all acetic acid has given up its H⁺, and would be found as the acetate ion."
       },
       "venus_air_height_pct": {
         "alt": "Two bars from Venus's centre to its cloud tops. In the bar drawn as in the cutaway, the air and clouds take up two-fifths of the length. In the bar drawn to scale, they are a sliver at the end, too thin to see inside.",
@@ -755,12 +965,60 @@
     },
     "mars": {
       "soil_ph": {
-        "why": "This is the only pH ever measured on another planet. The lander's Wet Chemistry Laboratory mixed a scoop of soil with water and read the pH with a sensor; carbonate in the soil holds it slightly basic."
+        "why": "This is the only pH ever measured on another planet. The lander's Wet Chemistry Laboratory mixed a scoop of soil with water and read the pH with a sensor; carbonate in the soil holds it slightly basic.",
+        "alt": "A pH scale from acidic to basic, with neutral marked. The Phoenix soil sits just on the basic side, with a short band showing its measured range.",
+        "s1": "Change pH to the concentration of H₃O⁺:",
+        "f1": "[\\text{H}_3\\text{O}^+]=10^{-\\text{pH}}=10^{-[[mars.soil_ph]]}\\ \\text{mol/L}=[[worked.mars_h3o]]\\ \\text{mol/L}",
+        "s2": "Neutral water has a pH of 7, so the soil solution has this many times less H₃O⁺:",
+        "f2": "\\dfrac{10^{-7}\\ \\cancel{\\text{mol/L}}}{10^{-[[mars.soil_ph]]}\\ \\cancel{\\text{mol/L}}}=10^{\\,[[mars.soil_ph]]-7}=[[worked.mars_vs_neutral]]"
+      },
+      "soil_ratio": {
+        "why": "Every concentration the lander reported is for this mixture, not for the soil itself. Knowing how much soil went into how much water lets you work back to what was in the soil.",
+        "alt": "A beaker of leaching solution with a small scoop of soil, drawn to the measured volumes.",
+        "s1": "The volumes in each beaker give the ratio:",
+        "f1": "\\dfrac{[[mars.wcl_soil_cm3]]\\ \\text{cm}^3\\ \\text{soil}}{[[mars.wcl_solution_ml]]\\ \\text{mL solution}}=1:25\\ \\text{by volume}\\quad(1\\ \\text{mL}=1\\ \\text{cm}^3)",
+        "s2": "All the perchlorate in the beaker came from that one scoop of soil. Moles of perchlorate in the beaker:",
+        "f2": "\\dfrac{[[mars.perchlorate]]\\ \\text{mmol ClO}_4^-}{1\\ \\cancel{\\text{L}}}\\times[[mars.wcl_solution_ml]]\\ \\cancel{\\text{mL}}\\times\\dfrac{1\\ \\cancel{\\text{L}}}{1000\\ \\cancel{\\text{mL}}}=[[worked.wcl_clo4_mmol]]\\ \\text{mmol ClO}_4^-"
+      },
+      "soil_ph_buffer": {
+        "why": "Carbonate is a base. If acid is added, carbonate ions take the H⁺ and become bicarbonate, so the pH barely moves. That is why the soil solution stayed near pH 8 and did not turn acidic.",
+        "alt": "A see-saw between carbonate and bicarbonate ions; at the Phoenix soil pH, bicarbonate far outweighs carbonate.",
+        "s1": "Carbonate takes H⁺ from any acid that is added:",
+        "f1": "\\text{CO}_3^{2-}+\\text{H}_3\\text{O}^+\\longrightarrow\\text{HCO}_3^-+\\text{H}_2\\text{O}",
+        "s2": "From the Ka of bicarbonate, the ratio of the two forms at the soil's pH:",
+        "f2": "\\dfrac{[\\text{CO}_3^{2-}]}{[\\text{HCO}_3^-]}=\\dfrac{K_a}{[\\text{H}_3\\text{O}^+]}=\\dfrac{[[chemistry.ka_hco3]]\\ \\cancel{\\text{mol/L}}}{[[worked.mars_h3o]]\\ \\cancel{\\text{mol/L}}}=[[worked.carbonate_ratio_mars]]",
+        "s3": "So nearly all of it is bicarbonate, the form that can still take or give an H⁺: a buffer."
+      },
+      "perchlorate": {
+        "why": "Perchlorate was the main negative ion in the soil, a surprise. Its chlorine is in its highest oxidation number, and when heated it becomes a strong oxidising agent, which matters when a lander heats soil to look for organic molecules.",
+        "alt": "A perchlorate ion: a chlorine atom with four oxygen atoms around it and one negative charge, shown circled.",
+        "s1": "Millimoles per litre to grams per litre:",
+        "f1": "\\dfrac{[[mars.perchlorate]]\\ \\cancel{\\text{mmol}}\\ \\text{ClO}_4^-}{1\\ \\text{L}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.molar_mass_clo4]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.perchlorate_g_l]]\\ \\text{g/L}",
+        "further_note": "oxidation numbers, before lesson 3",
+        "p1": "The oxidation number of chlorine: each O counts −2, and the sum equals the ion's charge:",
+        "pf1": "x+4(-2)=-1\\quad\\Rightarrow\\quad x=+7"
+      },
+      "organics": {
+        "why": "These are the largest organic molecules found on Mars so far. Chains this long could be pieces of fatty acids, which on Earth are made by living things, but they can also form without life.",
+        "alt": "A zigzag chain of ten carbon atoms, decane, with the number of carbons labelled.",
+        "s1": "All three are alkanes, CₙH₂ₙ₊₂. Decane has n = 10:",
+        "f1": "\\text{C}_{10}\\text{H}_{2(10)+2}=\\text{C}_{10}\\text{H}_{22}",
+        "s2": "Its molar mass:",
+        "f2": "10([[chemistry.atomic_weight_c]]\\ \\text{g/mol})+22([[chemistry.atomic_weight_h]]\\ \\text{g/mol})=[[chemistry.molar_mass_decane]]\\ \\text{g/mol}"
       }
     },
     "venus": {
       "cloud_acid": {
-        "why": "No probe has measured a droplet's acidity directly. Light bends by a different amount in acids of different strength, so the strength is found by comparing how Venus's droplets bend light with laboratory spectra of sulfuric acid."
+        "why": "A droplet that is three-quarters or more acid by mass holds very little water. That is why the dilute-solution pH scale does not work here, and why anything sent into the clouds must stand up to concentrated acid.",
+        "alt": "Two bars for the example droplet. In the weakest droplet, acid fills three-quarters of the bar and water the rest. In the strongest, water is a thin sliver at the end.",
+        "s1": "Take the example droplet at the weak end of the range and split it by mass into acid and water. Change each to moles:",
+        "f1": "\\begin{gathered}[[examples.venus_acid_g]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol H}_2\\text{SO}_4}{[[chemistry.molar_mass_h2so4]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}}=[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4\\\\[4pt][[worked.venus_water_g]]\\ \\cancel{\\text{g H}_2\\text{O}}\\times\\dfrac{1\\ \\text{mol H}_2\\text{O}}{[[chemistry.molar_mass_h2o]]\\ \\cancel{\\text{g H}_2\\text{O}}}=[[worked.venus_water_mol]]\\ \\text{mol H}_2\\text{O}\\end{gathered}",
+        "s2": "Divide to find the water molecules for each acid molecule:",
+        "f2": "\\dfrac{[[worked.venus_water_mol]]\\ \\text{mol H}_2\\text{O}}{[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}=[[worked.venus_ratio_75]]\\ \\dfrac{\\text{mol H}_2\\text{O}}{\\text{mol H}_2\\text{SO}_4}",
+        "s3": "The same steps at the strong end of the range give far less water:",
+        "f3": "\\dfrac{[[worked.venus_base_water_mol]]\\ \\text{mol H}_2\\text{O}}{[[worked.venus_base_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}=[[worked.venus_base_ratio]]\\ \\dfrac{\\text{mol H}_2\\text{O}}{\\text{mol H}_2\\text{SO}_4}",
+        "s4": "That is about two water molecules per acid molecule at the weak end, and about one per nine at the strong end: far too few to surround the ions as they are in dilute acid.",
+        "assume": "Treats everything that is not acid as water."
       },
       "droplet": {
         "why": "The droplets are so concentrated that there is hardly enough water to go round. Ionising one H₂SO₄ takes two water molecules: one becomes H₃O⁺, the other stays bound to the ion pair. Counting the water molecules per acid molecule shows how much of the acid can be ionised at all.",
@@ -780,7 +1038,55 @@
         "assume": "Assumes every water molecule that can be used is used in an ion pair, which gives the most ionisation possible."
       },
       "vega_balloons": {
-        "why": "Teflon (polytetrafluoroethylene) is a polymer that concentrated acid does not attack, so it could face the cloud droplets; most metals and ordinary plastics could not."
+        "why": "Teflon (polytetrafluoroethylene) is a polymer that concentrated acid does not attack, so it could face the cloud droplets; most metals and ordinary plastics could not.",
+        "alt": "A balloon with its instruments hanging below, floating inside the cloud deck, between the base and the top of the clouds.",
+        "s1": "Each balloon worked for as long as its batteries lasted. In days:",
+        "f1": "[[venus.vega_hours]]\\ \\cancel{\\text{h}}\\times\\dfrac{1\\ \\text{d}}{24\\ \\cancel{\\text{h}}}=[[worked.vega_days]]\\ \\text{d}",
+        "further_note": "geometry: how much helium",
+        "p1": "How much helium did the envelope hold? Treat it as a sphere whose radius is half its diameter:",
+        "pf1": "V=\\dfrac{4}{3}\\pi r^{3}=\\dfrac{4}{3}\\pi\\left(\\dfrac{[[venus.vega_diameter]]\\ \\text{m}}{2}\\right)^{3}=[[worked.vega_volume]]\\ \\text{m}^{3}"
+      },
+      "cloud_altitude": {
+        "why": "A probe heading for the surface falls through the whole deck, and a balloon or aircraft that floats in it stays in the acid for as long as it flies.",
+        "alt": "A column of Venus's air from the ground up, with the cloud deck shaded high above the ground and the VEGA balloons' float height marked inside it.",
+        "s1": "The depth of the deck is its top minus its base:",
+        "f1": "[[venus.cloud_top]]\\ \\text{km}-[[venus.cloud_base]]\\ \\text{km}=[[worked.venus_deck_km]]\\ \\text{km}",
+        "s2": "In metres:",
+        "f2": "[[worked.venus_deck_km]]\\ \\cancel{\\text{km}}\\times\\dfrac{1000\\ \\text{m}}{1\\ \\cancel{\\text{km}}}=[[worked.venus_deck_m]]\\ \\text{m}",
+        "assume": "Uses the dense deck only; thinner haze lies above and below it."
+      },
+      "acid_how_known": {
+        "why": "No probe has dipped a sensor into a cloud droplet. But a ray of light bends as it enters a liquid, by an amount set by the liquid's refractive index. Venus's droplets bend light as much as concentrated sulfuric acid does, and more than water does.",
+        "alt": "The same ray of light entering water and entering a Venus droplet. It bends more sharply in the Venus droplet.",
+        "s1": "The refractive index of the droplets, found from how they polarise sunlight, beside that of water:",
+        "f1": "n_{\\text{Venus droplets}}=[[venus.droplet_n]]\\qquad n_{\\text{water}}=[[chemistry.n_water]]",
+        "s2": "Among the liquids proposed for the clouds, only concentrated sulfuric acid bends light this much.",
+        "further_note": "physics: how much the ray bends",
+        "p1": "Snell's law gives the bend, with angles measured from the line straight into the surface. Air bends light almost not at all, so its n is about 1. For the example ray:",
+        "pf1": "\\sin\\theta_2=\\dfrac{n_1\\sin\\theta_1}{n_2}=\\dfrac{1\\times\\sin [[examples.ray_angle]]^\\circ}{n_2}=\\dfrac{[[worked.sin_ray]]}{n_2}",
+        "p2": "In water and in a Venus droplet:",
+        "pf2": "\\begin{gathered}\\theta_{\\text{water}}=\\sin^{-1}\\dfrac{[[worked.sin_ray]]}{[[chemistry.n_water]]}=[[worked.ray_water_deg]]^\\circ\\\\[4pt]\\theta_{\\text{Venus}}=\\sin^{-1}\\dfrac{[[worked.sin_ray]]}{[[venus.droplet_n]]}=[[worked.ray_venus_deg]]^\\circ\\end{gathered}",
+        "p3": "The difference is under two degrees. Sunlight scattered by countless droplets carries it to Earth in its polarisation, and that is how it was measured."
+      },
+      "acid_debate": {
+        "why": "Ammonia is a base: it takes H⁺ from the acid and leaves a much less acidic solution. The idea came from trying to explain gases seen in the clouds that the acid alone does not explain. No probe has tested it.",
+        "alt": "Two droplets. In the first, acid molecules (diamonds) fill it. In the second, ammonia has turned them into ammonium ions (squares) and hydrogen sulfate ions (diamonds with a minus).",
+        "s1": "Ammonia takes one H⁺ from each sulfuric acid molecule:",
+        "f1": "\\text{NH}_3+\\text{H}_2\\text{SO}_4\\longrightarrow\\text{NH}_4^{+}+\\text{HSO}_4^{-}",
+        "s2": "How much ammonia would it take to do this to all the acid in the example droplet? One mole of NH₃ for each mole of H₂SO₄:",
+        "f2": "[[worked.venus_acid_mol]]\\ \\cancel{\\text{mol H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\cancel{\\text{mol NH}_3}}{1\\ \\cancel{\\text{mol H}_2\\text{SO}_4}}\\times\\dfrac{[[chemistry.molar_mass_nh3]]\\ \\text{g NH}_3}{1\\ \\cancel{\\text{mol NH}_3}}=[[worked.nh3_g]]\\ \\text{g NH}_3",
+        "s3": "That is about an eighth of the droplet's own mass. So the model needs something in the clouds that keeps making ammonia, and its authors suggest life as one possibility.",
+        "assume": "Uses the 75 % example droplet and turns every acid molecule into ammonium hydrogen sulfate."
+      },
+      "amino_acids_in_acid": {
+        "why": "Many chemists assumed concentrated sulfuric acid destroys the molecules of life. This test found that most amino acids keep their backbone in it, which leaves open what chemistry could happen in Venus's clouds. Nothing like it has been measured on Venus.",
+        "alt": "A glycine molecule in concentrated acid. Its amino group has gained H⁺ and carries a circled plus charge; its chain of nitrogen and carbon atoms stays joined.",
+        "s1": "In the acid, the amino group takes an H⁺. The chain itself holds:",
+        "f1": "\\text{H}_2\\text{N–CH}_2\\text{–COOH}+\\text{H}^{+}\\longrightarrow\\text{H}_3\\overset{\\oplus}{\\text{N}}\\text{–CH}_2\\text{–COOH}",
+        "s2": "How long was the test, in hours?",
+        "f2": "[[venus.amino_test_weeks]]\\ \\cancel{\\text{weeks}}\\times\\dfrac{7\\ \\cancel{\\text{d}}}{1\\ \\cancel{\\text{week}}}\\times\\dfrac{24\\ \\text{h}}{1\\ \\cancel{\\text{d}}}=[[worked.amino_test_h]]\\ \\text{h}",
+        "s3": "Compared with how long the VEGA balloons worked in the real clouds:",
+        "f3": "\\dfrac{[[worked.amino_test_h]]\\ \\cancel{\\text{h}}}{[[venus.vega_hours]]\\ \\cancel{\\text{h}}}=[[worked.amino_vs_vega]]\\ \\text{times as long}"
       }
     },
     "chemistry": {
@@ -790,17 +1096,53 @@
         "f1": "\\text{Zn}(s)+\\text{H}_2\\text{SO}_4(aq)\\longrightarrow\\text{ZnSO}_4(aq)+\\text{H}_2(g)",
         "s2": "How much hydrogen does a small zinc part give? One mole of Zn gives one mole of H₂:",
         "f2": "[[examples.zinc_part_g]]\\ \\cancel{\\text{g Zn}}\\times\\dfrac{1\\ \\cancel{\\text{mol Zn}}}{[[chemistry.atomic_weight_zn]]\\ \\cancel{\\text{g Zn}}}\\times\\dfrac{1\\ \\cancel{\\text{mol H}_2}}{1\\ \\cancel{\\text{mol Zn}}}\\times\\dfrac{2\\times[[chemistry.atomic_weight_h]]\\ \\text{g H}_2}{1\\ \\cancel{\\text{mol H}_2}}=[[worked.zn_h2_g]]\\ \\text{g H}_2",
-        "s3": "These rules are for dilute acid. In acid as concentrated as Venus's droplets, steel coats itself with FeSO₄ and stops reacting, and copper, which ignores dilute acid, dissolves in hot concentrated acid and gives SO₂ instead of H₂ (see the next two cards)."
+        "s3": "These rules are for dilute acid. In acid as concentrated as Venus's droplets, steel coats itself with FeSO₄ and stops reacting, and copper, which ignores dilute acid, dissolves in hot concentrated acid and gives SO₂ instead of H₂ (see the next two cards).",
+        "alt": "The metals in a column from most to least reactive, with a line at hydrogen: those above it replace hydrogen from acids, those below do not."
       },
       "iron_conc_acid": {
         "why": "Iron is above hydrogen, so at first it reacts as the activity series predicts. The product, iron(II) sulfate, stays on the metal as a solid layer and shields it from more acid.",
         "s1": "The first reaction, as in dilute acid:",
-        "f1": "\\text{Fe}(s)+\\text{H}_2\\text{SO}_4\\longrightarrow\\text{FeSO}_4(s)+\\text{H}_2(g)"
+        "f1": "\\text{Fe}(s)+\\text{H}_2\\text{SO}_4\\longrightarrow\\text{FeSO}_4(s)+\\text{H}_2(g)",
+        "alt": "A block of steel in concentrated acid, coated by a grey layer of iron(II) sulfate that keeps the acid off the metal.",
+        "s2": "Suppose all of the example iron part reacted. The mass of iron(II) sulfate it would make:",
+        "f2": "[[examples.metal_part_g]]\\ \\cancel{\\text{g Fe}}\\times\\dfrac{1\\ \\cancel{\\text{mol Fe}}}{[[chemistry.atomic_weight_fe]]\\ \\cancel{\\text{g Fe}}}\\times\\dfrac{1\\ \\cancel{\\text{mol FeSO}_4}}{1\\ \\cancel{\\text{mol Fe}}}\\times\\dfrac{[[chemistry.molar_mass_feso4]]\\ \\text{g FeSO}_4}{1\\ \\cancel{\\text{mol FeSO}_4}}=[[worked.feso4_g]]\\ \\text{g FeSO}_4",
+        "s3": "The layer has nearly three times the mass of the iron it used, so a little lost iron makes a thick crust. In dilute acid the FeSO₄ dissolves and the attack goes on; in concentrated acid there is little water to dissolve it, so the crust stays."
       },
       "copper_conc_acid": {
         "why": "In dilute acid, only H⁺ can take electrons from a metal, and copper holds its electrons more tightly than hydrogen. In hot concentrated acid, the sulfate itself takes electrons, so copper is oxidised and the sulfur is reduced from +6 in H₂SO₄ to +4 in SO₂.",
         "s1": "The reaction:",
-        "f1": "\\text{Cu}(s)+2\\,\\text{H}_2\\text{SO}_4\\longrightarrow\\text{CuSO}_4+\\text{SO}_2(g)+2\\,\\text{H}_2\\text{O}"
+        "f1": "\\text{Cu}(s)+2\\,\\text{H}_2\\text{SO}_4\\longrightarrow\\text{CuSO}_4+\\text{SO}_2(g)+2\\,\\text{H}_2\\text{O}",
+        "alt": "Copper atoms losing two electrons each to become Cu²⁺, while sulfur in the acid gains two electrons and leaves as sulfur dioxide gas.",
+        "s2": "Track the oxidation numbers. Copper is oxidised and sulfur is reduced, two electrons each:",
+        "f2": "\\text{Cu}:\\ 0\\rightarrow+2\\qquad\\text{S}:\\ +6\\ (\\text{in H}_2\\text{SO}_4)\\rightarrow+4\\ (\\text{in SO}_2)",
+        "s3": "Gas given off by the example copper part, one mole of SO₂ per mole of Cu:",
+        "f3": "[[examples.metal_part_g]]\\ \\cancel{\\text{g Cu}}\\times\\dfrac{1\\ \\cancel{\\text{mol Cu}}}{[[chemistry.atomic_weight_cu]]\\ \\cancel{\\text{g Cu}}}\\times\\dfrac{1\\ \\cancel{\\text{mol SO}_2}}{1\\ \\cancel{\\text{mol Cu}}}\\times\\dfrac{[[chemistry.molar_mass_so2]]\\ \\text{g SO}_2}{1\\ \\cancel{\\text{mol SO}_2}}=[[worked.cu_so2_g]]\\ \\text{g SO}_2"
+      },
+      "h0_98": {
+        "why": "The pH scale works only in dilute water solutions. In concentrated acid, chemists use the Hammett acidity, H₀, which measures how strongly the acid gives H⁺ to a weak base. As with pH, lower is more acidic and one unit is a factor of ten.",
+        "alt": "An acidity scale running down from neutral water past pH 0 into negative values of H₀, with 75 %, 98 % and 100 % sulfuric acid marked far below pH 0.",
+        "s1": "One unit is a factor of ten, so 98 % acid gives up H⁺ more strongly than 75 % acid by:",
+        "f1": "10^{\\,([[chemistry.h0_75]])-([[chemistry.h0_98]])}=10^{[[worked.h0_diff]]}=[[worked.h0_factor]]\\ \\text{times}",
+        "further_note": "for organic chemistry students",
+        "p1": "H₀ is measured with a weak base, B, by finding how much of it gains H⁺ to become BH⁺:",
+        "pf1": "H_0=\\text{p}K_{\\text{BH}^{+}}-\\log\\dfrac{[\\text{BH}^{+}]}{[\\text{B}]}",
+        "p2": "In dilute solution this becomes the familiar pH; in concentrated acid it keeps going below zero."
+      },
+      "sugar_dehydration": {
+        "why": "The acid pulls the hydrogen and oxygen out of sugar as water, which it holds tightly. This dehydration chars living matter and many plastics the same way, so anything organic sent into Venus's clouds needs protecting.",
+        "alt": "A bar for the example sugar: less than half of it is left as black carbon; the rest leaves as hydrogen and oxygen, held by the acid as water.",
+        "s1": "The reaction; the acid takes up the water it removes:",
+        "f1": "\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}(s)\\longrightarrow12\\,\\text{C}(s)+11\\,\\text{H}_2\\text{O}",
+        "s2": "Carbon left from the example sugar, 12 mol of C per mol of sucrose:",
+        "f2": "[[examples.sugar_g]]\\ \\cancel{\\text{g sucrose}}\\times\\dfrac{1\\ \\cancel{\\text{mol sucrose}}}{[[chemistry.molar_mass_sucrose]]\\ \\cancel{\\text{g sucrose}}}\\times\\dfrac{12\\ \\cancel{\\text{mol C}}}{1\\ \\cancel{\\text{mol sucrose}}}\\times\\dfrac{[[chemistry.atomic_weight_c]]\\ \\text{g C}}{1\\ \\cancel{\\text{mol C}}}=[[worked.char_c_g]]\\ \\text{g C}"
+      }
+    },
+    "bennu": {
+      "amino_acids": {
+        "why": "The sample was brought back from asteroid Bennu by OSIRIS-REx and kept from Earth's air, so these molecules were not added on Earth. Asteroids like it may have delivered life's building blocks to the young Earth. Equal amounts of mirror-image forms suggest they were made without life.",
+        "alt": "A grid of 20 squares for the protein amino acids, 14 filled in, and a row of 5 squares for the nucleobases, all filled.",
+        "s1": "The share of the 20 protein amino acids that were found:",
+        "f1": "\\dfrac{[[bennu.protein_amino_acids]]\\ \\cancel{\\text{amino acids}}}{20\\ \\cancel{\\text{amino acids}}}\\times100\\ \\%=[[worked.bennu_protein_pct]]\\ \\%"
       }
     }
   },

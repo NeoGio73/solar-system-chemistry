@@ -214,6 +214,33 @@
       "source": "Khawaja, N. et al. 2025, Nature Astronomy; NASA JPL, \"NASA Cassini Study Finds Organics 'Fresh' From Ocean of Enceladus\" (18 November 2025)",
       "url": "https://www.jpl.nasa.gov/news/nasa-cassini-study-finds-organics-fresh-from-ocean-of-enceladus/",
       "status": "sourced"
+    },
+    "ocean_ph_2015_low": {
+      "value": 11,
+      "unit": "",
+      "what": "Low end of the 2015 estimate of Enceladus's ocean pH",
+      "source": "Glein, C. R., Baross, J. A. & Waite, J. H. 2015, Geochimica et Cosmochimica Acta 162, 202–219 (arXiv:1502.01946)",
+      "url": "https://arxiv.org/abs/1502.01946",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "ocean_ph_range_low": {
+      "value": 8,
+      "unit": "",
+      "what": "Lowest published estimate of Enceladus's ocean pH",
+      "source": "Summary in arXiv:2512.19183 (Raman spectroscopy of salt deposits from a simulated Enceladus ocean), citing Glein et al. 2015, Fifer et al. and others",
+      "url": "https://arxiv.org/pdf/2512.19183",
+      "sig": 1,
+      "status": "sourced"
+    },
+    "ocean_ph_range_high": {
+      "value": 12,
+      "unit": "",
+      "what": "Highest published estimate of Enceladus's ocean pH",
+      "source": "Summary in arXiv:2512.19183 (Raman spectroscopy of salt deposits from a simulated Enceladus ocean), citing Glein et al. 2015, Fifer et al. and others",
+      "url": "https://arxiv.org/pdf/2512.19183",
+      "sig": 2,
+      "status": "sourced"
     }
   },
   "europa": {
@@ -485,7 +512,8 @@
       "source": "European Environment Agency, \"Ocean acidification\" indicator",
       "url": "https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification",
       "status": "sourced",
-      "sig": 3
+      "sig": 3,
+      "date": "1985"
     },
     "ocean_ph_2024": {
       "value": 8.04,
@@ -494,7 +522,8 @@
       "source": "European Environment Agency, \"Ocean acidification\" indicator",
       "url": "https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification",
       "status": "sourced",
-      "sig": 3
+      "sig": 3,
+      "date": "2024"
     },
     "radius": {
       "value": 6371.0,
@@ -910,6 +939,102 @@
       "source": "University of Colorado Boulder Lecture Demonstration Manual, S160: Dehydration of Sugar; after Shakhashiri, Chemical Demonstrations, vol. 1 (1983), p. 77",
       "url": "https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s160-chemical-rxns-dehydration-dehydration-sugar",
       "status": "sourced"
+    },
+    "atomic_weight_n": {
+      "value": 14.007,
+      "unit": "g/mol",
+      "what": "Atomic weight of nitrogen",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "atomic_weight_fe": {
+      "value": 55.845,
+      "unit": "g/mol",
+      "what": "Atomic weight of iron",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "atomic_weight_cu": {
+      "value": 63.546,
+      "unit": "g/mol",
+      "what": "Atomic weight of copper",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 5
+    },
+    "molar_mass_nh3": {
+      "value": 17.031,
+      "unit": "g/mol",
+      "what": "Molar mass of ammonia, NH₃",
+      "formula": "chemistry.atomic_weight_n + 3*chemistry.atomic_weight_h",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "molar_mass_feso4": {
+      "value": 151.9,
+      "unit": "g/mol",
+      "what": "Molar mass of iron(II) sulfate, FeSO₄",
+      "formula": "chemistry.atomic_weight_fe + chemistry.atomic_weight_s + 4*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "molar_mass_so2": {
+      "value": 64.06,
+      "unit": "g/mol",
+      "what": "Molar mass of sulfur dioxide, SO₂",
+      "formula": "chemistry.atomic_weight_s + 2*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "molar_mass_sucrose": {
+      "value": 342.3,
+      "unit": "g/mol",
+      "what": "Molar mass of sucrose, C₁₂H₂₂O₁₁",
+      "formula": "12*chemistry.atomic_weight_c + 22*chemistry.atomic_weight_h + 11*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "n_water": {
+      "value": 1.333,
+      "unit": "",
+      "what": "Refractive index of fresh water at 20 °C",
+      "source": "OpenStax College Physics 2e, section 25.3, Table 25.1 (Index of Refraction in Various Media)",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction",
+      "sig": 4,
+      "status": "sourced"
+    },
+    "molar_mass_clo4": {
+      "value": 99.45,
+      "unit": "g/mol",
+      "what": "Molar mass of the perchlorate ion, ClO₄⁻",
+      "formula": "chemistry.atomic_weight_cl + 4*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "molar_mass_decane": {
+      "value": 142.29,
+      "unit": "g/mol",
+      "what": "Molar mass of decane, C₁₀H₂₂",
+      "formula": "10*chemistry.atomic_weight_c + 22*chemistry.atomic_weight_h",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
     }
   },
   "constants": {
@@ -1092,6 +1217,29 @@
       "what": "Radius of the cloud base in the cutaway, as a fraction of the radius drawn for the cloud tops",
       "note": "A drawing choice, so the air and clouds are thick enough to see inside",
       "status": "model"
+    },
+    "ray_angle": {
+      "value": 30,
+      "unit": "°",
+      "what": "Angle between an example light ray and the line straight into the droplet surface",
+      "note": "A round angle for the example; any angle shows the same thing",
+      "status": "model"
+    },
+    "metal_part_g": {
+      "value": 1.0,
+      "unit": "g",
+      "what": "Mass of an example metal part (iron or copper) dropped in concentrated acid",
+      "note": "A round mass for the example",
+      "status": "model",
+      "sig": 3
+    },
+    "sugar_g": {
+      "value": 1.0,
+      "unit": "g",
+      "what": "Mass of sugar in the example",
+      "note": "A round mass for the example",
+      "status": "model",
+      "sig": 3
     }
   },
   "worked": {
@@ -1977,6 +2125,294 @@
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
+    },
+    "venus_water_mol": {
+      "value": 1.39,
+      "unit": "mol H₂O",
+      "what": "Moles of water in 100 g of a 75 % droplet",
+      "formula": "worked.venus_water_g/chemistry.molar_mass_h2o",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_ratio_75": {
+      "value": 1.82,
+      "unit": "mol H₂O per mol H₂SO₄",
+      "what": "Water molecules per acid molecule in a 75 % droplet",
+      "formula": "worked.venus_water_mol/worked.venus_acid_mol",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_deck_km": {
+      "value": 23,
+      "unit": "km",
+      "what": "Depth of Venus's dense cloud deck",
+      "formula": "venus.cloud_top - venus.cloud_base",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "venus_deck_m": {
+      "value": 23000,
+      "unit": "m",
+      "what": "Depth of Venus's dense cloud deck, in metres",
+      "formula": "worked.venus_deck_km*1000",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "sin_ray": {
+      "value": 0.5,
+      "unit": "",
+      "what": "Sine of the example ray's angle",
+      "formula": "sin(radians(examples.ray_angle))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "ray_water_deg": {
+      "value": 22.0,
+      "unit": "°",
+      "what": "Angle of the example ray after it enters water",
+      "formula": "degrees(asin(worked.sin_ray/chemistry.n_water))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "ray_venus_deg": {
+      "value": 20.3,
+      "unit": "°",
+      "what": "Angle of the example ray after it enters a Venus droplet",
+      "formula": "degrees(asin(worked.sin_ray/venus.droplet_n))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "nh3_g": {
+      "value": 13.0,
+      "unit": "g NH₃",
+      "what": "Ammonia needed to turn all the acid in 100 g of a 75 % droplet into ammonium hydrogen sulfate",
+      "formula": "worked.venus_acid_mol*chemistry.molar_mass_nh3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "amino_test_h": {
+      "value": 672,
+      "unit": "h",
+      "what": "Length of the amino acid test in hours",
+      "formula": "venus.amino_test_weeks*7*24",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "amino_vs_vega": {
+      "value": 15,
+      "unit": "",
+      "what": "How many times longer the amino acids lasted in the test than the VEGA balloons worked",
+      "formula": "worked.amino_test_h/venus.vega_hours",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "vega_days": {
+      "value": 1.9,
+      "unit": "d",
+      "what": "How long each VEGA balloon worked, in days",
+      "formula": "venus.vega_hours/24",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "vega_volume": {
+      "value": 21,
+      "unit": "m³",
+      "what": "Volume of helium in a VEGA balloon, treated as a sphere",
+      "formula": "4/3*pi*(venus.vega_diameter/2)**3",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "h0_factor": {
+      "value": 7800,
+      "unit": "",
+      "what": "How many times more strongly 98 % sulfuric acid gives up H⁺ than 75 % acid, from the Hammett acidity",
+      "formula": "10**(chemistry.h0_75 - chemistry.h0_98)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "fe_mol": {
+      "value": 0.0179,
+      "unit": "mol Fe",
+      "what": "Moles of iron in the example part",
+      "formula": "examples.metal_part_g/chemistry.atomic_weight_fe",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "feso4_g": {
+      "value": 2.72,
+      "unit": "g FeSO₄",
+      "what": "Mass of iron(II) sulfate made if all the example iron reacted",
+      "formula": "worked.fe_mol*chemistry.molar_mass_feso4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "cu_mol": {
+      "value": 0.0157,
+      "unit": "mol Cu",
+      "what": "Moles of copper in the example part",
+      "formula": "examples.metal_part_g/chemistry.atomic_weight_cu",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "cu_so2_g": {
+      "value": 1.01,
+      "unit": "g SO₂",
+      "what": "Mass of sulfur dioxide given off as the example copper dissolves",
+      "formula": "worked.cu_mol*chemistry.molar_mass_so2",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "sucrose_mol": {
+      "value": 0.00292,
+      "unit": "mol sucrose",
+      "what": "Moles of sucrose in the example sugar",
+      "formula": "examples.sugar_g/chemistry.molar_mass_sucrose",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "char_c_g": {
+      "value": 0.421,
+      "unit": "g C",
+      "what": "Mass of carbon left when the example sugar is charred",
+      "formula": "worked.sucrose_mol*12*chemistry.atomic_weight_c",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "h0_diff": {
+      "value": 3.89,
+      "unit": "",
+      "what": "Difference in Hammett acidity between 75 % and 98 % sulfuric acid",
+      "formula": "chemistry.h0_75 - chemistry.h0_98",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "mars_h3o": {
+      "value": 2e-08,
+      "unit": "mol/L",
+      "what": "[H₃O⁺] in the Phoenix soil solution",
+      "formula": "10**(-mars.soil_ph)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "mars_vs_neutral": {
+      "value": 5.0,
+      "unit": "",
+      "what": "How many times less H₃O⁺ the Phoenix soil solution has than neutral water",
+      "formula": "10**(mars.soil_ph - 7)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "carbonate_ratio_mars": {
+      "value": 0.0024,
+      "unit": "",
+      "what": "[CO₃²⁻]/[HCO₃⁻] in the Phoenix soil solution",
+      "formula": "chemistry.ka_hco3/10**(-mars.soil_ph)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "wcl_clo4_mmol": {
+      "value": 0.068,
+      "unit": "mmol ClO₄⁻",
+      "what": "Perchlorate in one Wet Chemistry Laboratory beaker, all of it from 1 cm³ of soil",
+      "formula": "mars.perchlorate*mars.wcl_solution_ml/1000",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "perchlorate_g_l": {
+      "value": 0.27,
+      "unit": "g/L",
+      "what": "Perchlorate in the Phoenix soil solution, in grams per litre",
+      "formula": "mars.perchlorate/1000*chemistry.molar_mass_clo4",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "earth_vs_neutral": {
+      "value": 13,
+      "unit": "",
+      "what": "How many times less H₃O⁺ Earth's surface ocean has than neutral water",
+      "formula": "10**(earth.ocean_ph - 7)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "earth_h3o_1860": {
+      "value": 6.3e-09,
+      "unit": "mol/L",
+      "what": "[H₃O⁺] in Earth's surface ocean in 1860",
+      "formula": "10**(-earth.ocean_ph_preindustrial)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "earth_h3o_2024": {
+      "value": 9.1e-09,
+      "unit": "mol/L",
+      "what": "[H₃O⁺] in Earth's surface ocean in 2024",
+      "formula": "10**(-earth.ocean_ph_2024)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "bennu_protein_pct": {
+      "value": 70,
+      "unit": "%",
+      "what": "Share of the 20 protein amino acids found in the Bennu sample",
+      "formula": "bennu.protein_amino_acids/20*100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "carbonate_ratio_ph11": {
+      "value": 4.7,
+      "unit": "",
+      "what": "[CO₃²⁻]/[HCO₃⁻] at pH 11, the low end of the 2015 estimate",
+      "formula": "chemistry.ka_hco3/10**(-enceladus.ocean_ph_2015_low)",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "enc_range_factor": {
+      "value": 10000,
+      "unit": "",
+      "what": "How many times [H₃O⁺] changes across the published range of Enceladus's ocean pH",
+      "formula": "10**(enceladus.ocean_ph_range_high - enceladus.ocean_ph_range_low)",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
+    },
+    "enc_range_units": {
+      "value": 4,
+      "unit": "",
+      "what": "Width of the published range of Enceladus's ocean pH, in pH units",
+      "formula": "enceladus.ocean_ph_range_high - enceladus.ocean_ph_range_low",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
     }
   },
   "venus": {
@@ -2147,6 +2583,44 @@
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
       "sig": 2,
       "status": "sourced"
+    },
+    "cloud_base": {
+      "value": 47,
+      "unit": "km",
+      "qualifier": "about",
+      "what": "Altitude of the base of Venus's dense cloud deck (the lower end of the cloud-deck range)",
+      "source": "Dai, L., Titov, D. V., Shao, W. D., Zhang, X., Cui, J. & Fan, S. 2025, \"Venus Cloud Research: Progress and Perspectives\", Space Science Reviews (arXiv:2506.06164)",
+      "url": "https://arxiv.org/html/2506.06164v1",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "droplet_n": {
+      "value": 1.44,
+      "uncertainty": 0.015,
+      "unit": "",
+      "what": "Refractive index of Venus's cloud droplets in green light (0.55 µm), found from how they polarize sunlight",
+      "source": "Hansen, J. E. & Hovenier, J. W. 1974, \"Nature of the Venus clouds as derived from their polarization\", IAU Symposium 65, 197–200, doi:10.1017/S0074180900025432",
+      "url": "https://doi.org/10.1017/S0074180900025432",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "vega_diameter": {
+      "value": 3.4,
+      "unit": "m",
+      "what": "Diameter of each VEGA balloon's Teflon envelope",
+      "source": "Sagdeev, R. Z. et al. 1986, \"An overview of the Soviet Vega balloon experiment and studies of the atmosphere of Venus\", NASA TM-88516 (translation of Pis'ma v Astronomicheskiy Zhurnal 12, no. 1), pp. 10, 19–22",
+      "url": "https://ntrs.nasa.gov/citations/19870009888",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "amino_test_weeks": {
+      "value": 4,
+      "unit": "weeks",
+      "what": "How long amino acids were kept in 81 % and 98 % sulfuric acid in the laboratory test",
+      "source": "Seager, M. D., Seager, S., Bains, W. & Petkowski, J. J. 2024, Astrobiology 24, 386–396, doi:10.1089/ast.2023.0082",
+      "url": "https://arxiv.org/abs/2401.01441",
+      "sig": 1,
+      "status": "sourced"
     }
   },
   "mars": {
@@ -2239,6 +2713,24 @@
       "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
       "status": "sourced",
       "sig": 5
+    },
+    "wcl_solution_ml": {
+      "value": 25,
+      "unit": "mL",
+      "what": "Leaching solution in each Wet Chemistry Laboratory beaker",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "wcl_soil_cm3": {
+      "value": 1,
+      "unit": "cm³",
+      "what": "Soil added to each Wet Chemistry Laboratory beaker",
+      "source": "Kounaves, S. P. et al. 2010, J. Geophys. Res. 115, E00E10, doi:10.1029/2009JE003424 (summary: Tufts Phoenix Wet Chemistry Laboratory page)",
+      "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
+      "sig": 1,
+      "status": "sourced"
     }
   },
   "bennu": {
