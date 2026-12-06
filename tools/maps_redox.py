@@ -12,8 +12,8 @@ The images (public domain; credits in THIRD-PARTY-NOTICES.md):
 What is changed from the originals, so the maps say no more than the images do:
   - every map is resized to the tier's width;
   - the Io mosaic is false colour (violet, green and near-infrared), as published; its colours are kept, and the
-    About box says that true colours are more muted;
-  - the Titan mosaic is near-infrared brightness seen through the haze, not colour; it stays grey (the About box
+    world's map credit says it is false colour;
+  - the Titan mosaic is near-infrared brightness seen through the haze, not colour; it stays grey (the world's map credit
     says so), and any rows with no data near the poles are filled with the grey of the nearest rows that have data.
 Mars and Europa come from the lesson 2 and lesson 1 map files. Writes classic scripts that set
 window.SSC_MAPS_REDOX[<tier>]. The Low tier uses the Medium file. Needs Pillow and NumPy.

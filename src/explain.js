@@ -64,6 +64,41 @@ const glycineBar = (path, alt) => {
   return svg(80, splitBar(14, f, C.amber, C.accent, `${P('nh3plus')}: ${pct(f)}`, `${P('nh2')}: ${pct(1 - f)}`), alt);
 };
 
+// a vertical scale of standard reduction potentials with two half-reactions marked and the gap between them
+const eScale = (topPath, lowPath, cellPath, alt) => {
+  const a = val(topPath), b = val(lowPath), lo = -0.2, hi = 2.0;
+  const y = (e) => 270 - (e - lo) / (hi - lo) * 248, x = 90;
+  let o = `<line x1="${x}" y1="${y(lo)}" x2="${x}" y2="${y(hi)}" stroke="${C.ink2}" stroke-width="2"/>`;
+  for (let e = 0; e <= 2; e += 0.5) o += `<line x1="${x - 5}" y1="${y(e)}" x2="${x + 5}" y2="${y(e)}" stroke="${C.ink2}"/>` + text(x - 10, y(e) + 4, `${e.toFixed(1)} V`, { anchor: 'end', fill: C.ink2, size: 11 });
+  o += text(x, 12, P('e_scale'), { anchor: 'middle', fill: C.ink2, size: 11 });
+  for (const [v, col] of [[a, C.amber], [b, C.accent]]) o += diamond(x, y(v.value), 7, col) + text(x + 16, y(v.value) + 4, esc(v.half), { fill: col, size: 12 });
+  const bx = 362;
+  o += `<path d="M${bx - 6} ${y(a.value)}H${bx}V${y(b.value)}H${bx - 6}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`
+    + text(bx + 8, (y(a.value) + y(b.value)) / 2 + 4, P('cell', { e: withUnit(cellPath) }), { size: 12 });
+  return svg(280, o, alt);
+};
+// a block of small dots for molecules, one of them marked
+const dotGrid = (cols, rows, label, alt) => {
+  let o = '';
+  const s = Math.min(8, (W - 40) / cols), x0 = (W - cols * s) / 2;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) o += circle(x0 + c * s + s / 2, 10 + r * s + s / 2, s * 0.3, C.line);
+  const mx = x0 + Math.floor(cols * 0.62) * s + s / 2, my = 10 + Math.floor(rows / 2) * s + s / 2;
+  o += diamond(mx, my, 6, C.amber) + `<circle cx="${mx}" cy="${my}" r="12" fill="none" stroke="${C.amber}"/>`;
+  const h = 10 + rows * s;
+  return svg(h + 30, o + text(W / 2, h + 22, label, { anchor: 'middle', fill: C.amber, size: 12 }), alt);
+};
+// how the evidence on Titan's missing gases stands: each line tagged in words, not colour alone
+const titanEvidence = (alt) => {
+  const rows = [['measured_h2', P('measured_h2'), C.accent, 'm'], ['missing_c2h2', P('missing_c2h2'), C.ink2, 'm'], ['later_c2h2', P('later_c2h2'), C.amber, 'u'], ['life', P('life'), C.grey, 'i']];
+  let o = text(20, 16, P('evidence'), { fill: C.ink2, size: 12 });
+  rows.forEach(([, label, col, kind], k) => {
+    const y = 40 + k * 30;
+    o += (kind === 'm' ? circle(32, y, 7, col) : kind === 'u' ? diamond(32, y, 8, col) : `<rect x="25" y="${y - 7}" width="14" height="14" fill="none" stroke="${col}" stroke-width="2"/>`)
+      + text(50, y + 5, label, { fill: col === C.grey ? C.ink2 : col, size: 13 });
+  });
+  return svg(160, o, alt);
+};
+
 const PICTURES = {
   // a bar for the melted grain: the salt's slice drawn to its share
   'enceladus.salt_rich_grain_salt'(alt) {
@@ -496,6 +531,162 @@ const PICTURES = {
       + text(x, 108, P('absorbed', { nm: withUnit('europa.nacl_band') }), { anchor: 'middle' })
       + text(x0, 16, P('violet'), { fill: C.ink2 }) + text(x0 + bw, 16, P('red'), { anchor: 'end', fill: C.ink2 });
     return svg(116, b, alt);
+  },
+  // ---- lesson 3, Mars
+  // one iron ion giving up an electron: Fe²⁺ in rock, Fe³⁺ in rust
+  'mars.red_dust'(alt) {
+    return svg(130, ion(90, 60, 26, '#6b7f8c', 'Fe²⁺') + arrow(124, 60, 330, 60, C.ink, 2) + ion(370, 60, 26, '#b5532d', 'Fe³⁺')
+      + text(90, 106, P('fe2'), { anchor: 'middle', fill: C.ink2, size: 12 }) + text(370, 106, P('fe3'), { anchor: 'middle', fill: C.ink2, size: 12 })
+      + circle(228, 30, 9, 'none', C.amber) + text(228, 34.5, 'e⁻', { anchor: 'middle', fill: C.amber, size: 11 }) + arrow(236, 26, 270, 8, C.amber, 1.5)
+      + text(228, 84, P('loses_e') + ' · ' + P('oxidised'), { anchor: 'middle', fill: C.amber, size: 12 }), alt);
+  },
+  'mars.hematite'(alt) {
+    const f = val('worked.fe2o3_fe_pct').value / 100;
+    return svg(80, splitBar(14, f, '#b5532d', '#e06c62', P('fe_share', { p: withUnit('worked.fe2o3_fe_pct') }), P('o_share')), alt);
+  },
+  // iron plus the oxygen it takes is the rust: three bars drawn to their masses
+  'worked.rust_o2_g'(alt) {
+    const fe = val('examples.metal_part_g').value, o = val('worked.rust_o2_g').value, x0 = 150, s = (W - x0 - 20) / (fe + o);
+    const row = (y, label, parts) => text(x0 - 10, y + 17, label, { anchor: 'end', size: 12 })
+      + parts.map(([x, w, col]) => `<rect x="${x0 + x * s}" y="${y}" width="${w * s}" height="24" fill="${col}"/>`).join('');
+    return svg(124, row(8, P('fe_g', { g: withUnit('examples.metal_part_g') }), [[0, fe, '#6b7f8c']])
+      + row(48, P('o2_g', { g: withUnit('worked.rust_o2_g') }), [[fe, o, '#e06c62']])
+      + row(88, P('rust_g', { g: withUnit('worked.rust_fe2o3_g') }), [[0, fe, '#b5532d'], [fe, o, '#e06c62']]), alt);
+  },
+  'chemistry.e_clo4'(alt) { return eScale('chemistry.e_clo4', 'chemistry.e_fe3', 'worked.clo4_fe_cell', alt); },
+  // ---- lesson 3, Europa and Ganymede
+  'worked.ice_h2o2_g'(alt) {
+    const n = Math.round(100 / val('europa.h2o2_abundance').value);
+    return dotGrid(80, n / 80, P('one_in', { n }), alt);
+  },
+  // the two hemispheres, peroxide drawn as diamonds: many on the leading side, few on the trailing
+  'europa.h2o2_where'(alt) {
+    const spots = (cx, n) => Array.from({ length: n }, (_, k) => {
+      const a = k * 2.4, r = 14 + (k * 37) % 46;
+      return diamond(cx + r * Math.cos(a), 78 + r * Math.sin(a) * 0.9, 5, C.amber);
+    }).join('');
+    return svg(176, circle(130, 78, 66, C.ice) + spots(130, 22) + circle(350, 78, 66, '#c9b79a') + spots(350, 4)
+      + text(130, 166, P('leading'), { anchor: 'middle', fill: C.amber, size: 12 }) + text(350, 166, P('trailing'), { anchor: 'middle', fill: C.ink2, size: 12 }), alt);
+  },
+  'europa.h2o2_co2_r'(alt) {
+    const r = val('europa.h2o2_co2_r').value, x = (v) => 40 + v * (W - 80);
+    return svg(96, `<line x1="${x(0)}" y1="40" x2="${x(1)}" y2="40" stroke="${C.ink2}" stroke-width="2"/>`
+      + [0, 1].map((v) => `<line x1="${x(v)}" y1="32" x2="${x(v)}" y2="48" stroke="${C.ink2}"/>`).join('')
+      + text(x(0), 70, P('r0'), { fill: C.ink2, size: 12 }) + text(x(1), 70, P('r1'), { anchor: 'end', fill: C.ink2, size: 12 })
+      + diamond(x(r), 40, 8, C.amber) + text(x(r), 22, P('r_here', { r: numText(val('europa.h2o2_co2_r')) }), { anchor: 'middle', fill: C.amber, size: 12 }), alt);
+  },
+  // a fast particle splits water; two OH join as hydrogen peroxide
+  'europa.radiolysis'(alt) {
+    return svg(150, arrow(14, 20, 62, 60, C.amber, 2) + text(14, 14, P('hit'), { fill: C.amber, size: 12 })
+      + ion(86, 74, 22, C.ice, P('h2o'), true) + arrow(114, 74, 160, 74, C.ink, 1.5)
+      + ion(190, 58, 18, '#e06c62', 'OH') + ion(214, 98, 12, C.ink2, 'H', true)
+      + text(204, 132, P('oh_h'), { anchor: 'middle', fill: C.ink2, size: 12 })
+      + ion(292, 58, 18, '#e06c62', 'OH') + text(252, 62, '+', { anchor: 'middle', size: 16 }) + arrow(318, 58, 362, 58, C.ink, 1.5)
+      + `<rect x="372" y="38" width="84" height="40" rx="6" fill="${C.amber}"/>` + text(414, 63, P('h2o2'), { anchor: 'middle', fill: '#0B0E11', weight: 600 }), alt);
+  },
+  // sulfur from Io lands on Europa's ice and ends as sulfuric acid
+  'europa.sulfuric_acid'(alt) {
+    return svg(150, circle(60, 60, 34, '#d8c24a') + text(60, 112, 'Io', { anchor: 'middle', fill: C.ink2, size: 12 })
+      + `<path d="M100 54 Q240 0 360 70" fill="none" stroke="#d8c24a" stroke-width="2" stroke-dasharray="5 4"/>` + arrow(352, 64, 362, 74, '#d8c24a', 2)
+      + text(230, 20, P('io_to_europa'), { anchor: 'middle', fill: '#d8c24a', size: 12 })
+      + `<rect x="250" y="80" width="210" height="40" fill="${C.ice}"/>` + [280, 330, 380, 430].map((x) => diamond(x, 94, 7, C.amber)).join('')
+      + text(355, 140, P('europa_ice') + ' · ' + P('h2so4'), { anchor: 'middle', fill: C.amber, size: 12 }), alt);
+  },
+  // the ice shell, the ocean and the seafloor: oxidants from the top, fuels from the bottom
+  'europa.oxidant_delivery'(alt) {
+    return svg(210, `<rect x="20" y="20" width="440" height="50" fill="${C.ice}"/><rect x="20" y="70" width="440" height="96" fill="${C.water}"/><rect x="20" y="166" width="440" height="30" fill="${C.rock}"/>`
+      + text(30, 38, P('surface_ox'), { fill: '#0B0E11', size: 12 })
+      + arrow(150, 46, 150, 118, C.amber, 3) + text(162, 104, P('carried_down'), { fill: C.amber, size: 12, weight: 600 })
+      + arrow(340, 166, 340, 98, C.ink, 3) + text(330, 188, P('seafloor_fuel'), { anchor: 'end', fill: '#0B0E11', size: 12 }), alt);
+  },
+  // Ganymede with the land poleward of the peroxide boundary shaded
+  'ganymede.h2o2_why_poles'(alt) {
+    const cx = 170, cy = 104, R = 86, lat = val('ganymede.h2o2_latitude').value * Math.PI / 180, dy = R * Math.sin(lat), dx = R * Math.cos(lat);
+    const cap = (s) => `<path d="M${cx - dx} ${cy - s * dy}A${R} ${R} 0 0 ${s > 0 ? 1 : 0} ${cx + dx} ${cy - s * dy}Z" fill="${C.amber}" opacity="0.7"/>`;
+    return svg(206, circle(cx, cy, R, '#8f8676') + cap(1) + cap(-1)
+      + [1, -1].map((s) => `<line x1="${cx - dx}" y1="${cy - s * dy}" x2="${cx + dx + 40}" y2="${cy - s * dy}" stroke="${C.amber}" stroke-dasharray="4 3"/>`).join('')
+      + `<line x1="${cx - R}" y1="${cy}" x2="${cx + R + 40}" y2="${cy}" stroke="${C.ink2}" stroke-dasharray="2 3"/>`
+      + text(cx + dx + 46, cy - dy + 4, P('polar', { lat: withUnit('ganymede.h2o2_latitude') }), { fill: C.amber, size: 12 })
+      + text(cx + R + 46, cy + 4, P('equator'), { fill: C.ink2, size: 12 }), alt);
+  },
+  // hot rock and water deep inside, hydrogen rising into the spray
+  'enceladus.hydrogen'(alt) {
+    let o = `<rect x="20" y="20" width="440" height="30" fill="${C.ice}"/><rect x="20" y="50" width="440" height="100" fill="${C.water}"/><rect x="20" y="150" width="440" height="36" fill="${C.rock}"/>`;
+    for (let k = 0; k < 4; k++) o += circle(220 + (k % 2) * 24, 132 - k * 24, 11, C.ink) + text(220 + (k % 2) * 24, 136 - k * 24, 'H₂', { anchor: 'middle', fill: '#0B0E11', size: 10, weight: 600 });
+    o += `<path d="M220 50 L210 4 M228 50 L240 4" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="3 3"/>`
+      + text(260, 16, P('h2_spray'), { size: 12 }) + text(240, 174, P('rock_water'), { anchor: 'middle', fill: '#0B0E11', size: 12, weight: 600 });
+    return svg(196, o, alt);
+  },
+  'worked.h2o2_fe_dg'(alt) { return eScale('chemistry.e_h2o2', 'chemistry.e_fe3', 'worked.h2o2_fe_cell', alt); },
+  // ---- lesson 3, Io
+  'io.so2_share'(alt) {
+    const v = val('io.so2_share');
+    return svg(80, splitBar(14, v.value / 100, '#d8c24a', C.grey, P('so2_share', { p: shortShare('io.so2_share') }), P('other_gas')), alt);
+  },
+  // sulfur's oxidation numbers on a line, the species read from the redox ladder in the data
+  'io.sulfur_states'(alt) {
+    const rungs = val('redox_ladder.sulfur').value, x = (n) => 40 + (n + 2) / 8 * (W - 80);
+    let o = `<line x1="${x(-2)}" y1="60" x2="${x(6)}" y2="60" stroke="${C.ink2}" stroke-width="2"/>` + text(W / 2, 16, P('sulfur_line'), { anchor: 'middle', fill: C.ink2, size: 12 });
+    for (let n = -2; n <= 6; n++) o += `<line x1="${x(n)}" y1="55" x2="${x(n)}" y2="65" stroke="${C.ink2}"/>` + text(x(n), 44, n > 0 ? `+${n}` : String(n).replace('-', '−'), { anchor: 'middle', fill: C.ink2, size: 11 });
+    rungs.forEach((r, k) => { o += diamond(x(r.ox), 60, 7, '#d8c24a') + text(x(r.ox), 88 + (k % 2) * 18, esc(r.species), { anchor: 'middle', size: 12 }); });
+    return svg(116, o, alt);
+  },
+  // from the end of the visible into the infrared, the SO glow marked
+  'io.so_volcano'(alt) {
+    const lo = val('examples.visible_low').value, hi = val('examples.visible_high').value, nm = val('worked.so_nm').value, top = 2000;
+    const x = (v) => 20 + (v - lo) / (top - lo) * (W - 40);
+    const stops = ['#7a3cff', '#3355ff', '#00a8ff', '#00d26a', '#e8e800', '#ff9a00', '#ff2a1a'].map((c, i, a) => `<stop offset="${i / (a.length - 1)}" stop-color="${c}"/>`).join('');
+    return svg(118, `<defs><linearGradient id="spec3">${stops}</linearGradient></defs>`
+      + `<rect x="${x(lo)}" y="26" width="${x(hi) - x(lo)}" height="30" fill="url(#spec3)"/><rect x="${x(hi)}" y="26" width="${x(top) - x(hi)}" height="30" fill="#3a1d1d"/>`
+      + text(x(lo), 18, P('visible'), { fill: C.ink2, size: 12 }) + text(x(top), 18, P('infrared'), { anchor: 'end', fill: C.ink2, size: 12 })
+      + `<line x1="${x(nm)}" y1="22" x2="${x(nm)}" y2="60" stroke="${C.amber}" stroke-width="3"/>` + arrow(x(nm), 96, x(nm), 64, C.amber)
+      + text(x(nm) - 8, 110, P('so_line', { nm: withUnit('worked.so_nm') }), { anchor: 'end', fill: C.amber, size: 12 }), alt);
+  },
+  // S₂ pairs in the plume joining into longer chains that fall as red deposits
+  'io.s2_plume'(alt) {
+    const S = (x, y, col) => circle(x, y, 9, col);
+    let o = '';
+    for (const [x, y] of [[60, 40], [110, 76], [70, 112]]) o += S(x, y, '#d8c24a') + S(x + 17, y, '#d8c24a');
+    o += arrow(160, 76, 240, 76, C.ink, 1.5);
+    o += [0, 1, 2, 3].map((k) => S(280 + k * 17, 58, '#c0504d')).join('') + [0, 1, 2].map((k) => S(300 + k * 17, 98, '#c0504d')).join('');
+    o += `<rect x="260" y="140" width="200" height="10" fill="#c0504d"/>`;
+    return svg(176, o + text(80, 160, P('s2'), { anchor: 'middle', fill: '#d8c24a', size: 12 }) + text(360, 170, P('s4'), { anchor: 'middle', fill: '#c0504d', size: 12 }), alt);
+  },
+  // Io and its core drawn to their radii
+  'worked.io_core_volume_pct'(alt) {
+    const R = 86, r = R * val('io.core_fraction').value, cx = 140, cy = 100;
+    return svg(200, circle(cx, cy, R, '#d8c24a') + circle(cx, cy, r, '#7a6656')
+      + `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${C.ink}" stroke-width="1.5"/>`
+      + text(cx + R + 30, cy - 10, P('core_r', { km: withUnit('worked.io_core_km') }), { size: 12 })
+      + text(cx + R + 30, cy + 12, P('core_vol', { p: withUnit('worked.io_core_volume_pct') }), { fill: C.ink2, size: 12 }), alt);
+  },
+  // ---- lesson 3, Titan
+  'titan.methane_surface'(alt) {
+    const f = val('titan.methane_surface').value / 100;
+    return svg(80, splitBar(14, f, C.amber, '#4b6a86', P('ch4_share', { p: withUnit('titan.methane_surface') }), P('n2')), alt);
+  },
+  'titan.h2_mole_fraction'(alt) { return dotGrid(50, Math.round(1 / val('titan.h2_mole_fraction').value / 50), P('h2_one_in'), alt); },
+  // hydrogen flowing down through the air and stopping at the ground
+  'titan.h2_down'(alt) {
+    return svg(176, `<rect x="40" y="10" width="200" height="130" fill="#c98a3a" opacity="0.35"/><rect x="40" y="140" width="200" height="14" fill="${C.rock}"/>`
+      + [70, 140, 210].map((x) => arrow(x, 20, x, 132, C.ink, 2)).join('')
+      + text(252, 60, P('h2_flow', { kg: withUnit('worked.h2_down_kg') }), { size: 12 }) + text(252, 151, P('vanishes'), { fill: C.amber, size: 12 }), alt);
+  },
+  // H–C≡C–H
+  'titan.acetylene_missing'(alt) {
+    const y = 60, at = (x, s) => text(x, y + 7, s, { anchor: 'middle', size: 20, weight: 600 });
+    const triple = [-5, 0, 5].map((d) => `<line x1="${222}" y1="${y + d}" x2="${258}" y2="${y + d}" stroke="${C.ink}" stroke-width="2"/>`).join('');
+    return svg(120, at(140, 'H') + `<line x1="152" y1="${y}" x2="188" y2="${y}" stroke="${C.ink}" stroke-width="2"/>` + at(205, 'C') + triple + at(275, 'C')
+      + `<line x1="292" y1="${y}" x2="328" y2="${y}" stroke="${C.ink}" stroke-width="2"/>` + at(340, 'H')
+      + text(W / 2, 104, P('c2h2_bonds'), { anchor: 'middle', fill: C.ink2, size: 12 }), alt);
+  },
+  'titan.acetylene_later'(alt) { return titanEvidence(alt); },
+  'titan.life_caution'(alt) { return titanEvidence(alt); },
+  // energy released per mole, acetylene beside ethane
+  'worked.titan_kj'(alt) {
+    const a = val('titan.life_energy').value, b = val('titan.life_energy_ethane').value, s = (W - 40) / a;
+    return svg(110, text(20, 18, P('kj_c2h2', { e: withUnit('titan.life_energy') }), { fill: C.amber, size: 12 }) + `<rect x="20" y="26" width="${a * s}" height="22" fill="${C.amber}"/>`
+      + text(20, 74, P('kj_c2h6', { e: withUnit('titan.life_energy_ethane') }), { fill: C.accent, size: 12 }) + `<rect x="20" y="82" width="${b * s}" height="22" fill="${C.accent}"/>`, alt);
   },
 };
 

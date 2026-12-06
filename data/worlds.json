@@ -2784,6 +2784,96 @@
       "source": "Worked out here",
       "sig": 1,
       "status": "calculated"
+    },
+    "fe2o3_fe_pct": {
+      "value": 69.9,
+      "unit": "%",
+      "what": "Iron as a percent of the mass of hematite, Fe₂O₃",
+      "formula": "2*chemistry.atomic_weight_fe/chemistry.molar_mass_fe2o3*100",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "clo4_fe_cell": {
+      "value": 0.418,
+      "unit": "V",
+      "what": "Standard cell potential for perchlorate (to chlorate) oxidising Fe²⁺ to Fe³⁺",
+      "formula": "chemistry.e_clo4 - chemistry.e_fe3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "co2_r2": {
+      "value": 0.88,
+      "unit": "",
+      "what": "Square of the H₂O₂–CO₂ correlation coefficient on Europa",
+      "formula": "europa.h2o2_co2_r**2",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "ganymede_polar_share": {
+      "value": 50,
+      "unit": "%",
+      "what": "Share of Ganymede's surface poleward of the peroxide boundary, north and south together",
+      "formula": "(1 - sin(radians(ganymede.h2o2_latitude)))*100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "io_core_km": {
+      "value": 911,
+      "unit": "km",
+      "what": "Radius of Io's core, about half of Io's radius",
+      "formula": "io.core_fraction*io.radius",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "titan_h2_pct": {
+      "value": 0.1,
+      "unit": "%",
+      "what": "Hydrogen in Titan's lower atmosphere, as a mole percent",
+      "formula": "titan.h2_mole_fraction*100",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
+    },
+    "titan_ch4_over_h2": {
+      "value": 56.5,
+      "unit": "",
+      "what": "How many times more methane than hydrogen there is near Titan's surface",
+      "formula": "titan.methane_surface/worked.titan_h2_pct",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "h2_down_mol": {
+      "value": 17000.0,
+      "unit": "mol/s",
+      "what": "Hydrogen flowing down to Titan's surface, in moles per second",
+      "formula": "titan.h2_down/constants.avogadro",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "h2_down_kg": {
+      "value": 34,
+      "unit": "kg/s",
+      "what": "Hydrogen flowing down to Titan's surface, in kilograms per second",
+      "formula": "worked.h2_down_mol*chemistry.molar_mass_h2/1000",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "so_nm": {
+      "value": 1707,
+      "unit": "nm",
+      "what": "The SO glow's wavelength in nanometres",
+      "formula": "io.so_wavelength*1000",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
     }
   },
   "venus": {
@@ -3257,6 +3347,15 @@
       "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
       "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
       "status": "sourced"
+    },
+    "so_wavelength": {
+      "value": 1.707,
+      "unit": "µm",
+      "what": "Wavelength at which JWST saw sulfur monoxide glow over Kanehekili Fluctus",
+      "source": "de Pater, I. et al. 2023, \"An energetic eruption with associated SO 1.707 micron emissions at Io's Kanehekili Fluctus and a brightening event at Loki Patera observed by JWST\", J. Geophys. Res. Planets 128, e2023JE007872",
+      "url": "https://doi.org/10.1029/2023JE007872",
+      "sig": 4,
+      "status": "sourced"
     }
   },
   "titan": {
@@ -3329,6 +3428,15 @@
       "what": "What the proposer of methane-based life says",
       "source": "Science News, \"Missing chemicals on Titan could signal life\" (2010), quoting C. P. McKay",
       "url": "https://www.sciencenews.org/article/missing-chemicals-titan-could-signal-life",
+      "status": "sourced"
+    },
+    "life_energy_ethane": {
+      "value": 57,
+      "unit": "kJ/mol",
+      "what": "Energy released when ethane reacts with hydrogen to make methane, C₂H₆ + H₂ → 2 CH₄, per mole of ethane",
+      "source": "McKay, C. P. & Smith, H. D. 2005, \"Possibilities for methanogenic life in liquid methane on the surface of Titan\", Icarus 178, 274–276, doi:10.1016/j.icarus.2005.05.018",
+      "url": "https://zenodo.org/records/1259025",
+      "sig": 2,
       "status": "sourced"
     }
   },

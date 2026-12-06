@@ -360,6 +360,14 @@
         "f1": "\\text{ester: }\\text{R–}\\overset{\\displaystyle\\text{O}}{\\overset{\\|}{\\text{C}}}\\text{–O–R}^{\\prime}\\qquad\\text{ether: }\\text{R–O–R}^{\\prime}",
         "s2": "An ester can be made from a carboxylic acid and an alcohol, giving off water:",
         "f2": "\\text{R–COOH}+\\text{HO–R}^{\\prime}\\longrightarrow\\text{R–COO–R}^{\\prime}+\\text{H}_2\\text{O}"
+      },
+      "hydrogen": {
+        "why": "Hydrogen is a fuel. On Earth, microbes near hydrothermal vents get their energy by combining H₂ with CO₂ to make methane.",
+        "alt": "Hot rock and water deep in Enceladus making H₂, which rises in the spray.",
+        "s1": "Water oxidises iron(II) in the rock and is reduced to hydrogen, for example:",
+        "f1": "2\\,\\text{Fe}^{2+}+2\\,\\text{H}_2\\text{O}\\longrightarrow2\\,\\text{Fe}^{3+}+\\text{H}_2+2\\,\\text{OH}^-",
+        "s2": "Hydrogen and CO₂ as fuel: carbon goes from +4 to −4, gaining eight electrons from four H₂:",
+        "f2": "\\text{CO}_2+4\\,\\text{H}_2\\longrightarrow\\text{CH}_4+2\\,\\text{H}_2\\text{O}"
       }
     },
     "earth": {
@@ -493,7 +501,41 @@
         "ev_i1": "Laboratory ice with a little CO₂, hit by electrons, makes more peroxide than pure ice.",
         "ev_i2": "Radiation splitting water explains both the peroxide and the O₂ in Europa's ice.",
         "ev_u1": "How much of the peroxide ever reaches the ocean.",
-        "ev_u2": "What reduced chemicals the seafloor supplies to react with it."
+        "ev_u2": "What reduced chemicals the seafloor supplies to react with it.",
+        "why": "No sunlight or life is needed: Jupiter's magnetic field drives fast particles into the ice day and night. This radiolysis splits water and stores energy in oxidants.",
+        "alt": "A fast particle splits a water molecule into OH and H; two OH join as H₂O₂.",
+        "s1": "The overall change, balanced:",
+        "f1": "2\\,\\text{H}_2\\text{O}\\longrightarrow\\text{H}_2\\text{O}_2+\\text{H}_2",
+        "s2": "Oxygen goes from −2 to −1 (oxidised); hydrogen in H₂ goes from +1 to 0 (reduced). The light H₂ escapes, leaving the oxidant behind."
+      },
+      "h2o2_where": {
+        "why": "Laboratory work suggested peroxide would survive best where the ice is coldest, near the poles. Instead it is richest in the warmer chaos terrain, where there is also CO₂: something in that ice helps peroxide form.",
+        "alt": "Europa's two halves: the leading hemisphere, with most of the peroxide, and the trailing hemisphere, with much less.",
+        "s1": "Oxygen's oxidation number in hydrogen peroxide, with hydrogen at +1:",
+        "f1": "2(+1)+2x=0\\Rightarrow x=-1",
+        "s2": "Between water (−2) and oxygen gas (0): peroxide is half-way oxidised."
+      },
+      "h2o2_co2_r": {
+        "why": "A strong match between two maps hints that one helps make the other. Laboratory ice with a little CO₂, hit by electrons, makes more peroxide, which fits.",
+        "alt": "A scale from 0, no match, to 1, perfect match, with Europa's value marked near the top.",
+        "s1": "Squaring r gives the share of the spot-to-spot changes in peroxide that go along with CO₂:",
+        "f1": "r^2=([[europa.h2o2_co2_r]])^2=[[worked.co2_r2]]",
+        "s2": "A match does not prove cause: it is a clue, tested in the laboratory."
+      },
+      "sulfuric_acid": {
+        "why": "Sulfur from Io's volcanoes is carried to Europa by Jupiter's magnetic field. There radiation oxidises it all the way to +6, the same sulfuric acid as in Venus's clouds.",
+        "alt": "Sulfur from Io arriving at Europa's surface and ending as sulfuric acid.",
+        "s1": "One way sulfur dioxide becomes sulfuric acid, with peroxide as the oxidant:",
+        "f1": "\\text{SO}_2+\\text{H}_2\\text{O}_2\\longrightarrow\\text{H}_2\\text{SO}_4",
+        "s2": "Sulfur goes from +4 to +6 (oxidised); oxygen in the peroxide from −1 to −2 (reduced)."
+      },
+      "oxidant_delivery": {
+        "why": "Life as we know it gets energy by moving electrons from a fuel to an oxidant. Europa's ocean may get oxidants from the surface and fuels from the seafloor: the two ends of a battery.",
+        "alt": "Europa's ice shell with oxidants made at the surface and carried down towards the ocean, and fuels rising from the seafloor.",
+        "s1": "Peroxide that reaches liquid water slowly breaks down and gives oxygen, balanced:",
+        "f1": "2\\,\\text{H}_2\\text{O}_2\\longrightarrow2\\,\\text{H}_2\\text{O}+\\text{O}_2",
+        "s2": "Oxygen in the peroxide goes both ways: to −2 in water (reduced) and to 0 in O₂ (oxidised).",
+        "assume": "Whether and how often the ice carries oxidants down is not known; this is a model."
       }
     },
     "pic": {
@@ -610,7 +652,65 @@
       "po4": "PO₄³⁻",
       "per_po4": "for each PO₄³⁻: {n} HPO₄²⁻",
       "ester": "ester",
-      "ether": "ether"
+      "ether": "ether",
+      "fe2": "Fe²⁺ in rock",
+      "fe3": "Fe³⁺ in rust",
+      "loses_e": "loses 1 e⁻",
+      "oxidised": "oxidised",
+      "reduced": "reduced",
+      "fe_g": "{g} Fe",
+      "o2_g": "{g}",
+      "rust_g": "{g}",
+      "plus": "+",
+      "equals": "=",
+      "fe_share": "iron, {p}",
+      "o_share": "oxygen",
+      "e_scale": "E°, V",
+      "clo4": "ClO₄⁻ → ClO₃⁻",
+      "fe3fe2": "Fe³⁺ → Fe²⁺",
+      "cell": "E°cell = {e}",
+      "one_in": "one H₂O₂ among {n} molecules",
+      "leading": "leading hemisphere: most H₂O₂",
+      "trailing": "trailing hemisphere: much less",
+      "r0": "0: no match",
+      "r1": "1: perfect match",
+      "r_here": "r = {r}",
+      "hit": "fast particle",
+      "h2o": "H₂O",
+      "oh_h": "OH + H",
+      "h2o2": "H₂O₂",
+      "io_to_europa": "sulfur from Io",
+      "europa_ice": "Europa's surface",
+      "surface_ox": "oxidants made at the surface",
+      "carried_down": "carried down?",
+      "seafloor_fuel": "fuels from the seafloor",
+      "polar": "peroxide: poleward of {lat}",
+      "equator": "equator",
+      "h2_spray": "H₂ in the spray",
+      "rock_water": "hot rock + water",
+      "so2_share": "SO₂, {p}",
+      "other_gas": "SO, S, O, NaCl",
+      "sulfur_line": "oxidation number of sulfur",
+      "visible": "visible",
+      "so_line": "SO glow, {nm}",
+      "infrared": "infrared",
+      "s2": "S₂ gas",
+      "s4": "S₃ and S₄: red deposits",
+      "core_r": "core: {km} radius",
+      "core_vol": "{p} of the volume",
+      "ch4_share": "methane, {p}",
+      "n2": "nitrogen and the rest",
+      "h2_one_in": "one H₂ in every 1000 molecules",
+      "h2_flow": "{kg} of H₂ flows down",
+      "vanishes": "and vanishes at the surface",
+      "c2h2_bonds": "H–C≡C–H, carbon at −1",
+      "kj_c2h2": "acetylene + H₂: {e}",
+      "kj_c2h6": "ethane + H₂: {e}",
+      "evidence": "what the claim rests on",
+      "measured_h2": "H₂ measured high and low in the air",
+      "missing_c2h2": "acetylene not seen (2010)",
+      "later_c2h2": "acetylene reported (2015)",
+      "life": "life: one possible cause, not the likeliest"
     },
     "core": "core",
     "head_further": "Going further",
@@ -901,6 +1001,26 @@
         "term": "alkane",
         "match": "alkane, alkanes, decane",
         "define": "A chain of carbon atoms with only single bonds and hydrogens, formula CₙH₂ₙ₊₂."
+      },
+      "radiolysis": {
+        "term": "radiolysis",
+        "match": "radiolysis",
+        "define": "Breaking molecules apart with fast particles or high-energy light."
+      },
+      "reduction_potential": {
+        "term": "standard reduction potential, E°",
+        "match": "reduction potential, E°",
+        "define": "How strongly a half-reaction pulls in electrons, in volts, measured against hydrogen at 0 V; higher means a stronger oxidising agent."
+      },
+      "mole_fraction": {
+        "term": "mole fraction",
+        "match": "mole fraction",
+        "define": "The share of all the molecules in a mixture that are one kind, written as a decimal."
+      },
+      "correlation": {
+        "term": "correlation coefficient, r",
+        "match": "correlation",
+        "define": "How closely two quantities rise and fall together, from 0 (not at all) to 1 (perfectly)."
       }
     },
     "worked": {
@@ -969,6 +1089,54 @@
         "p3": "The scale height is the rise over which the pressure falls by a factor of e (about 2.7). Venus's is only about twice Earth's:",
         "pf3": "\\dfrac{[[venus.scale_height]]\\ \\cancel{\\text{km}}}{[[earth.scale_height]]\\ \\cancel{\\text{km}}}=[[worked.venus_scale_height_ratio]]",
         "p4": "So Venus's air is about ninety times heavier than Earth's but only about twice as tall: it is denser, not deeper."
+      },
+      "rust_o2_g": {
+        "why": "Rusting is a redox reaction: iron is oxidised and oxygen is reduced. The rust weighs more than the iron because it has taken oxygen from the air.",
+        "alt": "Three bars: the iron plus the oxygen it takes add up to the mass of rust.",
+        "s1": "The balanced equation:",
+        "f1": "4\\,\\text{Fe}(s)+3\\,\\text{O}_2(g)\\longrightarrow2\\,\\text{Fe}_2\\text{O}_3(s)",
+        "s2": "Oxygen needed for the example iron, 3 mol O₂ for every 4 mol Fe:",
+        "f2": "[[examples.metal_part_g]]\\ \\cancel{\\text{g Fe}}\\times\\dfrac{1\\ \\cancel{\\text{mol Fe}}}{[[chemistry.atomic_weight_fe]]\\ \\cancel{\\text{g Fe}}}\\times\\dfrac{3\\ \\cancel{\\text{mol O}_2}}{4\\ \\cancel{\\text{mol Fe}}}\\times\\dfrac{[[chemistry.molar_mass_o2]]\\ \\text{g O}_2}{1\\ \\cancel{\\text{mol O}_2}}=[[worked.rust_o2_g]]\\ \\text{g O}_2",
+        "s3": "Rust made, 2 mol Fe₂O₃ for every 4 mol Fe:",
+        "f3": "[[worked.fe_mol]]\\ \\cancel{\\text{mol Fe}}\\times\\dfrac{2\\ \\cancel{\\text{mol Fe}_2\\text{O}_3}}{4\\ \\cancel{\\text{mol Fe}}}\\times\\dfrac{[[chemistry.molar_mass_fe2o3]]\\ \\text{g Fe}_2\\text{O}_3}{1\\ \\cancel{\\text{mol Fe}_2\\text{O}_3}}=[[worked.rust_fe2o3_g]]\\ \\text{g Fe}_2\\text{O}_3",
+        "s4": "Mass is conserved: the iron and the oxygen together make the rust. Iron goes from 0 to +3 (oxidised); oxygen from 0 to −2 (reduced)."
+      },
+      "ice_h2o2_g": {
+        "why": "Hydrogen peroxide is an oxidant. Even at a twentieth of a percent, a whole moon's surface of it is a large store of chemical energy, if it can reach the ocean.",
+        "alt": "A grid of 2000 dots for molecules in the ice, with one dot marked as hydrogen peroxide.",
+        "s1": "Moles of water in the example ice:",
+        "f1": "[[examples.ice_kg]]\\ \\cancel{\\text{kg}}\\times\\dfrac{1000\\ \\cancel{\\text{g}}}{1\\ \\cancel{\\text{kg}}}\\times\\dfrac{1\\ \\text{mol H}_2\\text{O}}{[[chemistry.molar_mass_h2o]]\\ \\cancel{\\text{g}}}=[[worked.ice_water_mol]]\\ \\text{mol H}_2\\text{O}",
+        "s2": "Peroxide is about this many of every hundred molecules, so in grams:",
+        "f2": "[[worked.ice_water_mol]]\\ \\cancel{\\text{mol H}_2\\text{O}}\\times\\dfrac{[[europa.h2o2_abundance]]\\ \\cancel{\\text{mol H}_2\\text{O}_2}}{100\\ \\cancel{\\text{mol H}_2\\text{O}}}\\times\\dfrac{[[chemistry.molar_mass_h2o2]]\\ \\text{g H}_2\\text{O}_2}{1\\ \\cancel{\\text{mol H}_2\\text{O}_2}}=[[worked.ice_h2o2_g]]\\ \\text{g H}_2\\text{O}_2",
+        "assume": "Treats the ice as pure water apart from the peroxide."
+      },
+      "h2o2_fe_dg": {
+        "why": "A positive cell potential becomes a negative free energy: the energy a reaction can release. This is the battery idea in numbers.",
+        "alt": "Two half-reactions on a scale of reduction potentials, peroxide high and iron(III) lower, with the gap between them marked.",
+        "s1": "The cell potential, peroxide reduced and iron(II) oxidised:",
+        "f1": "E^\\circ_{\\text{cell}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
+        "s2": "Free energy, with n = 2 mol of electrons per mole of H₂O₂ and 1 V = 1 J/C:",
+        "f2": "\\Delta G^\\circ=-nFE^\\circ=-2\\ \\cancel{\\text{mol e}^-}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ}",
+        "assume": "Standard conditions (25 °C, 1 mol/L); Europa's ocean is far from them, so this shows the idea, not the real value."
+      },
+      "io_core_volume_pct": {
+        "why": "Iron sulfide in the core holds sulfur at −2, its most reduced form, while the gas above the volcanoes holds it at +4. Io spans the whole ladder.",
+        "alt": "A circle for Io with a circle half as wide for its core; the core fills an eighth of the volume.",
+        "s1": "The core's radius:",
+        "f1": "[[io.core_fraction]]\\times[[io.radius]]\\ \\text{km}=[[worked.io_core_km]]\\ \\text{km}",
+        "s2": "Volume goes as the radius cubed, so the core's share of the volume is:",
+        "f2": "\\left(\\dfrac{[[worked.io_core_km]]\\ \\cancel{\\text{km}}}{[[io.radius]]\\ \\cancel{\\text{km}}}\\right)^3\\times100\\ \\%=([[io.core_fraction]])^3\\times100\\ \\%=[[worked.io_core_volume_pct]]\\ \\%"
+      },
+      "titan_kj": {
+        "why": "On Earth, life uses O₂ as its oxidant. On Titan, with almost no oxygen, acetylene could play that part: it is reduced to methane while hydrogen is oxidised.",
+        "alt": "Two bars of energy released per mole: acetylene with hydrogen much larger than ethane with hydrogen.",
+        "s1": "Energy from the example acetylene:",
+        "f1": "[[examples.acetylene_g]]\\ \\cancel{\\text{g C}_2\\text{H}_2}\\times\\dfrac{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}{[[chemistry.molar_mass_c2h2]]\\ \\cancel{\\text{g C}_2\\text{H}_2}}\\times\\dfrac{[[titan.life_energy]]\\ \\text{kJ}}{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}=[[worked.titan_kj]]\\ \\text{kJ}",
+        "s2": "Who is oxidised and who is reduced: carbon goes from −1 to −4 (reduced), hydrogen from 0 to +1 (oxidised):",
+        "f2": "\\overset{-1}{\\text{C}}_2\\text{H}_2+3\\,\\overset{0}{\\text{H}}_2\\longrightarrow2\\,\\overset{-4}{\\text{C}}\\overset{+1}{\\text{H}}_4",
+        "further_note": "hydrogen and methane, in grams",
+        "p1": "Hydrogen used and methane made by the example acetylene, 3 mol H₂ and 2 mol CH₄ for each mol C₂H₂:",
+        "pf1": "\\begin{gathered}[[worked.c2h2_mol]]\\ \\cancel{\\text{mol C}_2\\text{H}_2}\\times\\dfrac{3\\ \\cancel{\\text{mol H}_2}}{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}\\times\\dfrac{[[chemistry.molar_mass_h2]]\\ \\text{g H}_2}{1\\ \\cancel{\\text{mol H}_2}}=[[worked.titan_h2_g]]\\ \\text{g H}_2\\\\[4pt][[worked.c2h2_mol]]\\ \\cancel{\\text{mol C}_2\\text{H}_2}\\times\\dfrac{2\\ \\cancel{\\text{mol CH}_4}}{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}\\times\\dfrac{[[chemistry.molar_mass_ch4]]\\ \\text{g CH}_4}{1\\ \\cancel{\\text{mol CH}_4}}=[[worked.titan_ch4_g]]\\ \\text{g CH}_4\\end{gathered}"
       }
     },
     "mars": {
@@ -1013,6 +1181,20 @@
         "f1": "\\text{C}_{10}\\text{H}_{2(10)+2}=\\text{C}_{10}\\text{H}_{22}",
         "s2": "Its molar mass:",
         "f2": "10([[chemistry.atomic_weight_c]]\\ \\text{g/mol})+22([[chemistry.atomic_weight_h]]\\ \\text{g/mol})=[[chemistry.molar_mass_decane]]\\ \\text{g/mol}"
+      },
+      "red_dust": {
+        "why": "Rust is iron that has been oxidised. In fresh volcanic rock, iron is mostly Fe²⁺; exposed to water and oxygen it loses another electron and becomes Fe³⁺, the iron in Mars's red dust.",
+        "alt": "An iron ion losing one electron: Fe²⁺ in rock becomes Fe³⁺ in rust.",
+        "s1": "Find iron's oxidation number in each oxide; oxygen counts −2 and the sum is zero:",
+        "f1": "\\text{FeO}:\\ x+(-2)=0\\Rightarrow x=+2\\qquad\\text{Fe}_2\\text{O}_3:\\ 2x+3(-2)=0\\Rightarrow x=+3",
+        "s2": "From +2 to +3 is a loss of one electron per iron: the iron is oxidised.",
+        "f2": "\\text{Fe}^{2+}\\longrightarrow\\text{Fe}^{3+}+e^-"
+      },
+      "hematite": {
+        "why": "Hematite often forms in water, so finding it in small round grains told the rover team that water once soaked these rocks.",
+        "alt": "A bar for the mass of hematite, Fe₂O₃: about seven-tenths iron and three-tenths oxygen.",
+        "s1": "How much of hematite's mass is iron?",
+        "f1": "\\dfrac{2\\times[[chemistry.atomic_weight_fe]]\\ \\cancel{\\text{g/mol}}}{[[chemistry.molar_mass_fe2o3]]\\ \\cancel{\\text{g/mol}}}\\times100\\ \\%=[[worked.fe2o3_fe_pct]]\\ \\%"
       }
     },
     "venus": {
@@ -1143,6 +1325,13 @@
         "f1": "\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}(s)\\longrightarrow12\\,\\text{C}(s)+11\\,\\text{H}_2\\text{O}",
         "s2": "Carbon left from the example sugar, 12 mol of C per mol of sucrose:",
         "f2": "[[examples.sugar_g]]\\ \\cancel{\\text{g sucrose}}\\times\\dfrac{1\\ \\cancel{\\text{mol sucrose}}}{[[chemistry.molar_mass_sucrose]]\\ \\cancel{\\text{g sucrose}}}\\times\\dfrac{12\\ \\cancel{\\text{mol C}}}{1\\ \\cancel{\\text{mol sucrose}}}\\times\\dfrac{[[chemistry.atomic_weight_c]]\\ \\text{g C}}{1\\ \\cancel{\\text{mol C}}}=[[worked.char_c_g]]\\ \\text{g C}"
+      },
+      "e_clo4": {
+        "why": "A standard reduction potential says how strongly a substance pulls in electrons. Perchlorate's is high, close to oxygen's, so it can oxidise iron(II), but in cold, dry Martian soil the reaction is very slow.",
+        "alt": "A short scale of reduction potentials with perchlorate above iron(III); the gap between them is the cell potential.",
+        "s1": "Pair it with iron(II) being oxidised; the cell potential is the difference:",
+        "f1": "E^\\circ_{\\text{cell}}=E^\\circ_{\\text{ClO}_4^-}-E^\\circ_{\\text{Fe}^{3+}}=[[chemistry.e_clo4]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.clo4_fe_cell]]\\ \\text{V}",
+        "s2": "A positive cell potential means the reaction can happen on its own; it does not say how fast."
       }
     },
     "bennu": {
@@ -1151,6 +1340,91 @@
         "alt": "A grid of 20 squares for the protein amino acids, 14 filled in, and a row of 5 squares for the nucleobases, all filled.",
         "s1": "The share of the 20 protein amino acids that were found:",
         "f1": "\\dfrac{[[bennu.protein_amino_acids]]\\ \\cancel{\\text{amino acids}}}{20\\ \\cancel{\\text{amino acids}}}\\times100\\ \\%=[[worked.bennu_protein_pct]]\\ \\%"
+      }
+    },
+    "ganymede": {
+      "h2o2_why_poles": {
+        "why": "Same ice, same radiation, different map: Ganymede's magnetic field decides where the particles land, and so where the oxidants are made.",
+        "alt": "Ganymede with its polar caps shaded poleward of the peroxide boundary, and the equator clear.",
+        "s1": "What share of a sphere's surface lies poleward of a latitude, north and south together?",
+        "f1": "1-\\sin\\varphi=1-\\sin[[ganymede.h2o2_latitude]]^\\circ\\ \\rightarrow\\ [[worked.ganymede_polar_share]]\\ \\%",
+        "s2": "Compared with Europa's peroxide:",
+        "f2": "\\dfrac{[[europa.h2o2_abundance]]\\ \\cancel{\\%}}{[[ganymede.h2o2_abundance]]\\ \\cancel{\\%}}=[[worked.europa_over_ganymede]]"
+      }
+    },
+    "io": {
+      "so2_share": {
+        "why": "Io's air is made by its volcanoes and by SO₂ frost turning to gas in sunlight. SO₂ holds sulfur at +4.",
+        "alt": "A bar for Io's atmosphere: about nine-tenths sulfur dioxide, the rest other gases.",
+        "s1": "Sulfur's oxidation number in SO₂:",
+        "f1": "x+2(-2)=0\\Rightarrow x=+4",
+        "s2": "Molar mass of SO₂:",
+        "f2": "[[chemistry.atomic_weight_s]]\\ \\text{g/mol}+2([[chemistry.atomic_weight_o]]\\ \\text{g/mol})=[[chemistry.molar_mass_so2]]\\ \\text{g/mol}"
+      },
+      "sulfur_states": {
+        "why": "Io shows one element in five oxidation states, from the core to the sky. Reading them is the core skill of this lesson.",
+        "alt": "A number line of sulfur's oxidation numbers from −2 to +6, with FeS, S₈, SO, SO₂ and H₂SO₄ placed on it.",
+        "s1": "Each from the rules (O is −2, H is +1, Fe in FeS is +2, an element is 0, the sum equals the charge):",
+        "f1": "\\begin{gathered}\\text{FeS}:\\ +2+x=0\\Rightarrow x=-2\\qquad\\text{S}_8:\\ x=0\\qquad\\text{SO}:\\ x-2=0\\Rightarrow x=+2\\\\\\text{SO}_2:\\ x-4=0\\Rightarrow x=+4\\qquad\\text{H}_2\\text{SO}_4:\\ 2+x-8=0\\Rightarrow x=+6\\end{gathered}"
+      },
+      "so_volcano": {
+        "why": "SO glowing right over a volcano means the gas is fresh from the vent and hot enough to emit light, a direct look at volcanic chemistry from far away.",
+        "alt": "A wavelength scale from visible light into the infrared, with the SO glow marked beyond the red end.",
+        "s1": "Micrometres to nanometres:",
+        "f1": "[[io.so_wavelength]]\\ \\cancel{\\mu\\text{m}}\\times\\dfrac{1000\\ \\text{nm}}{1\\ \\cancel{\\mu\\text{m}}}=[[worked.so_nm]]\\ \\text{nm}",
+        "s2": "Visible light ends at about this wavelength, so the glow is infrared, invisible to the eye:",
+        "f2": "[[worked.so_nm]]\\ \\text{nm}>[[examples.visible_high]]\\ \\text{nm}"
+      },
+      "s2_plume": {
+        "why": "S₂ is sulfur at 0, the element. It does not last: sunlight breaks it, and the pieces join into longer sulfur chains that colour the ground red.",
+        "alt": "S₂ molecules in a plume joining into longer sulfur chains, which fall as red deposits.",
+        "s1": "Two S₂ molecules can join into S₄; sulfur stays at 0 throughout:",
+        "f1": "2\\,\\text{S}_2\\longrightarrow\\text{S}_4",
+        "s2": "No electrons move between elements here, so this is not a redox reaction: only the size of the molecules changes."
+      }
+    },
+    "titan": {
+      "methane_surface": {
+        "why": "Methane holds carbon at −4, the most reduced it can be. Sunlight high in the air breaks methane apart, and the pieces build the haze and the other hydrocarbons.",
+        "alt": "A bar for Titan's air near the surface: a thin slice of methane, the rest mostly nitrogen.",
+        "s1": "Carbon's oxidation number in methane, with hydrogen at +1:",
+        "f1": "x+4(+1)=0\\Rightarrow x=-4"
+      },
+      "h2_mole_fraction": {
+        "why": "Hydrogen is made when sunlight breaks methane and acetylene. A fixed amount in the air means it is made and lost at matching rates; where it goes is the question.",
+        "alt": "A grid of 1000 dots for molecules in Titan's air, with one dot marked as hydrogen.",
+        "s1": "As a percent:",
+        "f1": "[[titan.h2_mole_fraction]]\\times100\\ \\%=[[worked.titan_h2_pct]]\\ \\%",
+        "s2": "Compared with methane:",
+        "f2": "\\dfrac{[[titan.methane_surface]]\\ \\cancel{\\%}}{[[worked.titan_h2_pct]]\\ \\cancel{\\%}}=[[worked.titan_ch4_over_h2]]"
+      },
+      "h2_down": {
+        "why": "Hydrogen should spread evenly through the air. The measurements, put into a model, suggest it is used up at the surface, and nothing known there does that.",
+        "alt": "An arrow of hydrogen flowing down through Titan's air and stopping at the surface.",
+        "s1": "Molecules per second to moles per second:",
+        "f1": "\\dfrac{[[titan.h2_down]]\\ \\cancel{\\text{molecules}}}{1\\ \\text{s}}\\times\\dfrac{1\\ \\text{mol}}{[[constants.avogadro]]\\ \\cancel{\\text{molecules}}}=[[worked.h2_down_mol]]\\ \\text{mol/s}",
+        "s2": "And to kilograms per second:",
+        "f2": "\\dfrac{[[worked.h2_down_mol]]\\ \\cancel{\\text{mol}}}{1\\ \\text{s}}\\times\\dfrac{[[chemistry.molar_mass_h2]]\\ \\cancel{\\text{g}}}{1\\ \\cancel{\\text{mol}}}\\times\\dfrac{1\\ \\text{kg}}{1000\\ \\cancel{\\text{g}}}=[[worked.h2_down_kg]]\\ \\text{kg/s}",
+        "assume": "The flow comes from a model of the measured hydrogen, not from a measurement at the surface."
+      },
+      "acetylene_missing": {
+        "why": "Acetylene should rain down from Titan's haze and pile up. Not seeing it suggests something removes it, perhaps a reaction with hydrogen.",
+        "alt": "The acetylene molecule, H–C≡C–H, with carbon at −1.",
+        "s1": "Carbon's oxidation number in acetylene:",
+        "f1": "2x+2(+1)=0\\Rightarrow x=-1",
+        "s2": "Molar mass of acetylene:",
+        "f2": "2([[chemistry.atomic_weight_c]]\\ \\text{g/mol})+2([[chemistry.atomic_weight_h]]\\ \\text{g/mol})=[[chemistry.molar_mass_c2h2]]\\ \\text{g/mol}"
+      },
+      "acetylene_later": {
+        "why": "Science changes with better data. A conference report is not yet a peer-reviewed paper, so this stays in the \"not known yet\" column until it is checked.",
+        "alt": "The evidence on Titan's missing gases: hydrogen measured, acetylene not seen in 2010, acetylene reported in 2015, and life as one possible cause, not the likeliest.",
+        "s1": "If acetylene and hydrogen do react at the surface, the equation balances like this (atoms in = atoms out):",
+        "f1": "\\text{C}_2\\text{H}_2+3\\,\\text{H}_2\\longrightarrow2\\,\\text{CH}_4\\qquad\\text{C}:\\ 2=2\\qquad\\text{H}:\\ 2+6=8"
+      },
+      "life_caution": {
+        "why": "An idea can predict a result without being the only way to get it. At Titan's temperature, hydrogen and acetylene would need a catalyst to react; an unknown mineral could do it without any life.",
+        "alt": "The evidence on Titan's missing gases: hydrogen measured, acetylene not seen in 2010, acetylene reported in 2015, and life as one possible cause, not the likeliest.",
+        "s1": "Methane-based life on Titan has never been observed. What is measured is the hydrogen in the air; the rest is model and inference."
       }
     }
   },
