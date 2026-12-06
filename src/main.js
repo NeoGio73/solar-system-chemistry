@@ -4,25 +4,14 @@
 //   ?world=enceladus|europa start in a world (skips the start screen)
 //   ?review=1               hide the author's name (copy for double-blind review)
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { TIERS, ORDER, BENCH, ADAPT, webglAvailable, createRenderer, createPost } from './engine.js';
+import { TIERS } from './engine.js';
 import { t, val, fmt, esc, reviewMode, CONFIG } from './text.js';
-import { makeStars, makeClipPlanes, createLabels, loadMaps } from './common.js';
+import { loadMaps } from './common.js';
 import { createEnceladus } from './enceladus.js';
 import { createEuropa } from './europa.js';
-import { explainHTML } from './explain.js';
 import { sound, loadRecordings } from './sound.js';
 import { createSeafloor, createIceOcean, createSpray } from './closeup.js';
-
-const $ = (id) => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// ---------------------------------------------------------------- preferences (graphics only; nothing about the student)
-function loadPrefs() { try { return JSON.parse(localStorage.getItem(CONFIG.storage_key)) || {}; } catch (e) { return {}; } }
-function savePrefs(p) { try { localStorage.setItem(CONFIG.storage_key, JSON.stringify(p)); } catch (e) { /* storage blocked: fine */ } }
-const prefs = loadPrefs();
+import { createShell, $, reducedMotion } from './shell.js';
 
 // ---------------------------------------------------------------- static text
 document.title = CONFIG.title;
@@ -44,60 +33,28 @@ $('scale-tag').title = t('view.not_to_scale_note');
 $('world-pick').setAttribute('aria-label', t('top.world'));
 $('view-controls').setAttribute('aria-label', t('view.controls'));
 
-if (!webglAvailable()) {
-  $('fallback-text').textContent = t('start.no_webgl');
-  $('fallback').hidden = false;
-  $('start').hidden = true;
-  throw new Error('WebGL not available');
-}
-
-// ---------------------------------------------------------------- 3D setup
-const viewport = $('viewport');
-const renderer = createRenderer($('gl'));
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 2000);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.enablePan = false;
-controls.minDistance = 1.8;
-controls.maxDistance = 9;
-const SUN = new THREE.Vector3(6, 1.5, 2.4).normalize();
-const sunLight = new THREE.DirectionalLight(0xfff6ea, 2.6);
-sunLight.position.copy(SUN).multiplyScalar(50);
-scene.add(sunLight, new THREE.HemisphereLight(0x9fb8d0, 0x101418, 0.16));
-const planes = makeClipPlanes();
-const post = createPost(renderer, scene, camera);
-const labels = createLabels($('labels'), camera);
-
-viewport.tabIndex = 0;
-viewport.setAttribute('role', 'img');
-viewport.setAttribute('aria-label', t('view.rotate_help'));
-viewport.addEventListener('keydown', (e) => {
-  const off = camera.position.clone().sub(controls.target);
-  const step = 0.08;
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') off.applyAxisAngle(new THREE.Vector3(0, 1, 0), e.key === 'ArrowLeft' ? -step : step);
-  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-    const axis = new THREE.Vector3().crossVectors(off, camera.up).normalize();
-    off.applyAxisAngle(axis, e.key === 'ArrowUp' ? step : -step);
-  } else if (e.key === '+' || e.key === '=') off.multiplyScalar(0.92);
-  else if (e.key === '-' || e.key === '_') off.multiplyScalar(1.08);
-  else return;
-  e.preventDefault();
-  off.setLength(THREE.MathUtils.clamp(off.length(), controls.minDistance, controls.maxDistance));
-  camera.position.copy(controls.target).add(off);
-  controls.update();
-});
-
 // ---------------------------------------------------------------- state
 const view = { cut: false, labels: true, plume: true, field: true, ocean: true, paused: reducedMotion, sound: false };
 const samples = [];
-let worldKey = 'enceladus', world = null, stars = null;
-let tierKey = null, auto = true, renderScale = 1, busy = false, maps = null;
-let started = false;
+let worldKey = 'enceladus', world = null, maps = null;
+
+// ---------------------------------------------------------------- the shared stage, tiers, loop and close-ups
+const shell = createShell({
+  view, worlds: ['enceladus', 'europa'],
+  worldName: (k) => t(`worlds.${k}.name`),
+  worldKey: () => worldKey, world: () => world,
+  loadTierMaps: async (key) => { maps = await loadMaps(key); },
+  buildWorld: (k, keep) => buildWorld(k, keep),
+  onStart: (k) => enterWorld(k),
+  enterWorld: (k) => enterWorld(k),
+  describe: () => describe(),
+  onFrame,
+});
+const { scene, camera, controls, SUN, planes, labels } = shell;
 
 // ---------------------------------------------------------------- worlds
 function buildWorld(key, keepCamera) {
-  const T = TIERS[tierKey];
+  const T = TIERS[shell.tierKey];
   if (!world) keepCamera = false;
   if (world) { scene.remove(world.root); world.dispose(); }
   labels.clear();
@@ -141,138 +98,6 @@ function addLabels() {
   }
 }
 
-// ---------------------------------------------------------------- tiers (method from Daughter, CHM1025 repository)
-function applySize() {
-  const T = TIERS[tierKey];
-  const w = viewport.clientWidth, h = viewport.clientHeight;
-  const pr = Math.min(devicePixelRatio, T.maxDpr) * renderScale;
-  renderer.setPixelRatio(pr);
-  renderer.setSize(w, h, false);
-  camera.aspect = w / Math.max(1, h);
-  if (!started && w > 900) camera.setViewOffset(w, h, -w * 0.2, 0, w, h); else camera.clearViewOffset();
-  camera.updateProjectionMatrix();
-  post.resize(w, h, pr);
-  if (stars) stars.material.uniforms.uScale.value = pr;
-}
-new ResizeObserver(() => tierKey && applySize()).observe(viewport);
-
-async function setTier(key) {
-  if (busy) return;
-  busy = true;
-  // the surface maps for this tier are loaded the first time it is used
-  maps = await loadMaps(key);
-  const T = TIERS[key];
-  tierKey = key;
-  renderScale = T.scale;
-  if (stars) { scene.remove(stars); stars.geometry.dispose(); stars.material.dispose(); }
-  stars = makeStars(T.stars); scene.add(stars);
-  buildWorld(worldKey, true);
-  post.build(T);
-  applySize();
-  refreshTierButtons();
-  busy = false;
-}
-
-function refreshTierButtons() {
-  for (const id of ['tier-bar-start', 'tier-bar-run']) {
-    const bar = $(id);
-    bar.setAttribute('aria-label', t('top.graphics'));
-    if (!bar.childElementCount) {
-      for (const k of ['auto', 'ultra', 'high', 'medium', 'low']) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.dataset.tier = k;
-        b.textContent = k === 'auto' ? t('start.auto') : t('tiers.' + k);
-        b.addEventListener('click', () => pickTier(k));
-        bar.append(b);
-      }
-    }
-    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(auto ? b.dataset.tier === 'auto' : b.dataset.tier === tierKey)));
-  }
-  $('run-status').textContent = statusText;
-}
-
-let statusText = '';
-function setStatus(s) {
-  statusText = s;
-  const shown = pendingStart ? `${s} ${t('start.queued', { world: t(`worlds.${pendingStart}.name`) })}` : s;
-  $('start-status').textContent = shown; $('run-status').textContent = s;
-}
-
-function pickTier(k) {
-  if (k === 'auto') {
-    auto = true; savePrefs({ ...prefs, tier: 'auto' });
-    setTier('medium').then(() => runBenchmark(false));
-    return;
-  }
-  auto = false; savePrefs({ ...prefs, tier: k });
-  setTier(k);
-  setStatus(t('start.status_chosen', { tier: t('tiers.' + k) }));
-}
-
-const frameTimes = [];
-let benchmarking = false;
-async function measure(frames) {
-  // a page in a background tab or a hidden window draws few or no frames; wait until it can be seen
-  while (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
-  frameTimes.length = 0;
-  benchmarking = true;
-  const t0 = performance.now();
-  while (frameTimes.length < frames) {
-    if (performance.now() - t0 > BENCH.timeout) break;
-    await sleep(50);
-  }
-  benchmarking = false;
-  // A slow device may not reach 90 frames in the time allowed; its first frames are enough to show it is slow.
-  // (Daughter gives up here; this tool uses what it has, so a weak Chromebook still drops to Low.)
-  if (frameTimes.length < BENCH.minFrames) return null;
-  const s = [...frameTimes].sort((a, b) => a - b);
-  return s[Math.floor(s.length * 0.5)] * 0.5 + s.reduce((a, b) => a + b, 0) / s.length * 0.5;
-}
-
-// While the first world loads and the graphics are checked, the world buttons still take a click: the choice is
-// marked and announced, and the world opens as soon as the check is done (no click is lost, none is needed twice).
-let startLocked = true, pendingStart = null;
-function lockStart(locked) {
-  startLocked = locked;
-  if (locked) setStatus(t('start.checking'));
-  else if (pendingStart) { const k = pendingStart; pendingStart = null; start(k); }
-}
-function chooseStart(k) {
-  if (!startLocked) { start(k); return; }
-  pendingStart = k;
-  for (const b of $('start-worlds').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.world === k));
-  setStatus(statusText);
-}
-
-async function runBenchmark(first) {
-  if (first) lockStart(true);
-  setStatus(t('start.status_measuring', { tier: t('tiers.' + tierKey) }));
-  await sleep(600);
-  let ms = await measure(BENCH.frames);
-  if (ms !== null && ms < BENCH.fast) {
-    // fast: try each higher tier in turn, keeping it only if it stays fast
-    while (ORDER.indexOf(tierKey) < ORDER.length - 1) {
-      const prev = tierKey;
-      await setTier(ORDER[ORDER.indexOf(tierKey) + 1]);
-      await sleep(800);
-      const ms2 = await measure(BENCH.frames);
-      if (ms2 === null || ms2 > BENCH.keepHigh) { await setTier(prev); break; }
-      ms = ms2;
-      if (ms2 >= BENCH.fast) break;
-    }
-  } else if (ms !== null && ms > BENCH.slow && ORDER.indexOf(tierKey) > 0) {
-    await setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
-    await sleep(800);
-    const ms2 = await measure(BENCH.frames);   // report the speed of the tier it settled on
-    if (ms2 !== null) ms = ms2;
-  }
-  setStatus(ms === null
-    ? t('start.status_unmeasured', { tier: t('tiers.' + tierKey) })
-    : t('start.status_result', { tier: t('tiers.' + tierKey), fps: Math.round(1000 / ms) }));
-  refreshTierButtons();
-  lockStart(false);
-}
-
 // ---------------------------------------------------------------- top bar and view controls
 function worldButtons() {
   const pick = $('world-pick');
@@ -290,39 +115,27 @@ function worldButtons() {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn primary'; b.dataset.world = k;
       b.innerHTML = `<span class="w">${esc(t(`worlds.${k}.name`))}</span><span class="h">${esc(t(`worlds.${k}.pick`))}</span>`;
-      b.addEventListener('click', () => chooseStart(k));
+      b.addEventListener('click', () => shell.chooseStart(k));
       sw.append(b);
     }
   }
 }
 
-function toggle(label, key, onChange) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = label;
-  b.setAttribute('aria-pressed', String(view[key]));
-  b.addEventListener('click', () => {
-    view[key] = !view[key];
-    b.setAttribute('aria-pressed', String(view[key]));
-    onChange && onChange(view[key]);
-    describe();
-  });
-  return b;
-}
 
 function viewControls() {
   const box = $('view-controls');
   box.innerHTML = '';
-  box.append(toggle(t('view.cutaway'), 'cut', (on) => world.setCut(on)));
-  box.append(toggle(t('view.labels'), 'labels'));
-  if (worldKey === 'enceladus') box.append(toggle(t('view.plume'), 'plume', (on) => { world.setPlume(on); sound.plume(on); }));
+  box.append(shell.toggle(t('view.cutaway'), 'cut', (on) => world.setCut(on)));
+  box.append(shell.toggle(t('view.labels'), 'labels'));
+  if (worldKey === 'enceladus') box.append(shell.toggle(t('view.plume'), 'plume', (on) => { world.setPlume(on); sound.plume(on); }));
   else {
-    box.append(toggle(t('view.field'), 'field', (on) => world.setField(on)));
+    box.append(shell.toggle(t('view.field'), 'field', (on) => world.setField(on)));
     box.append(insideGroup('view'));
   }
   // a toggle chip like the others: a fixed label, ticked (aria-pressed) while motion is paused
-  box.append(toggle(t('view.pause'), 'paused'));
+  box.append(shell.toggle(t('view.pause'), 'paused'));
   // sound starts off every time; the About box and the Listen card say what is real and what is mood
-  const snd = toggle(t('view.sound'), 'sound', (on) => { sound.set(on); if (on) { sound.setWorld(worldKey); sound.plume(view.plume); } renderListen(); });
+  const snd = shell.toggle(t('view.sound'), 'sound', (on) => { sound.set(on); if (on) { sound.setWorld(worldKey); sound.plume(view.plume); } renderListen(); });
   snd.title = t('view.sound_note');
   box.append(snd);
 }
@@ -359,50 +172,12 @@ function setInside(isOcean) {
   describe();
 }
 
+
 // ---------------------------------------------------------------- panel
 function tabs() {
-  const list = $('tabs');
-  list.innerHTML = '';
-  const defs = [['data', t('panel.tabs.data')], ['samples', worldKey === 'enceladus' ? t('panel.tabs.samples') : t('panel.tabs.try')], ['describe', t('panel.tabs.describe')]];
-  const btns = defs.map(([id, label], i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `tab-btn-${id}`; b.textContent = label;
-    b.setAttribute('aria-controls', `tab-${id}`);
-    $(`tab-${id}`).setAttribute('aria-labelledby', b.id);
-    b.addEventListener('click', () => select(i));
-    b.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        const j = (i + (e.key === 'ArrowRight' ? 1 : defs.length - 1)) % defs.length;
-        select(j); btns[j].focus();
-      }
-    });
-    list.append(b);
-    return b;
-  });
-  function select(i) {
-    btns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; $(`tab-${defs[j][0]}`).hidden = i !== j; });
-  }
-  select(0);
+  shell.makeTabs([['data', t('panel.tabs.data')], ['samples', worldKey === 'enceladus' ? t('panel.tabs.samples') : t('panel.tabs.try')], ['describe', t('panel.tabs.describe')]]);
 }
-
-function card(title, valuePath, text) {
-  const v = val(valuePath);
-  const el = document.createElement('div');
-  el.className = 'card';
-  el.innerHTML = `<h3>${esc(title)}</h3>` + (text ? `<p class="txt">${esc(text)}</p>` : `<p class="val">${esc(fmt(v))}</p>`);
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'src'; b.textContent = t('panel.show_source');
-  b.addEventListener('click', () => showSource(title, valuePath, v));
-  el.append(b);
-  return el;
-}
-
-function showSource(title, path, v) {
-  $('dlg-source-title').textContent = title;
-  $('source-body').innerHTML = explainHTML(path, v);
-  $('source-body').scrollTop = 0;
-  $('dlg-source').showModal();
-}
+const card = (title, path, text) => shell.card(title, path, text);
 
 function renderData() {
   const box = $('tab-data');
@@ -580,14 +355,12 @@ function about() {
     + para([t('about.maps'), t('about.sound'), made, t('about.ai'), t('about.licence')]) + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
-$('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg-graphics').showModal(); });
 
 // ---------------------------------------------------------------- close-ups of the boundaries inside a moon
 // A button sits on the cut face at a boundary while the cutaway is open. It flies the camera in and opens a
 // close-up drawn at the scale of molecules, with its evidence and its chemistry. Enceladus has two (the seafloor,
 // and the crack where the spray starts); Europa has its ice–ocean boundary (only while the ocean is shown).
 const minus = (x) => String(x).replace('-', '−');
-const shape = (svg) => `<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">${svg}</svg>`;
 const ZOOMS = {
   enceladus: [{
     anchor: 'seafloor', normal: 'seafloorNormal', when: () => true, path: 'enceladus.seafloor',
@@ -641,94 +414,19 @@ const ZOOMS = {
   }],
 };
 // one button per close-up, shown on the cut face of its own world
-for (const list of Object.values(ZOOMS)) for (const z of list) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'hotspot'; b.hidden = true; b.textContent = t(z.open);
-  b.addEventListener('click', () => openZoom(z));
-  viewport.append(b); z.button = b;
-}
-const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.Vector3();
-let zoomOpen = false, closeup = null, fly = null, saved = null, lastZoom = null;
-function updateHotspot() {
-  const A = world && world.anchors;
-  for (const [key, list] of Object.entries(ZOOMS)) for (const z of list) {
-    let show = started && !zoomOpen && view.cut && key === worldKey && !!A && !!A[z.anchor] && z.when();
-    if (show) {
-      A[z.anchor](hsPos); A[z.normal](hsN);
-      if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
-      hsPos.project(camera);
-      if (hsPos.z > 1 || Math.abs(hsPos.x) > 1 || Math.abs(hsPos.y) > 1) show = false;
-    }
-    z.button.hidden = !show;
-    if (show) {
-      // the ring sits on the point; near the right edge the text goes to the ring's left, so it stays in view
-      const W = viewport.clientWidth, x = (hsPos.x + 1) / 2 * W;
-      z.button.classList.toggle('flip', x - 13.5 + z.button.offsetWidth > W - 6);
-      z.button.style.left = x.toFixed(1) + 'px';
-      z.button.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px';
-    }
-  }
-}
-// what the 3D labels must not cover: the corner text, the view controls when they sit on the scene, and the
-// close-up buttons, as rectangles in the view's own pixels
-const AVOID = ['.world-title', '#scale-tag', '#map-credit', '#view-controls'].map((q) => document.querySelector(q));
-function labelAvoid() {
-  const v = viewport.getBoundingClientRect(), out = [];
-  const add = (el) => {
-    if (!el || el.hidden || !el.offsetParent || !el.textContent.trim()) return;
-    const r = el.getBoundingClientRect();
-    if (r.width && r.height && r.bottom > v.top && r.top < v.bottom) out.push({ x: r.left - v.left, y: r.top - v.top, r: r.right - v.left, b: r.bottom - v.top });
-  };
-  AVOID.forEach(add);
-  for (const list of Object.values(ZOOMS)) for (const z of list) add(z.button);
-  return out;
-}
-function flyTo(pos, target, seconds, done) {
-  if (reducedMotion || seconds <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); done && done(); return; }
-  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), s0: performance.now(), d: seconds * 1000, done };
-}
-function stepFly() {
-  if (!fly) return;
-  const k = Math.min(1, (performance.now() - fly.s0) / fly.d), e = k * k * (3 - 2 * k);
-  camera.position.lerpVectors(fly.p0, fly.p1, e);
-  controls.target.lerpVectors(fly.t0, fly.t1, e);
-  if (k >= 1) { const d = fly.done; fly = null; d && d(); }
-}
-function openZoom(z) {
-  if (zoomOpen || !world || !world.anchors[z.anchor]) return;
-  zoomOpen = true; lastZoom = z; z.button.hidden = true;
-  saved = { pos: camera.position.clone(), target: controls.target.clone(), min: controls.minDistance };
-  controls.minDistance = 0.4;
-  const pt = new THREE.Vector3(); world.anchors[z.anchor](pt);
-  flyTo(pt.clone().add(new THREE.Vector3(...z.offset)), pt, 1.2, () => showZoom(z));
-}
-function showZoom(z) {
-  const vars = z.vars();
-  $('dlg-zoom-title').textContent = t(z.title);
-  const ev = ([k, kind]) => `<li><span class="ev-tag ev-${kind}">${esc(t('zoom.' + kind))}</span> ${esc(t(`explain.${z.path}.${k}`, vars))}</li>`;
-  $('zoom-body').innerHTML =
-    `<div class="zoom-stage" tabindex="0" role="group" aria-label="${esc(t(z.title))}"><canvas id="zoom-canvas" role="img" aria-label="${esc(t(z.describe))}"></canvas></div>`
-    + `<p class="small muted zoom-swipe">${esc(t('zoom.swipe'))}</p>`
-    + `<div class="zoom-row"><button type="button" class="btn" id="zoom-play"></button><p class="small muted">${esc(t(z.scale))}</p></div>`
-    + `<ul class="zoom-legend">${z.legend.map(([svg, key]) => `<li>${shape(svg)}${esc(t(key))}</li>`).join('')}</ul>`
-    + `<h3 class="ex-head">${esc(t('zoom.evidence_head'))}</h3><ul class="zoom-evidence">${z.evidence.map(ev).join('')}</ul>`
-    + `<div class="exbox zoom-explain">${explainHTML(z.path, val(z.path), vars)}</div>`;
-  closeup = z.create($('zoom-canvas'), vars, reducedMotion || view.paused);
-  const play = $('zoom-play');
-  const setPlay = () => { play.textContent = closeup.running ? t('zoom.pause') : t('zoom.play'); };
-  play.addEventListener('click', () => { closeup.running ? closeup.pause() : closeup.play(); setPlay(); });
-  setPlay();
-  $('dlg-zoom').showModal();
+for (const [key, list] of Object.entries(ZOOMS)) for (const z of list) {
+  shell.addZoom({
+    anchor: z.anchor, normal: z.normal, offset: z.offset, label: t(z.open),
+    visible: () => view.cut && key === worldKey && z.when(),
+    show() {
+      const vars = z.vars();
+      const canvas = shell.zoomBody({ title: t(z.title), describe: t(z.describe), scale: t(z.scale), path: z.path, vars,
+        evidence: z.evidence, legend: z.legend.map(([svg, k]) => [svg, t(k)]) });
+      return z.create(canvas, vars, reducedMotion || view.paused);
+    },
+  });
 }
 $('dlg-zoom-close').textContent = t('zoom.close');
-$('dlg-zoom').addEventListener('close', () => {
-  if (closeup) { closeup.dispose(); closeup = null; }
-  $('zoom-body').innerHTML = '';
-  if (saved) {
-    const s = saved; saved = null;
-    flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; if (lastZoom) { updateHotspot(); lastZoom.button.focus(); } });
-  } else zoomOpen = false;
-});
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {
@@ -744,30 +442,10 @@ function enterWorld(k) {
   describe();
 }
 
-function start(k) {
-  started = true;
-  document.body.classList.remove('starting');
-  $('start').hidden = true;
-  applySize();
-  enterWorld(k);
-  $('world-name').tabIndex = -1;
-  $('world-name').focus();
-}
-
-// ---------------------------------------------------------------- loop
-const timer = new THREE.Timer();
+// ---------------------------------------------------------------- per-frame extras: sound and the Europa clock
 const camDir = new THREE.Vector3(), sndPos = new THREE.Vector3(), sndDir = new THREE.Vector3();
-timer.connect(document);
-let fpsAcc = 0, fpsN = 0, fps = 0, lowSince = 0, clockT = 0;
-function frame(ts) {
-  timer.update(ts);
-  const dt = Math.min(timer.getDelta(), 0.1);
-  if (benchmarking && !document.hidden) frameTimes.push(dt * 1000);
-  stepFly();
-  controls.update();
-  const moving = !view.paused || !started;
-  if (!world) return;
-  world.update(dt, moving, renderer.getPixelRatio());
+let clockT = 0;
+function onFrame(dt) {
   if (view.sound) {
     // the listener rides with the camera; the hiss sits at the cracks, the hum at Europa
     camera.getWorldDirection(camDir);
@@ -775,45 +453,10 @@ function frame(ts) {
     if (world.anchors.stripes) { world.anchors.stripes(sndPos); world.anchors.stripesNormal(sndDir); sound.placeHiss(sndPos.toArray(), sndDir.toArray()); }
     if (world.swing) { sound.field(world.swing(), world.fieldShown()); sound.placeHum([0, 0, 0]); }
   }
-  if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
-  updateHotspot();
-  labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight, labelAvoid());
-  post.render();
-
-  // in Auto, lower the render scale, then the tier, if the frame rate stays low
-  fpsAcc += dt; fpsN++;
-  if (fpsAcc > 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
-  if (auto && started && !benchmarking && !busy) {
-    if (fps > 0 && fps < ADAPT.fps) lowSince += dt; else lowSince = 0;
-    if (lowSince > ADAPT.seconds) {
-      lowSince = 0;
-      const T = TIERS[tierKey];
-      if (renderScale - ADAPT.step >= T.minScale - 1e-6) { renderScale -= ADAPT.step; applySize(); }
-      else if (ORDER.indexOf(tierKey) > 0) setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
-    }
-  }
   clockT -= dt;
   if (clockT < 0) { clockT = 0.25; updateClock(); }
 }
 
 // ---------------------------------------------------------------- go
-const urlTier = TIERS[params.get('tier')] ? params.get('tier') : null;
-const savedTier = TIERS[prefs.tier] ? prefs.tier : null;
-const startTier = urlTier || savedTier || 'medium';
-auto = !urlTier && !savedTier;
-const urlWorld = ['enceladus', 'europa'].includes(params.get('world')) ? params.get('world') : null;
-
 worldButtons();
-renderer.setAnimationLoop(frame);
-setStatus(t('start.checking'));   // the world buttons take a click from now on (see chooseStart)
-setTier(startTier).then(() => {
-  refreshTierButtons();
-  if (urlWorld) { startLocked = false; pendingStart = null; start(urlWorld); }
-  else if (auto) runBenchmark(true);
-  else { setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) })); lockStart(false); }
-  window.__ssc.ready = true;
-});
-
-// for automated checks
-window.__ssc = { setTier, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, ready: false,
-  get tier() { return tierKey; }, get fps() { return fps; }, get realMaps() { return !!(world && world.realMap); } };
+shell.run();

@@ -6,31 +6,20 @@
 //   ?world=venus|mars|earth|enceladus  start in a world (skips the start screen)
 //   ?level=organic                  the organic-chemistry level (default: intro); never stored
 //   ?review=1                       hide the author's name (copy for double-blind review)
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { TIERS, ORDER, BENCH, ADAPT, webglAvailable, createRenderer, createPost } from './engine.js';
+import { TIERS } from './engine.js';
 import { t, val, fmt, esc, numText, reviewMode, CONFIG } from './text.js';
-import { makeStars, makeClipPlanes, createLabels, loadMaps } from './common.js';
+import { loadMaps } from './common.js';
 import { createEnceladus } from './enceladus.js';
 import { createVenus, createMars, createEarth } from './planets.js';
-import { explainHTML } from './explain.js';
 import { ladderSVG } from './ladder.js';
 import { createDroplet } from './droplet.js';
+import { createShell, $, params, reducedMotion } from './shell.js';
 
-const $ = (id) => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WORLDS = ['venus', 'mars', 'earth', 'enceladus'];
 const A = (k, vars) => t('acids.' + k, vars);
 
 // the level comes from the address only; nothing about the student is kept
 let level = params.get('level') === 'organic' ? 'organic' : 'intro';
-
-// ---------------------------------------------------------------- preferences (graphics only)
-function loadPrefs() { try { return JSON.parse(localStorage.getItem(CONFIG.storage_key)) || {}; } catch (e) { return {}; } }
-function savePrefs(p) { try { localStorage.setItem(CONFIG.storage_key, JSON.stringify(p)); } catch (e) { /* storage blocked: fine */ } }
-const prefs = loadPrefs();
 
 // ---------------------------------------------------------------- static text
 document.title = `${A('title')} · ${CONFIG.title}`;
@@ -62,7 +51,7 @@ function setLevel(k) {
   if (k === 'organic') u.searchParams.set('level', 'organic'); else u.searchParams.delete('level');
   try { history.replaceState(null, '', u); } catch (e) { /* a page opened from a folder may refuse: fine */ }
   levelButtons();
-  if (started) { renderData(); renderLadder(); describe(); }
+  if (shell.started) { renderData(); renderLadder(); describe(); }
 }
 function levelButtons() {
   for (const id of ['level-start', 'level-top']) {
@@ -82,61 +71,29 @@ function levelButtons() {
   $('btn-prelab').href = prelabHref(); $('start-prelab').href = prelabHref();
 }
 
-if (!webglAvailable()) {
-  $('fallback-text').textContent = t('start.no_webgl');
-  $('fallback').hidden = false;
-  $('start').hidden = true;
-  throw new Error('WebGL not available');
-}
-
-// ---------------------------------------------------------------- 3D setup
-const viewport = $('viewport');
-const renderer = createRenderer($('gl'));
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 2000);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.enablePan = false;
-controls.minDistance = 1.8;
-controls.maxDistance = 9;
-const SUN = new THREE.Vector3(6, 1.5, 2.4).normalize();
-const sunLight = new THREE.DirectionalLight(0xfff6ea, 2.6);
-sunLight.position.copy(SUN).multiplyScalar(50);
-scene.add(sunLight, new THREE.HemisphereLight(0x9fb8d0, 0x101418, 0.22));
-const planes = makeClipPlanes();
-const post = createPost(renderer, scene, camera);
-const labels = createLabels($('labels'), camera);
-
-viewport.tabIndex = 0;
-viewport.setAttribute('role', 'img');
-viewport.setAttribute('aria-label', t('view.rotate_help'));
-viewport.addEventListener('keydown', (e) => {
-  const off = camera.position.clone().sub(controls.target);
-  const step = 0.08;
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') off.applyAxisAngle(new THREE.Vector3(0, 1, 0), e.key === 'ArrowLeft' ? -step : step);
-  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-    const axis = new THREE.Vector3().crossVectors(off, camera.up).normalize();
-    off.applyAxisAngle(axis, e.key === 'ArrowUp' ? step : -step);
-  } else if (e.key === '+' || e.key === '=') off.multiplyScalar(0.92);
-  else if (e.key === '-' || e.key === '_') off.multiplyScalar(1.08);
-  else return;
-  e.preventDefault();
-  off.setLength(THREE.MathUtils.clamp(off.length(), controls.minDistance, controls.maxDistance));
-  camera.position.copy(controls.target).add(off);
-  controls.update();
-});
-
 // ---------------------------------------------------------------- state
 const view = { cut: false, labels: true, plume: true, paused: reducedMotion };
-let worldKey = 'venus', world = null, stars = null;
-let tierKey = null, auto = true, renderScale = 1, busy = false, maps = null, oceanMaps = null;
-let started = false;
+let worldKey = 'venus', world = null, maps = null, oceanMaps = null;
 // the numbered procedure: which steps are done in this visit (kept in memory only)
 const done = { s1: false, s2: false, s3: false, s4: false, s5: false, s6: false };
 
+// ---------------------------------------------------------------- the shared stage, tiers, loop and close-ups
+const shell = createShell({
+  view, worlds: WORLDS, hemi: 0.22,
+  worldName: (k) => A(`worlds.${k}.name`),
+  worldKey: () => worldKey, world: () => world,
+  // lesson 2's maps, and lesson 1's for Saturn behind Enceladus, the first time a tier is used
+  loadTierMaps: async (key) => { [maps, oceanMaps] = await Promise.all([loadMaps(key, { set: 'acids', base: '../' }), loadMaps(key, { base: '../' })]); },
+  buildWorld: (k, keep) => buildWorld(k, keep),
+  onStart: (k) => { tabs(); enterWorld(k); },
+  enterWorld: (k) => enterWorld(k),
+  describe: () => describe(),
+});
+const { scene, camera, controls, SUN, planes, labels } = shell;
+
 // ---------------------------------------------------------------- worlds
 function buildWorld(key, keepCamera) {
-  const T = TIERS[tierKey];
+  const T = TIERS[shell.tierKey];
   if (!world) keepCamera = false;
   if (world) { scene.remove(world.root); world.dispose(); }
   labels.clear();
@@ -181,132 +138,6 @@ function addLabels() {
   }
 }
 
-// ---------------------------------------------------------------- tiers (method from Daughter, CHM1025 repository)
-function applySize() {
-  const T = TIERS[tierKey];
-  const w = viewport.clientWidth, h = viewport.clientHeight;
-  const pr = Math.min(devicePixelRatio, T.maxDpr) * renderScale;
-  renderer.setPixelRatio(pr);
-  renderer.setSize(w, h, false);
-  camera.aspect = w / Math.max(1, h);
-  if (!started && w > 900) camera.setViewOffset(w, h, -w * 0.2, 0, w, h); else camera.clearViewOffset();
-  camera.updateProjectionMatrix();
-  post.resize(w, h, pr);
-  if (stars) stars.material.uniforms.uScale.value = pr;
-}
-new ResizeObserver(() => tierKey && applySize()).observe(viewport);
-
-async function setTier(key) {
-  if (busy) return;
-  busy = true;
-  // lesson 2's maps, and lesson 1's for Saturn behind Enceladus, the first time a tier is used
-  [maps, oceanMaps] = await Promise.all([loadMaps(key, { set: 'acids', base: '../' }), loadMaps(key, { base: '../' })]);
-  const T = TIERS[key];
-  tierKey = key;
-  renderScale = T.scale;
-  if (stars) { scene.remove(stars); stars.geometry.dispose(); stars.material.dispose(); }
-  stars = makeStars(T.stars); scene.add(stars);
-  buildWorld(worldKey, true);
-  post.build(T);
-  applySize();
-  refreshTierButtons();
-  busy = false;
-}
-
-function refreshTierButtons() {
-  for (const id of ['tier-bar-start', 'tier-bar-run']) {
-    const bar = $(id);
-    bar.setAttribute('aria-label', t('top.graphics'));
-    if (!bar.childElementCount) {
-      for (const k of ['auto', 'ultra', 'high', 'medium', 'low']) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.dataset.tier = k;
-        b.textContent = k === 'auto' ? t('start.auto') : t('tiers.' + k);
-        b.addEventListener('click', () => pickTier(k));
-        bar.append(b);
-      }
-    }
-    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(auto ? b.dataset.tier === 'auto' : b.dataset.tier === tierKey)));
-  }
-  $('run-status').textContent = statusText;
-}
-
-let statusText = '';
-function setStatus(s) {
-  statusText = s;
-  const shown = pendingStart ? `${s} ${t('start.queued', { world: A(`worlds.${pendingStart}.name`) })}` : s;
-  $('start-status').textContent = shown; $('run-status').textContent = s;
-}
-
-function pickTier(k) {
-  if (k === 'auto') {
-    auto = true; savePrefs({ ...prefs, tier: 'auto' });
-    setTier('medium').then(() => runBenchmark(false));
-    return;
-  }
-  auto = false; savePrefs({ ...prefs, tier: k });
-  setTier(k);
-  setStatus(t('start.status_chosen', { tier: t('tiers.' + k) }));
-}
-
-const frameTimes = [];
-let benchmarking = false;
-async function measure(frames) {
-  while (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
-  frameTimes.length = 0;
-  benchmarking = true;
-  const t0 = performance.now();
-  while (frameTimes.length < frames) {
-    if (performance.now() - t0 > BENCH.timeout) break;
-    await sleep(50);
-  }
-  benchmarking = false;
-  if (frameTimes.length < BENCH.minFrames) return null;
-  const s = [...frameTimes].sort((a, b) => a - b);
-  return s[Math.floor(s.length * 0.5)] * 0.5 + s.reduce((a, b) => a + b, 0) / s.length * 0.5;
-}
-
-let startLocked = true, pendingStart = null;
-function lockStart(locked) {
-  startLocked = locked;
-  if (locked) setStatus(t('start.checking'));
-  else if (pendingStart) { const k = pendingStart; pendingStart = null; start(k); }
-}
-function chooseStart(k) {
-  if (!startLocked) { start(k); return; }
-  pendingStart = k;
-  for (const b of $('start-worlds').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.world === k));
-  setStatus(statusText);
-}
-
-async function runBenchmark(first) {
-  if (first) lockStart(true);
-  setStatus(t('start.status_measuring', { tier: t('tiers.' + tierKey) }));
-  await sleep(600);
-  let ms = await measure(BENCH.frames);
-  if (ms !== null && ms < BENCH.fast) {
-    while (ORDER.indexOf(tierKey) < ORDER.length - 1) {
-      const prev = tierKey;
-      await setTier(ORDER[ORDER.indexOf(tierKey) + 1]);
-      await sleep(800);
-      const ms2 = await measure(BENCH.frames);
-      if (ms2 === null || ms2 > BENCH.keepHigh) { await setTier(prev); break; }
-      ms = ms2;
-      if (ms2 >= BENCH.fast) break;
-    }
-  } else if (ms !== null && ms > BENCH.slow && ORDER.indexOf(tierKey) > 0) {
-    await setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
-    await sleep(800);
-    const ms2 = await measure(BENCH.frames);
-    if (ms2 !== null) ms = ms2;
-  }
-  setStatus(ms === null
-    ? t('start.status_unmeasured', { tier: t('tiers.' + tierKey) })
-    : t('start.status_result', { tier: t('tiers.' + tierKey), fps: Math.round(1000 / ms) }));
-  refreshTierButtons();
-  lockStart(false);
-}
-
 // ---------------------------------------------------------------- top bar and view controls
 function worldButtons() {
   const pick = $('world-pick');
@@ -324,80 +155,29 @@ function worldButtons() {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn primary'; b.dataset.world = k;
       b.innerHTML = `<span class="w">${esc(A(`worlds.${k}.name`))}</span><span class="h">${esc(A(`worlds.${k}.pick`))}</span>`;
-      b.addEventListener('click', () => chooseStart(k));
+      b.addEventListener('click', () => shell.chooseStart(k));
       sw.append(b);
     }
   }
 }
 
-function toggle(label, key, onChange) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = label;
-  b.setAttribute('aria-pressed', String(view[key]));
-  b.addEventListener('click', () => {
-    view[key] = !view[key];
-    b.setAttribute('aria-pressed', String(view[key]));
-    onChange && onChange(view[key]);
-    describe();
-  });
-  return b;
-}
 
 function viewControls() {
   const box = $('view-controls');
   box.innerHTML = '';
-  if (worldKey === 'venus' || worldKey === 'enceladus') box.append(toggle(t('view.cutaway'), 'cut', (on) => { world.setCut(on); progress(); }));
-  box.append(toggle(t('view.labels'), 'labels'));
-  if (worldKey === 'enceladus') box.append(toggle(t('view.plume'), 'plume', (on) => world.setPlume(on)));
-  box.append(toggle(t('view.pause'), 'paused'));
+  if (worldKey === 'venus' || worldKey === 'enceladus') box.append(shell.toggle(t('view.cutaway'), 'cut', (on) => { world.setCut(on); progress(); }));
+  box.append(shell.toggle(t('view.labels'), 'labels'));
+  if (worldKey === 'enceladus') box.append(shell.toggle(t('view.plume'), 'plume', (on) => world.setPlume(on)));
+  box.append(shell.toggle(t('view.pause'), 'paused'));
 }
 
 // ---------------------------------------------------------------- panel
 const TABS = ['data', 'ladder', 'procedure', 'describe'];
 let selectTab = () => {};
 function tabs() {
-  const list = $('tabs');
-  list.innerHTML = '';
-  const btns = TABS.map((id, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `tab-btn-${id}`; b.textContent = A('tabs.' + id);
-    b.setAttribute('aria-controls', `tab-${id}`);
-    $(`tab-${id}`).setAttribute('aria-labelledby', b.id);
-    b.addEventListener('click', () => select(i));
-    b.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        const j = (i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length;
-        select(j); btns[j].focus();
-      }
-    });
-    list.append(b);
-    return b;
-  });
-  function select(i) {
-    btns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; $(`tab-${TABS[j]}`).hidden = i !== j; });
-    if (TABS[i] === 'ladder') { done.s6 = true; renderProcedure(); }
-  }
-  selectTab = select;
-  select(0);
+  selectTab = shell.makeTabs(TABS.map((id) => [id, A('tabs.' + id)]), (id) => { if (id === 'ladder') { done.s6 = true; renderProcedure(); } });
 }
-
-function card(title, valuePath, text, onSource) {
-  const v = val(valuePath);
-  const el = document.createElement('div');
-  el.className = 'card';
-  el.innerHTML = `<h3>${esc(title)}</h3>` + (text ? `<p class="txt">${esc(text)}</p>` : `<p class="val">${esc(fmt(v))}</p>`);
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'src'; b.textContent = t('panel.show_source');
-  b.addEventListener('click', () => { showSource(title, valuePath, v); onSource && onSource(); });
-  el.append(b);
-  return el;
-}
-function showSource(title, path, v) {
-  $('dlg-source-title').textContent = title;
-  $('source-body').innerHTML = explainHTML(path, v);
-  $('source-body').scrollTop = 0;
-  $('dlg-source').showModal();
-}
+const card = (title, path, text, onSource) => shell.card(title, path, text, onSource);
 const minus = (s) => String(s).replace(/^-/, '−');   // a true minus sign
 const num = (path) => { const v = val(path); return `${numText(v)}${v.unit ? ' ' + v.unit : ''}`; };
 const pct = (path, n = 2) => `${Number((val(path).value * 100).toPrecision(n))} %`;
@@ -501,25 +281,10 @@ function about() {
     + para([A('about.maps'), made, t('about.ai'), t('about.licence')]) + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
-$('btn-graphics').addEventListener('click', () => { refreshTierButtons(); $('dlg-graphics').showModal(); });
-
-// what the 3D labels must not cover
-const AVOID = ['.world-title', '#scale-tag', '#map-credit', '#view-controls'].map((q) => document.querySelector(q));
-function labelAvoid() {
-  const v = viewport.getBoundingClientRect(), out = [];
-  for (const el of AVOID) {
-    if (!el || el.hidden || !el.offsetParent || !el.textContent.trim()) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width && r.height && r.bottom > v.top && r.top < v.bottom) out.push({ x: r.left - v.left, y: r.top - v.top, r: r.right - v.left, b: r.bottom - v.top });
-  }
-  return out;
-}
-
 
 // ---------------------------------------------------------------- the close-up inside a Venus cloud droplet
 // A button sits on the cut face in the cloud deck while the cutaway is open. It flies the camera in and opens the
 // close-up, drawn at the scale of molecules, with its evidence and its chemistry, as lesson 1's close-ups do.
-const shape = (svg) => `<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">${svg}</svg>`;
 const ZOOM = {
   anchor: 'droplet', normal: 'dropletNormal', path: 'venus.droplet', offset: [0.25, 0.05, 0.85],
   evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_u1', 'unknown'], ['ev_u2', 'unknown']],
@@ -544,90 +309,32 @@ function zoomVars() {
     mix: { upper: mixOf('upper'), base: mixOf('base') },
   };
 }
-const hot = document.createElement('button');
-hot.type = 'button'; hot.className = 'hotspot'; hot.hidden = true; hot.textContent = A('zoom.open');
-hot.addEventListener('click', () => openZoom());
-viewport.append(hot);
-AVOID.push(hot);
-const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.Vector3();
-let zoomOpen = false, closeup = null, fly = null, saved = null;
-function updateHotspot() {
-  const An = world && world.anchors;
-  let show = started && !zoomOpen && view.cut && worldKey === 'venus' && !!An && !!An[ZOOM.anchor];
-  if (show) {
-    An[ZOOM.anchor](hsPos); An[ZOOM.normal](hsN);
-    if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
-    hsPos.project(camera);
-    if (hsPos.z > 1 || Math.abs(hsPos.x) > 1 || Math.abs(hsPos.y) > 1) show = false;
-  }
-  hot.hidden = !show;
-  if (show) {
-    const Wd = viewport.clientWidth, x = (hsPos.x + 1) / 2 * Wd;
-    hot.classList.toggle('flip', x - 13.5 + hot.offsetWidth > Wd - 6);
-    hot.style.left = x.toFixed(1) + 'px';
-    hot.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px';
-  }
-}
-function flyTo(pos, target, seconds, done) {
-  if (reducedMotion || seconds <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); done && done(); return; }
-  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), s0: performance.now(), d: seconds * 1000, done };
-}
-function stepFly() {
-  if (!fly) return;
-  const k = Math.min(1, (performance.now() - fly.s0) / fly.d), e = k * k * (3 - 2 * k);
-  camera.position.lerpVectors(fly.p0, fly.p1, e);
-  controls.target.lerpVectors(fly.t0, fly.t1, e);
-  if (k >= 1) { const d = fly.done; fly = null; d && d(); }
-}
-function openZoom() {
-  if (zoomOpen || !world || !world.anchors[ZOOM.anchor]) return;
-  zoomOpen = true; hot.hidden = true;
-  saved = { pos: camera.position.clone(), target: controls.target.clone(), min: controls.minDistance };
-  controls.minDistance = 0.4;
-  const pt = new THREE.Vector3(); world.anchors[ZOOM.anchor](pt);
-  flyTo(pt.clone().add(new THREE.Vector3(...ZOOM.offset)), pt, 1.2, showZoom);
-}
-function showZoom() {
-  const vars = zoomVars();
-  const Z = (k, v) => esc(A('zoom.' + k, v));
-  $('dlg-zoom-title').textContent = A('zoom.title');
-  const ev = ([k, kind]) => `<li><span class="ev-tag ev-${kind}">${esc(t('zoom.' + kind))}</span> ${esc(t(`explain.${ZOOM.path}.${k}`, vars))}</li>`;
-  const mixBtn = (k) => `<button type="button" class="btn" data-mix="${k}" aria-pressed="${k === 'upper'}">${Z(k, { pct: vars[k] })}</button>`;
-  $('zoom-body').innerHTML =
-    `<div class="zoom-stage" tabindex="0" role="group" aria-label="${Z('title')}"><canvas id="zoom-canvas" role="img" aria-label="${Z('describe')}"></canvas></div>`
-    + `<p class="small muted zoom-swipe">${esc(t('zoom.swipe'))}</p>`
-    + `<div class="zoom-row" role="group" aria-label="${Z('mix_label')}"><span class="small">${Z('mix_label')}</span>${mixBtn('upper')}${mixBtn('base')}</div>`
-    + `<p class="small" id="zoom-readout" aria-live="polite"></p>`
-    + `<div class="zoom-row"><button type="button" class="btn" id="zoom-play"></button><p class="small muted">${Z('scale', { d: vars.d })}</p></div>`
-    + `<ul class="zoom-legend">${ZOOM.legend.map(([svg, key]) => `<li>${shape(svg)}${Z(key)}</li>`).join('')}</ul>`
-    + `<h3 class="ex-head">${esc(t('zoom.evidence_head'))}</h3><ul class="zoom-evidence">${ZOOM.evidence.map(ev).join('')}</ul>`
-    + `<div class="exbox zoom-explain">${explainHTML(ZOOM.path, val(ZOOM.path), vars)}</div>`;
-  closeup = createDroplet($('zoom-canvas'), vars, reducedMotion || view.paused);
-  const readout = () => {
-    const k = closeup.mix;
-    $('zoom-readout').textContent = A('zoom.readout', { where: A('zoom.' + k, { pct: vars[k] }), ratio: k === 'upper' ? vars.ru : vars.rb, pairs: k === 'upper' ? vars.pu : vars.pb });
-  };
-  document.querySelectorAll('#zoom-body [data-mix]').forEach((b) => b.addEventListener('click', () => {
-    closeup.setMix(b.dataset.mix);
-    document.querySelectorAll('#zoom-body [data-mix]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+const dropletZoom = shell.addZoom({
+  anchor: ZOOM.anchor, normal: ZOOM.normal, offset: ZOOM.offset, label: A('zoom.open'),
+  visible: () => view.cut && worldKey === 'venus',
+  show() {
+    const vars = zoomVars();
+    const Z = (k, v) => esc(A('zoom.' + k, v));
+    const mixBtn = (k) => `<button type="button" class="btn" data-mix="${k}" aria-pressed="${k === 'upper'}">${Z(k, { pct: vars[k] })}</button>`;
+    const canvas = shell.zoomBody({ title: A('zoom.title'), describe: A('zoom.describe'), scale: A('zoom.scale', { d: vars.d }), path: ZOOM.path, vars,
+      evidence: ZOOM.evidence, legend: ZOOM.legend.map(([svg, k]) => [svg, A('zoom.' + k)]),
+      extra: `<div class="zoom-row" role="group" aria-label="${Z('mix_label')}"><span class="small">${Z('mix_label')}</span>${mixBtn('upper')}${mixBtn('base')}</div>`
+        + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
+    const closeup = createDroplet(canvas, vars, reducedMotion || view.paused);
+    const readout = () => {
+      const k = closeup.mix;
+      $('zoom-readout').textContent = A('zoom.readout', { where: A('zoom.' + k, { pct: vars[k] }), ratio: k === 'upper' ? vars.ru : vars.rb, pairs: k === 'upper' ? vars.pu : vars.pb });
+    };
+    document.querySelectorAll('#zoom-body [data-mix]').forEach((b) => b.addEventListener('click', () => {
+      closeup.setMix(b.dataset.mix);
+      document.querySelectorAll('#zoom-body [data-mix]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      readout();
+    }));
     readout();
-  }));
-  readout();
-  const play = $('zoom-play');
-  const setPlay = () => { play.textContent = closeup.running ? t('zoom.pause') : t('zoom.play'); };
-  play.addEventListener('click', () => { closeup.running ? closeup.pause() : closeup.play(); setPlay(); });
-  setPlay();
-  $('dlg-zoom').showModal();
-}
-$('dlg-zoom-close').textContent = A('zoom.close');
-$('dlg-zoom').addEventListener('close', () => {
-  if (closeup) { closeup.dispose(); closeup = null; }
-  $('zoom-body').innerHTML = '';
-  if (saved) {
-    const s = saved; saved = null;
-    flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; updateHotspot(); hot.focus(); });
-  } else zoomOpen = false;
+    return closeup;
+  },
 });
+$('dlg-zoom-close').textContent = A('zoom.close');
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {
@@ -639,66 +346,8 @@ function enterWorld(k) {
   progress(); describe();
 }
 
-function start(k) {
-  started = true;
-  document.body.classList.remove('starting');
-  $('start').hidden = true;
-  applySize();
-  tabs();
-  enterWorld(k);
-  $('world-name').tabIndex = -1;
-  $('world-name').focus();
-}
-
-// ---------------------------------------------------------------- loop
-const timer = new THREE.Timer();
-timer.connect(document);
-let fpsAcc = 0, fpsN = 0, fps = 0, lowSince = 0;
-function frame(ts) {
-  timer.update(ts);
-  const dt = Math.min(timer.getDelta(), 0.1);
-  if (benchmarking && !document.hidden) frameTimes.push(dt * 1000);
-  stepFly();
-  controls.update();
-  const moving = !view.paused || !started;
-  if (!world) return;
-  world.update(dt, moving, renderer.getPixelRatio());
-  if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
-  updateHotspot();
-  labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight, labelAvoid());
-  post.render();
-  fpsAcc += dt; fpsN++;
-  if (fpsAcc > 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
-  if (auto && started && !benchmarking && !busy) {
-    if (fps > 0 && fps < ADAPT.fps) lowSince += dt; else lowSince = 0;
-    if (lowSince > ADAPT.seconds) {
-      lowSince = 0;
-      const T = TIERS[tierKey];
-      if (renderScale - ADAPT.step >= T.minScale - 1e-6) { renderScale -= ADAPT.step; applySize(); }
-      else if (ORDER.indexOf(tierKey) > 0) setTier(ORDER[ORDER.indexOf(tierKey) - 1]);
-    }
-  }
-}
-
 // ---------------------------------------------------------------- go
-const urlTier = TIERS[params.get('tier')] ? params.get('tier') : null;
-const savedTier = TIERS[prefs.tier] ? prefs.tier : null;
-const startTier = urlTier || savedTier || 'medium';
-auto = !urlTier && !savedTier;
-const urlWorld = WORLDS.includes(params.get('world')) ? params.get('world') : null;
-
 worldButtons();
 levelButtons();
-renderer.setAnimationLoop(frame);
-setStatus(t('start.checking'));
-setTier(startTier).then(() => {
-  refreshTierButtons();
-  if (urlWorld) { startLocked = false; pendingStart = null; start(urlWorld); }
-  else if (auto) runBenchmark(true);
-  else { setStatus(t('start.status_chosen', { tier: t('tiers.' + tierKey) })); lockStart(false); }
-  window.__ssc.ready = true;
-});
-
-// for automated checks
-window.__ssc = { setTier, openZoom: () => openZoom(), zoomShown: () => !hot.hidden, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, done, ready: false, setLevel, selectTab: (i) => selectTab(i),
-  get tier() { return tierKey; }, get fps() { return fps; }, get realMaps() { return !!(world && world.realMap); }, get level() { return level; } };
+shell.run({ openZoom: () => dropletZoom.button.click(), zoomShown: () => !dropletZoom.button.hidden, done, setLevel, selectTab: (i) => selectTab(i),
+  get level() { return level; } });

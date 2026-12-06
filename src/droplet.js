@@ -5,25 +5,10 @@
 // vars: the most ion pairs the water allows (two water molecules per pair). Shapes and the marks on them carry the
 // meaning as well as colour. The jiggling is a picture of molecules moving, not a simulation.
 import { t } from './text.js';
+import { setup, labeller, animate } from './closeup.js';
 
-const W = 640, H = 360, N = 24;              // canvas size; acid units drawn (H₂SO₄ whole or ionised)
+const W = 640, H = 360, N = 24;              // canvas size (as in lesson 1's close-ups); acid units drawn (whole or ionised)
 const SURF = (x) => 46 + 0.00022 * (x - W / 2) ** 2;   // the droplet surface: a gentle arc near the top
-
-function setup(canvas) {
-  const ctx = canvas.getContext('2d');
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return ctx;
-}
-
-function label(ctx, text, x, y, color, align = 'left') {
-  ctx.font = '600 15px "Barlow Semi Condensed", sans-serif';
-  ctx.textAlign = align;
-  const w = ctx.measureText(text).width, x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
-  ctx.fillStyle = 'rgba(11,14,17,0.72)'; ctx.fillRect(x0 - 5, y - 15, w + 10, 21);
-  ctx.fillStyle = color; ctx.fillText(text, x, y);
-}
 
 const ACID = '#e8c64a', H3O = '#7cc4ef', WATER = '#eef4f8', DARK = '#1a1406';
 
@@ -42,7 +27,7 @@ function water(ctx, x, y) { ctx.fillStyle = WATER; ctx.beginPath(); ctx.arc(x, y
 
 /** vars.mix = { upper: { pairs, water }, base: { pairs, water } }, counts per N acid units, worked out in acids.js. */
 export function createDroplet(canvas, vars, reducedMotion) {
-  const ctx = setup(canvas);
+  const ctx = setup(canvas), label = labeller(ctx);
   let s = 11;
   const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   // fixed home spots on a loose grid below the surface, so the two mixes are easy to compare
@@ -76,23 +61,17 @@ export function createDroplet(canvas, vars, reducedMotion) {
     for (let i = 0; i < m.water; i++) {
       const p = free[i]; water(ctx, p.x + Math.sin(time * p.f + p.a) * 9, p.y + Math.cos(time * p.f + p.a) * 7);
     }
-    label(ctx, t('acids.zoom.lbl_surface'), 16, 30, '#e8c64a');
-    label(ctx, t('acids.zoom.lbl_inside'), 16, 96, '#ECE8DF');
-    label(ctx, t(m.pairs > N / 2 ? 'acids.zoom.lbl_mostly_pairs' : 'acids.zoom.lbl_mostly_acid'), W - 16, 96, '#ECE8DF', 'right');
+    label(t('acids.zoom.lbl_surface'), 16, 30, '#e8c64a');
+    label(t('acids.zoom.lbl_inside'), 16, 96, '#ECE8DF');
+    label(t(m.pairs > N / 2 ? 'acids.zoom.lbl_mostly_pairs' : 'acids.zoom.lbl_mostly_acid'), W - 16, 96, '#ECE8DF', 'right');
   }
 
-  let running = !reducedMotion, raf = 0;
-  const step = () => { time += 0.03; };
-  draw();
-  function loop() { step(); draw(); if (running) raf = requestAnimationFrame(loop); }
-  if (running) raf = requestAnimationFrame(loop);
+  const anim = animate(() => { time += 0.03; }, draw, reducedMotion, 0);
   return {
     N,
-    get running() { return running; },
+    get running() { return anim.running; },
     get mix() { return mix; },
     setMix(k) { mix = k; draw(); },
-    play() { if (!running) { running = true; raf = requestAnimationFrame(loop); } },
-    pause() { running = false; cancelAnimationFrame(raf); },
-    dispose() { running = false; cancelAnimationFrame(raf); },
+    play: anim.play, pause: anim.pause, dispose: anim.dispose,
   };
 }
