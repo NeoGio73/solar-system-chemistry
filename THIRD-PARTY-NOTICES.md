@@ -47,6 +47,18 @@ Resized; what else is changed is listed in tools/maps_acids.py. The Enceladus ma
   55 degrees (not seen well) are filled with an even tone, and the ultraviolet brightness is tinted pale
   yellow. See tools/maps_acids.py.
 
+## Images for lesson 3, Rust, Peroxide and Hydrogen (in maps/redox-*.js, built by tools/maps_redox.py)
+Resized; what else is changed is listed in tools/maps_redox.py. Mars is the lesson 2 map and Europa the lesson 1
+map, both credited above.
+
+- Io: Io Galileo SSI / Voyager Global Mosaic, color merge, 1 km ("Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif").
+  USGS Astrogeology Science Center; NASA/JPL. False color, kept as published; public domain.
+  https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif
+- Titan: Titan Cassini ISS Global Mosaic, 938 nm, 4 km ("Titan_ISS_P19658_Mosaic_Global_4km.tif"). Cassini ISS
+  Team; NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology Science Center. Near-infrared brightness seen
+  through the haze, shown in gray; rows with no data near the poles filled with the gray of the nearest rows.
+  Public domain. https://planetarymaps.usgs.gov/mosaic/Titan_ISS_P19658_Mosaic_Global_4km.tif
+
 ## Sounds (in sounds/, built by tools/sounds.py)
 Space is silent. The background sound (drone, spray hiss, field hum) is made by the code with the Web Audio
 API and is not a recording. The Listen cards play these real recordings of radio and plasma waves, made
