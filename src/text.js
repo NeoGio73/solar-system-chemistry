@@ -27,7 +27,7 @@ const num = (x) => (typeof x === 'number' ? String(x) : x);
 /** The value with its unit, as shown: "0.5–2 % by mass", "more than 99 % of the ejected ice mass". */
 export function fmt(v) {
   // a number too big or small for plain digits is written with × 10ⁿ, never as 1e+28
-  const plain = (x) => (/e/.test(num(x)) ? numText({ value: x }) : num(x));
+  const plain = (x) => (typeof x === 'number' && /e/.test(String(x)) ? numText({ value: x }) : num(x));
   let s = 'low' in v ? `${plain(v.low)}–${plain(v.high)}` : Array.isArray(v.value) ? v.value.join(', ') : plain(v.value);
   if (v.unit) s += ' ' + v.unit;
   if (v.qualifier) s = v.qualifier + ' ' + s;

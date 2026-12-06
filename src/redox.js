@@ -16,6 +16,7 @@ import { createIo } from './io.js';
 import { createTitan } from './titan.js';
 import { redoxLadderSVG } from './redoxladder.js';
 import { createEuropaIce } from './peroxide.js';
+import { createIoVent } from './ioplume.js';
 import { createShell, $, params, reducedMotion } from './shell.js';
 
 const WORLDS = ['mars', 'europa', 'io', 'titan'];
@@ -242,7 +243,6 @@ function renderLadder() {
 
 // the numbered procedure beside the 3D view: each step number turns green, with a tick, when its step is done
 function progress() {
-  if (worldKey === 'io' && view.cut) done.s4 = true;
   if (worldKey === 'titan' && hazeOffSeen) done.s5 = true;
   renderProcedure();
 }
@@ -261,6 +261,7 @@ function describe() {
   if (worldKey === 'europa' || worldKey === 'io') parts.push(R(`describe.${worldKey}_${view.cut ? 'cut_on' : 'cut_off'}`));
   if (worldKey === 'titan') parts.push(R(`describe.titan_haze_${view.haze ? 'on' : 'off'}`));
   if (worldKey === 'europa' && !view.cut) parts.push(R('describe.zoom_hint', { label: R('zoom.open') }));
+  if (worldKey === 'io' && view.plume && !view.cut) parts.push(R('describe.io_zoom_hint', { label: R('ioz.open') }));
   parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ');
 }
@@ -282,6 +283,7 @@ const iceZoom = shell.addZoom({
   anchor: 'chaos', normal: 'chaosNormal', offset: [0.2, 0.15, 0.9], label: R('zoom.open'),
   visible: () => !view.cut && worldKey === 'europa',
   show() {
+    $('dlg-zoom-close').textContent = R('zoom.close');
     const Z = (k, v) => esc(R('zoom.' + k, v));
     const vars = { r: bare('europa.h2o2_co2_r') };
     const btn = (on) => `<button type="button" class="btn" data-co2="${on}" aria-pressed="${!on}">${Z(on ? 'co2_on' : 'co2_off')}</button>`;
@@ -309,6 +311,45 @@ const iceZoom = shell.addZoom({
   },
 });
 $('dlg-zoom-close').textContent = R('zoom.close');
+
+// ---------------------------------------------------------------- the close-up of a volcanic vent on Io
+const ioZoom = shell.addZoom({
+  anchor: 'vent', normal: 'ventNormal', offset: [0.15, 0.2, 0.9], label: R('ioz.open'),
+  visible: () => worldKey === 'io' && view.plume && !view.cut,
+  show() {
+    $('dlg-zoom-close').textContent = R('ioz.close');
+    const Z = (k, v) => esc(R('ioz.' + k, v));
+    const vars = { so2: num('io.so2_share') };
+    const kinds = ['so2', 'so', 's2'];
+    const btn = (k) => `<button type="button" class="btn" data-pick="${k}" aria-pressed="${k === ''}">${k ? Z('species.' + k) : Z('all')}</button>`;
+    const canvas = shell.zoomBody({ title: R('ioz.title'), describe: R('ioz.describe'), scale: R('ioz.scale'), path: 'io.sulfur_states', vars,
+      evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_m3', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_u1', 'unknown'], ['ev_u2', 'unknown']],
+      legend: [
+        ['<path d="M11 2l6 10H5z" fill="#f4efe0" stroke="#0b0e11"/>', R('ioz.legend_so2')],
+        ['<rect x="7" y="3" width="8" height="8" fill="#8fd0f4" stroke="#0b0e11"/>', R('ioz.legend_so')],
+        ['<circle cx="8" cy="7" r="3.6" fill="#e8c64a" stroke="#0b0e11"/><circle cx="14" cy="7" r="3.6" fill="#e8c64a" stroke="#0b0e11"/>', R('ioz.legend_s2')],
+        ['<circle cx="4" cy="7" r="3" fill="#d0503c"/><circle cx="10" cy="9" r="3" fill="#d0503c"/><circle cx="16" cy="7" r="3" fill="#d0503c"/>', R('ioz.legend_chain')],
+      ],
+      extra: `<div class="zoom-row" role="group" aria-label="${Z('pick_label')}"><span class="small">${Z('pick_label')}</span>${['', ...kinds].map(btn).join('')}</div>`
+        + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
+    const closeup = createIoVent(canvas, reducedMotion || view.paused);
+    // sulfur's oxidation number in each gas comes from the sulfur ladder in the data
+    const rungs = val('redox_ladder.sulfur').value;
+    const oxOf = (formula) => { const r = rungs.find((x) => x.species.split(', ').includes(formula)); return r ? (r.ox > 0 ? `+${r.ox}` : String(r.ox).replace('-', '−')) : ''; };
+    const notes = { so2: () => R('ioz.note_so2', { v: num('io.so2_share') }), so: () => R('ioz.note_so', { v: fmt(val('io.so_share')) }), s2: () => R('ioz.note_s2') };
+    const readout = (k) => {
+      $('zoom-readout').textContent = k ? R('ioz.readout', { formula: R('ioz.species.' + k), ox: oxOf(R('ioz.species.' + k)), note: notes[k]() }) : R('ioz.readout_all');
+    };
+    document.querySelectorAll('#zoom-body [data-pick]').forEach((b) => b.addEventListener('click', () => {
+      closeup.setPick(b.dataset.pick);
+      document.querySelectorAll('#zoom-body [data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      readout(b.dataset.pick);
+      if (b.dataset.pick) { done.s4 = true; renderProcedure(); }
+    }));
+    readout('');
+    return closeup;
+  },
+});
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {

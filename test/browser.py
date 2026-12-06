@@ -157,7 +157,7 @@ with sync_playwright() as p:
         if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 2 {q}: the NASA/USGS maps did not load')
     def unfilled(where, sel):
         txt = pg.locator(sel).inner_text()
-        if '{' in txt or '[[' in txt or 'acids.' in txt: problems.append(f'lesson 2 {where}: an unfilled placeholder or a missing text')
+        if '{' in txt or '[[' in txt or 'acids.' in txt or 'NaN' in txt: problems.append(f'lesson 2 {where}: an unfilled placeholder, a missing text or NaN')
     go2('?tier=low', world=False)
     pg.screenshot(path=str(out / 'L2-1-start.png'))
     pg.get_by_role('button', name='Venus Clouds of sulfuric acid').click(); pg.wait_for_timeout(1500)
@@ -290,7 +290,7 @@ with sync_playwright() as p:
         if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 3 {q}: the NASA/USGS maps did not load')
     def unfilled3(where, sel):
         txt = pg.locator(sel).inner_text()
-        if '{' in txt or '[[' in txt or 'redox.' in txt or 'explain.' in txt: problems.append(f'lesson 3 {where}: an unfilled placeholder or a missing text')
+        if '{' in txt or '[[' in txt or 'redox.' in txt or 'explain.' in txt or 'NaN' in txt: problems.append(f'lesson 3 {where}: an unfilled placeholder, a missing text or NaN')
     # every tier draws every world without three.js warnings (the console handler collects them)
     for tier in ('ultra', 'high', 'medium'):
         for w in ('io', 'titan'):
@@ -338,6 +338,18 @@ with sync_playwright() as p:
         if pg.locator('#dlg-zoom[open]').count(): problems.append('lesson 3 ice close-up: Escape did not close it')
     pg.locator('#tab-data .card', has_text='Ganymede').locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
     pg.evaluate("window.__ssc.enterWorld('io')"); pg.wait_for_timeout(1500)
+    hs = pg.locator('.hotspot:visible')
+    if not hs.count(): problems.append('lesson 3 io: no close-up button on the plume')
+    else:
+        hs.first.evaluate('b => b.click()'); pg.wait_for_selector('#dlg-zoom[open]', timeout=8000); pg.wait_for_timeout(800)
+        unfilled3('vent close-up', '#dlg-zoom')
+        if pg.locator('#dlg-zoom .ev-tag').count() != 7: problems.append('lesson 3 vent close-up: evidence list incomplete')
+        for k, ox in (('so2', '+4'), ('so', '+2'), ('s2', '0')):
+            pg.locator(f'#zoom-body [data-pick={k}]').click(); pg.wait_for_timeout(250)
+            if f'sulfur at {ox}' not in pg.inner_text('#zoom-readout'): problems.append(f'lesson 3 vent close-up: wrong oxidation number for {k}')
+        unfilled3('vent close-up readout', '#zoom-readout')
+        pg.locator('#dlg-zoom').screenshot(path=str(out / 'L3-4-vent.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
     pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(1000)
     pg.get_by_role('button', name='Plume').click(); pg.wait_for_timeout(500)
     pg.screenshot(path=str(out / 'L3-5-io-cut.png'))

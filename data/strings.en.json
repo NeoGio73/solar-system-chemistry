@@ -1365,7 +1365,14 @@
         "why": "Io shows one element in five oxidation states, from the core to the sky. Reading them is the core skill of this lesson.",
         "alt": "A number line of sulfur's oxidation numbers from −2 to +6, with FeS, S₈, SO, SO₂ and H₂SO₄ placed on it.",
         "s1": "Each from the rules (O is −2, H is +1, Fe in FeS is +2, an element is 0, the sum equals the charge):",
-        "f1": "\\begin{gathered}\\text{FeS}:\\ +2+x=0\\Rightarrow x=-2\\qquad\\text{S}_8:\\ x=0\\qquad\\text{SO}:\\ x-2=0\\Rightarrow x=+2\\\\\\text{SO}_2:\\ x-4=0\\Rightarrow x=+4\\qquad\\text{H}_2\\text{SO}_4:\\ 2+x-8=0\\Rightarrow x=+6\\end{gathered}"
+        "f1": "\\begin{gathered}\\text{FeS}:\\ +2+x=0\\Rightarrow x=-2\\qquad\\text{S}_8:\\ x=0\\qquad\\text{SO}:\\ x-2=0\\Rightarrow x=+2\\\\\\text{SO}_2:\\ x-4=0\\Rightarrow x=+4\\qquad\\text{H}_2\\text{SO}_4:\\ 2+x-8=0\\Rightarrow x=+6\\end{gathered}",
+        "ev_m1": "SO₂ makes up {so2} on Io, measured from Earth with a submillimetre telescope.",
+        "ev_m2": "JWST saw SO glowing over an erupting volcano in November 2022.",
+        "ev_m3": "The Hubble Space Telescope found S₂ gas in the plume of the volcano Pele.",
+        "ev_i1": "S₃ and S₄ made from S₂ probably give Pele's ring of deposits its red colour.",
+        "ev_i2": "An iron and iron sulfide core, with sulfur at −2, is inferred from Galileo's gravity measurements.",
+        "ev_u1": "How much of each gas each volcano gives off; Io's plumes differ from one another.",
+        "ev_u2": "Which sulfur chains make each colour on the surface."
       },
       "so_volcano": {
         "why": "SO glowing right over a volcano means the gas is fresh from the vent and hot enough to emit light, a direct look at volcanic chemistry from far away.",
@@ -2108,7 +2115,7 @@
       "s1": "Open Mars. Read the perchlorate card and give chlorine's oxidation number.",
       "s2": "Open Europa. Open the close-up at Tara Regio and watch radiation make peroxide in the ice.",
       "s3": "Still on Europa, read the Ganymede card and say why its peroxide sits only near the poles.",
-      "s4": "Open Io. Turn on the cutaway and match each form of sulfur to its oxidation number.",
+      "s4": "Open Io. Open the close-up at the volcanic vent, pick out each gas, and match each form of sulfur to its oxidation number.",
       "s5": "Open Titan. Turn off the haze, then read the hydrogen cards and say what would be oxidised and what reduced.",
       "s6": "Open the redox ladder and find each world's main oxidant or fuel on it.",
       "end": "All steps done. Answer the worksheet questions with the values you read."
@@ -2124,7 +2131,8 @@
       "titan": "Titan, a moon wrapped in orange haze.",
       "titan_haze_on": "The haze hides the surface, as it does to the eye.",
       "titan_haze_off": "The haze is turned off, showing the surface map in grey: light uplands, dark dune seas round the equator, and lakes near the north pole.",
-      "zoom_hint": "A button at Tara Regio, “{label}”, opens a close-up of the surface ice."
+      "zoom_hint": "A button at Tara Regio, “{label}”, opens a close-up of the surface ice.",
+      "io_zoom_hint": "On the plume, a button, {label}, opens a close-up of the vent."
     },
     "about": {
       "title": "About this lesson",
@@ -2308,6 +2316,32 @@
       "sources": {
         "head": "Sources"
       }
+    },
+    "ioz": {
+      "_about": "The close-up of a volcanic vent on Io.",
+      "open": "Volcanic vent: zoom in",
+      "title": "Close-up: sulfur gases leaving a vent on Io",
+      "scale": "Drawn at the scale of molecules, far smaller than the 3D view, and not to scale. The mix of gases is a drawing choice.",
+      "pick_label": "Pick out a gas:",
+      "all": "All gases",
+      "species": {
+        "so2": "SO₂",
+        "so": "SO",
+        "s2": "S₂"
+      },
+      "readout_all": "Pick a gas to see sulfur's oxidation number in it.",
+      "readout": "{formula}: sulfur at {ox}. {note}",
+      "note_so2": "In Io's thin air: {v}.",
+      "note_so": "Seen glowing over an erupting volcano; in Io's air, {v}.",
+      "note_s2": "Seen in the plume of the volcano Pele; S₂ joins into the red chains, S₃ and S₄, that fall to the ground.",
+      "legend_so2": "sulfur dioxide, SO₂ (triangle)",
+      "legend_so": "sulfur monoxide, SO (square)",
+      "legend_s2": "S₂ gas (two joined circles)",
+      "legend_chain": "S₃ and S₄ chains, which colour the ground red (row of red circles)",
+      "lbl_vent": "vent",
+      "lbl_ground": "ground: SO₂ frost and red sulfur",
+      "describe": "Close-up of a volcanic vent on Io, not to scale. Gas molecules leave the vent and rise in an umbrella: sulfur dioxide (triangles, the most), sulfur monoxide (squares) and S₂ (pairs of circles). Some S₂ pairs join into longer chains of red circles that fall and colour the ground red; SO₂ falls as white frost. Buttons pick out one gas and give sulfur's oxidation number in it.",
+      "close": "Back to Io"
     }
   }
 }
