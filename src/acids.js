@@ -15,6 +15,7 @@ import { createEnceladus } from './enceladus.js';
 import { createVenus, createMars, createEarth } from './planets.js';
 import { explainHTML } from './explain.js';
 import { ladderSVG } from './ladder.js';
+import { createDroplet } from './droplet.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -479,6 +480,7 @@ function renderProcedure() {
 function describe() {
   const parts = [A('describe.' + worldKey)];
   if (worldKey === 'venus' || worldKey === 'enceladus') parts.push(A(`describe.${worldKey}_${view.cut ? 'cut_on' : 'cut_off'}`));
+  if (worldKey === 'venus' && view.cut) parts.push(A('zoom.describe_hint', { label: A('zoom.open') }));
   parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ');
 }
@@ -507,6 +509,120 @@ function labelAvoid() {
   }
   return out;
 }
+
+
+// ---------------------------------------------------------------- the close-up inside a Venus cloud droplet
+// A button sits on the cut face in the cloud deck while the cutaway is open. It flies the camera in and opens the
+// close-up, drawn at the scale of molecules, with its evidence and its chemistry, as lesson 1's close-ups do.
+const shape = (svg) => `<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">${svg}</svg>`;
+const ZOOM = {
+  anchor: 'droplet', normal: 'dropletNormal', path: 'venus.droplet', offset: [0.25, 0.05, 0.85],
+  evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_u1', 'unknown'], ['ev_u2', 'unknown']],
+  legend: [
+    ['<path d="M11 1.5l5.5 5.5-5.5 5.5-5.5-5.5z" fill="#e8c64a" stroke="#1a1406"/>', 'legend_h2so4'],
+    ['<path d="M6 2l5 5-5 5-5-5z" fill="#e8c64a" stroke="#1a1406"/><path d="M4 7L8 7" stroke="#1a1406" stroke-width="1.4"/><path d="M15 2.5L20 10.5L10 10.5Z" fill="#7cc4ef" stroke="#0c2233"/>', 'legend_pair'],
+    ['<circle cx="11" cy="7" r="3.2" fill="#eef4f8"/>', 'legend_water'],
+  ],
+};
+const pctText = (path, sig) => `${numText(val(path), sig)} %`;
+function zoomVars() {
+  const R2 = val('venus.droplet_r2');
+  const mixOf = (k) => {
+    const pairs = Math.round(val(`worked.venus_${k}_pairs`).value / 100 * 24);
+    return { pairs, water: Math.max(0, Math.round(val(`worked.venus_${k}_ratio`).value * 24) - 2 * pairs) };
+  };
+  return {
+    upper: pctText('venus.cloud_acid_upper'), base: pctText('venus.cloud_acid_base'),
+    r1: num('venus.droplet_r1'), r2: num('venus.droplet_r2'), d: `${2 * R2.value} ${R2.unit}`,
+    pu: pctText('worked.venus_upper_pairs'), pb: pctText('worked.venus_base_pairs', 1),
+    ru: numText(val('worked.venus_upper_ratio')), rb: numText(val('worked.venus_base_ratio')),
+    mix: { upper: mixOf('upper'), base: mixOf('base') },
+  };
+}
+const hot = document.createElement('button');
+hot.type = 'button'; hot.className = 'hotspot'; hot.hidden = true; hot.textContent = A('zoom.open');
+hot.addEventListener('click', () => openZoom());
+viewport.append(hot);
+AVOID.push(hot);
+const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.Vector3();
+let zoomOpen = false, closeup = null, fly = null, saved = null;
+function updateHotspot() {
+  const An = world && world.anchors;
+  let show = started && !zoomOpen && view.cut && worldKey === 'venus' && !!An && !!An[ZOOM.anchor];
+  if (show) {
+    An[ZOOM.anchor](hsPos); An[ZOOM.normal](hsN);
+    if (hsN.dot(hsTo.copy(camera.position).sub(hsPos).normalize()) < 0.1) show = false;
+    hsPos.project(camera);
+    if (hsPos.z > 1 || Math.abs(hsPos.x) > 1 || Math.abs(hsPos.y) > 1) show = false;
+  }
+  hot.hidden = !show;
+  if (show) {
+    const Wd = viewport.clientWidth, x = (hsPos.x + 1) / 2 * Wd;
+    hot.classList.toggle('flip', x - 13.5 + hot.offsetWidth > Wd - 6);
+    hot.style.left = x.toFixed(1) + 'px';
+    hot.style.top = ((1 - hsPos.y) / 2 * viewport.clientHeight).toFixed(1) + 'px';
+  }
+}
+function flyTo(pos, target, seconds, done) {
+  if (reducedMotion || seconds <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); done && done(); return; }
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), s0: performance.now(), d: seconds * 1000, done };
+}
+function stepFly() {
+  if (!fly) return;
+  const k = Math.min(1, (performance.now() - fly.s0) / fly.d), e = k * k * (3 - 2 * k);
+  camera.position.lerpVectors(fly.p0, fly.p1, e);
+  controls.target.lerpVectors(fly.t0, fly.t1, e);
+  if (k >= 1) { const d = fly.done; fly = null; d && d(); }
+}
+function openZoom() {
+  if (zoomOpen || !world || !world.anchors[ZOOM.anchor]) return;
+  zoomOpen = true; hot.hidden = true;
+  saved = { pos: camera.position.clone(), target: controls.target.clone(), min: controls.minDistance };
+  controls.minDistance = 0.4;
+  const pt = new THREE.Vector3(); world.anchors[ZOOM.anchor](pt);
+  flyTo(pt.clone().add(new THREE.Vector3(...ZOOM.offset)), pt, 1.2, showZoom);
+}
+function showZoom() {
+  const vars = zoomVars();
+  const Z = (k, v) => esc(A('zoom.' + k, v));
+  $('dlg-zoom-title').textContent = A('zoom.title');
+  const ev = ([k, kind]) => `<li><span class="ev-tag ev-${kind}">${esc(t('zoom.' + kind))}</span> ${esc(t(`explain.${ZOOM.path}.${k}`, vars))}</li>`;
+  const mixBtn = (k) => `<button type="button" class="btn" data-mix="${k}" aria-pressed="${k === 'upper'}">${Z(k, { pct: vars[k] })}</button>`;
+  $('zoom-body').innerHTML =
+    `<div class="zoom-stage" tabindex="0" role="group" aria-label="${Z('title')}"><canvas id="zoom-canvas" role="img" aria-label="${Z('describe')}"></canvas></div>`
+    + `<p class="small muted zoom-swipe">${esc(t('zoom.swipe'))}</p>`
+    + `<div class="zoom-row" role="group" aria-label="${Z('mix_label')}"><span class="small">${Z('mix_label')}</span>${mixBtn('upper')}${mixBtn('base')}</div>`
+    + `<p class="small" id="zoom-readout" aria-live="polite"></p>`
+    + `<div class="zoom-row"><button type="button" class="btn" id="zoom-play"></button><p class="small muted">${Z('scale', { d: vars.d })}</p></div>`
+    + `<ul class="zoom-legend">${ZOOM.legend.map(([svg, key]) => `<li>${shape(svg)}${Z(key)}</li>`).join('')}</ul>`
+    + `<h3 class="ex-head">${esc(t('zoom.evidence_head'))}</h3><ul class="zoom-evidence">${ZOOM.evidence.map(ev).join('')}</ul>`
+    + `<div class="exbox zoom-explain">${explainHTML(ZOOM.path, val(ZOOM.path), vars)}</div>`;
+  closeup = createDroplet($('zoom-canvas'), vars, reducedMotion || view.paused);
+  const readout = () => {
+    const k = closeup.mix;
+    $('zoom-readout').textContent = A('zoom.readout', { where: A('zoom.' + k, { pct: vars[k] }), ratio: k === 'upper' ? vars.ru : vars.rb, pairs: k === 'upper' ? vars.pu : vars.pb });
+  };
+  document.querySelectorAll('#zoom-body [data-mix]').forEach((b) => b.addEventListener('click', () => {
+    closeup.setMix(b.dataset.mix);
+    document.querySelectorAll('#zoom-body [data-mix]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    readout();
+  }));
+  readout();
+  const play = $('zoom-play');
+  const setPlay = () => { play.textContent = closeup.running ? t('zoom.pause') : t('zoom.play'); };
+  play.addEventListener('click', () => { closeup.running ? closeup.pause() : closeup.play(); setPlay(); });
+  setPlay();
+  $('dlg-zoom').showModal();
+}
+$('dlg-zoom-close').textContent = A('zoom.close');
+$('dlg-zoom').addEventListener('close', () => {
+  if (closeup) { closeup.dispose(); closeup = null; }
+  $('zoom-body').innerHTML = '';
+  if (saved) {
+    const s = saved; saved = null;
+    flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; updateHotspot(); hot.focus(); });
+  } else zoomOpen = false;
+});
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {
@@ -537,11 +653,13 @@ function frame(ts) {
   timer.update(ts);
   const dt = Math.min(timer.getDelta(), 0.1);
   if (benchmarking && !document.hidden) frameTimes.push(dt * 1000);
+  stepFly();
   controls.update();
   const moving = !view.paused || !started;
   if (!world) return;
   world.update(dt, moving, renderer.getPixelRatio());
   if (!started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
+  updateHotspot();
   labels.update(view.labels && started, viewport.clientWidth, viewport.clientHeight, labelAvoid());
   post.render();
   fpsAcc += dt; fpsN++;
@@ -577,5 +695,5 @@ setTier(startTier).then(() => {
 });
 
 // for automated checks
-window.__ssc = { setTier, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, done, ready: false, setLevel, selectTab: (i) => selectTab(i),
+window.__ssc = { setTier, openZoom: () => openZoom(), zoomShown: () => !hot.hidden, enterWorld: (k) => (started ? enterWorld(k) : start(k)), view, done, ready: false, setLevel, selectTab: (i) => selectTab(i),
   get tier() { return tierKey; }, get fps() { return fps; }, get realMaps() { return !!(world && world.realMap); }, get level() { return level; } };

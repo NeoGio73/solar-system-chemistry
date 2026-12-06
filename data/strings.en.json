@@ -734,6 +734,23 @@
     "venus": {
       "cloud_acid": {
         "why": "No probe has measured a droplet's acidity directly. Light bends by a different amount in acids of different strength, so the strength is found by comparing how Venus's droplets bend light with laboratory spectra of sulfuric acid."
+      },
+      "droplet": {
+        "why": "The droplets are so concentrated that there is hardly enough water to go round. Ionising one H₂SO₄ takes two water molecules: one becomes H₃O⁺, the other stays bound to the ion pair. Counting the water molecules per acid molecule shows how much of the acid can be ionised at all.",
+        "ev_m1": "Pioneer Venus and other probes flew through the clouds and measured the particles: the most common are about {r1} in radius, and a second group of droplets is about {r2}.",
+        "ev_m2": "Laboratory Raman spectra of sulfuric acid and water: above about 75 % acid, the only particles are hydrated ion pairs and whole H₂SO₄ molecules (Cox and others, 1981).",
+        "ev_i1": "The acid strength, about {upper} in the upper clouds and about {base} near the cloud base, worked out from how the droplets bend light.",
+        "ev_i2": "How much of the acid is ionised: the picture uses the most the water allows, at most {pu} at the top and {pb} at the base; the real share may be lower.",
+        "ev_u1": "Whether ammonia or dust partly neutralises some droplets; one model proposes droplets near pH 1.",
+        "ev_u2": "What the largest particles in the lower clouds are made of. They are not round, so they are not simple droplets, and some researchers doubt they are a separate group.",
+        "s1": "Start from 100 g of an upper-cloud droplet, {upper} H₂SO₄ by mass. Change each part to moles:",
+        "f1": "\\begin{gathered}[[venus.cloud_acid_upper]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol H}_2\\text{SO}_4}{[[chemistry.molar_mass_h2so4]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}}=[[worked.venus_upper_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4\\\\[6pt]([[examples.droplet_basis_g]]-[[venus.cloud_acid_upper]])\\ \\cancel{\\text{g H}_2\\text{O}}\\times\\dfrac{1\\ \\text{mol H}_2\\text{O}}{[[chemistry.molar_mass_h2o]]\\ \\cancel{\\text{g H}_2\\text{O}}}=[[worked.venus_upper_water_mol]]\\ \\text{mol H}_2\\text{O}\\end{gathered}",
+        "s2": "Divide to get water molecules per acid molecule:",
+        "f2": "\\dfrac{[[worked.venus_upper_water_mol]]\\ \\text{mol H}_2\\text{O}}{[[worked.venus_upper_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}=[[worked.venus_upper_ratio]]\\ \\dfrac{\\text{mol H}_2\\text{O}}{\\text{mol H}_2\\text{SO}_4}",
+        "s3": "Each ion pair uses two water molecules, so the water runs out first. Half the ratio is the most acid that can be ionised:",
+        "f3": "\\begin{gathered}\\text{H}_2\\text{SO}_4+2\\,\\text{H}_2\\text{O}\\longrightarrow\\text{H}_3\\text{O}^+\\!\\cdot\\text{HSO}_4^-\\!\\cdot\\text{H}_2\\text{O}\\\\[6pt][[worked.venus_upper_ratio]]\\ \\dfrac{\\cancel{\\text{mol H}_2\\text{O}}}{\\text{mol H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol ion pairs}}{2\\ \\cancel{\\text{mol H}_2\\text{O}}}\\times100\\ \\%=[[worked.venus_upper_pairs]]\\ \\%\\end{gathered}",
+        "s4": "Near the cloud base, at {base}, the same steps give {rb} water molecules per H₂SO₄, so at most {pb} of the acid is ionised: the droplet is mostly whole H₂SO₄ molecules.",
+        "assume": "Assumes every water molecule that can be used is used in an ion pair, which gives the most ionisation possible."
       }
     }
   },
@@ -1084,6 +1101,26 @@
       "sources": {
         "head": "Sources"
       }
+    },
+    "zoom": {
+      "_about": "The close-up inside a Venus cloud droplet, opened from a button on the cut face of the cloud deck.",
+      "open": "Cloud droplet: zoom in",
+      "title": "Close-up: inside a Venus cloud droplet",
+      "scale": "Drawn at the scale of molecules, far smaller than the 3D view, and not to scale. A real droplet, about {d} across, holds billions of billions of molecules.",
+      "mix_label": "Which droplet?",
+      "upper": "Upper clouds, {pct}",
+      "base": "Cloud base, {pct}",
+      "readout": "{where}: {ratio} water molecules for every H₂SO₄, so at most {pairs} of the acid can be ionised.",
+      "legend_h2so4": "sulfuric acid molecule, H₂SO₄",
+      "legend_pair": "hydrated ion pair, H₃O⁺·HSO₄⁻·H₂O",
+      "legend_water": "free water molecule, H₂O",
+      "lbl_surface": "droplet surface",
+      "lbl_inside": "inside the droplet",
+      "lbl_mostly_pairs": "mostly ion pairs",
+      "lbl_mostly_acid": "mostly whole H₂SO₄",
+      "describe": "Close-up inside a sulfuric acid droplet in Venus's clouds, not to scale. The droplet's curved surface runs across the top. Inside, diamonds are whole sulfuric acid molecules; a diamond joined to a triangle and a small circle is a hydrated ion pair, H₃O⁺·HSO₄⁻·H₂O; lone small circles are water molecules. Two buttons switch between a droplet from the upper clouds, with mostly ion pairs, and one from the cloud base, with mostly whole acid molecules.",
+      "describe_hint": "A button on the cut face, “{label}”, opens a close-up inside a cloud droplet.",
+      "close": "Back to Venus"
     }
   },
   "prelab": {

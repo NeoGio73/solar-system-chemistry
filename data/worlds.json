@@ -823,6 +823,16 @@
       "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
       "status": "sourced",
       "sig": 2
+    },
+    "molar_mass_h2o": {
+      "value": 18.015,
+      "unit": "g/mol",
+      "what": "Molar mass of water, H₂O",
+      "formula": "2*chemistry.atomic_weight_h + chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
     }
   },
   "constants": {
@@ -1708,6 +1718,78 @@
       "source": "Worked out here",
       "sig": 3,
       "status": "calculated"
+    },
+    "venus_upper_acid_mol": {
+      "value": 0.785,
+      "unit": "mol H₂SO₄",
+      "what": "Moles of sulfuric acid in 100 g of a upper-cloud droplet",
+      "formula": "examples.droplet_basis_g*venus.cloud_acid_upper/100/chemistry.molar_mass_h2so4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_upper_water_mol": {
+      "value": 1.277,
+      "unit": "mol H₂O",
+      "what": "Moles of water in 100 g of a upper-cloud droplet",
+      "formula": "examples.droplet_basis_g*(100 - venus.cloud_acid_upper)/100/chemistry.molar_mass_h2o",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_upper_ratio": {
+      "value": 1.626,
+      "unit": "mol H₂O per mol H₂SO₄",
+      "what": "Water molecules per H₂SO₄ in a upper-cloud droplet",
+      "formula": "worked.venus_upper_water_mol/worked.venus_upper_acid_mol",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_upper_pairs": {
+      "value": 81.3,
+      "unit": "% of the H₂SO₄",
+      "what": "Most of the acid that can be ionised in a upper-cloud droplet, if each ion pair takes two water molecules (the ratio is below 2, so the water runs out first)",
+      "formula": "50*worked.venus_upper_ratio",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "venus_base_acid_mol": {
+      "value": 0.999,
+      "unit": "mol H₂SO₄",
+      "what": "Moles of sulfuric acid in 100 g of a cloud-base droplet",
+      "formula": "examples.droplet_basis_g*venus.cloud_acid_base/100/chemistry.molar_mass_h2so4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_base_water_mol": {
+      "value": 0.111,
+      "unit": "mol H₂O",
+      "what": "Moles of water in 100 g of a cloud-base droplet",
+      "formula": "examples.droplet_basis_g*(100 - venus.cloud_acid_base)/100/chemistry.molar_mass_h2o",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_base_ratio": {
+      "value": 0.111,
+      "unit": "mol H₂O per mol H₂SO₄",
+      "what": "Water molecules per H₂SO₄ in a cloud-base droplet",
+      "formula": "worked.venus_base_water_mol/worked.venus_base_acid_mol",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "venus_base_pairs": {
+      "value": 5.5,
+      "unit": "% of the H₂SO₄",
+      "what": "Most of the acid that can be ionised in a cloud-base droplet, if each ion pair takes two water molecules (the ratio is below 2, so the water runs out first)",
+      "formula": "50*worked.venus_base_ratio",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
     }
   },
   "venus": {
@@ -1770,6 +1852,40 @@
       "what": "Amino acids in Venus-strength sulfuric acid (laboratory test; nothing measured on Venus)",
       "source": "Seager, M. D., Seager, S., Bains, W. & Petkowski, J. J. 2024, Astrobiology 24, 386–396, doi:10.1089/ast.2023.0082",
       "url": "https://arxiv.org/abs/2401.01441",
+      "status": "sourced"
+    },
+    "droplet_r1": {
+      "value": 0.3,
+      "unit": "µm",
+      "what": "Mean radius of the most common Venus cloud particles (mode 1), spherical, found throughout the clouds",
+      "source": "Gillmann, C. et al. 2024, \"Venus\", Treatise on Geochemistry (arXiv:2404.07669), section 3.5.2, from the Pioneer Venus Large Probe cloud particle size spectrometer (Knollenberg, R. G. & Hunten, D. M. 1980, J. Geophys. Res. 85, 8039)",
+      "url": "https://arxiv.org/abs/2404.07669",
+      "sig": 1,
+      "status": "sourced"
+    },
+    "droplet_r2": {
+      "value": 1.0,
+      "unit": "µm",
+      "what": "Mean radius of the second group of Venus cloud droplets (mode 2), found at every height in the clouds",
+      "source": "Gillmann, C. et al. 2024, \"Venus\", Treatise on Geochemistry (arXiv:2404.07669), section 3.5.2, from the Pioneer Venus Large Probe cloud particle size spectrometer (Knollenberg, R. G. & Hunten, D. M. 1980, J. Geophys. Res. 85, 8039)",
+      "url": "https://arxiv.org/abs/2404.07669",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "mode3": {
+      "value": "Larger, non-spherical particles in the middle and lower clouds (mode 3), 3 to 4 µm in radius; what they are made of is not known, and some researchers think they are only the large end of mode 2",
+      "unit": "",
+      "what": "The least understood Venus cloud particles",
+      "source": "Gillmann, C. et al. 2024, \"Venus\", Treatise on Geochemistry (arXiv:2404.07669), section 3.5.2, from the Pioneer Venus Large Probe cloud particle size spectrometer (Knollenberg, R. G. & Hunten, D. M. 1980, J. Geophys. Res. 85, 8039)",
+      "url": "https://arxiv.org/abs/2404.07669",
+      "status": "sourced"
+    },
+    "droplet": {
+      "value": "Above about 75 % H₂SO₄ by mass, the only particles seen are hydrated ion pairs, H₃O⁺·HSO₄⁻·H₂O (two water molecules are needed to ionise one H₂SO₄), and whole H₂SO₄ molecules; the ion pairs are most common near 75 %",
+      "unit": "",
+      "what": "What a concentrated sulfuric acid droplet is made of, from laboratory Raman spectra of sulfuric acid–water mixtures",
+      "source": "Cox, R. A., Haldna, Ü. L., Idler, K. L. & Yates, K. 1981, \"Resolution of Raman spectra of aqueous sulfuric acid mixtures using principal factor analysis\", Can. J. Chem. 59, 2591–2598, doi:10.1139/v81-372",
+      "url": "https://doi.org/10.1139/v81-372",
       "status": "sourced"
     }
   },
