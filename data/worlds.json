@@ -361,6 +361,66 @@
       "source": "NASA Science, \"Studying How Tides Affect the Interiors of Planets and Moons\"",
       "url": "https://science.nasa.gov/science-research/planetary-science/astrobiology/studying-how-tides-affect-the-interiors-of-planets-and-moons",
       "status": "sourced"
+    },
+    "h2o2_abundance": {
+      "value": 0.05,
+      "unit": "% of water molecules",
+      "what": "Hydrogen peroxide in the ice of Europa's leading hemisphere, by number relative to water",
+      "qualifier": "about",
+      "source": "Trumbo, S. K. et al. 2023, \"Hydrogen peroxide at the poles of Ganymede\", Science Advances 9, eadg3724, doi:10.1126/sciadv.adg3724",
+      "url": "https://doi.org/10.1126/sciadv.adg3724",
+      "sig": 1,
+      "status": "sourced"
+    },
+    "h2o2_co2_r": {
+      "value": 0.94,
+      "unit": "",
+      "what": "Correlation coefficient between H₂O₂ and CO₂ band strengths across Europa's leading hemisphere (JWST); 1 would be a perfect match",
+      "source": "Wu, P., Trumbo, S. K., Brown, M. E. & de Kleer, K. 2024, \"Europa's H2O2: temperature insensitivity and a correlation with CO2\", accepted, Planetary Science Journal (arXiv:2408.14639)",
+      "url": "https://arxiv.org/abs/2408.14639",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "h2o2_where": {
+      "value": "Strongest in the chaos terrains of the leading hemisphere, Tara Regio and Powys Regio, where there is also the most CO₂; much weaker on the trailing hemisphere",
+      "unit": "",
+      "what": "Where JWST found Europa's hydrogen peroxide",
+      "source": "Wu, P., Trumbo, S. K., Brown, M. E. & de Kleer, K. 2024, \"Europa's H2O2: temperature insensitivity and a correlation with CO2\", accepted, Planetary Science Journal (arXiv:2408.14639)",
+      "url": "https://arxiv.org/abs/2408.14639",
+      "status": "sourced"
+    },
+    "radiolysis": {
+      "value": "Electrons, protons and ions from Jupiter's magnetic field strike the surface ice, split water molecules, and the pieces recombine as H₂O₂ and O₂",
+      "unit": "",
+      "what": "How Europa's surface oxidants are made",
+      "source": "Wu, P., Trumbo, S. K., Brown, M. E. & de Kleer, K. 2024, \"Europa's H2O2: temperature insensitivity and a correlation with CO2\", accepted, Planetary Science Journal (arXiv:2408.14639)",
+      "url": "https://arxiv.org/abs/2408.14639",
+      "status": "sourced"
+    },
+    "sulfuric_acid": {
+      "value": "Hydrated sulfuric acid is a major component of the surface, made by radiation from sulfur that reaches Europa from Io; sulfur cycles between sulfuric acid, sulfur dioxide and sulfur polymers, with the acid about 50 times as abundant as the other forms",
+      "unit": "",
+      "what": "Sulfuric acid on Europa's surface",
+      "source": "Carlson, R. W., Johnson, R. E. & Anderson, M. S. 1999, \"Sulfuric acid on Europa and the radiolytic sulfur cycle\", Science 286, 97–99, doi:10.1126/science.286.5437.97",
+      "url": "https://doi.org/10.1126/science.286.5437.97",
+      "status": "sourced"
+    },
+    "oxidant_delivery": {
+      "value": "If surface oxidants (O₂, H₂O₂, CO₂, SO₂, SO₄²⁻) are carried down to the ocean even once every 0.5 billion years, they could keep the ocean oxidised; if as often as every 30 to 70 million years, its O₂ could reach levels like Earth's surface waters (a model)",
+      "unit": "",
+      "what": "Whether Europa's surface oxidants can reach the ocean",
+      "source": "Hand, K. P., Carlson, R. W. & Chyba, C. F. 2007, \"Energy, chemical disequilibrium, and geological constraints on Europa\", Astrobiology 7, 1006–1022, doi:10.1089/ast.2007.0156",
+      "url": "https://doi.org/10.1089/ast.2007.0156",
+      "status": "sourced"
+    },
+    "radius_fact": {
+      "value": 1560.8,
+      "unit": "km",
+      "what": "Radius of Europa",
+      "source": "NASA Goddard Space Flight Center, Jovian Satellite Fact Sheet (D. R. Williams), NSSDCA",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "sig": 5,
+      "status": "sourced"
     }
   },
   "jupiter": {
@@ -1035,6 +1095,156 @@
       "url": "https://iupac.qmul.ac.uk/AtWt/",
       "sig": 5,
       "status": "calculated"
+    },
+    "e_h2o2": {
+      "value": 1.776,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of H₂O₂ + 2 H₃O⁺ + 2 e⁻ → 4 H₂O",
+      "half": "H₂O₂ + 2 H₃O⁺ + 2 e⁻ → 4 H₂O",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 4,
+      "status": "sourced"
+    },
+    "e_o2": {
+      "value": 1.229,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O",
+      "half": "O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 4,
+      "status": "sourced"
+    },
+    "e_clo4": {
+      "value": 1.189,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of ClO₄⁻ + 2 H₃O⁺ + 2 e⁻ → ClO₃⁻ + 3 H₂O",
+      "half": "ClO₄⁻ + 2 H₃O⁺ + 2 e⁻ → ClO₃⁻ + 3 H₂O",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 4,
+      "status": "sourced"
+    },
+    "e_fe3": {
+      "value": 0.771,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of Fe³⁺ + e⁻ → Fe²⁺",
+      "half": "Fe³⁺ + e⁻ → Fe²⁺",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "e_o2_h2o2": {
+      "value": 0.695,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of O₂ + 2 H⁺ + 2 e⁻ → H₂O₂",
+      "half": "O₂ + 2 H⁺ + 2 e⁻ → H₂O₂",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "e_cu": {
+      "value": 0.337,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of Cu²⁺ + 2 e⁻ → Cu",
+      "half": "Cu²⁺ + 2 e⁻ → Cu",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "e_s": {
+      "value": 0.142,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of S + 2 H⁺ + 2 e⁻ → H₂S",
+      "half": "S + 2 H⁺ + 2 e⁻ → H₂S",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "e_h2": {
+      "value": 0.0,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O",
+      "half": "2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "e_fe2": {
+      "value": -0.447,
+      "unit": "V",
+      "what": "Standard reduction potential, E°, of Fe²⁺ + 2 e⁻ → Fe",
+      "half": "Fe²⁺ + 2 e⁻ → Fe",
+      "source": "OpenStax Chemistry 2e, Appendix L, Standard Electrode (Half-Cell) Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "molar_mass_o2": {
+      "value": 31.998,
+      "unit": "g/mol",
+      "what": "Molar mass of oxygen, O₂",
+      "formula": "2*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "molar_mass_fe2o3": {
+      "value": 159.69,
+      "unit": "g/mol",
+      "what": "Molar mass of iron(III) oxide, Fe₂O₃",
+      "formula": "2*chemistry.atomic_weight_fe + 3*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "molar_mass_c2h2": {
+      "value": 26.038,
+      "unit": "g/mol",
+      "what": "Molar mass of acetylene, C₂H₂",
+      "formula": "2*chemistry.atomic_weight_c + 2*chemistry.atomic_weight_h",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "molar_mass_ch4": {
+      "value": 16.043,
+      "unit": "g/mol",
+      "what": "Molar mass of methane, CH₄",
+      "formula": "chemistry.atomic_weight_c + 4*chemistry.atomic_weight_h",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "molar_mass_h2": {
+      "value": 2.016,
+      "unit": "g/mol",
+      "what": "Molar mass of hydrogen, H₂",
+      "formula": "2*chemistry.atomic_weight_h",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "molar_mass_h2o2": {
+      "value": 34.014,
+      "unit": "g/mol",
+      "what": "Molar mass of hydrogen peroxide, H₂O₂",
+      "formula": "2*chemistry.atomic_weight_h + 2*chemistry.atomic_weight_o",
+      "source": "Worked out here from the IUPAC atomic weights",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "sig": 5,
+      "status": "calculated"
     }
   },
   "constants": {
@@ -1070,6 +1280,16 @@
       "source": "NIST, CODATA values of the fundamental physical constants (exact in the SI since 2019)",
       "url": "https://physics.nist.gov/cuu/Constants/",
       "status": "sourced"
+    },
+    "faraday": {
+      "value": 96485,
+      "unit": "C/mol",
+      "what": "Faraday constant: the charge on one mole of electrons",
+      "formula": "constants.avogadro*constants.elementary_charge",
+      "source": "Worked out here from the exact SI values of the Avogadro constant and the elementary charge",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "sig": 5,
+      "status": "calculated"
     }
   },
   "simulation": {
@@ -1237,6 +1457,22 @@
       "value": 1.0,
       "unit": "g",
       "what": "Mass of sugar in the example",
+      "note": "A round mass for the example",
+      "status": "model",
+      "sig": 3
+    },
+    "acetylene_g": {
+      "value": 1.0,
+      "unit": "g",
+      "what": "Mass of acetylene in the Titan example",
+      "note": "A round mass for the example",
+      "status": "model",
+      "sig": 3
+    },
+    "ice_kg": {
+      "value": 1.0,
+      "unit": "kg",
+      "what": "Mass of Europa surface ice in the example",
       "note": "A round mass for the example",
       "status": "model",
       "sig": 3
@@ -2413,6 +2649,141 @@
       "source": "Worked out here",
       "sig": 1,
       "status": "calculated"
+    },
+    "rust_o2_mol": {
+      "value": 0.0134,
+      "unit": "mol O₂",
+      "what": "Moles of O₂ needed to rust the example iron part completely to Fe₂O₃",
+      "formula": "worked.fe_mol*3/4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "rust_o2_g": {
+      "value": 0.429,
+      "unit": "g O₂",
+      "what": "Mass of O₂ needed to rust the example iron part completely",
+      "formula": "worked.rust_o2_mol*chemistry.molar_mass_o2",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "rust_fe2o3_g": {
+      "value": 1.43,
+      "unit": "g Fe₂O₃",
+      "what": "Mass of rust made from the example iron part",
+      "formula": "worked.fe_mol/2*chemistry.molar_mass_fe2o3",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "c2h2_mol": {
+      "value": 0.0384,
+      "unit": "mol C₂H₂",
+      "what": "Moles in the example acetylene",
+      "formula": "examples.acetylene_g/chemistry.molar_mass_c2h2",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "titan_h2_g": {
+      "value": 0.232,
+      "unit": "g H₂",
+      "what": "Hydrogen needed to turn the example acetylene into methane",
+      "formula": "worked.c2h2_mol*3*chemistry.molar_mass_h2",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "titan_ch4_g": {
+      "value": 1.23,
+      "unit": "g CH₄",
+      "what": "Methane made from the example acetylene",
+      "formula": "worked.c2h2_mol*2*chemistry.molar_mass_ch4",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "titan_kj": {
+      "value": 12.8,
+      "unit": "kJ",
+      "what": "Energy released by the example acetylene reacting with hydrogen",
+      "formula": "worked.c2h2_mol*titan.life_energy",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "ice_water_mol": {
+      "value": 55.5,
+      "unit": "mol H₂O",
+      "what": "Moles of water in the example ice",
+      "formula": "examples.ice_kg*1000/chemistry.molar_mass_h2o",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "ice_h2o2_mol": {
+      "value": 0.028,
+      "unit": "mol H₂O₂",
+      "what": "Moles of hydrogen peroxide in the example Europa ice",
+      "formula": "worked.ice_water_mol*europa.h2o2_abundance/100",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "ice_h2o2_g": {
+      "value": 0.95,
+      "unit": "g H₂O₂",
+      "what": "Mass of hydrogen peroxide in the example Europa ice",
+      "formula": "worked.ice_h2o2_mol*chemistry.molar_mass_h2o2",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "europa_over_ganymede": {
+      "value": 1.4,
+      "unit": "",
+      "what": "How many times more peroxide Europa's ice holds than Ganymede's polar ice",
+      "formula": "europa.h2o2_abundance/ganymede.h2o2_abundance",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
+    },
+    "h2o2_fe_cell": {
+      "value": 1.005,
+      "unit": "V",
+      "what": "Standard cell potential for hydrogen peroxide oxidising Fe²⁺ to Fe³⁺",
+      "formula": "chemistry.e_h2o2 - chemistry.e_fe3",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "h2o2_fe_dg": {
+      "value": -194,
+      "unit": "kJ/mol",
+      "what": "Standard free energy change for H₂O₂ + 2 Fe²⁺ + 2 H₃O⁺ → 2 Fe³⁺ + 4 H₂O",
+      "formula": "-2*constants.faraday*worked.h2o2_fe_cell/1000",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "io_core_volume_pct": {
+      "value": 12.5,
+      "unit": "%",
+      "what": "Share of Io's volume taken up by a core half its diameter",
+      "formula": "io.core_fraction**3*100",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "enc_h2_per_ch4": {
+      "value": 4,
+      "unit": "mol H₂ per mol CH₄",
+      "what": "Hydrogen used for each methane made from CO₂, CO₂ + 4 H₂ → CH₄ + 2 H₂O",
+      "formula": "4",
+      "source": "Worked out here",
+      "sig": 1,
+      "status": "calculated"
     }
   },
   "venus": {
@@ -2731,6 +3102,22 @@
       "url": "https://scispace.com/pdf/wet-chemistry-experiments-on-the-2007-phoenix-mars-scout-4j8vm7cbs1.pdf",
       "sig": 1,
       "status": "sourced"
+    },
+    "red_dust": {
+      "value": "Mars's dust is a mix of minerals including iron oxides; a 2025 study suggests ferrihydrite, an iron(III) oxide that forms with water, gives the planet its colour",
+      "unit": "",
+      "what": "Why Mars is red",
+      "source": "NASA, \"New study on why Mars is red supports potentially habitable past\" (25 Feb 2025), on Valantinas, A. et al. 2025, Nature Communications",
+      "url": "https://www.nasa.gov/solar-system/nasa-new-study-on-why-mars-is-red-supports-potentially-habitable-past",
+      "status": "sourced"
+    },
+    "hematite": {
+      "value": "Hematite, Fe₂O₃, is found across Mars; at Meridiani Planum the rover Opportunity found hematite-rich spherules, \"blueberries\", taken as a sign that liquid water was once there",
+      "unit": "",
+      "what": "Hematite on Mars",
+      "source": "Christensen, P. R. et al. 2000, J. Geophys. Res. 105, 9623–9642 (hematite at Meridiani Planum from orbit); Squyres, S. W. et al. 2004, Science 306, 1709–1714 (hematite spherules found by Opportunity); summarised in arXiv:2112.00596, section on Fe-oxides",
+      "url": "https://arxiv.org/abs/2112.00596",
+      "status": "sourced"
     }
   },
   "bennu": {
@@ -2757,6 +3144,319 @@
       "what": "Nucleobases of DNA and RNA found in the Bennu sample (all five)",
       "source": "Glavin, D. P. et al. 2025, Nature Astronomy, doi:10.1038/s41550-024-02472-9",
       "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/",
+      "status": "sourced"
+    }
+  },
+  "ganymede": {
+    "_about": "Lesson 3: Ganymede appears only as a comparison card beside Europa.",
+    "radius": {
+      "value": 2631.2,
+      "unit": "km",
+      "what": "Radius of Ganymede",
+      "source": "NASA Goddard Space Flight Center, Jovian Satellite Fact Sheet (D. R. Williams), NSSDCA",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "sig": 5,
+      "status": "sourced"
+    },
+    "h2o2_latitude": {
+      "value": 30,
+      "unit": "°",
+      "what": "Latitude where Ganymede's polar hydrogen peroxide begins, north and south (boundaries at roughly 30° to 35°)",
+      "qualifier": "about",
+      "source": "Trumbo, S. K. et al. 2023, \"Hydrogen peroxide at the poles of Ganymede\", Science Advances 9, eadg3724, doi:10.1126/sciadv.adg3724",
+      "url": "https://doi.org/10.1126/sciadv.adg3724",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "h2o2_abundance": {
+      "value": 0.035,
+      "unit": "% of water molecules",
+      "what": "Hydrogen peroxide in Ganymede's highest-latitude ice, by number relative to water",
+      "qualifier": "about",
+      "source": "Trumbo, S. K. et al. 2023, \"Hydrogen peroxide at the poles of Ganymede\", Science Advances 9, eadg3724, doi:10.1126/sciadv.adg3724",
+      "url": "https://doi.org/10.1126/sciadv.adg3724",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "h2o2_why_poles": {
+      "value": "Ganymede has its own magnetic field, which turns most of Jupiter's charged particles away from the equator; they reach the ice along open field lines near the poles, so the peroxide is made there",
+      "unit": "",
+      "what": "Why Ganymede's peroxide is at the poles",
+      "source": "Trumbo, S. K. et al. 2023, \"Hydrogen peroxide at the poles of Ganymede\", Science Advances 9, eadg3724, doi:10.1126/sciadv.adg3724",
+      "url": "https://doi.org/10.1126/sciadv.adg3724",
+      "status": "sourced"
+    }
+  },
+  "io": {
+    "_about": "Lesson 3: Io, the sulfur world.",
+    "radius": {
+      "value": 1821.5,
+      "unit": "km",
+      "what": "Radius of Io",
+      "source": "NASA Goddard Space Flight Center, Jovian Satellite Fact Sheet (D. R. Williams), NSSDCA",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "sig": 5,
+      "status": "sourced"
+    },
+    "so2_share": {
+      "value": 90,
+      "unit": "% of the atmospheric pressure",
+      "what": "Share of Io's thin atmosphere that is sulfur dioxide",
+      "qualifier": "about",
+      "source": "Moullet, A. et al. 2013, \"Exploring Io's atmospheric composition with APEX\", Astronomy & Astrophysics 557, A40 (arXiv:1308.5221)",
+      "url": "https://arxiv.org/abs/1308.5221",
+      "sig": 2,
+      "status": "sourced"
+    },
+    "so_share": {
+      "value": "3–10 % of the SO₂",
+      "unit": "",
+      "what": "Sulfur monoxide in Io's atmosphere, relative to SO₂",
+      "source": "Moullet, A. et al. 2013, \"Exploring Io's atmospheric composition with APEX\", Astronomy & Astrophysics 557, A40 (arXiv:1308.5221)",
+      "url": "https://arxiv.org/abs/1308.5221",
+      "status": "sourced"
+    },
+    "so_volcano": {
+      "value": "JWST saw sulfur monoxide (SO) glowing at 1.707 µm right over the erupting volcano Kanehekili Fluctus in November 2022, the first time this emission was seen above an active volcano",
+      "unit": "",
+      "what": "Sulfur monoxide over an erupting volcano",
+      "source": "de Pater, I. et al. 2023, \"An energetic eruption with associated SO 1.707 micron emissions at Io's Kanehekili Fluctus and a brightening event at Loki Patera observed by JWST\", J. Geophys. Res. Planets 128, e2023JE007872",
+      "url": "https://doi.org/10.1029/2023JE007872",
+      "status": "sourced"
+    },
+    "s2_plume": {
+      "value": "The Hubble Space Telescope found S₂ gas in the plume of the volcano Pele; S₃ and S₄ that form from it probably colour Pele's red deposits",
+      "unit": "",
+      "what": "Sulfur gas, S₂, in a volcanic plume",
+      "source": "Spencer, J. R., Jessup, K. L., McGrath, M. A., Ballester, G. E. & Yelle, R. 2000, \"Discovery of gaseous S2 in Io's Pele plume\", Science 288, 1208–1210",
+      "url": "https://doi.org/10.1126/science.288.5469.1208",
+      "status": "sourced"
+    },
+    "core": {
+      "value": "Io has a large core of iron and iron sulfide that takes up about half its diameter",
+      "unit": "",
+      "what": "Io's core, from Galileo's gravity measurements",
+      "source": "NASA release 96-89, \"Galileo finds giant iron core in Jupiter's moon Io\" (3 May 1996), reporting Anderson, J. D., Sjogren, W. L. & Schubert, G. 1996, Science 272, 709–712",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_io_core.txt",
+      "status": "sourced"
+    },
+    "core_fraction": {
+      "value": 0.5,
+      "unit": "of Io's diameter",
+      "what": "How much of Io's diameter the core takes up",
+      "qualifier": "about",
+      "source": "NASA release 96-89, \"Galileo finds giant iron core in Jupiter's moon Io\" (3 May 1996), reporting Anderson, J. D., Sjogren, W. L. & Schubert, G. 1996, Science 272, 709–712",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/text/gal_io_core.txt",
+      "sig": 1,
+      "status": "sourced"
+    },
+    "sulfur_states": {
+      "value": "Sulfur is −2 in iron sulfide (FeS), 0 in the element (S₈, S₂), +2 in sulfur monoxide (SO), +4 in sulfur dioxide (SO₂) and +6 in sulfate and sulfuric acid",
+      "unit": "",
+      "what": "Oxidation numbers of sulfur on Io and Europa",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
+    }
+  },
+  "titan": {
+    "_about": "Lesson 3: Titan, the reducing world.",
+    "radius": {
+      "value": 2575,
+      "unit": "km",
+      "what": "Radius of Titan",
+      "source": "NASA Goddard Space Flight Center, Saturnian Satellite Fact Sheet (D. R. Williams), NSSDCA",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "sig": 4,
+      "status": "sourced"
+    },
+    "methane_surface": {
+      "value": 5.65,
+      "unit": "%",
+      "what": "Methane near Titan's surface (below 6.7 km), as a mole percent; most of the rest is nitrogen",
+      "source": "Niemann, H. B. et al. 2010, \"Composition of Titan's lower atmosphere and simple surface volatiles as measured by the Cassini-Huygens probe gas chromatograph mass spectrometer experiment\", J. Geophys. Res. 115, E12006",
+      "url": "https://deepblue.lib.umich.edu/bitstream/2027.42/95598/1/jgre2833.pdf",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "h2_mole_fraction": {
+      "value": 0.001,
+      "unit": "",
+      "what": "Mole fraction of molecular hydrogen in Titan's lower atmosphere",
+      "source": "Strobel, D. F. 2010, \"Molecular hydrogen in Titan's atmosphere: implications of the measured tropospheric and thermospheric mole fractions\", Icarus 208, 878–886, doi:10.1016/j.icarus.2010.03.003",
+      "url": "https://ui.adsabs.harvard.edu/abs/2010Icar..208..878S",
+      "sig": 1,
+      "status": "sourced"
+    },
+    "h2_down": {
+      "value": 1e+28,
+      "unit": "molecules/s",
+      "what": "Rate at which hydrogen molecules flow down to Titan's surface and disappear, from a model of the measured hydrogen (about the same as the rate escaping to space)",
+      "qualifier": "about",
+      "source": "NASA JPL, \"What is consuming hydrogen and acetylene on Titan?\" (3 June 2010), on Strobel 2010 and Clark et al. 2010",
+      "url": "https://www.jpl.nasa.gov/news/what-is-consuming-hydrogen-and-acetylene-on-titan/",
+      "sig": 1,
+      "status": "sourced"
+    },
+    "acetylene_missing": {
+      "value": "Cassini's infrared spectrometer found benzene and ethane on the surface but no acetylene, although models predicted more acetylene than benzene",
+      "unit": "",
+      "what": "Acetylene on Titan's surface",
+      "source": "Clark, R. N. et al. 2010, \"Detection and mapping of hydrocarbon deposits on Titan\", J. Geophys. Res. 115, E10005, doi:10.1029/2009JE003369",
+      "url": "https://pubs.usgs.gov/publication/70227340",
+      "status": "sourced"
+    },
+    "acetylene_later": {
+      "value": "A later conference report described a detection of solid acetylene on the surface, strongest in bright terrain; the question is not settled",
+      "unit": "",
+      "what": "A later report of surface acetylene",
+      "source": "Singh, S. et al. 2015, \"Identification of acetylene on Titan's surface\", AGU Fall Meeting abstract P13B-2122",
+      "url": "https://ui.adsabs.harvard.edu/abs/2015AGUFM.P13B2122S",
+      "status": "sourced"
+    },
+    "life_energy": {
+      "value": 334,
+      "unit": "kJ/mol",
+      "what": "Energy released when acetylene reacts with hydrogen to make methane, C₂H₂ + 3 H₂ → 2 CH₄, per mole of acetylene (the best of the fuels McKay and Smith considered)",
+      "source": "McKay, C. P. & Smith, H. D. 2005, \"Possibilities for methanogenic life in liquid methane on the surface of Titan\", Icarus 178, 274–276, doi:10.1016/j.icarus.2005.05.018",
+      "url": "https://zenodo.org/records/1259025",
+      "sig": 3,
+      "status": "sourced"
+    },
+    "life_caution": {
+      "value": "McKay, who proposed methane-based life, says the missing hydrogen and acetylene could more readily be explained without biology",
+      "unit": "",
+      "what": "What the proposer of methane-based life says",
+      "source": "Science News, \"Missing chemicals on Titan could signal life\" (2010), quoting C. P. McKay",
+      "url": "https://www.sciencenews.org/article/missing-chemicals-titan-could-signal-life",
+      "status": "sourced"
+    }
+  },
+  "redox_ladder": {
+    "_about": "Lesson 3: the oxidation-number ladders, one per element. Each rung is a form of the element found on a world in the lesson; the numbers follow the textbook rules.",
+    "sulfur": {
+      "value": [
+        {
+          "ox": -2,
+          "species": "FeS",
+          "world": "io"
+        },
+        {
+          "ox": 0,
+          "species": "S₈, S₂",
+          "world": "io"
+        },
+        {
+          "ox": 2,
+          "species": "SO",
+          "world": "io"
+        },
+        {
+          "ox": 4,
+          "species": "SO₂",
+          "world": "io"
+        },
+        {
+          "ox": 6,
+          "species": "H₂SO₄",
+          "world": "europa"
+        }
+      ],
+      "unit": "",
+      "what": "Oxidation numbers of sulfur in the forms found on Io and Europa",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
+    },
+    "carbon": {
+      "value": [
+        {
+          "ox": -4,
+          "species": "CH₄",
+          "world": "titan"
+        },
+        {
+          "ox": -1,
+          "species": "C₂H₂",
+          "world": "titan"
+        },
+        {
+          "ox": 4,
+          "species": "CO₂",
+          "world": "europa"
+        }
+      ],
+      "unit": "",
+      "what": "Oxidation numbers of carbon in the forms found on Titan and Europa",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
+    },
+    "iron": {
+      "value": [
+        {
+          "ox": 0,
+          "species": "Fe",
+          "world": "mars"
+        },
+        {
+          "ox": 2,
+          "species": "Fe²⁺, FeS",
+          "world": "io"
+        },
+        {
+          "ox": 3,
+          "species": "Fe₂O₃",
+          "world": "mars"
+        }
+      ],
+      "unit": "",
+      "what": "Oxidation numbers of iron in the forms found on Mars and Io",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
+    },
+    "oxygen": {
+      "value": [
+        {
+          "ox": -2,
+          "species": "H₂O",
+          "world": "europa"
+        },
+        {
+          "ox": -1,
+          "species": "H₂O₂",
+          "world": "europa"
+        },
+        {
+          "ox": 0,
+          "species": "O₂",
+          "world": "europa"
+        }
+      ],
+      "unit": "",
+      "what": "Oxidation numbers of oxygen in water and the oxidants on Europa's surface",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "status": "sourced"
+    },
+    "chlorine": {
+      "value": [
+        {
+          "ox": -1,
+          "species": "Cl⁻",
+          "world": "mars"
+        },
+        {
+          "ox": 7,
+          "species": "ClO₄⁻",
+          "world": "mars"
+        }
+      ],
+      "unit": "",
+      "what": "Oxidation numbers of chlorine in the Mars soil",
+      "source": "OpenStax Chemistry 2e, section 4.2, Classifying Chemical Reactions (rules for assigning oxidation numbers), applied here",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
       "status": "sourced"
     }
   }

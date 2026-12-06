@@ -486,6 +486,14 @@
         "p2": "There is a limit. A sodium chloride brine cannot stay liquid at every temperature: below {eut}, its eutectic temperature, ice and salt both come out as solids. Earth's seawater is a mixture of salts and keeps a little liquid brine much colder than that. Which salts Europa's ocean holds is not known yet.",
         "assume": "The worked brine uses a round temperature, treats NaCl as the only salt, and uses the ideal-solution formula ΔTf = i·Kf·m, which is only an estimate at this concentration.",
         "further_note": "more chemistry, for older students"
+      },
+      "radiolysis": {
+        "ev_m1": "JWST and telescopes on the ground measure H₂O₂ on the surface, strongest at Tara Regio.",
+        "ev_m2": "Across the leading hemisphere, more CO₂ goes with more H₂O₂ (correlation {r}).",
+        "ev_i1": "Laboratory ice with a little CO₂, hit by electrons, makes more peroxide than pure ice.",
+        "ev_i2": "Radiation splitting water explains both the peroxide and the O₂ in Europa's ice.",
+        "ev_u1": "How much of the peroxide ever reaches the ocean.",
+        "ev_u2": "What reduced chemicals the seafloor supplies to react with it."
       }
     },
     "pic": {
@@ -1677,6 +1685,201 @@
     },
     "sources": {
       "head": "Sources"
+    }
+  },
+  "redox": {
+    "_about": "Lesson 3, Rust, Peroxide and Hydrogen: oxidation and reduction on Mars, Europa, Io and Titan.",
+    "title": "Rust, Peroxide and Hydrogen",
+    "subtitle": "Ocean Worlds · lesson 3",
+    "start": {
+      "eyebrow": "Ocean Worlds · lesson 3",
+      "lead": "Four worlds from the most oxidised to the most reduced: rusted Mars, Europa's peroxide ice, Io's sulfur and Titan's hydrocarbons. Find what is oxidised, what is reduced, and where the energy is.",
+      "choose": "Choose a world",
+      "level": "Level",
+      "level_note_intro": "Intro level: oxidation numbers, oxidising and reducing agents, and balancing redox reactions.",
+      "level_note_organic": "Organic level: adds standard reduction potentials, cell potentials and free energy, and the oxidation levels of carbon."
+    },
+    "level": {
+      "intro": "Intro",
+      "organic": "Organic",
+      "label": "Level"
+    },
+    "worlds": {
+      "mars": {
+        "name": "Mars",
+        "host": "planet",
+        "pick": "Rust and perchlorate",
+        "map_credit": "Surface: Viking colour mosaic MDIM 2.1 (NASA/JPL/USGS, NASA Ames)"
+      },
+      "europa": {
+        "name": "Europa",
+        "host": "moon of Jupiter",
+        "pick": "Peroxide made by radiation",
+        "map_credit": "Surface: Voyager and Galileo mosaic (USGS Astrogeology; NASA/JPL), black and white with colour added"
+      },
+      "io": {
+        "name": "Io",
+        "host": "moon of Jupiter",
+        "pick": "Sulfur in five oxidation states",
+        "map_credit": "Surface: Galileo SSI and Voyager colour-merged mosaic (USGS Astrogeology; NASA/JPL), false colour, brighter than to the eye"
+      },
+      "titan": {
+        "name": "Titan",
+        "host": "moon of Saturn",
+        "pick": "Hydrogen and hydrocarbons",
+        "map_credit": "Surface: Cassini ISS mosaic at 938 nm, seen through the haze (NASA/JPL-Caltech/SSI; USGS), shown in grey"
+      }
+    },
+    "labels": {
+      "mars": "Mars",
+      "phoenix": "Phoenix site: perchlorate",
+      "europa": "Europa",
+      "tara": "Tara Regio: most peroxide",
+      "ice": "ice shell",
+      "ocean": "ocean",
+      "core": "rock",
+      "io": "Io",
+      "plume": "volcanic plume (drawn)",
+      "surface": "sulfur and SO₂ frost",
+      "mantle": "rock",
+      "io_core": "core: iron and iron sulfide",
+      "titan": "Titan",
+      "haze": "organic haze",
+      "lakes": "north polar lakes",
+      "titan_surface": "surface under the haze"
+    },
+    "view": {
+      "haze": "Haze",
+      "plume": "Plume",
+      "cutaway": "Cutaway"
+    },
+    "tabs": {
+      "data": "Data",
+      "ladder": "Redox ladder",
+      "procedure": "Procedure",
+      "describe": "Text view"
+    },
+    "intro": {
+      "mars": "Mars is the oxidised end of the lesson. Iron in its rocks has rusted, and its soil holds perchlorate, chlorine at its highest oxidation number.",
+      "europa": "On Europa, radiation from Jupiter splits the surface ice and makes oxidants: hydrogen peroxide and oxygen. If they reach the ocean below, they could react with fuels from the seafloor.",
+      "io": "Io's volcanoes pour out sulfur in many forms. Its colours are a map of sulfur's oxidation numbers, from −2 in the core to +4 in the gas.",
+      "titan": "Titan is the reduced end of the lesson: hydrogen and hydrocarbons, with almost no oxidant. Two gases seem to go missing at its surface."
+    },
+    "cards": {
+      "mars_red": "Why Mars is red",
+      "mars_hematite": "Hematite",
+      "mars_rust": "Rusting iron",
+      "mars_rust_text": "Rusting {fe} of iron completely uses {o2} of O₂ and makes {rust} of Fe₂O₃. Iron goes from 0 to +3: it is oxidised, and oxygen is reduced.",
+      "mars_perchlorate": "Perchlorate: chlorine at +7",
+      "mars_perchlorate_text": "The Phoenix soil solution held {mm} of perchlorate, ClO₄⁻. Its chlorine is at +7, the highest oxidation number chlorine can have.",
+      "mars_e": "How strong an oxidant?",
+      "mars_e_text": "Standard reduction potential of perchlorate: {e}. Higher means a stronger oxidising agent.",
+      "eu_h2o2": "Hydrogen peroxide in the ice",
+      "eu_h2o2_text": "In the surface ice, {pct} are H₂O₂: {g} in every {kg} of ice.",
+      "eu_where": "Where the peroxide is",
+      "eu_co2": "Peroxide follows CO₂",
+      "eu_co2_text": "Across the leading hemisphere, the strength of the H₂O₂ signal matches the CO₂ signal with a correlation of {r} (1 is a perfect match).",
+      "eu_how": "How radiation makes oxidants",
+      "eu_acid": "Sulfuric acid from Io",
+      "eu_battery": "A battery for the ocean?",
+      "eu_cell": "Peroxide and iron: a cell",
+      "eu_cell_text": "H₂O₂ oxidising Fe²⁺: E°cell = {e}, so ΔG° = {g} per mole of H₂O₂. A positive cell potential means the reaction releases energy.",
+      "ganymede": "Ganymede: same chemistry, different map",
+      "ganymede_text": "On Ganymede, peroxide is found only poleward of about {lat}, because Ganymede's own magnetic field steers Jupiter's particles to the poles. Europa's ice holds about {x} times as much.",
+      "enc_h2": "Enceladus: the other ocean with a battery",
+      "enc_h2_text": "Cassini found H₂ in Enceladus's spray, made when water oxidises iron in hot rock. With CO₂, it is fuel: CO₂ + 4 H₂ → CH₄ + 2 H₂O.",
+      "io_so2": "An atmosphere of SO₂",
+      "io_so2_text": "Sulfur dioxide makes up about {pct} of Io's thin atmosphere; sulfur monoxide adds another {so}.",
+      "io_so": "SO over an erupting volcano",
+      "io_s2": "S₂ gas in a plume",
+      "io_states": "Sulfur's oxidation numbers",
+      "io_core": "An iron and iron sulfide core",
+      "io_core_text": "Galileo's gravity data show a core of iron and iron sulfide about half Io's diameter, so about {pct} of its volume.",
+      "titan_methane": "Methane in the air",
+      "titan_methane_text": "Near the surface, methane is {pct} of Titan's air; most of the rest is nitrogen.",
+      "titan_h2": "Hydrogen in the air",
+      "titan_h2_text": "Hydrogen's mole fraction is {x}: one molecule in a thousand.",
+      "titan_down": "Hydrogen flowing down",
+      "titan_down_text": "A model of the measured hydrogen has it flowing down to the surface and disappearing, {r}. Nothing known on the surface uses it up.",
+      "titan_c2h2": "Where is the acetylene?",
+      "titan_later": "A later report",
+      "titan_life": "Fuel for methane-based life?",
+      "titan_life_text": "C₂H₂ + 3 H₂ → 2 CH₄ releases {e} of acetylene. {g} of acetylene would release {kj}.",
+      "titan_caution": "The proposer's caution"
+    },
+    "ladder": {
+      "head": "Redox ladders",
+      "help_intro": "One ladder per element. Each rung is an oxidation number, with the form of the element found there and the world it is on. Up the ladder is more oxidised.",
+      "help_organic": "Half-reactions placed by their standard reduction potential, E°. The higher the half-reaction, the stronger its left side is as an oxidising agent; any half-reaction can be driven by one below it.",
+      "more_oxidised": "more oxidised",
+      "more_reduced": "more reduced",
+      "axis_e": "E° (V)",
+      "stronger_ox": "stronger oxidising agent",
+      "stronger_red": "stronger reducing agent",
+      "alt_intro": "Five ladders of oxidation numbers, for sulfur, carbon, iron, oxygen and chlorine, each rung labelled with a form of the element and its world.",
+      "alt_organic": "A vertical scale of standard reduction potentials in volts, with the half-reactions of the lesson placed on it, hydrogen peroxide at the top and iron at the bottom.",
+      "element": {
+        "sulfur": "Sulfur",
+        "carbon": "Carbon",
+        "iron": "Iron",
+        "oxygen": "Oxygen",
+        "chlorine": "Chlorine"
+      }
+    },
+    "procedure": {
+      "head": "Procedure",
+      "help": "Work through the steps in order. Each step number turns green, with a tick, when it is done.",
+      "done": "done",
+      "s1": "Open Mars. Read the perchlorate card and give chlorine's oxidation number.",
+      "s2": "Open Europa. Open the close-up at Tara Regio and watch radiation make peroxide in the ice.",
+      "s3": "Still on Europa, read the Ganymede card and say why its peroxide sits only near the poles.",
+      "s4": "Open Io. Turn on the cutaway and match each form of sulfur to its oxidation number.",
+      "s5": "Open Titan. Turn off the haze, then read the hydrogen cards and say what would be oxidised and what reduced.",
+      "s6": "Open the redox ladder and find each world's main oxidant or fuel on it.",
+      "end": "All steps done. Answer the worksheet questions with the values you read."
+    },
+    "describe": {
+      "mars": "Mars, a reddish planet, turning slowly. A glowing marker shows the Phoenix landing site in the far north, where perchlorate was found in the soil.",
+      "europa": "Europa, an icy moon, with Jupiter far behind. The brownish patch of chaos terrain facing you at the start is Tara Regio, where JWST found the most hydrogen peroxide.",
+      "europa_cut_on": "The cutaway is open: from the outside in, the ice shell, the ocean, and the rocky interior.",
+      "europa_cut_off": "The cutaway is closed.",
+      "io": "Io, a yellow, orange and white moon spotted with dark volcanic vents. A drawn plume of sulfur gases rises from one vent and falls back in an umbrella.",
+      "io_cut_on": "The cutaway is open: rock on the outside, and a core of iron and iron sulfide about half Io's diameter.",
+      "io_cut_off": "The cutaway is closed.",
+      "titan": "Titan, a moon wrapped in orange haze.",
+      "titan_haze_on": "The haze hides the surface, as it does to the eye.",
+      "titan_haze_off": "The haze is turned off, showing the surface map in grey: light uplands, dark dune seas round the equator, and lakes near the north pole.",
+      "zoom_hint": "A button at Tara Regio, “{label}”, opens a close-up of the surface ice."
+    },
+    "about": {
+      "title": "About this lesson",
+      "what": "Lesson 3 of Ocean Worlds follows oxidation and reduction from rusted Mars to hydrocarbon Titan, and asks what each value rests on: a measurement, a model or an inference. Every number comes from the sources linked under Show source.",
+      "leaves_head": "What this model leaves out",
+      "leaves": {
+        "scale": "Sizes, distances and layer thicknesses are drawn for clarity, not to scale, except Io's core, drawn at its measured share of the diameter.",
+        "plume": "Io's plume is drawn at one made-up vent; Io has many plumes, of different heights.",
+        "haze": "Titan's haze is drawn as one even shell; the real haze has layers.",
+        "e": "Standard reduction potentials are for 25 °C and 1 mol/L; Europa's surface is far colder, and nothing there is at 1 mol/L."
+      },
+      "maps": "The surface maps are NASA and USGS images; the credits are in THIRD-PARTY-NOTICES.md. Io's map is false colour; Titan's is near-infrared brightness seen through the haze, shown in grey."
+    },
+    "zoom": {
+      "_about": "The close-up inside Europa's surface ice at Tara Regio.",
+      "open": "Surface ice: zoom in",
+      "title": "Close-up: radiation making peroxide in Europa's ice",
+      "scale": "Drawn at the scale of molecules, far smaller than the 3D view, and not to scale.",
+      "co2_label": "CO₂ in the ice?",
+      "co2_on": "With CO₂",
+      "co2_off": "Without CO₂",
+      "readout": "{which}: {n} H₂O₂ made so far.",
+      "legend_water": "water molecule, H₂O",
+      "legend_h2o2": "hydrogen peroxide, H₂O₂",
+      "legend_co2": "carbon dioxide, CO₂",
+      "legend_hit": "fast particle from Jupiter's magnetic field",
+      "lbl_surface": "surface",
+      "lbl_ice": "ice",
+      "describe": "Close-up of Europa's surface ice, not to scale. Fast particles streak in from above and split water molecules (small circles); the pieces join as hydrogen peroxide (pairs of diamonds). A switch adds carbon dioxide molecules (bars), and more peroxide forms.",
+      "close": "Back to Europa"
     }
   }
 }

@@ -140,6 +140,7 @@ const MAP_FILE = { ultra: 'ultra', high: 'high', medium: 'medium', low: 'medium'
 const MAP_SETS = {
   ocean: { global: 'SSC_MAPS', file: 'maps', names: ['enceladus', 'europa', 'jupiter', 'saturn', 'rings'] },
   acids: { global: 'SSC_MAPS_ACIDS', file: 'acids', names: ['venus', 'venus_clouds', 'mars', 'earth', 'enceladus'] },
+  redox: { global: 'SSC_MAPS_REDOX', file: 'redox', names: ['io', 'titan'] },
 };
 const mapCache = {};
 export function loadMaps(tier, { set = 'ocean', base = '' } = {}) {

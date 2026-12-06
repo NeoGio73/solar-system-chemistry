@@ -76,7 +76,7 @@ for f in (ROOT / 'src').glob('*.js'):
         if UNIT.search(line) and not line.strip().startswith(('//', '/*', '*')):
             errors.append(f'{f.relative_to(ROOT)}:{i}: a number with a unit in code; move it to data/worlds.json')
 
-BUNDLES = ['app.js', 'acids/acids.js', 'acids/prelab/prelab.js', 'prelab/prelab.js']
+BUNDLES = ['app.js', 'acids/acids.js', 'acids/prelab/prelab.js', 'prelab/prelab.js', 'redox/redox.js']
 digest = lambda f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() if (ROOT / f).exists() else ''
 before = {f: digest(f) for f in BUNDLES}
 r = subprocess.run(['node', 'tools/build.mjs'], cwd=ROOT, capture_output=True, text=True)
