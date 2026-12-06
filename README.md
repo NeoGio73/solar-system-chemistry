@@ -6,9 +6,9 @@ A browser tool for learning solution chemistry from the hidden oceans of Saturn'
 Jupiter's moon Europa. It is the materials for the astroEDU activity "Salty Oceans Under Ice" (ages 16–19,
 secondary and first-year university chemistry), and is built to carry later lessons on other worlds.
 
-- **Enceladus, "Salt in the spray":** the spray of vapour and ice grains from the south-polar cracks,
+- **Enceladus, "Salt in the spray":** the spray of vapor and ice grains from the south-polar cracks,
   Cassini's results on the salt in the grains, practice readings to sample near the vents and in the E ring,
-  and a cutaway of the ice shell, ocean and rocky core, on Cassini's colour map of the moon.
+  and a cutaway of the ice shell, ocean and rocky core, on Cassini's color map of the moon.
 - **Europa, "An ocean that conducts":** Jupiter's magnetic field sweeping past Europa, the field a
   conducting salty ocean makes in response (switch the inside between ocean and solid ice), a conductivity
   check (pure water, ice, salt water), and the sodium chloride Hubble found in young chaos terrain.

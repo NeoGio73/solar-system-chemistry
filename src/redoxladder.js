@@ -14,7 +14,7 @@ function intro() {
   const W = 440, top = 30, bot = 520, lo = -4, hi = 7;
   const y = (n) => bot - (n - lo) / (hi - lo) * (bot - top);
   const colW = (W - 30) / ELEMENTS.length;
-  let b = txt(6, top - 12, '↑ ' + R('more_oxidised'), { fill: C.ink2, size: 11 }) + txt(6, bot + 22, '↓ ' + R('more_reduced'), { fill: C.ink2, size: 11 });
+  let b = txt(6, top - 12, '↑ ' + R('more_oxidized'), { fill: C.ink2, size: 11 }) + txt(6, bot + 22, '↓ ' + R('more_reduced'), { fill: C.ink2, size: 11 });
   ELEMENTS.forEach((el, i) => {
     const x = 22 + colW * i + 14, rungs = val('redox_ladder.' + el).value;
     b += `<line x1="${x}" y1="${y(hi)}" x2="${x}" y2="${y(lo)}" stroke="${C.line}" stroke-width="2"/>`;

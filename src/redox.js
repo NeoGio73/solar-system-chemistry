@@ -334,7 +334,7 @@ const rustZoom = shell.addZoom({
       extra: `<div class="zoom-row" role="group" aria-label="${Z('water_label')}"><span class="small">${Z('water_label')}</span>${btn(false)}${btn(true)}</div>`
         + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
     const closeup = createRustGrain(canvas, reducedMotion || view.paused);
-    const readout = () => { $('zoom-readout').textContent = R('rustz.readout', { which: R(closeup.withWater ? 'rustz.water_on' : 'rustz.water_off'), n: closeup.oxidised, total: closeup.total }); };
+    const readout = () => { $('zoom-readout').textContent = R('rustz.readout', { which: R(closeup.withWater ? 'rustz.water_on' : 'rustz.water_off'), n: closeup.oxidized, total: closeup.total }); };
     const timer = setInterval(readout, 500);
     document.querySelectorAll('#zoom-body [data-water]').forEach((b) => b.addEventListener('click', () => {
       closeup.setWater(b.dataset.water === 'true');

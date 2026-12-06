@@ -538,7 +538,7 @@ const PICTURES = {
     return svg(130, ion(90, 60, 26, '#6b7f8c', 'Fe²⁺') + arrow(124, 60, 330, 60, C.ink, 2) + ion(370, 60, 26, '#b5532d', 'Fe³⁺')
       + text(90, 106, P('fe2'), { anchor: 'middle', fill: C.ink2, size: 12 }) + text(370, 106, P('fe3'), { anchor: 'middle', fill: C.ink2, size: 12 })
       + circle(228, 30, 9, 'none', C.amber) + text(228, 34.5, 'e⁻', { anchor: 'middle', fill: C.amber, size: 11 }) + arrow(236, 26, 270, 8, C.amber, 1.5)
-      + text(228, 84, P('loses_e') + ' · ' + P('oxidised'), { anchor: 'middle', fill: C.amber, size: 12 }), alt);
+      + text(228, 84, P('loses_e') + ' · ' + P('oxidized'), { anchor: 'middle', fill: C.amber, size: 12 }), alt);
   },
   'mars.hematite'(alt) {
     const f = val('worked.fe2o3_fe_pct').value / 100;

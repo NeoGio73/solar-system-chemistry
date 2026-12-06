@@ -32,13 +32,13 @@
       "name": "Enceladus",
       "host": "moon of Saturn",
       "pick": "Salt in the spray",
-      "map_credit": "Surface: Cassini map, enhanced colour (NASA/JPL-Caltech/SSI/LPI)"
+      "map_credit": "Surface: Cassini map, enhanced color (NASA/JPL-Caltech/SSI/LPI)"
     },
     "europa": {
       "name": "Europa",
       "host": "moon of Jupiter",
       "pick": "An ocean that conducts",
-      "map_credit": "Surface: Voyager and Galileo mosaic, colour added (USGS, NASA/JPL)"
+      "map_credit": "Surface: Voyager and Galileo mosaic, color added (USGS, NASA/JPL)"
     }
   },
   "view": {
@@ -68,7 +68,7 @@
     "saturn": "Saturn (far away)",
     "jupiter": "Jupiter (far away)",
     "stripes": "Warm cracks (\"tiger stripes\")",
-    "plume": "Spray of vapour and ice grains",
+    "plume": "Spray of vapor and ice grains",
     "ice": "Ice shell",
     "ocean": "Salty ocean",
     "core": "Rocky core",
@@ -131,8 +131,8 @@
     "summary_none": "{n} grains: no salt-rich grains yet.",
     "clear": "Clear samples",
     "describe": {
-      "base": "Enceladus, a small white moon of Saturn, is in the centre. Saturn is a pale, banded ball far behind it.",
-      "plume_on": "A spray of vapour and ice grains rises from four warm cracks near the south pole. Round points are almost pure ice; diamond-shaped points are salt-rich grains.",
+      "base": "Enceladus, a small white moon of Saturn, is in the center. Saturn is a pale, banded ball far behind it.",
+      "plume_on": "A spray of vapor and ice grains rises from four warm cracks near the south pole. Round points are almost pure ice; diamond-shaped points are salt-rich grains.",
       "plume_off": "The spray is hidden.",
       "cut_on": "A wedge is cut out of the moon to show the layers inside: an ice shell on the outside, a salty ocean under it, and a rocky core in the middle. The layers are not drawn to scale.",
       "cut_off": "The moon is shown whole."
@@ -170,7 +170,7 @@
       }
     },
     "describe": {
-      "base": "Europa, a pale moon criss-crossed with reddish-brown lines, is in the centre. Jupiter is a large banded ball behind it.",
+      "base": "Europa, a pale moon criss-crossed with reddish-brown lines, is in the center. Jupiter is a large banded ball behind it.",
       "field_on": "Curved lines show Jupiter's magnetic field sweeping past Europa. Their direction reverses back and forth.",
       "field_off": "Jupiter's field lines are hidden.",
       "inside_ocean": "Inside is a salty ocean. Short arrows around Europa show the field the ocean makes, which reverses with Jupiter's.",
@@ -195,7 +195,7 @@
       "heat": "Salt lowers the freezing point only a little. Heat from inside the moons, made by tides as Jupiter's and Saturn's gravity stretches and squeezes them, does most of the work of keeping the oceans liquid.",
       "sources": "Sources for the heat: {europa} · {enceladus}"
     },
-    "maps": "Pictures: Enceladus is Cassini's global colour map (NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute); its colours are enhanced, reaching into ultraviolet and infrared. Europa is the USGS Voyager and Galileo global mosaic (USGS Astrogeology, NASA/JPL); it is black and white, so the colour is added. Jupiter is Cassini's map from its December 2000 flyby (NASA/JPL/Space Science Institute). Saturn's band colours are measured from Cassini's October 2004 portrait, from the southern half, and repeated in the north; its rings are Cassini's natural-colour scan from the C ring to the F ring (both NASA/JPL/Space Science Institute). The faces of the cutaway are drawn, not photographed.",
+    "maps": "Pictures: Enceladus is Cassini's global color map (NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute); its colors are enhanced, reaching into ultraviolet and infrared. Europa is the USGS Voyager and Galileo global mosaic (USGS Astrogeology, NASA/JPL); it is black and white, so the color is added. Jupiter is Cassini's map from its December 2000 flyby (NASA/JPL/Space Science Institute). Saturn's band colors are measured from Cassini's October 2004 portrait, from the southern half, and repeated in the north; its rings are Cassini's natural-color scan from the C ring to the F ring (both NASA/JPL/Space Science Institute). The faces of the cutaway are drawn, not photographed.",
     "sound": "Sound: space is silent, so there is nothing to hear out there. Sound is off when the tool opens. When it is on, the background (a drone, the hiss of the spray, the hum of Jupiter's swinging field) is mood sound made by this tool, not a recording. Like sounds in a game, the hiss comes from the cracks and the hum from Europa, so they get louder as you move in and shift as you turn the view. The Listen cards play real recordings: radio and plasma waves measured by Cassini (NASA/JPL) and Juno (NASA/JPL-Caltech/SwRI/University of Iowa), turned into sound by the mission teams.",
     "made_by": "Made by {author}, {affiliation}.",
     "made_by_review": "Author's name withheld for review.",
@@ -238,7 +238,7 @@
       },
       "e_ring_salt_rich_share": {
         "why": "These percentages are counts: out of every 100 grain spectra Cassini took in the E ring, this many were of each kind. Most E-ring grains are almost pure ice; salt-rich grains are rare out there.",
-        "alt": "A grid of 100 grains: most are round (almost pure ice), a few are diamonds (salt-rich), and the rest are grey squares (not in either group).",
+        "alt": "A grid of 100 grains: most are round (almost pure ice), a few are diamonds (salt-rich), and the rest are gray squares (not in either group).",
         "s1": "How many salt-rich grains would you expect in a set you count?",
         "f1": "[[examples.grains_counted]]\\ \\cancel{\\text{grains}}\\times\\dfrac{[[enceladus.e_ring_salt_rich_share]]\\ \\text{salt-rich grains}}{100\\ \\cancel{\\text{grains}}}=[[worked.e_ring_expected]]\\ \\text{salt-rich grains}",
         "s2": "Try it on the Samples tab: sample the E ring many times and see how close you come."
@@ -257,10 +257,10 @@
       "phosphate": {
         "why": "Phosphorus is one of the elements every living cell on Earth needs, and it is scarce in Earth's seawater. In Enceladus's ocean, dissolved phosphate is at least 100 times as concentrated as in Earth's ocean.",
         "alt": "One small square for Earth's ocean beside a block of 100 squares for Enceladus's ocean.",
-        "assume": "Uses the low end of \"a few\" millimoles per litre.",
-        "s1": "Millimoles per litre to moles per litre:",
+        "assume": "Uses the low end of \"a few\" millimoles per liter.",
+        "s1": "Millimoles per liter to moles per liter:",
         "f1": "\\dfrac{[[examples.phosphate]]\\ \\cancel{\\text{mmol}}\\ \\text{PO}_4^{3-}}{1\\ \\text{L}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.phosphate_mol]]\\ \\text{mol PO}_4^{3-}/\\text{L}",
-        "s2": "Molar mass of the phosphate ion, then grams per litre:",
+        "s2": "Molar mass of the phosphate ion, then grams per liter:",
         "f2": "\\begin{gathered}[[chemistry.atomic_weight_p]]\\ \\text{g/mol}+4([[chemistry.atomic_weight_o]]\\ \\text{g/mol})=[[chemistry.molar_mass_po4]]\\ \\text{g/mol}\\\\\\dfrac{[[worked.phosphate_mol]]\\ \\cancel{\\text{mol}}}{1\\ \\text{L}}\\times\\dfrac{[[chemistry.molar_mass_po4]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.phosphate_g]]\\ \\text{g/L}\\end{gathered}"
       },
       "phosphate_reason": {
@@ -290,7 +290,7 @@
         "ev_u2": "Whether anything lives there.",
         "s1": "Solubility depends on temperature. Hot water dissolves more silica from rock. When that water cools it holds more silica than it can keep dissolved, a supersaturated solution, and the extra comes out as a solid:",
         "f1": "\\text{SiO}_2(s)\\ \\overset{\\text{hot}}{\\underset{\\text{cooling}}{\\rightleftharpoons}}\\ \\text{SiO}_2(aq)",
-        "s2": "How many SiO₂ units make one grain? Take a grain inside the measured range. First the molar mass, and the radius in centimetres:",
+        "s2": "How many SiO₂ units make one grain? Take a grain inside the measured range. First the molar mass, and the radius in centimeters:",
         "f2": "\\begin{gathered}[[chemistry.atomic_weight_si]]\\ \\text{g/mol}+2([[chemistry.atomic_weight_o]]\\ \\text{g/mol})=[[chemistry.molar_mass_sio2]]\\ \\text{g/mol}\\\\[4pt][[examples.silica_radius]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-7}\\ \\text{cm}}{1\\ \\cancel{\\text{nm}}}=[[worked.silica_r_cm]]\\ \\text{cm}\\end{gathered}",
         "s3": "Volume of a sphere, then mass from the density:",
         "f3": "\\begin{gathered}V=\\tfrac{4}{3}\\pi r^{3}=\\tfrac{4}{3}\\pi([[worked.silica_r_cm]]\\ \\text{cm})^{3}=[[worked.silica_volume]]\\ \\text{cm}^3\\\\[4pt][[worked.silica_volume]]\\ \\cancel{\\text{cm}^3}\\times\\dfrac{[[chemistry.density_silica]]\\ \\text{g}}{1\\ \\cancel{\\text{cm}^3}}=[[worked.silica_mass]]\\ \\text{g}\\end{gathered}",
@@ -308,18 +308,18 @@
         "ev_m2": "Near the vents, salt-rich grains carry {vent}; far out in the E ring, salt-poor grains make up {ering}.",
         "ev_m3": "Salt-rich grains are typically {size} in size.",
         "ev_i1": "Salty liquid water with a large evaporating surface lies in the cracks: models without liquid water cannot explain the salt.",
-        "ev_i2": "Salt-rich grains are frozen droplets thrown up by bursting bubbles at the water's surface; salt-poor grains condense from the vapour in the cracks.",
+        "ev_i2": "Salt-rich grains are frozen droplets thrown up by bursting bubbles at the water's surface; salt-poor grains condense from the vapor in the cracks.",
         "ev_i3": "Most salt-rich grains are big and heavy and fall back onto the moon, so few reach the E ring.",
         "ev_u1": "How far below the surface the water lies in the cracks; it has not been measured.",
         "ev_u2": "Exactly how the droplets freeze: recent laboratory work finds it is more complex than quick freezing.",
-        "s1": "Salt is not volatile. When water evaporates, only water molecules leave; the ions stay in the liquid. So the vapour is nearly pure water, and grains that grow from vapour are salt-poor, while grains made from droplets keep the liquid's salt. Distillation separates water from salt in the same way:",
+        "s1": "Salt is not volatile. When water evaporates, only water molecules leave; the ions stay in the liquid. So the vapor is nearly pure water, and grains that grow from vapor are salt-poor, while grains made from droplets keep the liquid's salt. Distillation separates water from salt in the same way:",
         "f1": "\\text{H}_2\\text{O}(l)\\ \\xrightarrow{\\text{evaporation}}\\ \\text{H}_2\\text{O}(g)\\qquad \\text{Na}^+(aq),\\ \\text{Cl}^-(aq)\\ \\text{stay in the liquid}",
-        "s2": "How much salt is in one salt-rich grain? Take a grain {d} across with {pct} of salt. Radius in centimetres, volume, then mass (the grain is mostly ice):",
+        "s2": "How much salt is in one salt-rich grain? Take a grain {d} across with {pct} of salt. Radius in centimeters, volume, then mass (the grain is mostly ice):",
         "f2": "\\begin{gathered}[[examples.spray_grain_radius]]\\ \\cancel{\\mu\\text{m}}\\times\\dfrac{10^{-4}\\ \\text{cm}}{1\\ \\cancel{\\mu\\text{m}}}=[[worked.spray_r_cm]]\\ \\text{cm}\\\\[6pt]V=\\tfrac{4}{3}\\pi r^{3}=\\tfrac{4}{3}\\pi([[worked.spray_r_cm]]\\ \\text{cm})^{3}=[[worked.spray_volume]]\\ \\text{cm}^3\\\\[6pt][[worked.spray_volume]]\\ \\cancel{\\text{cm}^3}\\times\\dfrac{[[chemistry.density_ice]]\\ \\text{g}}{1\\ \\cancel{\\text{cm}^3}}=[[worked.spray_mass]]\\ \\text{g}\\end{gathered}",
         "s3": "Grams of grain to grams of salt, to moles, to ions (each NaCl gives one Na⁺):",
         "f3": "\\begin{gathered}[[worked.spray_mass]]\\ \\cancel{\\text{g grain}}\\times\\dfrac{[[examples.salt_percent]]\\ \\text{g NaCl}}{100\\ \\cancel{\\text{g grain}}}=[[worked.spray_nacl_g]]\\ \\text{g NaCl}\\\\[6pt][[worked.spray_nacl_g]]\\ \\cancel{\\text{g}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{[[chemistry.molar_mass_nacl]]\\ \\cancel{\\text{g}}}\\times\\dfrac{[[constants.avogadro|4]]\\ \\text{Na}^+\\ \\text{ions}}{1\\ \\cancel{\\text{mol}}}=[[worked.spray_na_ions]]\\ \\text{Na}^+\\ \\text{ions}\\end{gathered}",
         "s4": "Tens of millions of sodium ions, each with a chloride ion, in a grain far thinner than a hair: enough for Cassini's dust analyser to see the salt when the grain hit it.",
-        "p1": "Why does the water evaporate so fast? A liquid boils when its vapour pressure matches the pressure above it. Above the water in the crack there is almost no pressure, so the water boils even though it is near its freezing point. Dissolved salt lowers the vapour pressure a little: a colligative property, like the lowering of the freezing point.",
+        "p1": "Why does the water evaporate so fast? A liquid boils when its vapor pressure matches the pressure above it. Above the water in the crack there is almost no pressure, so the water boils even though it is near its freezing point. Dissolved salt lowers the vapor pressure a little: a colligative property, like the lowering of the freezing point.",
         "further_note": "more chemistry, for older students",
         "assume": "The worked grain uses a round size inside the measured range and the example salt content, treats the grain's density as that of ice, and counts all the salt as NaCl."
       },
@@ -364,7 +364,7 @@
       "hydrogen": {
         "why": "Hydrogen is a fuel. On Earth, microbes near hydrothermal vents get their energy by combining H₂ with CO₂ to make methane.",
         "alt": "Hot rock and water deep in Enceladus making H₂, which rises in the spray.",
-        "s1": "Water oxidises iron(II) in the rock and is reduced to hydrogen, for example:",
+        "s1": "Water oxidizes iron(II) in the rock and is reduced to hydrogen, for example:",
         "f1": "2\\,\\text{Fe}^{2+}+2\\,\\text{H}_2\\text{O}\\longrightarrow2\\,\\text{Fe}^{3+}+\\text{H}_2+2\\,\\text{OH}^-",
         "s2": "Hydrogen and CO₂ as fuel: carbon goes from +4 to −4, gaining eight electrons from four H₂:",
         "f2": "\\text{CO}_2+4\\,\\text{H}_2\\longrightarrow\\text{CH}_4+2\\,\\text{H}_2\\text{O}"
@@ -381,9 +381,9 @@
         "f2": "\\begin{aligned}\\text{Na}^{+}&:\\ \\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol}}}{\\text{kg}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.atomic_weight_na]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.seawater_na_g]]\\ \\text{g/kg}\\\\\\text{Cl}^{-}&:\\ \\dfrac{[[earth.seawater_cl]]\\ \\cancel{\\text{mmol}}}{\\text{kg}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.atomic_weight_cl]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.seawater_cl_g]]\\ \\text{g/kg}\\end{aligned}",
         "s3": "Together, as a share of all the salt:",
         "f3": "\\dfrac{[[worked.seawater_nacl_g]]\\ \\cancel{\\text{g/kg}}}{[[earth.seawater_salinity]]\\ \\cancel{\\text{g/kg}}}\\times100\\ \\%=[[worked.seawater_nacl_share]]\\ \\%",
-        "s4": "Molarity is per litre of solution, so first turn the density into kilograms per litre:",
+        "s4": "Molarity is per liter of solution, so first turn the density into kilograms per liter:",
         "f4": "[[earth.seawater_density]]\\ \\dfrac{\\text{kg}}{\\cancel{\\text{m}^3}}\\times\\dfrac{1\\ \\cancel{\\text{m}^3}}{1000\\ \\text{L}}=[[worked.sea_density_kgl]]\\ \\text{kg/L}",
-        "s5": "Then millimoles per kilogram of seawater to moles per litre of seawater:",
+        "s5": "Then millimoles per kilogram of seawater to moles per liter of seawater:",
         "f5": "\\begin{aligned}\\text{Na}^{+}&:\\ \\dfrac{[[earth.seawater_na]]\\ \\cancel{\\text{mmol}}}{\\cancel{\\text{kg}}}\\times\\dfrac{[[worked.sea_density_kgl]]\\ \\cancel{\\text{kg}}}{1\\ \\text{L}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.sea_na_molar]]\\ \\text{mol/L}\\\\\\text{Cl}^{-}&:\\ \\dfrac{[[earth.seawater_cl]]\\ \\cancel{\\text{mmol}}}{\\cancel{\\text{kg}}}\\times\\dfrac{[[worked.sea_density_kgl]]\\ \\cancel{\\text{kg}}}{1\\ \\text{L}}\\times\\dfrac{1\\ \\text{mol}}{1000\\ \\cancel{\\text{mmol}}}=[[worked.sea_cl_molar]]\\ \\text{mol/L}\\end{aligned}",
         "s6": "Dilution: how much seawater, topped up with pure water, makes the melted grain of the salt card? Salt is neither made nor lost, so the mass of salt is the same before and after:",
         "f6": "\\begin{gathered}C_1m_1=C_2m_2\\\\[4pt]m_1=\\dfrac{([[examples.salt_percent]]\\ \\cancel{\\%})([[examples.basis_mass]]\\ \\text{g})}{[[worked.seawater_percent]]\\ \\cancel{\\%}}=[[worked.dilute_sea]]\\ \\text{g seawater}\\\\[4pt][[examples.basis_mass]]\\ \\text{g}-[[worked.dilute_sea]]\\ \\text{g}=[[worked.dilute_water]]\\ \\text{g pure water}\\end{gathered}"
@@ -440,7 +440,7 @@
       "flyby_altitude": {
         "why": "To catch the field Europa's ocean makes, Galileo had to fly close: the field gets weaker quickly with distance.",
         "alt": "A curve of field strength against height above Europa, falling as the height grows, with Galileo's flyby height marked.",
-        "p1": "Distance from Europa's centre at closest approach:",
+        "p1": "Distance from Europa's center at closest approach:",
         "pf1": "r=R+h=[[europa.radius]]\\ \\text{km}+[[europa.flyby_altitude]]\\ \\text{km}=[[worked.flyby_distance]]\\ \\text{km}",
         "p2": "The field of a magnet (a dipole) falls as one over the distance cubed; why it is a cube comes from how a magnet's field spreads out, and here we take it as given. Compared with the surface:",
         "pf2": "\\left(\\dfrac{R}{r}\\right)^{3}=\\left(\\dfrac{[[europa.radius]]\\ \\cancel{\\text{km}}}{[[worked.flyby_distance]]\\ \\cancel{\\text{km}}}\\right)^{3}=([[worked.flyby_ratio]])^{3}\\ \\rightarrow\\ [[worked.flyby_field_share]]\\ \\%",
@@ -456,9 +456,9 @@
         "pf1": "\\mathcal{E}=-\\dfrac{\\Delta\\Phi_B}{\\Delta t}"
       },
       "nacl_band": {
-        "why": "Salt is white, but the radiation around Jupiter damages salt crystals so that they absorb blue light near this wavelength. Take blue out of white light and what is left looks yellowish: the colour of Tara Regio. Finding this absorption there points to salt from the ocean below.",
+        "why": "Salt is white, but the radiation around Jupiter damages salt crystals so that they absorb blue light near this wavelength. Take blue out of white light and what is left looks yellowish: the color of Tara Regio. Finding this absorption there points to salt from the ocean below.",
         "alt": "The visible spectrum from violet to red, with the absorbed band in the blue marked.",
-        "s1": "Wavelength in metres:",
+        "s1": "Wavelength in meters:",
         "f1": "\\lambda=[[europa.nacl_band]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-9}\\ \\text{m}}{1\\ \\cancel{\\text{nm}}}=[[worked.lambda_m]]\\ \\text{m}",
         "s2": "Energy of one photon, E = hc/λ:",
         "f2": "E=\\dfrac{hc}{\\lambda}=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.photon_j]]\\ \\text{J}",
@@ -506,14 +506,14 @@
         "alt": "A fast particle splits a water molecule into OH and H; two OH join as H₂O₂.",
         "s1": "The overall change, balanced:",
         "f1": "2\\,\\text{H}_2\\text{O}\\longrightarrow\\text{H}_2\\text{O}_2+\\text{H}_2",
-        "s2": "Oxygen goes from −2 to −1 (oxidised); hydrogen in H₂ goes from +1 to 0 (reduced). The light H₂ escapes, leaving the oxidant behind."
+        "s2": "Oxygen goes from −2 to −1 (oxidized); hydrogen in H₂ goes from +1 to 0 (reduced). The light H₂ escapes, leaving the oxidant behind."
       },
       "h2o2_where": {
         "why": "Laboratory work suggested peroxide would survive best where the ice is coldest, near the poles. Instead it is richest in the warmer chaos terrain, where there is also CO₂: something in that ice helps peroxide form.",
         "alt": "Europa's two halves: the leading hemisphere, with most of the peroxide, and the trailing hemisphere, with much less.",
         "s1": "Oxygen's oxidation number in hydrogen peroxide, with hydrogen at +1:",
         "f1": "2(+1)+2x=0\\Rightarrow x=-1",
-        "s2": "Between water (−2) and oxygen gas (0): peroxide is half-way oxidised."
+        "s2": "Between water (−2) and oxygen gas (0): peroxide is half-way oxidized."
       },
       "h2o2_co2_r": {
         "why": "A strong match between two maps hints that one helps make the other. Laboratory ice with a little CO₂, hit by electrons, makes more peroxide, which fits.",
@@ -523,18 +523,18 @@
         "s2": "A match does not prove cause: it is a clue, tested in the laboratory."
       },
       "sulfuric_acid": {
-        "why": "Sulfur from Io's volcanoes is carried to Europa by Jupiter's magnetic field. There radiation oxidises it all the way to +6, the same sulfuric acid as in Venus's clouds.",
+        "why": "Sulfur from Io's volcanoes is carried to Europa by Jupiter's magnetic field. There radiation oxidizes it all the way to +6, the same sulfuric acid as in Venus's clouds.",
         "alt": "Sulfur from Io arriving at Europa's surface and ending as sulfuric acid.",
         "s1": "One way sulfur dioxide becomes sulfuric acid, with peroxide as the oxidant:",
         "f1": "\\text{SO}_2+\\text{H}_2\\text{O}_2\\longrightarrow\\text{H}_2\\text{SO}_4",
-        "s2": "Sulfur goes from +4 to +6 (oxidised); oxygen in the peroxide from −1 to −2 (reduced)."
+        "s2": "Sulfur goes from +4 to +6 (oxidized); oxygen in the peroxide from −1 to −2 (reduced)."
       },
       "oxidant_delivery": {
         "why": "Life as we know it gets energy by moving electrons from a fuel to an oxidant. Europa's ocean may get oxidants from the surface and fuels from the seafloor: the two ends of a battery.",
         "alt": "Europa's ice shell with oxidants made at the surface and carried down towards the ocean, and fuels rising from the seafloor.",
         "s1": "Peroxide that reaches liquid water slowly breaks down and gives oxygen, balanced:",
         "f1": "2\\,\\text{H}_2\\text{O}_2\\longrightarrow2\\,\\text{H}_2\\text{O}+\\text{O}_2",
-        "s2": "Oxygen in the peroxide goes both ways: to −2 in water (reduced) and to 0 in O₂ (oxidised).",
+        "s2": "Oxygen in the peroxide goes both ways: to −2 in water (reduced) and to 0 in O₂ (oxidized).",
         "assume": "Whether and how often the ice carries oxidants down is not known; this is a model."
       }
     },
@@ -576,7 +576,7 @@
       "to_scale": "To scale",
       "rock": "rock",
       "air_clouds": "air and clouds",
-      "centre": "centre",
+      "centre": "center",
       "cloud_tops": "cloud tops",
       "drop75": "weakest droplet, {p}",
       "drop98": "strongest droplet, {p}",
@@ -656,7 +656,7 @@
       "fe2": "Fe²⁺ in rock",
       "fe3": "Fe³⁺ in rust",
       "loses_e": "loses 1 e⁻",
-      "oxidised": "oxidised",
+      "oxidized": "oxidized",
       "reduced": "reduced",
       "fe_g": "{g} Fe",
       "o2_g": "{g}",
@@ -760,7 +760,7 @@
       "wavelength": {
         "term": "wavelength",
         "match": "wavelength",
-        "define": "The distance from one wave crest to the next. For visible light it is a few hundred nanometres; blue light is shorter than red."
+        "define": "The distance from one wave crest to the next. For visible light it is a few hundred nanometers; blue light is shorter than red."
       },
       "photon": {
         "term": "photon",
@@ -839,8 +839,8 @@
       },
       "molarity": {
         "term": "molarity",
-        "match": "molarity, mol/l, moles per litre",
-        "define": "Moles of solute per litre of solution, in mol/L."
+        "match": "molarity, mol/l, moles per liter",
+        "define": "Moles of solute per liter of solution, in mol/L."
       },
       "dilution": {
         "term": "dilution",
@@ -855,7 +855,7 @@
       "density": {
         "term": "density",
         "match": "density",
-        "define": "Mass per volume, here in kilograms per cubic metre or kilograms per litre."
+        "define": "Mass per volume, here in kilograms per cubic meter or kilograms per liter."
       },
       "plasma": {
         "term": "plasma",
@@ -885,7 +885,7 @@
       "nano": {
         "term": "nanoparticle",
         "match": "nanoparticle",
-        "define": "A particle only a few nanometres (billionths of a metre) across."
+        "define": "A particle only a few nanometers (billionths of a meter) across."
       },
       "formula": {
         "term": "formula unit",
@@ -920,7 +920,7 @@
       "distill": {
         "term": "distillation",
         "match": "distillation",
-        "define": "Separating a liquid from what is dissolved in it by boiling it off and condensing the vapour."
+        "define": "Separating a liquid from what is dissolved in it by boiling it off and condensing the vapor."
       },
       "condense": {
         "term": "condense",
@@ -928,8 +928,8 @@
         "define": "To change from a gas to a liquid or a solid."
       },
       "vapourp": {
-        "term": "vapour pressure",
-        "match": "vapour pressure",
+        "term": "vapor pressure",
+        "match": "vapor pressure",
         "define": "The pressure of the gas above a liquid when they are in balance; it rises with temperature."
       },
       "refractive": {
@@ -943,8 +943,8 @@
         "define": "An acidity scale for concentrated acids, where pH stops working; like pH, lower means more acidic."
       },
       "neutralise": {
-        "term": "neutralise",
-        "match": "neutralise, neutralises, neutralised",
+        "term": "neutralize",
+        "match": "neutralize, neutralizes, neutralized",
         "define": "Make an acid less acidic with a base, which takes H⁺ from it."
       },
       "activity": {
@@ -960,12 +960,12 @@
       "oxnum": {
         "term": "oxidation number",
         "match": "oxidation number, oxidation numbers",
-        "define": "The charge an atom would have if all its bonds were ionic; it rises when the atom is oxidised and falls when it is reduced."
+        "define": "The charge an atom would have if all its bonds were ionic; it rises when the atom is oxidized and falls when it is reduced."
       },
       "polarise": {
-        "term": "polarised light",
-        "match": "polarise, polarises, polarised",
-        "define": "Light whose waves vibrate more in one direction than in others; droplets polarise the sunlight they scatter."
+        "term": "polarized light",
+        "match": "polarize, polarizes, polarized",
+        "define": "Light whose waves vibrate more in one direction than in others; droplets polarize the sunlight they scatter."
       },
       "dehydrate": {
         "term": "dehydration",
@@ -1010,7 +1010,7 @@
       "reduction_potential": {
         "term": "standard reduction potential, E°",
         "match": "reduction potential, E°",
-        "define": "How strongly a half-reaction pulls in electrons, in volts, measured against hydrogen at 0 V; higher means a stronger oxidising agent."
+        "define": "How strongly a half-reaction pulls in electrons, in volts, measured against hydrogen at 0 V; higher means a stronger oxidizing agent."
       },
       "mole_fraction": {
         "term": "mole fraction",
@@ -1070,7 +1070,7 @@
         "s2": "So at the soil's pH almost all acetic acid has given up its H⁺, and would be found as the acetate ion."
       },
       "venus_air_height_pct": {
-        "alt": "Two bars from Venus's centre to its cloud tops. In the bar drawn as in the cutaway, the air and clouds take up two-fifths of the length. In the bar drawn to scale, they are a sliver at the end, too thin to see inside.",
+        "alt": "Two bars from Venus's center to its cloud tops. In the bar drawn as in the cutaway, the air and clouds take up two-fifths of the length. In the bar drawn to scale, they are a sliver at the end, too thin to see inside.",
         "why": "A cutaway has to draw the air and clouds thick enough to see inside. This works out how deep they really are, compared with the size of the planet.",
         "s1": "Divide the height of the cloud tops by the radius of Venus, and change to a percent:",
         "f1": "\\dfrac{[[venus.cloud_top]]\\ \\cancel{\\text{km}}}{[[venus.radius]]\\ \\cancel{\\text{km}}}\\times100\\ \\%=[[worked.venus_air_height_pct]]\\ \\%",
@@ -1091,7 +1091,7 @@
         "p4": "So Venus's air is about ninety times heavier than Earth's but only about twice as tall: it is denser, not deeper."
       },
       "rust_o2_g": {
-        "why": "Rusting is a redox reaction: iron is oxidised and oxygen is reduced. The rust weighs more than the iron because it has taken oxygen from the air.",
+        "why": "Rusting is a redox reaction: iron is oxidized and oxygen is reduced. The rust weighs more than the iron because it has taken oxygen from the air.",
         "alt": "Three bars: the iron plus the oxygen it takes add up to the mass of rust.",
         "s1": "The balanced equation:",
         "f1": "4\\,\\text{Fe}(s)+3\\,\\text{O}_2(g)\\longrightarrow2\\,\\text{Fe}_2\\text{O}_3(s)",
@@ -1099,7 +1099,7 @@
         "f2": "[[examples.metal_part_g]]\\ \\cancel{\\text{g Fe}}\\times\\dfrac{1\\ \\cancel{\\text{mol Fe}}}{[[chemistry.atomic_weight_fe]]\\ \\cancel{\\text{g Fe}}}\\times\\dfrac{3\\ \\cancel{\\text{mol O}_2}}{4\\ \\cancel{\\text{mol Fe}}}\\times\\dfrac{[[chemistry.molar_mass_o2]]\\ \\text{g O}_2}{1\\ \\cancel{\\text{mol O}_2}}=[[worked.rust_o2_g]]\\ \\text{g O}_2",
         "s3": "Rust made, 2 mol Fe₂O₃ for every 4 mol Fe:",
         "f3": "[[worked.fe_mol]]\\ \\cancel{\\text{mol Fe}}\\times\\dfrac{2\\ \\cancel{\\text{mol Fe}_2\\text{O}_3}}{4\\ \\cancel{\\text{mol Fe}}}\\times\\dfrac{[[chemistry.molar_mass_fe2o3]]\\ \\text{g Fe}_2\\text{O}_3}{1\\ \\cancel{\\text{mol Fe}_2\\text{O}_3}}=[[worked.rust_fe2o3_g]]\\ \\text{g Fe}_2\\text{O}_3",
-        "s4": "Mass is conserved: the iron and the oxygen together make the rust. Iron goes from 0 to +3 (oxidised); oxygen from 0 to −2 (reduced)."
+        "s4": "Mass is conserved: the iron and the oxygen together make the rust. Iron goes from 0 to +3 (oxidized); oxygen from 0 to −2 (reduced)."
       },
       "ice_h2o2_g": {
         "why": "Hydrogen peroxide is an oxidant. Even at a twentieth of a percent, a whole moon's surface of it is a large store of chemical energy, if it can reach the ocean.",
@@ -1113,7 +1113,7 @@
       "h2o2_fe_dg": {
         "why": "A positive cell potential becomes a negative free energy: the energy a reaction can release. This is the battery idea in numbers.",
         "alt": "Two half-reactions on a scale of reduction potentials, peroxide high and iron(III) lower, with the gap between them marked.",
-        "s1": "The cell potential, peroxide reduced and iron(II) oxidised:",
+        "s1": "The cell potential, peroxide reduced and iron(II) oxidized:",
         "f1": "E^\\circ_{\\text{cell}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
         "s2": "Free energy, with n = 2 mol of electrons for each mole of reaction as written (one mole of H₂O₂) and 1 V = 1 J/C:",
         "f2": "\\Delta G^\\circ=-nFE^\\circ=-2\\ \\dfrac{\\cancel{\\text{mol e}^-}}{\\text{mol}}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ/mol}",
@@ -1128,11 +1128,11 @@
         "f2": "\\left(\\dfrac{[[worked.io_core_km]]\\ \\cancel{\\text{km}}}{[[io.radius]]\\ \\cancel{\\text{km}}}\\right)^3\\times100\\ \\%=([[io.core_fraction]])^3\\times100\\ \\%=[[worked.io_core_volume_pct]]\\ \\%"
       },
       "titan_kj": {
-        "why": "On Earth, life uses O₂ as its oxidant. On Titan, with almost no oxygen, acetylene could play that part: it is reduced to methane while hydrogen is oxidised.",
+        "why": "On Earth, life uses O₂ as its oxidant. On Titan, with almost no oxygen, acetylene could play that part: it is reduced to methane while hydrogen is oxidized.",
         "alt": "Two bars of energy released per mole: acetylene with hydrogen much larger than ethane with hydrogen.",
         "s1": "Energy from the example acetylene:",
         "f1": "[[examples.acetylene_g]]\\ \\cancel{\\text{g C}_2\\text{H}_2}\\times\\dfrac{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}{[[chemistry.molar_mass_c2h2]]\\ \\cancel{\\text{g C}_2\\text{H}_2}}\\times\\dfrac{[[titan.life_energy]]\\ \\text{kJ}}{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}=[[worked.titan_kj]]\\ \\text{kJ}",
-        "s2": "Who is oxidised and who is reduced: carbon goes from −1 to −4 (reduced), hydrogen from 0 to +1 (oxidised):",
+        "s2": "Who is oxidized and who is reduced: carbon goes from −1 to −4 (reduced), hydrogen from 0 to +1 (oxidized):",
         "f2": "\\overset{-1}{\\text{C}}_2\\text{H}_2+3\\,\\overset{0}{\\text{H}}_2\\longrightarrow2\\,\\overset{-4}{\\text{C}}\\overset{+1}{\\text{H}}_4",
         "further_note": "hydrogen and methane, in grams",
         "p1": "Hydrogen used and methane made by the example acetylene, 3 mol H₂ and 2 mol CH₄ for each mol C₂H₂:",
@@ -1166,9 +1166,9 @@
         "s3": "So nearly all of it is bicarbonate, the form that can still take or give an H⁺: a buffer."
       },
       "perchlorate": {
-        "why": "Perchlorate was the main negative ion in the soil, a surprise. Its chlorine is in its highest oxidation number, and when heated it becomes a strong oxidising agent, which matters when a lander heats soil to look for organic molecules.",
+        "why": "Perchlorate was the main negative ion in the soil, a surprise. Its chlorine is in its highest oxidation number, and when heated it becomes a strong oxidizing agent, which matters when a lander heats soil to look for organic molecules.",
         "alt": "A perchlorate ion: a chlorine atom with four oxygen atoms around it and one negative charge, shown circled.",
-        "s1": "Millimoles per litre to grams per litre:",
+        "s1": "Millimoles per liter to grams per liter:",
         "f1": "\\dfrac{[[mars.perchlorate]]\\ \\cancel{\\text{mmol}}\\ \\text{ClO}_4^-}{1\\ \\text{L}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{1000\\ \\cancel{\\text{mmol}}}\\times\\dfrac{[[chemistry.molar_mass_clo4]]\\ \\text{g}}{1\\ \\cancel{\\text{mol}}}=[[worked.perchlorate_g_l]]\\ \\text{g/L}",
         "further_note": "oxidation numbers, before lesson 3",
         "p1": "The oxidation number of chlorine: each O counts −2, and the sum equals the ion's charge:",
@@ -1176,24 +1176,24 @@
       },
       "organics": {
         "why": "These are the largest organic molecules found on Mars so far. Chains this long could be pieces of fatty acids, which on Earth are made by living things, but they can also form without life.",
-        "alt": "A zigzag chain of ten carbon atoms, decane, with the number of carbons labelled.",
+        "alt": "A zigzag chain of ten carbon atoms, decane, with the number of carbons labeled.",
         "s1": "All three are alkanes, CₙH₂ₙ₊₂. Decane has n = 10:",
         "f1": "\\text{C}_{10}\\text{H}_{2(10)+2}=\\text{C}_{10}\\text{H}_{22}",
         "s2": "Its molar mass:",
         "f2": "10([[chemistry.atomic_weight_c]]\\ \\text{g/mol})+22([[chemistry.atomic_weight_h]]\\ \\text{g/mol})=[[chemistry.molar_mass_decane]]\\ \\text{g/mol}"
       },
       "red_dust": {
-        "why": "Rust is iron that has been oxidised. In fresh volcanic rock, iron is mostly Fe²⁺; exposed to water and oxygen it loses another electron and becomes Fe³⁺, the iron in Mars's red dust.",
+        "why": "Rust is iron that has been oxidized. In fresh volcanic rock, iron is mostly Fe²⁺; exposed to water and oxygen it loses another electron and becomes Fe³⁺, the iron in Mars's red dust.",
         "alt": "An iron ion losing one electron: Fe²⁺ in rock becomes Fe³⁺ in rust.",
         "s1": "Find iron's oxidation number in each oxide; oxygen counts −2 and the sum is zero:",
         "f1": "\\text{FeO}:\\ x+(-2)=0\\Rightarrow x=+2\\qquad\\text{Fe}_2\\text{O}_3:\\ 2x+3(-2)=0\\Rightarrow x=+3",
-        "s2": "From +2 to +3 is a loss of one electron per iron: the iron is oxidised.",
+        "s2": "From +2 to +3 is a loss of one electron per iron: the iron is oxidized.",
         "f2": "\\text{Fe}^{2+}\\longrightarrow\\text{Fe}^{3+}+e^-",
         "ev_m1": "Orbiters and rovers measure iron oxides across Mars; hematite, Fe₂O₃, is mapped from orbit.",
         "ev_m2": "The rover Opportunity found hematite-rich spherules at Meridiani Planum.",
         "ev_m3": "Phoenix measured perchlorate, a strong oxidant, in the soil at this site.",
         "ev_i1": "The spherules formed in liquid water, long ago.",
-        "ev_i2": "A 2025 study suggests the dust's colour comes from ferrihydrite, an iron(III) oxide that forms with cold water.",
+        "ev_i2": "A 2025 study suggests the dust's color comes from ferrihydrite, an iron(III) oxide that forms with cold water.",
         "ev_u1": "Which oxidant rusted Mars most: oxygen, water, peroxide or perchlorate.",
         "ev_u2": "When the rusting happened, and how long it took."
       },
@@ -1218,21 +1218,21 @@
         "assume": "Treats everything that is not acid as water."
       },
       "droplet": {
-        "why": "The droplets are so concentrated that there is hardly enough water to go round. Ionising one H₂SO₄ takes two water molecules: one becomes H₃O⁺, the other stays bound to the ion pair. Counting the water molecules per acid molecule shows how much of the acid can be ionised at all.",
+        "why": "The droplets are so concentrated that there is hardly enough water to go round. Ionizing one H₂SO₄ takes two water molecules: one becomes H₃O⁺, the other stays bound to the ion pair. Counting the water molecules per acid molecule shows how much of the acid can be ionized at all.",
         "ev_m1": "Pioneer Venus and other probes flew through the clouds and measured the particles: the most common are about {r1} in radius, and a second group of droplets is about {r2}.",
         "ev_m2": "Laboratory Raman spectra of sulfuric acid and water: above about 75 % acid, the only particles are hydrated ion pairs and whole H₂SO₄ molecules (Cox and others, 1981).",
         "ev_i1": "The acid strength, about {upper} in the upper clouds and about {base} near the cloud base, worked out from how the droplets bend light.",
-        "ev_i2": "How much of the acid is ionised: the picture uses the most the water allows, at most {pu} at the top and {pb} at the base; the real share may be lower.",
-        "ev_u1": "Whether ammonia or dust partly neutralises some droplets; one model proposes droplets near pH 1.",
+        "ev_i2": "How much of the acid is ionized: the picture uses the most the water allows, at most {pu} at the top and {pb} at the base; the real share may be lower.",
+        "ev_u1": "Whether ammonia or dust partly neutralizes some droplets; one model proposes droplets near pH 1.",
         "ev_u2": "What the largest particles in the lower clouds are made of. They are not round, so they are not simple droplets, and some researchers doubt they are a separate group.",
         "s1": "Start from 100 g of an upper-cloud droplet, {upper} H₂SO₄ by mass. Change each part to moles:",
         "f1": "\\begin{gathered}[[venus.cloud_acid_upper]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol H}_2\\text{SO}_4}{[[chemistry.molar_mass_h2so4]]\\ \\cancel{\\text{g H}_2\\text{SO}_4}}=[[worked.venus_upper_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4\\\\[6pt]([[examples.droplet_basis_g]]-[[venus.cloud_acid_upper]])\\ \\cancel{\\text{g H}_2\\text{O}}\\times\\dfrac{1\\ \\text{mol H}_2\\text{O}}{[[chemistry.molar_mass_h2o]]\\ \\cancel{\\text{g H}_2\\text{O}}}=[[worked.venus_upper_water_mol]]\\ \\text{mol H}_2\\text{O}\\end{gathered}",
         "s2": "Divide to get water molecules per acid molecule:",
         "f2": "\\dfrac{[[worked.venus_upper_water_mol]]\\ \\text{mol H}_2\\text{O}}{[[worked.venus_upper_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}=[[worked.venus_upper_ratio]]\\ \\dfrac{\\text{mol H}_2\\text{O}}{\\text{mol H}_2\\text{SO}_4}",
-        "s3": "Each ion pair uses two water molecules, so the water runs out first. Half the ratio is the most acid that can be ionised:",
+        "s3": "Each ion pair uses two water molecules, so the water runs out first. Half the ratio is the most acid that can be ionized:",
         "f3": "\\begin{gathered}\\text{H}_2\\text{SO}_4+2\\,\\text{H}_2\\text{O}\\longrightarrow\\text{H}_3\\text{O}^+\\!\\cdot\\text{HSO}_4^-\\!\\cdot\\text{H}_2\\text{O}\\\\[6pt][[worked.venus_upper_ratio]]\\ \\dfrac{\\cancel{\\text{mol H}_2\\text{O}}}{\\text{mol H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol ion pairs}}{2\\ \\cancel{\\text{mol H}_2\\text{O}}}\\times100\\ \\%=[[worked.venus_upper_pairs]]\\ \\%\\end{gathered}",
-        "s4": "Near the cloud base, at {base}, the same steps give {rb} water molecules per H₂SO₄, so at most {pb} of the acid is ionised: the droplet is mostly whole H₂SO₄ molecules.",
-        "assume": "Assumes every water molecule that can be used is used in an ion pair, which gives the most ionisation possible."
+        "s4": "Near the cloud base, at {base}, the same steps give {rb} water molecules per H₂SO₄, so at most {pb} of the acid is ionized: the droplet is mostly whole H₂SO₄ molecules.",
+        "assume": "Assumes every water molecule that can be used is used in an ion pair, which gives the most ionization possible."
       },
       "vega_balloons": {
         "why": "Teflon (polytetrafluoroethylene) is a polymer that concentrated acid does not attack, so it could face the cloud droplets; most metals and ordinary plastics could not.",
@@ -1248,14 +1248,14 @@
         "alt": "A column of Venus's air from the ground up, with the cloud deck shaded high above the ground and the VEGA balloons' float height marked inside it.",
         "s1": "The depth of the deck is its top minus its base:",
         "f1": "[[venus.cloud_top]]\\ \\text{km}-[[venus.cloud_base]]\\ \\text{km}=[[worked.venus_deck_km]]\\ \\text{km}",
-        "s2": "In metres:",
+        "s2": "In meters:",
         "f2": "[[worked.venus_deck_km]]\\ \\cancel{\\text{km}}\\times\\dfrac{1000\\ \\text{m}}{1\\ \\cancel{\\text{km}}}=[[worked.venus_deck_m]]\\ \\text{m}",
         "assume": "Uses the dense deck only; thinner haze lies above and below it."
       },
       "acid_how_known": {
         "why": "No probe has dipped a sensor into a cloud droplet. But a ray of light bends as it enters a liquid, by an amount set by the liquid's refractive index. Venus's droplets bend light as much as concentrated sulfuric acid does, and more than water does.",
         "alt": "The same ray of light entering water and entering a Venus droplet. It bends more sharply in the Venus droplet.",
-        "s1": "The refractive index of the droplets, found from how they polarise sunlight, beside that of water:",
+        "s1": "The refractive index of the droplets, found from how they polarize sunlight, beside that of water:",
         "f1": "n_{\\text{Venus droplets}}=[[venus.droplet_n]]\\qquad n_{\\text{water}}=[[chemistry.n_water]]",
         "s2": "Among the liquids proposed for the clouds, only concentrated sulfuric acid bends light this much.",
         "further_note": "physics: how much the ray bends",
@@ -1263,7 +1263,7 @@
         "pf1": "\\sin\\theta_2=\\dfrac{n_1\\sin\\theta_1}{n_2}=\\dfrac{1\\times\\sin [[examples.ray_angle]]^\\circ}{n_2}=\\dfrac{[[worked.sin_ray]]}{n_2}",
         "p2": "In water and in a Venus droplet:",
         "pf2": "\\begin{gathered}\\theta_{\\text{water}}=\\sin^{-1}\\dfrac{[[worked.sin_ray]]}{[[chemistry.n_water]]}=[[worked.ray_water_deg]]^\\circ\\\\[4pt]\\theta_{\\text{Venus}}=\\sin^{-1}\\dfrac{[[worked.sin_ray]]}{[[venus.droplet_n]]}=[[worked.ray_venus_deg]]^\\circ\\end{gathered}",
-        "p3": "The difference is under two degrees. Sunlight scattered by countless droplets carries it to Earth in its polarisation, and that is how it was measured."
+        "p3": "The difference is under two degrees. Sunlight scattered by countless droplets carries it to Earth in its polarization, and that is how it was measured."
       },
       "acid_debate": {
         "why": "Ammonia is a base: it takes H⁺ from the acid and leaves a much less acidic solution. The idea came from trying to explain gases seen in the clouds that the acid alone does not explain. No probe has tested it.",
@@ -1300,17 +1300,17 @@
         "why": "Iron is above hydrogen, so at first it reacts as the activity series predicts. The product, iron(II) sulfate, stays on the metal as a solid layer and shields it from more acid.",
         "s1": "The first reaction, as in dilute acid:",
         "f1": "\\text{Fe}(s)+\\text{H}_2\\text{SO}_4\\longrightarrow\\text{FeSO}_4(s)+\\text{H}_2(g)",
-        "alt": "A block of steel in concentrated acid, coated by a grey layer of iron(II) sulfate that keeps the acid off the metal.",
+        "alt": "A block of steel in concentrated acid, coated by a gray layer of iron(II) sulfate that keeps the acid off the metal.",
         "s2": "Suppose all of the example iron part reacted. The mass of iron(II) sulfate it would make:",
         "f2": "[[examples.metal_part_g]]\\ \\cancel{\\text{g Fe}}\\times\\dfrac{1\\ \\cancel{\\text{mol Fe}}}{[[chemistry.atomic_weight_fe]]\\ \\cancel{\\text{g Fe}}}\\times\\dfrac{1\\ \\cancel{\\text{mol FeSO}_4}}{1\\ \\cancel{\\text{mol Fe}}}\\times\\dfrac{[[chemistry.molar_mass_feso4]]\\ \\text{g FeSO}_4}{1\\ \\cancel{\\text{mol FeSO}_4}}=[[worked.feso4_g]]\\ \\text{g FeSO}_4",
         "s3": "The layer has nearly three times the mass of the iron it used, so a little lost iron makes a thick crust. In dilute acid the FeSO₄ dissolves and the attack goes on; in concentrated acid there is little water to dissolve it, so the crust stays."
       },
       "copper_conc_acid": {
-        "why": "In dilute acid, only H⁺ can take electrons from a metal, and copper holds its electrons more tightly than hydrogen. In hot concentrated acid, the sulfate itself takes electrons, so copper is oxidised and the sulfur is reduced from +6 in H₂SO₄ to +4 in SO₂.",
+        "why": "In dilute acid, only H⁺ can take electrons from a metal, and copper holds its electrons more tightly than hydrogen. In hot concentrated acid, the sulfate itself takes electrons, so copper is oxidized and the sulfur is reduced from +6 in H₂SO₄ to +4 in SO₂.",
         "s1": "The reaction:",
         "f1": "\\text{Cu}(s)+2\\,\\text{H}_2\\text{SO}_4\\longrightarrow\\text{CuSO}_4+\\text{SO}_2(g)+2\\,\\text{H}_2\\text{O}",
         "alt": "Copper atoms losing two electrons each to become Cu²⁺, while sulfur in the acid gains two electrons and leaves as sulfur dioxide gas.",
-        "s2": "Track the oxidation numbers. Copper is oxidised and sulfur is reduced, two electrons each:",
+        "s2": "Track the oxidation numbers. Copper is oxidized and sulfur is reduced, two electrons each:",
         "f2": "\\text{Cu}:\\ 0\\rightarrow+2\\qquad\\text{S}:\\ +6\\ (\\text{in H}_2\\text{SO}_4)\\rightarrow+4\\ (\\text{in SO}_2)",
         "s3": "Gas given off by the example copper part, one mole of SO₂ per mole of Cu:",
         "f3": "[[examples.metal_part_g]]\\ \\cancel{\\text{g Cu}}\\times\\dfrac{1\\ \\cancel{\\text{mol Cu}}}{[[chemistry.atomic_weight_cu]]\\ \\cancel{\\text{g Cu}}}\\times\\dfrac{1\\ \\cancel{\\text{mol SO}_2}}{1\\ \\cancel{\\text{mol Cu}}}\\times\\dfrac{[[chemistry.molar_mass_so2]]\\ \\text{g SO}_2}{1\\ \\cancel{\\text{mol SO}_2}}=[[worked.cu_so2_g]]\\ \\text{g SO}_2"
@@ -1334,9 +1334,9 @@
         "f2": "[[examples.sugar_g]]\\ \\cancel{\\text{g sucrose}}\\times\\dfrac{1\\ \\cancel{\\text{mol sucrose}}}{[[chemistry.molar_mass_sucrose]]\\ \\cancel{\\text{g sucrose}}}\\times\\dfrac{12\\ \\cancel{\\text{mol C}}}{1\\ \\cancel{\\text{mol sucrose}}}\\times\\dfrac{[[chemistry.atomic_weight_c]]\\ \\text{g C}}{1\\ \\cancel{\\text{mol C}}}=[[worked.char_c_g]]\\ \\text{g C}"
       },
       "e_clo4": {
-        "why": "A standard reduction potential says how strongly a substance pulls in electrons. Perchlorate's is high, close to oxygen's, so it can oxidise iron(II), but in cold, dry Martian soil the reaction is very slow.",
+        "why": "A standard reduction potential says how strongly a substance pulls in electrons. Perchlorate's is high, close to oxygen's, so it can oxidize iron(II), but in cold, dry Martian soil the reaction is very slow.",
         "alt": "A short scale of reduction potentials with perchlorate above iron(III); the gap between them is the cell potential.",
-        "s1": "Pair it with iron(II) being oxidised; the cell potential is the difference:",
+        "s1": "Pair it with iron(II) being oxidized; the cell potential is the difference:",
         "f1": "E^\\circ_{\\text{cell}}=E^\\circ_{\\text{ClO}_4^-}-E^\\circ_{\\text{Fe}^{3+}}=[[chemistry.e_clo4]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.clo4_fe_cell]]\\ \\text{V}",
         "s2": "A positive cell potential means the reaction can happen on its own; it does not say how fast."
       }
@@ -1373,24 +1373,24 @@
         "alt": "A number line of sulfur's oxidation numbers from −2 to +6, with FeS, S₈, SO, SO₂ and H₂SO₄ placed on it.",
         "s1": "Each from the rules (O is −2, H is +1, Fe in FeS is +2, an element is 0, the sum equals the charge):",
         "f1": "\\begin{gathered}\\text{FeS}:\\ +2+x=0\\Rightarrow x=-2\\qquad\\text{S}_8:\\ x=0\\qquad\\text{SO}:\\ x-2=0\\Rightarrow x=+2\\\\\\text{SO}_2:\\ x-4=0\\Rightarrow x=+4\\qquad\\text{H}_2\\text{SO}_4:\\ 2+x-8=0\\Rightarrow x=+6\\end{gathered}",
-        "ev_m1": "SO₂ makes up {so2} on Io, measured from Earth with a submillimetre telescope.",
+        "ev_m1": "SO₂ makes up {so2} on Io, measured from Earth with a submillimeter telescope.",
         "ev_m2": "JWST saw SO glowing over an erupting volcano in November 2022.",
         "ev_m3": "The Hubble Space Telescope found S₂ gas in the plume of the volcano Pele.",
-        "ev_i1": "S₃ and S₄ made from S₂ probably give Pele's ring of deposits its red colour.",
+        "ev_i1": "S₃ and S₄ made from S₂ probably give Pele's ring of deposits its red color.",
         "ev_i2": "An iron and iron sulfide core, with sulfur at −2, is inferred from Galileo's gravity measurements.",
         "ev_u1": "How much of each gas each volcano gives off; Io's plumes differ from one another.",
-        "ev_u2": "Which sulfur chains make each colour on the surface."
+        "ev_u2": "Which sulfur chains make each color on the surface."
       },
       "so_volcano": {
         "why": "SO glowing right over a volcano means the gas is fresh from the vent and hot enough to emit light, a direct look at volcanic chemistry from far away.",
         "alt": "A wavelength scale from visible light into the infrared, with the SO glow marked beyond the red end.",
-        "s1": "Micrometres to nanometres:",
+        "s1": "Micrometers to nanometers:",
         "f1": "[[io.so_wavelength]]\\ \\cancel{\\mu\\text{m}}\\times\\dfrac{1000\\ \\text{nm}}{1\\ \\cancel{\\mu\\text{m}}}=[[worked.so_nm]]\\ \\text{nm}",
         "s2": "Visible light ends at about this wavelength, so the glow is infrared, invisible to the eye:",
         "f2": "[[worked.so_nm]]\\ \\text{nm}>[[examples.visible_high]]\\ \\text{nm}"
       },
       "s2_plume": {
-        "why": "S₂ is sulfur at 0, the element. It does not last: sunlight breaks it, and the pieces join into longer sulfur chains that colour the ground red.",
+        "why": "S₂ is sulfur at 0, the element. It does not last: sunlight breaks it, and the pieces join into longer sulfur chains that color the ground red.",
         "alt": "S₂ molecules in a plume joining into longer sulfur chains, which fall as red deposits.",
         "s1": "Two S₂ molecules can join into S₄; sulfur stays at 0 throughout:",
         "f1": "2\\,\\text{S}_2\\longrightarrow\\text{S}_4",
@@ -1467,7 +1467,7 @@
     "describe_hint": "A button on the cut face, “{label}”, opens a close-up of the seafloor.",
     "open_ice": "Ice meets ocean: zoom in",
     "title_ice": "Close-up: where Europa's ocean meets its ice",
-    "scale_ice": "Drawn at the scale of molecules and ions, far smaller than the 3D view, and not to scale. The ice is many kilometres thick; here it is squeezed into a strip.",
+    "scale_ice": "Drawn at the scale of molecules and ions, far smaller than the 3D view, and not to scale. The ice is many kilometers thick; here it is squeezed into a strip.",
     "legend_water": "water molecule, H₂O",
     "legend_na": "sodium ion, Na⁺ (small, +)",
     "legend_cl": "chloride ion, Cl⁻ (large, −)",
@@ -1486,17 +1486,17 @@
     "open_spray": "Where the spray starts: zoom in",
     "title_spray": "Close-up: where Enceladus's spray starts",
     "scale_spray": "Drawn at the scale of grains and molecules, far smaller than the 3D view, and not to scale. How deep the water lies in the crack is not known.",
-    "legend_vapour": "water vapour, H₂O(g)",
+    "legend_vapour": "water vapor, H₂O(g)",
     "legend_rich": "salt-rich grain: frozen droplet (diamond)",
-    "legend_poor": "salt-poor grain: from vapour (round)",
+    "legend_poor": "salt-poor grain: from vapor (round)",
     "lbl_surface_e": "surface: south-polar crack (tiger stripe)",
     "lbl_escape": "small salt-poor grains escape, to the E ring",
     "lbl_fallback": "big salt-rich grains: most fall back",
-    "lbl_condense": "vapour condenses: salt-poor grains",
+    "lbl_condense": "vapor condenses: salt-poor grains",
     "lbl_droplets": "bursting bubbles throw up droplets: they freeze salty",
     "lbl_evaporate": "almost no pressure above: water evaporates fast",
     "lbl_water": "salty water in the crack",
-    "describe_spray": "Close-up of a crack in Enceladus's south pole where the spray starts, not to scale. Ice walls rise on both sides to the surface at the top. At the bottom is salty water. Water vapour, small dots, rises fast from the water. Bubbles burst at the surface and throw up droplets that freeze into salt-rich grains, drawn as diamonds; most of these big grains fall back. Higher up, vapour condenses into small round salt-poor grains, which escape out of the top of the crack.",
+    "describe_spray": "Close-up of a crack in Enceladus's south pole where the spray starts, not to scale. Ice walls rise on both sides to the surface at the top. At the bottom is salty water. Water vapor, small dots, rises fast from the water. Bubbles burst at the surface and throw up droplets that freeze into salt-rich grains, drawn as diamonds; most of these big grains fall back. Higher up, vapor condenses into small round salt-poor grains, which escape out of the top of the crack.",
     "describe_hint_spray": "A second button, “{label}”, opens a close-up of the crack where the spray starts.",
     "swipe": "Swipe the picture sideways to see all of it."
   },
@@ -1526,14 +1526,14 @@
         "name": "Venus",
         "host": "planet",
         "pick": "Clouds of sulfuric acid",
-        "map_credit": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: drawn for this tool",
-        "map_credit_clouds": "Surface: Magellan radar mosaic, shown in grey (USGS, NASA/JPL). Cloud tops: Akatsuki ultraviolet maps from late August 2023, pieced together, contrast raised and tinted yellow (JAXA/ISAS)"
+        "map_credit": "Surface: Magellan radar mosaic, shown in gray (USGS, NASA/JPL). Cloud tops: drawn for this tool",
+        "map_credit_clouds": "Surface: Magellan radar mosaic, shown in gray (USGS, NASA/JPL). Cloud tops: Akatsuki ultraviolet maps from late August 2023, pieced together, contrast raised and tinted yellow (JAXA/ISAS)"
       },
       "mars": {
         "name": "Mars",
         "host": "planet",
         "pick": "Soil the Phoenix lander tested",
-        "map_credit": "Surface: Viking colour mosaic MDIM 2.1 (NASA/JPL/USGS, NASA Ames)"
+        "map_credit": "Surface: Viking color mosaic MDIM 2.1 (NASA/JPL/USGS, NASA Ames)"
       },
       "earth": {
         "name": "Earth",
@@ -1545,7 +1545,7 @@
         "name": "Enceladus",
         "host": "moon of Saturn",
         "pick": "An alkaline ocean under ice",
-        "map_credit": "Surface: Cassini map, enhanced colour (NASA/JPL-Caltech/SSI/LPI)"
+        "map_credit": "Surface: Cassini map, enhanced color (NASA/JPL-Caltech/SSI/LPI)"
       }
     },
     "labels": {
@@ -1608,7 +1608,7 @@
       "glycine_enc_text": "At Enceladus's pH {ph}, only {f} of the amino groups carry H⁺: glycine is mostly the −1 anion.",
       "bennu": "Amino acids from asteroid Bennu",
       "acetate": "Acetic acid in the soil solution",
-      "acetate_text": "At pH {ph}, {f} of acetic acid is present as acetate (CH₃COO⁻): carboxylic acids are ionised here.",
+      "acetate_text": "At pH {ph}, {f} of acetic acid is present as acetate (CH₃COO⁻): carboxylic acids are ionized here.",
       "metals_dilute": "Metals in dilute acid",
       "metals_dilute_text": "{g} of zinc in dilute sulfuric acid gives {h} of hydrogen gas. Metals above hydrogen in the activity series react this way; copper, silver and gold do not.",
       "metals_steel": "Steel in Venus-strength acid",
@@ -1669,7 +1669,7 @@
         "mars": "The Phoenix value is for soil mixed with water in the lander's beaker, not for liquid water on Mars.",
         "temperature": "All constants are the textbook values at {t}; the oceans of Earth and Enceladus are colder."
       },
-      "maps": "The surface maps are NASA, USGS and JAXA images; the credits are in THIRD-PARTY-NOTICES.md. The Venus surface map is a radar image, shown in grey; it is not what Venus looks like to the eye."
+      "maps": "The surface maps are NASA, USGS and JAXA images; the credits are in THIRD-PARTY-NOTICES.md. The Venus surface map is a radar image, shown in gray; it is not what Venus looks like to the eye."
     },
     "prelab": {
       "_about": "The lesson 2 pre-lab (acids/prelab/index.html), laid out like the pre-labs of the owner's CHM1020 virtual labs. Keys f1, f2 … are formulas in TeX, made into HTML with KaTeX when the page is built; [[path]] fills a value from data/worlds.json.",
@@ -1724,7 +1724,7 @@
         "f2": "\\frac{[[worked.venus_acid_mol]]\\ \\text{mol H}_2\\text{SO}_4}{[[worked.venus_water_g]]\\ \\cancel{\\text{g water}}}\\times\\frac{1000\\ \\cancel{\\text{g water}}}{1\\ \\text{kg water}} = [[worked.venus_molality]]\\ \\frac{\\text{mol H}_2\\text{SO}_4}{\\text{kg water}}",
         "p2": "At that strength there is too little water for [H₃O⁺] to mean what it means in a dilute solution, so the simulation shows Venus below the bottom of the pH scale.",
         "organic_head": "Hammett acidity",
-        "o1": "Chemists measure acidity in concentrated acid with the Hammett acidity function, H₀. A weak base B is dissolved in the acid, and the share of it that picks up a proton (BH⁺) is measured with its colour. H₀ continues the pH scale below zero.",
+        "o1": "Chemists measure acidity in concentrated acid with the Hammett acidity function, H₀. A weak base B is dissolved in the acid, and the share of it that picks up a proton (BH⁺) is measured with its color. H₀ continues the pH scale below zero.",
         "o2": "For {p75} sulfuric acid by mass H₀ is {h75}; for {p98}, {h98}; for pure acid, {h100}. A more negative H₀ means a stronger acid. These are not pH values: an H₀ of {h100} does not mean 10¹² mol/L of H₃O⁺.",
         "pf1": "H_0 = \\text{p}K_{\\text{BH}^+} + \\log\\frac{[\\text{B}]}{[\\text{BH}^+]}"
       },
@@ -1734,7 +1734,7 @@
         "f1": "f_{\\text{HA}} = \\frac{1}{1+10^{\\,\\text{pH}-\\text{p}K_a}}",
         "p2": "Glycine's amino group has pK₂ = {pk2} (Lehninger). In Earth's ocean, at pH {earth}, {fe} of the amino groups are −NH₃⁺ and glycine is a zwitterion. At Enceladus's pH {enc}, only {fenc} are, so glycine is mostly the −1 anion:",
         "f2": "f_{\\text{NH}_3^+} = \\frac{1}{1+10^{\\,[[enceladus.ocean_ph_2025_best]]-[[chemistry.glycine_pk2]]}} = [[worked.glycine_nh3_enceladus]]",
-        "p3": "Carboxylic acids such as acetic acid (pKa {pka}) are almost entirely ionised on Mars, Earth and Enceladus alike."
+        "p3": "Carboxylic acids such as acetic acid (pKa {pka}) are almost entirely ionized on Mars, Earth and Enceladus alike."
       },
       "metals": {
         "head": "Acids and metals",
@@ -1815,7 +1815,7 @@
       "mix_label": "Which droplet?",
       "upper": "Upper clouds, {pct}",
       "base": "Cloud base, {pct}",
-      "readout": "{where}: {ratio} water molecules for every H₂SO₄, so at most {pairs} of the acid can be ionised.",
+      "readout": "{where}: {ratio} water molecules for every H₂SO₄, so at most {pairs} of the acid can be ionized.",
       "legend_h2so4": "sulfuric acid molecule, H₂SO₄",
       "legend_pair": "hydrated ion pair, H₃O⁺·HSO₄⁻·H₂O",
       "legend_water": "free water molecule, H₂O",
@@ -1846,7 +1846,7 @@
       "spray": "Enceladus: Cassini flew through the spray from cracks at the south pole and caught salt-rich ice grains, {salt} sodium salts.",
       "field": "Europa: Galileo's magnetometer measured a magnetic field coming from Europa itself.",
       "ocean": "Europa's ocean: a layer that conducts electricity, such as salt water under the ice, best explains that field.",
-      "salt": "Europa's surface: Hubble saw the colour of sodium chloride in young terrain, most likely from the inside."
+      "salt": "Europa's surface: Hubble saw the color of sodium chloride in young terrain, most likely from the inside."
     },
     "conc": {
       "head": "From percent to moles",
@@ -1879,14 +1879,14 @@
       "f1": "\\begin{gathered}\\dfrac{1\\ \\text{turn}}{[[jupiter.rotation_period]]\\ \\text{h}}-\\dfrac{1\\ \\text{turn}}{[[worked.europa_period_h]]\\ \\text{h}}=[[worked.relative_rate]]\\ \\text{turns/h}\\\\[6pt]\\dfrac{1\\ \\cancel{\\text{turn}}}{[[worked.relative_rate]]\\ \\cancel{\\text{turns}}/\\text{h}}=[[worked.synodic]]\\ \\text{h}\\end{gathered}",
       "p2": "So the field at Europa swings one way and back, reversing about every {half}. A changing magnetic field drives electric currents in anything that conducts, and those currents make a field of their own that pushes back against the change. This is electromagnetic induction, the physics of a wireless phone charger.",
       "p3": "Galileo found Europa making just such a field. Ice barely conducts, so the currents must flow in a salty liquid layer: an ocean.",
-      "p4": "That field fades fast with distance r from Europa's centre, as 1/r³, so Galileo had to fly close: {alt} above a moon of radius {r}. At that height the field is this share of its strength at the surface:",
+      "p4": "That field fades fast with distance r from Europa's center, as 1/r³, so Galileo had to fly close: {alt} above a moon of radius {r}. At that height the field is this share of its strength at the surface:",
       "f2": "\\left(\\dfrac{[[europa.radius]]\\ \\cancel{\\text{km}}}{[[worked.flyby_distance]]\\ \\cancel{\\text{km}}}\\right)^{3}\\times 100\\ \\%=[[worked.flyby_field_share]]\\ \\%"
     },
     "escape": {
       "head": "Gravity sorts the grains",
       "p1": "To leave Enceladus for good, a grain must reach the escape speed, v = √(2GM/R):",
       "f1": "v=\\sqrt{\\dfrac{2\\,([[worked.gm_si|3]]\\ \\text{m}^{\\cancel{3}}/\\text{s}^{2})}{[[worked.radius_m|4]]\\ \\cancel{\\text{m}}}}=\\sqrt{[[worked.escape_squared|3]]\\ \\text{m}^{2}/\\text{s}^{2}}=[[enceladus.escape_speed]]\\ \\text{m/s}",
-      "p2": "Salt-rich grains are frozen droplets of the ocean. They are bigger and slower, and most fall back. Near the vents, {vent} is in salt-rich grains; out in Saturn's E ring, {poor} are almost pure ice that grew from vapour."
+      "p2": "Salt-rich grains are frozen droplets of the ocean. They are bigger and slower, and most fall back. Near the vents, {vent} is in salt-rich grains; out in Saturn's E ring, {poor} are almost pure ice that grew from vapor."
     },
     "light": {
       "head": "Seeing salt from far away",
@@ -1981,10 +1981,10 @@
     "subtitle": "Ocean Worlds · lesson 3",
     "start": {
       "eyebrow": "Ocean Worlds · lesson 3",
-      "lead": "Four worlds from the most oxidised to the most reduced: rusted Mars, Europa's peroxide ice, Io's sulfur and Titan's hydrocarbons. Find what is oxidised, what is reduced, and where the energy is.",
+      "lead": "Four worlds from the most oxidized to the most reduced: rusted Mars, Europa's peroxide ice, Io's sulfur and Titan's hydrocarbons. Find what is oxidized, what is reduced, and where the energy is.",
       "choose": "Choose a world",
       "level": "Level",
-      "level_note_intro": "Intro level: oxidation numbers, oxidising and reducing agents, and balancing redox reactions.",
+      "level_note_intro": "Intro level: oxidation numbers, oxidizing and reducing agents, and balancing redox reactions.",
       "level_note_organic": "Organic level: adds standard reduction potentials, cell potentials and free energy, and the oxidation levels of carbon.",
       "prelab": "Read the pre-lab"
     },
@@ -1998,25 +1998,25 @@
         "name": "Mars",
         "host": "planet",
         "pick": "Rust and perchlorate",
-        "map_credit": "Surface: Viking colour mosaic MDIM 2.1 (NASA/JPL/USGS, NASA Ames)"
+        "map_credit": "Surface: Viking color mosaic MDIM 2.1 (NASA/JPL/USGS, NASA Ames)"
       },
       "europa": {
         "name": "Europa",
         "host": "moon of Jupiter",
         "pick": "Peroxide made by radiation",
-        "map_credit": "Surface: Voyager and Galileo mosaic (USGS Astrogeology; NASA/JPL), black and white with colour added"
+        "map_credit": "Surface: Voyager and Galileo mosaic (USGS Astrogeology; NASA/JPL), black and white with color added"
       },
       "io": {
         "name": "Io",
         "host": "moon of Jupiter",
         "pick": "Sulfur in five oxidation states",
-        "map_credit": "Surface: Galileo SSI and Voyager colour-merged mosaic (USGS Astrogeology; NASA/JPL), false colour, brighter than to the eye"
+        "map_credit": "Surface: Galileo SSI and Voyager color-merged mosaic (USGS Astrogeology; NASA/JPL), false color, brighter than to the eye"
       },
       "titan": {
         "name": "Titan",
         "host": "moon of Saturn",
         "pick": "Hydrogen and hydrocarbons",
-        "map_credit": "Surface: Cassini ISS mosaic at 938 nm, seen through the haze (NASA/JPL-Caltech/SSI; USGS), shown in grey"
+        "map_credit": "Surface: Cassini ISS mosaic at 938 nm, seen through the haze (NASA/JPL-Caltech/SSI; USGS), shown in gray"
       }
     },
     "labels": {
@@ -2049,20 +2049,20 @@
       "describe": "Text view"
     },
     "intro": {
-      "mars": "Mars is the oxidised end of the lesson. Iron in its rocks has rusted, and its soil holds perchlorate, chlorine at its highest oxidation number.",
+      "mars": "Mars is the oxidized end of the lesson. Iron in its rocks has rusted, and its soil holds perchlorate, chlorine at its highest oxidation number.",
       "europa": "On Europa, radiation from Jupiter splits the surface ice and makes oxidants: hydrogen peroxide and oxygen. If they reach the ocean below, they could react with fuels from the seafloor.",
-      "io": "Io's volcanoes pour out sulfur in many forms. Its colours are a map of sulfur's oxidation numbers, from −2 in the core to +4 in the gas.",
+      "io": "Io's volcanoes pour out sulfur in many forms. Its colors are a map of sulfur's oxidation numbers, from −2 in the core to +4 in the gas.",
       "titan": "Titan is the reduced end of the lesson: hydrogen and hydrocarbons, with almost no oxidant. Two gases seem to go missing at its surface."
     },
     "cards": {
       "mars_red": "Why Mars is red",
       "mars_hematite": "Hematite",
       "mars_rust": "Rusting iron",
-      "mars_rust_text": "Rusting {fe} of iron completely uses {o2} of O₂ and makes {rust} of Fe₂O₃. Iron goes from 0 to +3: it is oxidised, and oxygen is reduced.",
+      "mars_rust_text": "Rusting {fe} of iron completely uses {o2} of O₂ and makes {rust} of Fe₂O₃. Iron goes from 0 to +3: it is oxidized, and oxygen is reduced.",
       "mars_perchlorate": "Perchlorate: chlorine at +7",
       "mars_perchlorate_text": "The Phoenix soil solution held {mm} of perchlorate, ClO₄⁻. Its chlorine is at +7, the highest oxidation number chlorine can have.",
       "mars_e": "How strong an oxidant?",
-      "mars_e_text": "Standard reduction potential of perchlorate: {e}. Higher means a stronger oxidising agent.",
+      "mars_e_text": "Standard reduction potential of perchlorate: {e}. Higher means a stronger oxidizing agent.",
       "eu_h2o2": "Hydrogen peroxide in the ice",
       "eu_h2o2_text": "In the surface ice, {pct} are H₂O₂: {g} in every {kg} of ice.",
       "eu_where": "Where the peroxide is",
@@ -2072,11 +2072,11 @@
       "eu_acid": "Sulfuric acid from Io",
       "eu_battery": "A battery for the ocean?",
       "eu_cell": "Peroxide and iron: a cell",
-      "eu_cell_text": "H₂O₂ oxidising Fe²⁺: E°cell = {e}, so ΔG° = {g} per mole of H₂O₂. A positive cell potential means the reaction releases energy.",
+      "eu_cell_text": "H₂O₂ oxidizing Fe²⁺: E°cell = {e}, so ΔG° = {g} per mole of H₂O₂. A positive cell potential means the reaction releases energy.",
       "ganymede": "Ganymede: same chemistry, different map",
       "ganymede_text": "On Ganymede, peroxide is found only poleward of about {lat}, because Ganymede's own magnetic field steers Jupiter's particles to the poles. Europa's ice holds about {x} times as much.",
       "enc_h2": "Enceladus: the other ocean with a battery",
-      "enc_h2_text": "Cassini found H₂ in Enceladus's spray, made when water oxidises iron in hot rock. With CO₂, it is fuel: CO₂ + 4 H₂ → CH₄ + 2 H₂O.",
+      "enc_h2_text": "Cassini found H₂ in Enceladus's spray, made when water oxidizes iron in hot rock. With CO₂, it is fuel: CO₂ + 4 H₂ → CH₄ + 2 H₂O.",
       "io_so2": "An atmosphere of SO₂",
       "io_so2_text": "Sulfur dioxide makes up about {pct} of Io's thin atmosphere; sulfur monoxide adds another {so}.",
       "io_so": "SO over an erupting volcano",
@@ -2098,14 +2098,14 @@
     },
     "ladder": {
       "head": "Redox ladders",
-      "help_intro": "One ladder per element. Each rung is an oxidation number, with the form of the element found there and the world it is on. Up the ladder is more oxidised.",
-      "help_organic": "Half-reactions placed by their standard reduction potential, E°. The higher the half-reaction, the stronger its left side is as an oxidising agent; any half-reaction can be driven by one below it.",
-      "more_oxidised": "more oxidised",
+      "help_intro": "One ladder per element. Each rung is an oxidation number, with the form of the element found there and the world it is on. Up the ladder is more oxidized.",
+      "help_organic": "Half-reactions placed by their standard reduction potential, E°. The higher the half-reaction, the stronger its left side is as an oxidizing agent; any half-reaction can be driven by one below it.",
+      "more_oxidized": "more oxidized",
       "more_reduced": "more reduced",
       "axis_e": "E° (V)",
-      "stronger_ox": "stronger oxidising agent",
+      "stronger_ox": "stronger oxidizing agent",
       "stronger_red": "stronger reducing agent",
-      "alt_intro": "Five ladders of oxidation numbers, for sulfur, carbon, iron, oxygen and chlorine, each rung labelled with a form of the element and its world.",
+      "alt_intro": "Five ladders of oxidation numbers, for sulfur, carbon, iron, oxygen and chlorine, each rung labeled with a form of the element and its world.",
       "alt_organic": "A vertical scale of standard reduction potentials in volts, with the half-reactions of the lesson placed on it, hydrogen peroxide at the top and iron at the bottom.",
       "element": {
         "sulfur": "Sulfur",
@@ -2123,7 +2123,7 @@
       "s2": "Open Europa. Open the close-up at Tara Regio and watch radiation make peroxide in the ice.",
       "s3": "Still on Europa, read the Ganymede card and say why its peroxide sits only near the poles.",
       "s4": "Open Io. Open the close-up at the volcanic vent, pick out each gas, and match each form of sulfur to its oxidation number.",
-      "s5": "Open Titan. Turn off the haze, then read the hydrogen cards and say what would be oxidised and what reduced.",
+      "s5": "Open Titan. Turn off the haze, then read the hydrogen cards and say what would be oxidized and what reduced.",
       "s6": "Open the redox ladder and find each world's main oxidant or fuel on it.",
       "end": "All steps done. Answer the worksheet questions with the values you read."
     },
@@ -2137,7 +2137,7 @@
       "io_cut_off": "The cutaway is closed.",
       "titan": "Titan, a moon wrapped in orange haze.",
       "titan_haze_on": "The haze hides the surface, as it does to the eye.",
-      "titan_haze_off": "The haze is turned off, showing the surface map in grey: light uplands, dark dune seas round the equator, and lakes near the north pole.",
+      "titan_haze_off": "The haze is turned off, showing the surface map in gray: light uplands, dark dune seas round the equator, and lakes near the north pole.",
       "zoom_hint": "A button at Tara Regio, “{label}”, opens a close-up of the surface ice.",
       "io_zoom_hint": "On the plume, a button, {label}, opens a close-up of the vent.",
       "mars_zoom_hint": "At the Phoenix site, a button, {label}, opens a close-up of a soil grain."
@@ -2152,7 +2152,7 @@
         "haze": "Titan's haze is drawn as one even shell; the real haze has layers.",
         "e": "Standard reduction potentials are for 25 °C and 1 mol/L; Europa's surface is far colder, and nothing there is at 1 mol/L."
       },
-      "maps": "The surface maps are NASA and USGS images; the credits are in THIRD-PARTY-NOTICES.md. Io's map is false colour; Titan's is near-infrared brightness seen through the haze, shown in grey."
+      "maps": "The surface maps are NASA and USGS images; the credits are in THIRD-PARTY-NOTICES.md. Io's map is false color; Titan's is near-infrared brightness seen through the haze, shown in gray."
     },
     "zoom": {
       "_about": "The close-up inside Europa's surface ice at Tara Regio.",
@@ -2188,7 +2188,7 @@
       "switch_intro": "Switch to the intro level",
       "transfer": {
         "head": "Oxidation and reduction",
-        "p1": "In a redox reaction, electrons move from one atom to another. The atom that loses electrons is oxidised; the atom that gains them is reduced. The two always happen together: electrons lost by one are gained by the other.",
+        "p1": "In a redox reaction, electrons move from one atom to another. The atom that loses electrons is oxidized; the atom that gains them is reduced. The two always happen together: electrons lost by one are gained by the other.",
         "p2": "When iron rusts, each iron atom loses three electrons and each oxygen atom gains two:",
         "f1": "\\begin{gathered}\\text{Fe}\\longrightarrow\\text{Fe}^{3+}+3\\,e^-\\qquad\\text{(oxidation)}\\\\\\text{O}_2+4\\,e^-\\longrightarrow2\\,\\text{O}^{2-}\\qquad\\text{(reduction)}\\end{gathered}",
         "p3": "Twelve electrons balance both: four iron atoms give twelve, three O₂ molecules take twelve. That is why the equation reads 4 Fe + 3 O₂ → 2 Fe₂O₃."
@@ -2204,7 +2204,7 @@
         "l6": "The oxidation numbers add up to the charge of the whole: 0 for a compound, the ion's charge for an ion.",
         "p2": "Chlorine in perchlorate, the salt in Mars's soil, works out like this:",
         "f1": "x+4(-2)=-1\\ \\Rightarrow\\ x=+7",
-        "p3": "If an atom's oxidation number goes up in a reaction, it was oxidised; if it goes down, it was reduced."
+        "p3": "If an atom's oxidation number goes up in a reaction, it was oxidized; if it goes down, it was reduced."
       },
       "checker": {
         "head": "Try the oxidation-number checker",
@@ -2228,10 +2228,10 @@
         }
       },
       "agents": {
-        "head": "Oxidising and reducing agents",
-        "p1": "The substance that takes electrons is the oxidising agent: it causes the oxidation and is itself reduced. The substance that gives electrons is the reducing agent. On Europa, peroxide made by radiation can oxidise sulfur dioxide from Io's volcanoes:",
+        "head": "Oxidizing and reducing agents",
+        "p1": "The substance that takes electrons is the oxidizing agent: it causes the oxidation and is itself reduced. The substance that gives electrons is the reducing agent. On Europa, peroxide made by radiation can oxidize sulfur dioxide from Io's volcanoes:",
         "f1": "\\overset{+4}{\\text{S}}\\text{O}_2+\\text{H}_2\\overset{-1}{\\text{O}}_2\\longrightarrow\\text{H}_2\\overset{+6}{\\text{S}}\\,\\overset{-2}{\\text{O}}_4",
-        "p2": "Sulfur goes from +4 to +6, so SO₂ is oxidised and is the reducing agent. Oxygen in the peroxide goes from −1 to −2, so H₂O₂ is reduced and is the oxidising agent."
+        "p2": "Sulfur goes from +4 to +6, so SO₂ is oxidized and is the reducing agent. Oxygen in the peroxide goes from −1 to −2, so H₂O₂ is reduced and is the oxidizing agent."
       },
       "battery": {
         "head": "A battery in an ocean",
@@ -2253,9 +2253,9 @@
       },
       "potential": {
         "head": "Reduction potentials",
-        "p1": "Oxidation numbers say who gains and who loses electrons, but not how strongly. A standard reduction potential, E°, measured in volts against hydrogen at 0 V, ranks how hard a half-reaction pulls electrons in. The higher E°, the stronger the oxidising agent.",
-        "p2": "Pair two half-reactions: the one with the higher E° is reduced, the other is reversed and oxidised. For hydrogen peroxide oxidising iron(II):",
-        "f1": "E^\\circ_{\\text{cell}}=E^\\circ_{\\text{reduced}}-E^\\circ_{\\text{oxidised}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
+        "p1": "Oxidation numbers say who gains and who loses electrons, but not how strongly. A standard reduction potential, E°, measured in volts against hydrogen at 0 V, ranks how hard a half-reaction pulls electrons in. The higher E°, the stronger the oxidizing agent.",
+        "p2": "Pair two half-reactions: the one with the higher E° is reduced, the other is reversed and oxidized. For hydrogen peroxide oxidizing iron(II):",
+        "f1": "E^\\circ_{\\text{cell}}=E^\\circ_{\\text{reduced}}-E^\\circ_{\\text{oxidized}}=[[chemistry.e_h2o2]]\\ \\text{V}-[[chemistry.e_fe3]]\\ \\text{V}=[[worked.h2o2_fe_cell]]\\ \\text{V}",
         "p3": "A positive cell potential means the reaction can release energy. The free energy, with n moles of electrons moved and Faraday's constant F, is:",
         "f2": "\\Delta G^\\circ=-nFE^\\circ_{\\text{cell}}=-2\\ \\dfrac{\\cancel{\\text{mol e}^-}}{\\text{mol}}\\times\\dfrac{[[constants.faraday]]\\ \\cancel{\\text{C}}}{1\\ \\cancel{\\text{mol e}^-}}\\times[[worked.h2o2_fe_cell]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{C}}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h2o2_fe_dg]]\\ \\text{kJ/mol}",
         "p4": "These values hold at standard conditions (25 °C, 1 mol/L); Europa's ocean is far from them, so they show the idea, not the real energy there."
@@ -2281,8 +2281,8 @@
           "a4": "+4"
         },
         "q2": {
-          "q": "When iron rusts, 4 Fe + 3 O₂ → 2 Fe₂O₃, which element is oxidised?",
-          "why": "Iron goes from 0 to +3: it loses electrons, so it is oxidised. Oxygen goes from 0 to −2 and is reduced.",
+          "q": "When iron rusts, 4 Fe + 3 O₂ → 2 Fe₂O₃, which element is oxidized?",
+          "why": "Iron goes from 0 to +3: it loses electrons, so it is oxidized. Oxygen goes from 0 to −2 and is reduced.",
           "a1": "Iron, from 0 to +3",
           "a2": "Oxygen, from 0 to −2",
           "a3": "Both",
@@ -2305,8 +2305,8 @@
           "a4": "It has been ruled out"
         },
         "q5": {
-          "q": "E° is {eh} for H₂O₂ and {ef} for Fe³⁺/Fe²⁺. What is E°cell when peroxide oxidises iron(II)?",
-          "why": "The peroxide is reduced and iron is oxidised: E°cell = {eh} − {ef} = {cell}.",
+          "q": "E° is {eh} for H₂O₂ and {ef} for Fe³⁺/Fe²⁺. What is E°cell when peroxide oxidizes iron(II)?",
+          "why": "The peroxide is reduced and iron is oxidized: E°cell = {eh} − {ef} = {cell}.",
           "a1": "{cell}",
           "a2": "{sum}",
           "a3": "−{cell}",
@@ -2345,10 +2345,10 @@
       "legend_so2": "sulfur dioxide, SO₂ (triangle)",
       "legend_so": "sulfur monoxide, SO (square)",
       "legend_s2": "S₂ gas (two joined circles)",
-      "legend_chain": "S₃ and S₄ chains, which colour the ground red (row of red circles)",
+      "legend_chain": "S₃ and S₄ chains, which color the ground red (row of red circles)",
       "lbl_vent": "vent",
       "lbl_ground": "ground: SO₂ frost and red sulfur",
-      "describe": "Close-up of a volcanic vent on Io, not to scale. Gas molecules leave the vent and rise in an umbrella: sulfur dioxide (triangles, the most), sulfur monoxide (squares) and S₂ (pairs of circles). Some S₂ pairs join into longer chains of red circles that fall and colour the ground red; SO₂ falls as white frost. Buttons pick out one gas and give sulfur's oxidation number in it.",
+      "describe": "Close-up of a volcanic vent on Io, not to scale. Gas molecules leave the vent and rise in an umbrella: sulfur dioxide (triangles, the most), sulfur monoxide (squares) and S₂ (pairs of circles). Some S₂ pairs join into longer chains of red circles that fall and color the ground red; SO₂ falls as white frost. Buttons pick out one gas and give sulfur's oxidation number in it.",
       "close": "Back to Io"
     },
     "rustz": {
@@ -2359,7 +2359,7 @@
       "water_label": "Water on the grain?",
       "water_on": "Wet",
       "water_off": "Dry",
-      "readout": "{which}: {n} of {total} iron ions oxidised to Fe³⁺ so far.",
+      "readout": "{which}: {n} of {total} iron ions oxidized to Fe³⁺ so far.",
       "legend_fe2": "iron(II), Fe²⁺, in the rock (round dot)",
       "legend_fe3": "iron(III), Fe³⁺, in rust (diamond)",
       "legend_o2": "oxygen molecule, O₂ (pair of red circles)",

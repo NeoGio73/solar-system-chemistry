@@ -282,7 +282,7 @@
       "lon": 75.0,
       "value": "10° S, 75° W",
       "unit": "degrees (planetographic, west longitude)",
-      "what": "Centre of Tara Regio, the chaos region with the strongest salt absorption; places it on the Europa map",
+      "what": "Center of Tara Regio, the chaos region with the strongest salt absorption; places it on the Europa map",
       "source": "Gazetteer of Planetary Nomenclature, IAU WGPSN and USGS Astrogeology, feature 14296 (Tara Regio)",
       "url": "https://planetarynames.wr.usgs.gov/Feature/14296",
       "status": "sourced"
@@ -406,7 +406,7 @@
       "status": "sourced"
     },
     "oxidant_delivery": {
-      "value": "If surface oxidants (O₂, H₂O₂, CO₂, SO₂, SO₄²⁻) are carried down to the ocean even once every 0.5 billion years, they could keep the ocean oxidised; if as often as every 30 to 70 million years, its O₂ could reach levels like Earth's surface waters (a model)",
+      "value": "If surface oxidants (O₂, H₂O₂, CO₂, SO₂, SO₄²⁻) are carried down to the ocean even once every 0.5 billion years, they could keep the ocean oxidized; if as often as every 30 to 70 million years, its O₂ could reach levels like Earth's surface waters (a model)",
       "unit": "",
       "what": "Whether Europa's surface oxidants can reach the ocean",
       "source": "Hand, K. P., Carlson, R. W. & Chyba, C. F. 2007, \"Energy, chemical disequilibrium, and geological constraints on Europa\", Astrobiology 7, 1006–1022, doi:10.1089/ast.2007.0156",
@@ -464,7 +464,7 @@
     "ring_c_inner": {
       "value": 74658,
       "unit": "km",
-      "what": "Inner edge of the C ring, from Saturn's centre",
+      "what": "Inner edge of the C ring, from Saturn's center",
       "source": "NASA Space Science Data Coordinated Archive, Saturnian Rings Fact Sheet",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html",
       "status": "sourced"
@@ -472,7 +472,7 @@
     "ring_a_outer": {
       "value": 136780,
       "unit": "km",
-      "what": "Outer edge of the A ring, from Saturn's centre",
+      "what": "Outer edge of the A ring, from Saturn's center",
       "source": "NASA Space Science Data Coordinated Archive, Saturnian Rings Fact Sheet",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html",
       "status": "sourced"
@@ -480,7 +480,7 @@
     "ring_f": {
       "value": 139826,
       "unit": "km",
-      "what": "The F ring, from Saturn's centre",
+      "what": "The F ring, from Saturn's center",
       "source": "NASA Space Science Data Coordinated Archive, Saturnian Rings Fact Sheet",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html",
       "status": "sourced"
@@ -985,7 +985,7 @@
       "status": "sourced"
     },
     "copper_conc_acid": {
-      "value": "Copper, below hydrogen in the activity series, does not react with dilute sulfuric acid, but it dissolves in hot concentrated acid: the acid acts as an oxidising agent, copper becomes Cu²⁺ and the acid is reduced to sulfur dioxide gas, Cu(s) + 2 H₂SO₄(l) → CuSO₄ + SO₂(g) + 2 H₂O",
+      "value": "Copper, below hydrogen in the activity series, does not react with dilute sulfuric acid, but it dissolves in hot concentrated acid: the acid acts as an oxidizing agent, copper becomes Cu²⁺ and the acid is reduced to sulfur dioxide gas, Cu(s) + 2 H₂SO₄(l) → CuSO₄ + SO₂(g) + 2 H₂O",
       "unit": "",
       "what": "What hot concentrated sulfuric acid does to copper",
       "source": "Chemistry Comes Alive!, \"Copper in Concentrated Sulfuric Acid\", J. Chem. Educ. Software (ChemEd X); CLEAPSS practical procedure PP003; equation balanced here",
@@ -1547,7 +1547,7 @@
       "value": 1,
       "unit": "mmol/L",
       "what": "Phosphate in the worked example",
-      "note": "The low end of \"a few\" millimoles per litre (enceladus.phosphate).",
+      "note": "The low end of \"a few\" millimoles per liter (enceladus.phosphate).",
       "status": "model"
     },
     "size_ratio": {
@@ -1815,7 +1815,7 @@
     "phosphate_mol": {
       "value": 0.001,
       "unit": "mol/L",
-      "what": "Phosphate in the example, in moles per litre",
+      "what": "Phosphate in the example, in moles per liter",
       "formula": "examples.phosphate/1000",
       "source": "Worked out here",
       "sig": 1,
@@ -1824,7 +1824,7 @@
     "phosphate_g": {
       "value": 0.095,
       "unit": "g/L",
-      "what": "Phosphate in the example, in grams per litre",
+      "what": "Phosphate in the example, in grams per liter",
       "formula": "examples.phosphate/1000*chemistry.molar_mass_po4",
       "source": "Worked out here",
       "sig": 3,
@@ -1887,7 +1887,7 @@
     "flyby_distance": {
       "value": 1911.8,
       "unit": "km",
-      "what": "Galileo's distance from Europa's centre at closest approach",
+      "what": "Galileo's distance from Europa's center at closest approach",
       "formula": "europa.radius + europa.flyby_altitude",
       "source": "Worked out here",
       "sig": 5,
@@ -1896,7 +1896,7 @@
     "flyby_ratio": {
       "value": 0.8164,
       "unit": "",
-      "what": "Europa radius ÷ distance from the centre",
+      "what": "Europa radius ÷ distance from the center",
       "formula": "europa.radius/(europa.radius + europa.flyby_altitude)",
       "source": "Worked out here",
       "sig": 4,
@@ -1950,7 +1950,7 @@
     "radius_m": {
       "value": 252100.0,
       "unit": "m",
-      "what": "Enceladus's radius in metres",
+      "what": "Enceladus's radius in meters",
       "formula": "enceladus.radius*1000",
       "source": "Worked out here",
       "sig": 5,
@@ -1968,7 +1968,7 @@
     "lambda_m": {
       "value": 4.5e-07,
       "unit": "m",
-      "what": "450 nm in metres",
+      "what": "450 nm in meters",
       "formula": "europa.nacl_band*1e-9",
       "source": "Worked out here",
       "sig": 3,
@@ -2076,7 +2076,7 @@
     "sea_density_kgl": {
       "value": 1.0234,
       "unit": "kg/L",
-      "what": "Density of seawater in kilograms per litre",
+      "what": "Density of seawater in kilograms per liter",
       "formula": "earth.seawater_density/1000",
       "source": "Worked out here",
       "sig": 5,
@@ -2085,7 +2085,7 @@
     "sea_na_molar": {
       "value": 0.48,
       "unit": "mol/L",
-      "what": "Sodium ion in seawater, in moles per litre (molarity)",
+      "what": "Sodium ion in seawater, in moles per liter (molarity)",
       "formula": "earth.seawater_na/1000*earth.seawater_density/1000",
       "source": "Worked out here",
       "sig": 3,
@@ -2094,7 +2094,7 @@
     "sea_cl_molar": {
       "value": 0.559,
       "unit": "mol/L",
-      "what": "Chloride ion in seawater, in moles per litre (molarity)",
+      "what": "Chloride ion in seawater, in moles per liter (molarity)",
       "formula": "earth.seawater_cl/1000*earth.seawater_density/1000",
       "source": "Worked out here",
       "sig": 3,
@@ -2103,7 +2103,7 @@
     "silica_r_cm": {
       "value": 4e-07,
       "unit": "cm",
-      "what": "Grain radius in centimetres",
+      "what": "Grain radius in centimeters",
       "formula": "examples.silica_radius*1e-7",
       "source": "Worked out here",
       "sig": 1,
@@ -2184,7 +2184,7 @@
     "spray_r_cm": {
       "value": 5e-05,
       "unit": "cm",
-      "what": "Radius of the example grain in centimetres",
+      "what": "Radius of the example grain in centimeters",
       "formula": "(examples.spray_grain_radius*1e-4)",
       "source": "Worked out here",
       "sig": 1,
@@ -2445,7 +2445,7 @@
     "venus_upper_pairs": {
       "value": 81.3,
       "unit": "% of the H₂SO₄",
-      "what": "Most of the acid that can be ionised in a upper-cloud droplet, if each ion pair takes two water molecules (the ratio is below 2, so the water runs out first)",
+      "what": "Most of the acid that can be ionized in an upper-cloud droplet, if each ion pair takes two water molecules (the ratio is below 2, so the water runs out first)",
       "formula": "50*worked.venus_upper_ratio",
       "source": "Worked out here",
       "sig": 2,
@@ -2481,7 +2481,7 @@
     "venus_base_pairs": {
       "value": 5.5,
       "unit": "% of the H₂SO₄",
-      "what": "Most of the acid that can be ionised in a cloud-base droplet, if each ion pair takes two water molecules (the ratio is below 2, so the water runs out first)",
+      "what": "Most of the acid that can be ionized in a cloud-base droplet, if each ion pair takes two water molecules (the ratio is below 2, so the water runs out first)",
       "formula": "50*worked.venus_base_ratio",
       "source": "Worked out here",
       "sig": 2,
@@ -2598,7 +2598,7 @@
     "venus_deck_m": {
       "value": 23000,
       "unit": "m",
-      "what": "Depth of Venus's dense cloud deck, in metres",
+      "what": "Depth of Venus's dense cloud deck, in meters",
       "formula": "worked.venus_deck_km*1000",
       "source": "Worked out here",
       "sig": 2,
@@ -2787,7 +2787,7 @@
     "perchlorate_g_l": {
       "value": 0.27,
       "unit": "g/L",
-      "what": "Perchlorate in the Phoenix soil solution, in grams per litre",
+      "what": "Perchlorate in the Phoenix soil solution, in grams per liter",
       "formula": "mars.perchlorate/1000*chemistry.molar_mass_clo4",
       "source": "Worked out here",
       "sig": 2,
@@ -2958,7 +2958,7 @@
     "h2o2_fe_cell": {
       "value": 1.005,
       "unit": "V",
-      "what": "Standard cell potential for hydrogen peroxide oxidising Fe²⁺ to Fe³⁺",
+      "what": "Standard cell potential for hydrogen peroxide oxidizing Fe²⁺ to Fe³⁺",
       "formula": "chemistry.e_h2o2 - chemistry.e_fe3",
       "source": "Worked out here",
       "sig": 4,
@@ -3003,7 +3003,7 @@
     "clo4_fe_cell": {
       "value": 0.418,
       "unit": "V",
-      "what": "Standard cell potential for perchlorate (to chlorate) oxidising Fe²⁺ to Fe³⁺",
+      "what": "Standard cell potential for perchlorate (to chlorate) oxidizing Fe²⁺ to Fe³⁺",
       "formula": "chemistry.e_clo4 - chemistry.e_fe3",
       "source": "Worked out here",
       "sig": 3,
@@ -3075,7 +3075,7 @@
     "so_nm": {
       "value": 1707,
       "unit": "nm",
-      "what": "The SO glow's wavelength in nanometres",
+      "what": "The SO glow's wavelength in nanometers",
       "formula": "io.so_wavelength*1000",
       "source": "Worked out here",
       "sig": 4,
@@ -3129,7 +3129,7 @@
       "status": "sourced"
     },
     "acid_debate": {
-      "value": "Some researchers propose that ammonia or mineral dust partly neutralises some droplets, which would make them far less acidic (pH about 1 in one model); this is a model, not a measurement",
+      "value": "Some researchers propose that ammonia or mineral dust partly neutralizes some droplets, which would make them far less acidic (pH about 1 in one model); this is a model, not a measurement",
       "unit": "",
       "what": "A minority view on Venus's cloud acidity",
       "source": "Bains, W. et al. 2021, PNAS 118, e2110889118 (\"Production of ammonia makes Venusian clouds habitable and explains observed cloud-level chemical anomalies\")",
@@ -3171,7 +3171,7 @@
       "status": "sourced"
     },
     "droplet": {
-      "value": "Above about 75 % H₂SO₄ by mass, the only particles seen are hydrated ion pairs, H₃O⁺·HSO₄⁻·H₂O (two water molecules are needed to ionise one H₂SO₄), and whole H₂SO₄ molecules; the ion pairs are most common near 75 %",
+      "value": "Above about 75 % H₂SO₄ by mass, the only particles seen are hydrated ion pairs, H₃O⁺·HSO₄⁻·H₂O (two water molecules are needed to ionize one H₂SO₄), and whole H₂SO₄ molecules; the ion pairs are most common near 75 %",
       "unit": "",
       "what": "What a concentrated sulfuric acid droplet is made of, from laboratory Raman spectra of sulfuric acid–water mixtures",
       "source": "Cox, R. A., Haldna, Ü. L., Idler, K. L. & Yates, K. 1981, \"Resolution of Raman spectra of aqueous sulfuric acid mixtures using principal factor analysis\", Can. J. Chem. 59, 2591–2598, doi:10.1139/v81-372",
@@ -3179,7 +3179,7 @@
       "status": "sourced"
     },
     "vega_balloons": {
-      "value": "In June 1985 the VEGA 1 and VEGA 2 spacecraft each released a helium balloon into the cloud layer. The envelope, 3.4 m across, was made of Teflon fibre coated with a Teflon film. Each balloon worked for about 46 hours, a limit set by its lithium batteries, not by the acid.",
+      "value": "In June 1985 the VEGA 1 and VEGA 2 spacecraft each released a helium balloon into the cloud layer. The envelope, 3.4 m across, was made of Teflon fiber coated with a Teflon film. Each balloon worked for about 46 hours, a limit set by its lithium batteries, not by the acid.",
       "unit": "",
       "what": "How the VEGA balloons were built to survive the acid clouds",
       "source": "Sagdeev, R. Z. et al. 1986, \"An overview of the Soviet Vega balloon experiment and studies of the atmosphere of Venus\", NASA TM-88516 (translation of Pis'ma v Astronomicheskiy Zhurnal 12, no. 1), pp. 10, 19–22",
@@ -3400,7 +3400,7 @@
       "status": "sourced"
     },
     "red_dust": {
-      "value": "Mars's dust is a mix of minerals including iron oxides; a 2025 study suggests ferrihydrite, an iron(III) oxide that forms with water, gives the planet its colour",
+      "value": "Mars's dust is a mix of minerals including iron oxides; a 2025 study suggests ferrihydrite, an iron(III) oxide that forms with water, gives the planet its color",
       "unit": "",
       "what": "Why Mars is red",
       "source": "NASA, \"New study on why Mars is red supports potentially habitable past\" (25 Feb 2025), on Valantinas, A. et al. 2025, Nature Communications",
@@ -3521,7 +3521,7 @@
       "status": "sourced"
     },
     "s2_plume": {
-      "value": "The Hubble Space Telescope found S₂ gas in the plume of the volcano Pele; S₃ and S₄ that form from it probably colour Pele's red deposits",
+      "value": "The Hubble Space Telescope found S₂ gas in the plume of the volcano Pele; S₃ and S₄ that form from it probably color Pele's red deposits",
       "unit": "",
       "what": "Sulfur gas, S₂, in a volcanic plume",
       "source": "Spencer, J. R., Jessup, K. L., McGrath, M. A., Ballester, G. E. & Yelle, R. 2000, \"Discovery of gaseous S2 in Io's Pele plume\", Science 288, 1208–1210",

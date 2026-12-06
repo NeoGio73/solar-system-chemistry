@@ -2,7 +2,7 @@
 // to scale). The grain is cut in half: iron(II) ions (round grey dots) fill the rock; oxygen molecules (pairs of red
 // circles) drift in the air around it. Now and then an iron(II) ion near the surface gives up an electron (a short
 // yellow streak) and becomes iron(III) (a rust-red diamond), so a rind of rust grows inward. A switch adds water,
-// and the rind grows faster, as iron oxidises faster when wet. It is a picture of the process, not a simulation:
+// and the rind grows faster, as iron oxidizes faster when wet. It is a picture of the process, not a simulation:
 // the rates are drawing choices.
 import { t } from './text.js';
 import { setup, labeller, animate } from './closeup.js';
@@ -72,7 +72,7 @@ export function createRustGrain(canvas, reducedMotion) {
   return {
     get running() { return anim.running; },
     get withWater() { return withWater; },
-    get oxidised() { return irons.filter((i) => i.ox).length; },
+    get oxidized() { return irons.filter((i) => i.ox).length; },
     get total() { return irons.length; },
     setWater(on) {
       withWater = on; front = R; sparks = []; irons.forEach((i) => { i.ox = false; });
