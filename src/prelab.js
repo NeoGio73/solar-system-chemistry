@@ -75,6 +75,7 @@ if (org) {
     + para(E('charge.p3', { pka: (-Math.log10(val('chemistry.ka_acetic').value)).toFixed(2) }))));
 }
 const steps = ['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => `<li>${esc(t('acids.procedure.' + k, { link: t('panel.show_source'), year: V.year }))}</li>`).join('');
+out.push(section('metals', ++n, P('metals.head'), para(E('metals.p1')) + math('metals.f1') + para(E('metals.p2'))));
 out.push(section('sim', ++n, P('sim.head'), para(E('sim.p1')) + `<ol class="procedure-list">${steps}</ol>`));
 
 // ---- self-check: not graded, nothing saved. The order of the options is fixed and mixed, so the right one (a1)
@@ -87,7 +88,7 @@ out.push(section('check', ++n, P('check.head'), quizHTML(QS, qText) + `<p class=
 
 // ---- sources: every value the page uses, linked
 out.push(sourcesHTML(['chemistry.kw_25c', 'earth.ocean_ph', 'earth.ocean_ph_preindustrial', 'mars.soil_ph', 'enceladus.ocean_ph_2025_best',
-  'enceladus.ocean_ph_range', 'venus.cloud_acid', 'chemistry.atomic_weight_s', ...(org ? ['chemistry.h0_98', 'chemistry.glycine_pk2', 'chemistry.ka_acetic'] : [])], P('sources.head')));
+  'enceladus.ocean_ph_range', 'venus.cloud_acid', 'chemistry.atomic_weight_s', 'chemistry.activity_series', 'chemistry.iron_conc_acid', 'chemistry.copper_conc_acid', ...(org ? ['chemistry.h0_98', 'chemistry.glycine_pk2', 'chemistry.ka_acetic'] : [])], P('sources.head')));
 $('sections').innerHTML = out.join('');
 
 // ---- the scale explorer

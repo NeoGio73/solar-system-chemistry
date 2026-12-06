@@ -751,6 +751,29 @@
         "f3": "\\begin{gathered}\\text{H}_2\\text{SO}_4+2\\,\\text{H}_2\\text{O}\\longrightarrow\\text{H}_3\\text{O}^+\\!\\cdot\\text{HSO}_4^-\\!\\cdot\\text{H}_2\\text{O}\\\\[6pt][[worked.venus_upper_ratio]]\\ \\dfrac{\\cancel{\\text{mol H}_2\\text{O}}}{\\text{mol H}_2\\text{SO}_4}\\times\\dfrac{1\\ \\text{mol ion pairs}}{2\\ \\cancel{\\text{mol H}_2\\text{O}}}\\times100\\ \\%=[[worked.venus_upper_pairs]]\\ \\%\\end{gathered}",
         "s4": "Near the cloud base, at {base}, the same steps give {rb} water molecules per H₂SO₄, so at most {pb} of the acid is ionised: the droplet is mostly whole H₂SO₄ molecules.",
         "assume": "Assumes every water molecule that can be used is used in an ion pair, which gives the most ionisation possible."
+      },
+      "vega_balloons": {
+        "why": "Teflon (polytetrafluoroethylene) is a polymer that concentrated acid does not attack, so it could face the cloud droplets; most metals and ordinary plastics could not."
+      }
+    },
+    "chemistry": {
+      "activity_series": {
+        "why": "In a single-replacement reaction, a more active element takes the place of a less active one in a compound. A metal above hydrogen in the activity series replaces hydrogen from an acid, and H₂ gas bubbles off; a metal below hydrogen does not.",
+        "s1": "Zinc is above hydrogen, so it replaces it:",
+        "f1": "\\text{Zn}(s)+\\text{H}_2\\text{SO}_4(aq)\\longrightarrow\\text{ZnSO}_4(aq)+\\text{H}_2(g)",
+        "s2": "How much hydrogen does a small zinc part give? One mole of Zn gives one mole of H₂:",
+        "f2": "[[examples.zinc_part_g]]\\ \\cancel{\\text{g Zn}}\\times\\dfrac{1\\ \\cancel{\\text{mol Zn}}}{[[chemistry.atomic_weight_zn]]\\ \\cancel{\\text{g Zn}}}\\times\\dfrac{1\\ \\cancel{\\text{mol H}_2}}{1\\ \\cancel{\\text{mol Zn}}}\\times\\dfrac{2\\times[[chemistry.atomic_weight_h]]\\ \\text{g H}_2}{1\\ \\cancel{\\text{mol H}_2}}=[[worked.zn_h2_g]]\\ \\text{g H}_2",
+        "s3": "These rules are for dilute acid. In acid as concentrated as Venus's droplets, steel coats itself with FeSO₄ and stops reacting, and copper, which ignores dilute acid, dissolves in hot concentrated acid and gives SO₂ instead of H₂ (see the next two cards)."
+      },
+      "iron_conc_acid": {
+        "why": "Iron is above hydrogen, so at first it reacts as the activity series predicts. The product, iron(II) sulfate, stays on the metal as a solid layer and shields it from more acid.",
+        "s1": "The first reaction, as in dilute acid:",
+        "f1": "\\text{Fe}(s)+\\text{H}_2\\text{SO}_4\\longrightarrow\\text{FeSO}_4(s)+\\text{H}_2(g)"
+      },
+      "copper_conc_acid": {
+        "why": "In dilute acid, only H⁺ can take electrons from a metal, and copper holds its electrons more tightly than hydrogen. In hot concentrated acid, the sulfate itself takes electrons, so copper is oxidised and the sulfur is reduced from +6 in H₂SO₄ to +4 in SO₂.",
+        "s1": "The reaction:",
+        "f1": "\\text{Cu}(s)+2\\,\\text{H}_2\\text{SO}_4\\longrightarrow\\text{CuSO}_4+\\text{SO}_2(g)+2\\,\\text{H}_2\\text{O}"
       }
     }
   },
@@ -917,7 +940,14 @@
       "glycine_enc_text": "At Enceladus's pH {ph}, only {f} of the amino groups carry H⁺: glycine is mostly the −1 anion.",
       "bennu": "Amino acids from asteroid Bennu",
       "acetate": "Acetic acid in the soil solution",
-      "acetate_text": "At pH {ph}, {f} of acetic acid is present as acetate (CH₃COO⁻): carboxylic acids are ionised here."
+      "acetate_text": "At pH {ph}, {f} of acetic acid is present as acetate (CH₃COO⁻): carboxylic acids are ionised here.",
+      "metals_dilute": "Metals in dilute acid",
+      "metals_dilute_text": "{g} of zinc in dilute sulfuric acid gives {h} of hydrogen gas. Metals above hydrogen in the activity series react this way; copper, silver and gold do not.",
+      "metals_steel": "Steel in Venus-strength acid",
+      "metals_copper": "Copper in hot concentrated acid",
+      "vega": "Building for the clouds",
+      "vega_text": "{text} They floated {alt} up, inside the clouds.",
+      "organic_char": "Acid and organic materials"
     },
     "ladder": {
       "head": "Four worlds on one pH scale",
@@ -1036,6 +1066,12 @@
         "p2": "Glycine's amino group has pK₂ = {pk2} (Lehninger). In Earth's ocean, at pH {earth}, {fe} of the amino groups are −NH₃⁺ and glycine is a zwitterion. At Enceladus's pH {enc}, only {fenc} are, so glycine is mostly the −1 anion:",
         "f2": "f_{\\text{NH}_3^+} = \\frac{1}{1+10^{\\,[[enceladus.ocean_ph_2025_best]]-[[chemistry.glycine_pk2]]}} = [[worked.glycine_nh3_enceladus]]",
         "p3": "Carboxylic acids such as acetic acid (pKa {pka}) are almost entirely ionised on Mars, Earth and Enceladus alike."
+      },
+      "metals": {
+        "head": "Acids and metals",
+        "p1": "An active metal, one above hydrogen in the activity series, replaces hydrogen from a dilute acid. This is a single-replacement reaction, and hydrogen gas bubbles off:",
+        "f1": "\\text{Zn}(s)+\\text{H}_2\\text{SO}_4(aq)\\longrightarrow\\text{ZnSO}_4(aq)+\\text{H}_2(g)",
+        "p2": "Copper, silver and gold sit below hydrogen, so dilute acid leaves them alone. In acid as concentrated as Venus's droplets, these rules bend: steel coats itself and stops reacting, and copper dissolves in hot concentrated acid. In the simulation, see what that means for building a probe that has to fly through the clouds."
       },
       "sim": {
         "head": "In the simulation",

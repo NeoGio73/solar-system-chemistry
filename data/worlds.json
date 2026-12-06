@@ -833,6 +833,47 @@
       "url": "https://iupac.qmul.ac.uk/AtWt/",
       "sig": 5,
       "status": "calculated"
+    },
+    "atomic_weight_zn": {
+      "value": 65.38,
+      "unit": "g/mol",
+      "what": "Atomic weight of zinc",
+      "source": "IUPAC standard atomic weights (abridged, five significant figures)",
+      "url": "https://iupac.qmul.ac.uk/AtWt/",
+      "status": "sourced",
+      "sig": 4
+    },
+    "activity_series": {
+      "value": "From most to least reactive, the metals that replace hydrogen from acids include Mg, Al, Zn, Fe, Ni, Sn and Pb; below hydrogen, Cu, Ag and Au do not replace it. In dilute acid, a metal above hydrogen gives a salt and H₂ gas, for example Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g).",
+      "unit": "",
+      "what": "The activity series of metals, and the single-replacement reaction of a metal with a dilute acid",
+      "source": "LibreTexts Chemistry, Reference Table P3: Activity Series of Metals; OpenStax Chemistry 2e, section 4.2 (single displacement: Zn + 2 HCl → ZnCl₂ + H₂)",
+      "url": "https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Electrochemistry_Tables/P3:_Activity_Series_of_Metals",
+      "status": "sourced"
+    },
+    "iron_conc_acid": {
+      "value": "Carbon steel in concentrated sulfuric acid is attacked at first, giving H₂ gas and Fe²⁺ ions; these form a layer of iron(II) sulfate, FeSO₄, on the metal that protects it, which is why concentrated acid is stored in carbon-steel tanks",
+      "unit": "",
+      "what": "What concentrated sulfuric acid does to steel",
+      "source": "Panossian, Z., de Almeida, N. L., de Sousa, R. M. F., Pimenta, G. S. & Marques, L. B. S. 2012, \"Corrosion of carbon steel pipes and tanks by concentrated sulfuric acid: a review\", Corrosion Science 58, 1–11",
+      "url": "https://doi.org/10.1016/j.corsci.2012.01.025",
+      "status": "sourced"
+    },
+    "copper_conc_acid": {
+      "value": "Copper, below hydrogen in the activity series, does not react with dilute sulfuric acid, but it dissolves in hot concentrated acid: the acid acts as an oxidising agent, copper becomes Cu²⁺ and the acid is reduced to sulfur dioxide gas, Cu(s) + 2 H₂SO₄(l) → CuSO₄ + SO₂(g) + 2 H₂O",
+      "unit": "",
+      "what": "What hot concentrated sulfuric acid does to copper",
+      "source": "Chemistry Comes Alive!, \"Copper in Concentrated Sulfuric Acid\", J. Chem. Educ. Software (ChemEd X); CLEAPSS practical procedure PP003; equation balanced here",
+      "url": "https://chemedx.org/JCESoft/jcesoftSubscriber/CCA/CCA3/MAIN/CUNASID/PAGE1.HTM",
+      "status": "sourced"
+    },
+    "sugar_dehydration": {
+      "value": "Concentrated sulfuric acid strips the elements of water from sugar and leaves carbon: C₁₂H₂₂O₁₁(s) + 11 H₂SO₄ → 12 C(s) + 11 H₂SO₄·H₂O. It chars other organic materials in the same way.",
+      "unit": "",
+      "what": "What concentrated sulfuric acid does to sugar and other organic materials",
+      "source": "University of Colorado Boulder Lecture Demonstration Manual, S160: Dehydration of Sugar; after Shakhashiri, Chemical Demonstrations, vol. 1 (1983), p. 77",
+      "url": "https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s160-chemical-rxns-dehydration-dehydration-sugar",
+      "status": "sourced"
     }
   },
   "constants": {
@@ -984,6 +1025,14 @@
       "unit": "g/mL",
       "what": "Density assumed for a dilute salt solution in the worked example",
       "note": "A dilute salt solution is close to the density of water, so 100 g takes up about 100 mL; the lesson 1 worksheet makes the same assumption.",
+      "sig": 3,
+      "status": "model"
+    },
+    "zinc_part_g": {
+      "value": 1.0,
+      "unit": "g",
+      "what": "Mass of zinc in the worked example",
+      "note": "A round number chosen for the example.",
       "sig": 3,
       "status": "model"
     }
@@ -1790,6 +1839,24 @@
       "source": "Worked out here",
       "sig": 2,
       "status": "calculated"
+    },
+    "zn_mol": {
+      "value": 0.0153,
+      "unit": "mol Zn",
+      "what": "Moles of zinc in the example part",
+      "formula": "examples.zinc_part_g/chemistry.atomic_weight_zn",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "zn_h2_g": {
+      "value": 0.0308,
+      "unit": "g H₂",
+      "what": "Mass of hydrogen gas the example zinc gives in dilute sulfuric acid",
+      "formula": "worked.zn_mol*2*chemistry.atomic_weight_h",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
     }
   },
   "venus": {
@@ -1886,6 +1953,32 @@
       "what": "What a concentrated sulfuric acid droplet is made of, from laboratory Raman spectra of sulfuric acid–water mixtures",
       "source": "Cox, R. A., Haldna, Ü. L., Idler, K. L. & Yates, K. 1981, \"Resolution of Raman spectra of aqueous sulfuric acid mixtures using principal factor analysis\", Can. J. Chem. 59, 2591–2598, doi:10.1139/v81-372",
       "url": "https://doi.org/10.1139/v81-372",
+      "status": "sourced"
+    },
+    "vega_balloons": {
+      "value": "In June 1985 the VEGA 1 and VEGA 2 spacecraft each released a helium balloon into the cloud layer. The envelope, 3.4 m across, was made of Teflon fibre coated with a Teflon film. Each balloon worked for about 46 hours, a limit set by its lithium batteries, not by the acid.",
+      "unit": "",
+      "what": "How the VEGA balloons were built to survive the acid clouds",
+      "source": "Sagdeev, R. Z. et al. 1986, \"An overview of the Soviet Vega balloon experiment and studies of the atmosphere of Venus\", NASA TM-88516 (translation of Pis'ma v Astronomicheskiy Zhurnal 12, no. 1), pp. 10, 19–22",
+      "url": "https://ntrs.nasa.gov/citations/19870009888",
+      "status": "sourced"
+    },
+    "vega_altitude": {
+      "low": 53,
+      "high": 54,
+      "unit": "km",
+      "what": "Float altitude of the VEGA balloons, inside the cloud layer",
+      "source": "Sagdeev, R. Z. et al. 1986, \"An overview of the Soviet Vega balloon experiment and studies of the atmosphere of Venus\", NASA TM-88516 (translation of Pis'ma v Astronomicheskiy Zhurnal 12, no. 1), pp. 10, 19–22",
+      "url": "https://ntrs.nasa.gov/citations/19870009888",
+      "status": "sourced"
+    },
+    "vega_hours": {
+      "value": 46,
+      "unit": "h",
+      "what": "How long each VEGA balloon worked, set by its batteries",
+      "source": "Sagdeev, R. Z. et al. 1986, \"An overview of the Soviet Vega balloon experiment and studies of the atmosphere of Venus\", NASA TM-88516 (translation of Pis'ma v Astronomicheskiy Zhurnal 12, no. 1), pp. 10, 19–22",
+      "url": "https://ntrs.nasa.gov/citations/19870009888",
+      "sig": 2,
       "status": "sourced"
     }
   },

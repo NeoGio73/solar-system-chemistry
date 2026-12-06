@@ -416,7 +416,12 @@ function renderData() {
       card(C('venus_no_ph'), 'worked.venus_molality', A('cards.venus_no_ph_text', { pct: `${val('examples.venus_acid_g').value / val('examples.droplet_basis_g').value * 100} %`, m: num('worked.venus_molality') })));
     if (org) list.push(card(C('venus_h0'), 'chemistry.h0_98', A('cards.venus_h0_text', { h75: minus(numText(val('chemistry.h0_75'))), h98: minus(numText(val('chemistry.h0_98'))), h100: minus(numText(val('chemistry.h0_100'))) })),
       card(C('venus_amino'), 'venus.amino_acids_in_acid', val('venus.amino_acids_in_acid').value));
-    list.push(card(C('venus_debate'), 'venus.acid_debate', val('venus.acid_debate').value));
+    list.push(card(C('venus_debate'), 'venus.acid_debate', val('venus.acid_debate').value),
+      card(C('metals_dilute'), 'chemistry.activity_series', A('cards.metals_dilute_text', { g: num('examples.zinc_part_g'), h: num('worked.zn_h2_g') })),
+      card(C('metals_steel'), 'chemistry.iron_conc_acid', val('chemistry.iron_conc_acid').value),
+      card(C('metals_copper'), 'chemistry.copper_conc_acid', val('chemistry.copper_conc_acid').value),
+      card(C('vega'), 'venus.vega_balloons', A('cards.vega_text', { text: val('venus.vega_balloons').value, alt: fmt(val('venus.vega_altitude')) })));
+    if (org) list.push(card(C('organic_char'), 'chemistry.sugar_dehydration', val('chemistry.sugar_dehydration').value));
   } else if (worldKey === 'mars') {
     const ph = val('mars.soil_ph');
     list.push(card(C('mars_ph'), 'mars.soil_ph', `${ph.value} ± ${ph.uncertainty}`),
