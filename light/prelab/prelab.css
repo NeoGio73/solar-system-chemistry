@@ -73,3 +73,5 @@ p { margin: 0 0 12px; }
 .orbitals .box.moved { outline: 3px dashed #e3a535; outline-offset: 2px; position: relative; z-index: 1; }
 .orbitals .label { font-size: 0.85rem; color: var(--ink-soft); margin-top: 3px; }
 .config { font-size: 1.15rem; font-weight: 600; }
+/* a formula scrolls sideways on a narrow screen, but never shows an up-and-down scroll bar */
+.math-block { overflow-y: hidden; padding: 4px 0; }

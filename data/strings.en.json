@@ -2860,8 +2860,8 @@
       },
       "photon": {
         "head": "Light as photons",
-        "p1": "Light also comes in packets called photons. The energy of one photon depends only on its wavelength: the shorter the wavelength, the more energy.",
-        "f1": "E=\\dfrac{hc}{\\lambda}\\qquad h=[[constants.planck|4]]\\ \\text{J}\\cdot\\text{s}",
+        "p1": "Light also comes in packets called photons. The energy of one photon depends only on its wavelength: the shorter the wavelength, the more energy. In the formula below, h is Planck's constant, a fixed number of nature that links a photon's energy to its wave; c is the speed of light; and λ is the wavelength, in meters.",
+        "f1": "E=\\dfrac{hc}{\\lambda}\\qquad h=[[constants.planck|4]]\\ \\text{J}{\\cdot}\\text{s}\\ \\ \\text{(Planck's constant)}",
         "p2": "One photon of sodium's yellow light, at {nm}:",
         "f2": "E=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.na_lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.na_photon_j]]\\ \\text{J}",
         "p3": "At the General chemistry level, the energy of a mole of these photons:",
