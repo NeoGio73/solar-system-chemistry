@@ -53,13 +53,14 @@ const formulas = {
       walk(strings.acids.prelab, 'acids.prelab');   // the lesson 2 pre-lab
       walk(strings.prelab, 'prelab');               // the lesson 1 pre-lab
       walk(strings.redox.prelab, 'redox.prelab');   // the lesson 3 pre-lab
+      walk(strings.light.prelab, 'light.prelab');   // the lesson 4 pre-lab
       return { contents: JSON.stringify(out), loader: 'json', watchFiles: [`${ROOT}/data/strings.en.json`, `${ROOT}/data/worlds.json`] };
     });
   },
 };
 
 // lesson 1 (app.js), lesson 2 (acids/acids.js), lesson 3 (redox/redox.js) and lesson 4 (light/light.js), each one classic script with the data inside
-for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js'], ['src/prelab.js', 'acids/prelab/prelab.js'], ['src/prelab-ocean.js', 'prelab/prelab.js'], ['src/redox.js', 'redox/redox.js'], ['src/prelab-redox.js', 'redox/prelab/prelab.js'], ['src/light.js', 'light/light.js']]) {
+for (const [entry, outfile] of [['src/main.js', 'app.js'], ['src/acids.js', 'acids/acids.js'], ['src/prelab.js', 'acids/prelab/prelab.js'], ['src/prelab-ocean.js', 'prelab/prelab.js'], ['src/redox.js', 'redox/redox.js'], ['src/prelab-redox.js', 'redox/prelab/prelab.js'], ['src/light.js', 'light/light.js'], ['src/prelab-light.js', 'light/prelab/prelab.js']]) {
   await esbuild.build({
     entryPoints: [`${ROOT}/${entry}`],
     bundle: true,

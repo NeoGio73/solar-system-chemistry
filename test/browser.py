@@ -510,6 +510,27 @@ with sync_playwright() as p:
             pg.screenshot(path=str(out / f'L4-6-{size}-{w}.png'))
         pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(300)
         if pg.evaluate("document.getElementById('tab-spectro').scrollWidth > document.getElementById('tab-spectro').clientWidth + 1"): problems.append(f'lesson 4 {size}: the spectroscope is wider than the panel')
+    # the lesson 4 pre-lab, at both levels and widths: text filled, formulas drawn, the checker and every question answer back
+    pre4 = base4.rsplit('/', 1)[0] + '/prelab/index.html'
+    for lv, nq in (('', 4), ('?level=general', 6)):
+        for vw in (1100, 390):
+            pg.set_viewport_size({'width': vw, 'height': 900})
+            pg.goto(pre4 + lv)
+            pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+            txt = pg.inner_text('body')
+            if '{' in txt or '[[' in txt or re.search(r'\blight\.[a-z_]+\.', txt) or 'NaN' in txt: problems.append(f'lesson 4 pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
+            if pg.locator('.katex-error').count(): problems.append(f'lesson 4 pre-lab {lv or "intro"}: a formula did not render')
+            if pg.locator('.q').count() != nq: problems.append(f'lesson 4 pre-lab {lv or "intro"}: expected {nq} questions')
+            for q in pg.locator('.q').all():
+                q.locator('.options button[data-right=true]').click()
+            if pg.locator('.feedback b.right').count() != nq: problems.append(f'lesson 4 pre-lab {lv or "intro"}: not every right answer was marked right')
+            for el in ('h', 'he', 'li', 'na', 'k', 'ca'):
+                pg.locator(f'.jump[data-el={el}]').click()
+                ground = pg.inner_text('#readout')
+                pg.locator('#excite').click()
+                if pg.inner_text('#readout') == ground or not pg.locator('#orbitals .box.moved').count(): problems.append(f'lesson 4 pre-lab: lifting the outer electron of {el} did nothing')
+            if pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'): problems.append(f'lesson 4 pre-lab at {vw} px: the page scrolls sideways')
+            pg.screenshot(path=str(out / f'L4-7-prelab{lv.replace("?", "-").replace("=", "-")}-{vw}.png'), full_page=True)
     b.close()
 
 

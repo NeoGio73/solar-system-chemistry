@@ -2840,6 +2840,156 @@
       "lbl_eye": "as the eye sees it: dark",
       "lbl_jump": "electron lifted, then falls back: light",
       "lbl_jump_gen": "n = 2 → 1: Lyman-alpha, ultraviolet"
+    },
+    "prelab": {
+      "_about": "The lesson 4 pre-lab (light/prelab/index.html), laid out like lessons 2 and 3. Keys f1, f2 … are formulas in TeX, made into HTML with KaTeX when the page is built; [[path]] fills a value from data/worlds.json.",
+      "title": "Pre-lab review · Fingerprints in the Light",
+      "eyebrow": "Pre-lab review · Fingerprints in the Light",
+      "hook": "Reading chemistry in light",
+      "dek": "About ten minutes. Read it before the simulation, try the configuration checker, then check yourself with the questions at the end.",
+      "dek_general": "About fifteen minutes at the General chemistry level. Read it before the simulation, try the configuration checker, then check yourself with the questions at the end.",
+      "open": "Open the simulation →",
+      "level_note": "You are reading the {level} level.",
+      "switch_general": "Switch to the General chemistry level",
+      "switch_intro": "Switch to the Intro level",
+      "wave": {
+        "head": "Light as a wave",
+        "p1": "Light is a wave of electric and magnetic fields. Its wavelength, λ, is the distance from one crest to the next. The eye sees wavelengths from about {lo} (violet) to about {hi} (red). Shorter wavelengths are ultraviolet; longer ones are infrared. Neither can be seen, but instruments record both.",
+        "p2": "All light travels at the same speed, c. A shorter wavelength means more crests pass each second: a higher frequency, ν.",
+        "f1": "c=\\lambda\\nu\\qquad c=[[constants.light_speed|4]]\\ \\text{m/s}"
+      },
+      "photon": {
+        "head": "Light as photons",
+        "p1": "Light also comes in packets called photons. The energy of one photon depends only on its wavelength: the shorter the wavelength, the more energy.",
+        "f1": "E=\\dfrac{hc}{\\lambda}\\qquad h=[[constants.planck|4]]\\ \\text{J}\\cdot\\text{s}",
+        "p2": "One photon of sodium's yellow light, at {nm}:",
+        "f2": "E=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.na_lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.na_photon_j]]\\ \\text{J}",
+        "p3": "At the General chemistry level, the energy of a mole of these photons:",
+        "f3": "[[worked.na_photon_j]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{photon}}}\\times\\dfrac{[[constants.avogadro|5]]\\ \\cancel{\\text{photons}}}{1\\ \\text{mol}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.na_photon_kjmol]]\\ \\text{kJ/mol}"
+      },
+      "config": {
+        "head": "Electron configurations",
+        "p1": "Electrons fill subshells from the lowest energy up: 1s, 2s, 2p, 3s, 3p, 4s, then 3d and 4p. An s subshell holds 2 electrons, a p subshell 6, a d subshell 10. Sodium, with 11 electrons, is 1s² 2s² 2p⁶ 3s¹.",
+        "p2": "An orbital diagram draws each orbital as a box and each electron as an arrow. Two electrons in one box point opposite ways; in a p subshell, each box gets one electron before any gets a second.",
+        "p3": "In an excited state, one electron has moved up to a higher subshell. It does not stay there: when it falls back, the atom gives off a photon whose energy is exactly the gap between the two levels."
+      },
+      "checker": {
+        "head": "Try the configuration checker",
+        "help": "Pick an element from the lesson. The checker fills its subshells in order, then lets you lift its outer electron into an excited state.",
+        "pick": "Elements from the lesson",
+        "step": "{sub}: {n} {word} (total {total})",
+        "electron": "electron",
+        "electrons": "electrons",
+        "ground": "Ground state of {name}: {config}",
+        "excite": "Lift the outer electron",
+        "ground_btn": "Back to the ground state",
+        "excited": "Excited state of {name}: {config}. The electron moved from {from} to {to}; when it falls back, {name} gives off light.",
+        "el": {
+          "h": "hydrogen",
+          "he": "helium",
+          "li": "lithium",
+          "na": "sodium",
+          "k": "potassium",
+          "ca": "calcium"
+        }
+      },
+      "lines": {
+        "head": "Emission and absorption",
+        "p1": "Each element has its own set of energy levels, so it gives off and takes in its own set of wavelengths: its lines.",
+        "p2": "A hot, thin gas gives off light only at its own wavelengths: bright lines on a dark background, an emission spectrum. Io's sodium cloud glows this way.",
+        "p3": "When light of all colors passes through cooler atoms, those atoms take out the same wavelengths: dark lines in a rainbow, an absorption spectrum. Sunlight shows dark lines of hydrogen, sodium, iron and calcium, and salt on Europa takes blue out of the sunlight it reflects.",
+        "p4": "Either way, the pattern of lines is a fingerprint: match it, and you know the element, from a lab burner or from a billion kilometers away."
+      },
+      "bohr": {
+        "head": "The Bohr model of hydrogen",
+        "p1": "For hydrogen, the Bohr model gives the energy of level n, with k = {k}:",
+        "f1": "E_n=-\\dfrac{k}{n^2}",
+        "p2": "An electron falling from a higher level to a lower one gives off the difference as one photon. From n = 3 to n = 2:",
+        "f2": "\\Delta E=k\\left(\\dfrac{1}{2^2}-\\dfrac{1}{3^2}\\right)=[[worked.h_de32]]\\ \\text{J}\\qquad\\lambda=\\dfrac{hc}{\\Delta E}=[[worked.h_alpha_bohr]]\\ \\text{nm}",
+        "p3": "That is hydrogen's red line, measured in sunlight. A fall to n = 1 releases far more energy, so its line is in the ultraviolet: Jupiter's aurora glows there.",
+        "p4": "The energy to take the electron right out of the atom, from n = 1 to n = ∞, is the ionization energy: k itself for hydrogen, or {kj} for a mole of atoms."
+      },
+      "qn": {
+        "head": "Quantum numbers",
+        "p1": "Each electron in an atom is described by four quantum numbers: n, the shell (1, 2, 3 …); l, the subshell shape (0 for s, 1 for p, 2 for d); m_l, the orbital within the subshell (from −l to +l); and m_s, the spin (+½ or −½).",
+        "p2": "Sodium's outer electron in its ground state is n = 3, l = 0, m_l = 0, m_s = +½ or −½. When it is lifted to 3p, l becomes 1, and m_l can be −1, 0 or +1."
+      },
+      "known": {
+        "head": "Measured or inferred?",
+        "p1": "Some values in this lesson were measured; others are worked out from measurements, or come from a model, and carry more doubt.",
+        "measured": "measured",
+        "inferred": "inferred",
+        "sun": "Sun: the dark lines in sunlight and their wavelengths were measured; so was helium's bright line in 1868.",
+        "io": "Io: sodium's yellow light around Io was measured from Earth.",
+        "io_how": "Io: that sunlight makes the sodium glow, and that it comes from the volcanoes, are inferred.",
+        "europa": "Europa: Hubble measured the dip in reflected light near 450 nm.",
+        "europa_salt": "Europa: that the salt came from the ocean below is inferred.",
+        "jupiter": "Jupiter: Hubble measured the aurora's ultraviolet light."
+      },
+      "sim": {
+        "head": "In the simulation",
+        "p1": "The same numbered steps sit beside the 3D view. Each step number turns green, with a tick, when the step is done."
+      },
+      "check": {
+        "head": "Check yourself",
+        "help": "Not graded, and nothing is saved. Pick an answer to see whether it is right and why; you can change your answer as often as you like.",
+        "right": "Right.",
+        "wrong": "Not quite.",
+        "try": "Try another answer.",
+        "score": "{n} of {total} right so far.",
+        "ready": "Ready? Open the simulation and work through the numbered steps.",
+        "q1": {
+          "q": "Which carries more energy per photon: blue light at {blue} or red light at {red}?",
+          "why": "E = hc/λ: the shorter wavelength, blue, carries more energy per photon. Brightness changes the number of photons, not the energy of each.",
+          "a1": "Blue light",
+          "a2": "Red light",
+          "a3": "They are the same",
+          "a4": "It depends on how bright the light is"
+        },
+        "q2": {
+          "q": "What is the ground-state electron configuration of sodium (11 electrons)?",
+          "why": "Fill in order: 1s² 2s² 2p⁶ holds 10 electrons, and the eleventh goes into 3s.",
+          "a1": "1s² 2s² 2p⁶ 3s¹",
+          "a2": "1s² 2s² 2p⁶ 3p¹",
+          "a3": "1s² 2s² 2p⁷",
+          "a4": "1s² 2s² 2p⁶ 3s²"
+        },
+        "q3": {
+          "q": "Sunlight shows dark lines at {d2} and {d1}. What do they tell you?",
+          "why": "Those are sodium's own wavelengths. Sodium atoms in the Sun's outer layers take them out of the light from the hotter surface below.",
+          "a1": "Sodium atoms in the Sun's atmosphere take out those wavelengths",
+          "a2": "The Sun gives off no light at all",
+          "a3": "Sodium gives off extra light at those wavelengths",
+          "a4": "Something in Earth's air absorbs them"
+        },
+        "q4": {
+          "q": "Why did Cassini map Titan's surface at 938 nm?",
+          "why": "Methane in the haze absorbs most near-infrared light, but little at 938 nm, so light gets down to the surface and back out.",
+          "a1": "Methane in the haze absorbs little light at that wavelength",
+          "a2": "It is the only wavelength the eye can see",
+          "a3": "Titan's haze glows at that wavelength",
+          "a4": "The surface gives off its own light there"
+        },
+        "q5": {
+          "q": "What is the frequency of sodium's yellow light, λ = {nm}? (c = {c})",
+          "why": "ν = c/λ, with λ in meters: ({c}) / ({m}) = {nu}.",
+          "a1": "{nu}",
+          "a2": "{w1}",
+          "a3": "{w2}",
+          "a4": "{w3}"
+        },
+        "q6": {
+          "q": "What are the quantum numbers n and l of sodium's outer electron in its ground state?",
+          "why": "The electron is in 3s: n = 3, and an s subshell has l = 0.",
+          "a1": "n = 3, l = 0",
+          "a2": "n = 3, l = 1",
+          "a3": "n = 0, l = 3",
+          "a4": "n = 1, l = 3"
+        }
+      },
+      "sources": {
+        "head": "Sources"
+      }
     }
   }
 }
