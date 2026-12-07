@@ -465,7 +465,12 @@
         "s3": "For a mole of photons, in kilojoules:",
         "f3": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times[[constants.avogadro|4]]\\ \\text{mol}^{-1}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.photon_kj_mol]]\\ \\text{kJ/mol}",
         "p1": "Physicists often give a photon's energy in electronvolts:",
-        "pf1": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times\\dfrac{1\\ \\text{eV}}{[[constants.elementary_charge|4]]\\ \\cancel{\\text{J}}}=[[worked.photon_ev]]\\ \\text{eV}"
+        "pf1": "[[worked.photon_j]]\\ \\cancel{\\text{J}}\\times\\dfrac{1\\ \\text{eV}}{[[constants.elementary_charge|4]]\\ \\cancel{\\text{J}}}=[[worked.photon_ev]]\\ \\text{eV}",
+        "ev_m1": "A dip in reflected light near 450 nm in Tara Regio, seen by Hubble.",
+        "ev_m2": "The same dip in salt changed by radiation in the laboratory.",
+        "ev_i1": "That the dip comes from sodium chloride on the surface.",
+        "ev_i2": "That the salt came up from the ocean below.",
+        "ev_u1": "How much salt there is, and how salty the ocean is."
       },
       "recording": {
         "why": "Space is silent: there is no air to carry sound. Juno's Waves instrument measured radio-frequency waves in the plasma, the thin gas of charged particles, around Europa. Those waves are far too high-pitched to hear, so the team shifted them down into the range of hearing and sped up the playback. The pitch rises and falls with the density of charged particles near Europa.",
@@ -1522,7 +1527,12 @@
       },
       "sodium_excitation": {
         "why": "The glow does not come from heat. Sunlight at sodium's own wavelength lifts the 3s electron to 3p; it falls back and gives off the same yellow light. Dim the sunlight and the glow dims too.",
-        "alt": "Io inside a much larger cloud of sodium atoms. Sunlight comes in; yellow light goes out in all directions."
+        "alt": "Io inside a much larger cloud of sodium atoms. Sunlight comes in; yellow light goes out in all directions.",
+        "ev_m1": "Sodium's yellow D-line light around Io: measured from Earth since 1972.",
+        "ev_m2": "The cloud's brightness, followed for decades as Io's volcanoes change.",
+        "ev_i1": "That sunlight, not heat, makes the atoms glow (resonant scattering).",
+        "ev_i2": "That the sodium comes, in the end, from Io's volcanoes.",
+        "ev_u1": "Exactly how the sodium escapes from Io."
       }
     },
     "titan": {
@@ -1598,7 +1608,11 @@
     "jupiter": {
       "aurora_lya": {
         "why": "The aurora's brightest light comes from hydrogen's electrons falling to n = 1, the lowest level. The drop is so large that the light is ultraviolet, far beyond what the eye can see.",
-        "alt": "A wavelength scale from the ultraviolet into the visible, with hydrogen's Lyman-alpha line marked well inside the ultraviolet."
+        "alt": "A wavelength scale from the ultraviolet into the visible, with hydrogen's Lyman-alpha line marked well inside the ultraviolet.",
+        "ev_m1": "Hydrogen's Lyman-alpha line and the H₂ bands: the brightest auroral light.",
+        "ev_m2": "Hubble's ultraviolet images of glowing ovals around both poles.",
+        "ev_i1": "That particles from Io's volcanoes help drive the aurora.",
+        "ev_u1": "How much of the aurora the particles from Io drive."
       },
       "aurora_io": {
         "why": "Io's volcanoes give the field charged particles; the field steers them down toward the poles, where they strike hydrogen in the upper air, lift its electrons, and make it glow.",
@@ -2738,8 +2752,8 @@
       "done": "done",
       "s1": "Open the Sun. Read the card on helium's yellow line: was the new line bright or dark, and where was it seen?",
       "s2": "Open the Spectroscope. Pick sodium, read its configuration, and make its yellow line by moving the 3s electron.",
-      "s3": "Open Io. Read the card on Io's yellow glow and the energy of one photon of it.",
-      "s4": "Open Europa. Read the card on salt's dip and say what took the missing light out.",
+      "s3": "Open Io. Open the close-up of the sodium cloud and dim the sunlight; say why the glow fades.",
+      "s4": "Open Europa. Open the close-up of the salty ice and take the salt away; say what happens to the dip.",
       "s5": "Open Jupiter. Read the card on why the aurora is seen from space only, and say why.",
       "s6": "Open the Spectroscope's \"match the fingerprint\" task and name two unknown elements.",
       "end": "All steps done. Answer the worksheet questions with the values you read."
@@ -2754,7 +2768,8 @@
       "jupiter_aurora_off": "The aurora is hidden.",
       "titan": "Titan, a moon wrapped in orange haze.",
       "titan_haze_on": "The haze hides the surface, as it does to the eye.",
-      "titan_haze_off": "With the haze removed, the gray surface mapped at 938 nm shows: bright uplands and dark dunes."
+      "titan_haze_off": "With the haze removed, the gray surface mapped at 938 nm shows: bright uplands and dark dunes.",
+      "zoom_hint": "A button on the scene, \"{label}\", opens a close-up at the scale of atoms."
     },
     "about": {
       "title": "About this lesson",
@@ -2767,6 +2782,64 @@
         "levels": "The spectroscope draws energy levels for hydrogen (Bohr model) and sodium (measured) only; other atoms have many more levels."
       },
       "maps": "The surface maps are NASA and USGS images; the credits are in THIRD-PARTY-NOTICES.md. The Sun is drawn, with no image."
+    },
+    "naz": {
+      "_about": "The close-up of Io's sodium cloud.",
+      "open": "Sodium cloud: zoom in",
+      "title": "Close-up: sodium atoms glowing in sunlight",
+      "close": "Back to Io",
+      "scale": "Drawn at the scale of atoms, far smaller than the 3D view, and not to scale.",
+      "describe": "Close-up of Io's sodium cloud, not to scale. Sunlight of many colors streams in from the right. Sodium atoms take in only light at their own yellow wavelength: the outer electron jumps from the inner orbit to the outer one, then falls back and gives off yellow light in a new direction.",
+      "sun_label": "Sunlight",
+      "readout": "Sunlight at {pct}: {n} photons of yellow light given off in the last few seconds.",
+      "legend_atom": "sodium atom, its outer electron in 3s (inner orbit)",
+      "legend_excited": "electron lifted to 3p (outer orbit), circled",
+      "legend_sun": "sunlight of other colors: passes straight through",
+      "legend_yellow": "yellow light at sodium's D lines",
+      "lbl_sun": "sunlight",
+      "lbl_cloud": "sodium cloud around Io"
+    },
+    "saltz": {
+      "_about": "The close-up of salty ice in Tara Regio.",
+      "open": "Salty ice: zoom in",
+      "title": "Close-up: sunlight on salty ice",
+      "close": "Back to Europa",
+      "scale": "Drawn at the scale of grains and light rays, not to scale; only five colors of sunlight are drawn.",
+      "describe": "Close-up of Europa's surface in Tara Regio, not to scale. White sunlight, drawn as rays of five colors, falls on the ice. Salt grains (diamonds) take out the blue rays near the salt's absorption wavelength; the other rays bounce back up to the telescope. Bars show how much of each color came back: the blue bar is short. A switch takes the salt away, and the dip goes.",
+      "salt_label": "Salt in the ice?",
+      "salt_on": "With salt",
+      "salt_off": "Without salt",
+      "readout": "{which}: {blue} of the blue light comes back, and {red} of the red.",
+      "legend_salt": "salt grain changed by radiation",
+      "legend_ray": "ray of sunlight, bouncing back (arrowhead)",
+      "legend_absorbed": "ray taken out by salt (ends in a ring)",
+      "lbl_sun": "sunlight in",
+      "lbl_ice": "ice",
+      "lbl_ice_salt": "ice with salt",
+      "lbl_bars": "light back to the telescope",
+      "lbl_nm": "wavelength (nm)"
+    },
+    "auroz": {
+      "_about": "The close-up of Jupiter's aurora.",
+      "open": "Aurora: zoom in",
+      "title": "Close-up: hydrogen glowing in the aurora",
+      "close": "Back to Jupiter",
+      "scale": "Drawn at the scale of atoms, far smaller than the 3D view, and not to scale.",
+      "describe": "Close-up of the air above Jupiter's pole, not to scale. Fast particles stream down along magnetic field lines and strike hydrogen atoms. Each struck atom's electron jumps to the outer orbit, then falls back and gives off ultraviolet light. Seen as the eye would, the light is invisible; seen by an ultraviolet camera, it glows.",
+      "view_label": "Seen by",
+      "view_uv": "Ultraviolet camera",
+      "view_eye": "Human eye",
+      "readout_uv": "Ultraviolet camera: the glow is drawn in violet. {n} photons given off so far.",
+      "readout_eye": "Human eye: nothing to see, because ultraviolet light is invisible. {n} photons given off so far.",
+      "legend_atom": "hydrogen atom, its electron in n = 1 (inner orbit)",
+      "legend_excited": "electron lifted to n = 2 (outer orbit), circled",
+      "legend_fast": "fast particle from Jupiter's magnetic field",
+      "legend_uv": "ultraviolet light (drawn in violet)",
+      "lbl_field": "magnetic field lines",
+      "lbl_uv": "as an ultraviolet camera sees it",
+      "lbl_eye": "as the eye sees it: dark",
+      "lbl_jump": "electron lifted, then falls back: light",
+      "lbl_jump_gen": "n = 2 → 1: Lyman-alpha, ultraviolet"
     }
   }
 }

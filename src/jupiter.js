@@ -43,6 +43,9 @@ export function createJupiter({ T, sun, maps }) {
     planet: (out) => out.set(-0.9, 1.15, 0.3),
     north: (out) => out.set(0, 1.08, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), tilt).applyEuler(spin.rotation),
     northNormal: (out) => out.set(0, 1, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), tilt).applyEuler(spin.rotation),
+    // the near side of the northern oval, facing the viewer whatever the spin: where the close-up button sits
+    oval: (out) => out.set(0, Math.cos(0.3), Math.sin(0.3)).multiplyScalar(1.03),
+    ovalNormal: (out) => out.set(0, Math.cos(0.3), Math.sin(0.3)),
     south: (out) => out.set(0, -1.08, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), tilt).applyEuler(spin.rotation),
   };
   let auroraOn = true, fade = 1, time = 0;

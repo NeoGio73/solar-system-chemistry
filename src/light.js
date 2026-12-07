@@ -16,6 +16,7 @@ import { createEuropa } from './europa.js';
 import { createIo } from './io.js';
 import { createTitan } from './titan.js';
 import { createSpectroscope } from './spectroscope.js';
+import { createSodiumGlow, createSaltIce, createAurora } from './lightzooms.js';
 import { createShell, $, params, reducedMotion } from './shell.js';
 
 const WORLDS = ['sun', 'io', 'europa', 'jupiter', 'titan'];
@@ -213,12 +214,12 @@ function renderData() {
   } else if (worldKey === 'io') {
     list.push(card(C('io_sodium'), 'io.sodium_cloud', text('io.sodium_cloud')),
       card(C('io_glow'), 'io.sodium_excitation', text('io.sodium_excitation')),
-      card(C('io_photon'), 'worked.na_photon_j', C('io_photon_text', { nm: num('spectra.na_d2'), j: num('worked.na_photon_j') }), step('s3')));
+      card(C('io_photon'), 'worked.na_photon_j', C('io_photon_text', { nm: num('spectra.na_d2'), j: num('worked.na_photon_j') })));
     if (gen) list.push(card(C('io_mole'), 'worked.na_photon_kjmol', C('io_mole_text', { kj: num('worked.na_photon_kjmol') })));
     list.push(card(C('io_so'), 'worked.so_photon_j', C('io_so_text', { um: num('io.so_wavelength'), j: num('worked.so_photon_j') })));
     if (gen) list.push(card(C('io_ie'), 'worked.na_ie_kjmol', C('io_ie_text', { ev: num('spectra.na_ie', 6), kj: num('worked.na_ie_kjmol') })));
   } else if (worldKey === 'europa') {
-    list.push(card(C('eu_salt'), 'europa.nacl_band', C('eu_salt_text', { nm: num('europa.nacl_band') }), step('s4')));
+    list.push(card(C('eu_salt'), 'europa.nacl_band', C('eu_salt_text', { nm: num('europa.nacl_band') })));
     if (gen) list.push(card(C('eu_freq'), 'worked.nacl_freq', C('eu_freq_text', { nm: num('europa.nacl_band'), hz: num('worked.nacl_freq') })));
     list.push(card(C('eu_co2'), 'europa.co2_tara', text('europa.co2_tara')));
   } else if (worldKey === 'jupiter') {
@@ -260,6 +261,8 @@ function describe() {
   if (worldKey === 'sun' && !view.spectrum) parts.push(L('describe.sun_spectrum_off'));
   if (worldKey === 'jupiter') parts.push(L(`describe.jupiter_aurora_${view.aurora ? 'on' : 'off'}`));
   if (worldKey === 'titan') parts.push(L(`describe.titan_haze_${view.haze ? 'on' : 'off'}`));
+  const hint = { io: 'naz', europa: 'saltz', jupiter: 'auroz' }[worldKey];
+  if (hint && (worldKey !== 'jupiter' || view.aurora)) parts.push(L('describe.zoom_hint', { label: L(hint + '.open') }));
   parts.push(t('view.not_to_scale_note'));
   $('describe').textContent = parts.join(' ') + '\n\n' + spectro.describe();
 }
@@ -275,6 +278,93 @@ function about() {
     + para([L('about.maps'), made, t('about.ai'), t('about.licence')]) + (rev ? '' : `<p class="small"><a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(CONFIG.repository)}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a> · v${esc(CONFIG.version)}</p>`);
 }
 $('btn-about').addEventListener('click', () => { about(); $('dlg-about').showModal(); });
+
+
+// ---------------------------------------------------------------- the close-ups (2D, at the scale of atoms)
+const legendAtom = (fill) => `<circle cx="11" cy="7" r="2.6" fill="#9aa8b2"/><circle cx="11" cy="7" r="5.5" fill="none" stroke="#5B6672" stroke-dasharray="2 2"/><circle cx="15" cy="3" r="2" fill="${fill}"/>`;
+const legendExcited = (col) => `<circle cx="11" cy="7" r="2.6" fill="#9aa8b2"/><circle cx="11" cy="7" r="6.5" fill="none" stroke="#5B6672" stroke-dasharray="2 2"/><circle cx="16" cy="2.5" r="2.4" fill="${col}" stroke="${col}"/>`;
+const legendWave = (col, head = true) => `<path d="M1 7 q3 -4 6 0 t6 0 t6 0" fill="none" stroke="${col}" stroke-width="2"/>${head ? `<path d="M19 3 L22 7 L19 11 Z" fill="${col}"/>` : ''}`;
+const wrap = (closeup, extra = {}) => ({ ...closeup, ...extra, play: closeup.play, pause: closeup.pause, get running() { return closeup.running; } });
+
+shell.addZoom({
+  anchor: 'surface', normal: 'surfaceNormal', offset: [0.2, 0.1, 0.9], label: L('naz.open'),
+  visible: () => worldKey === 'io',
+  show() {
+    $('dlg-zoom-close').textContent = L('naz.close');
+    const Z = (k, v) => esc(L('naz.' + k, v));
+    const canvas = shell.zoomBody({ title: L('naz.title'), describe: L('naz.describe'), scale: L('naz.scale'), path: 'io.sodium_excitation', vars: {},
+      evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_u1', 'unknown']],
+      legend: [[legendAtom('#ECE8DF'), L('naz.legend_atom')], [legendExcited('#f2c200'), L('naz.legend_excited')],
+        [legendWave('#22c06a'), L('naz.legend_sun')], [legendWave('#f2c200'), L('naz.legend_yellow')]],
+      extra: `<div class="zoom-row"><label class="small" for="zoom-sun">${Z('sun_label')}</label><input type="range" id="zoom-sun" min="0" max="100" step="10" value="100"></div>`
+        + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
+    const closeup = createSodiumGlow(canvas, reducedMotion || view.paused);
+    const readout = () => { $('zoom-readout').textContent = L('naz.readout', { pct: `${Math.round(closeup.sunlight * 100)} %`, n: closeup.glow }); };
+    const timer = setInterval(readout, 500);
+    const slider = $('zoom-sun');
+    slider.setAttribute('aria-valuetext', `${slider.value} %`);
+    slider.addEventListener('input', () => {
+      closeup.setSunlight(Number(slider.value) / 100); slider.setAttribute('aria-valuetext', `${slider.value} %`); readout();
+      if (Number(slider.value) <= 50) { done.s3 = true; renderProcedure(); }
+    });
+    readout();
+    return wrap(closeup, { dispose() { clearInterval(timer); closeup.dispose(); } });
+  },
+});
+
+shell.addZoom({
+  anchor: 'chaos', normal: 'chaosNormal', offset: [0.2, 0.15, 0.9], label: L('saltz.open'),
+  visible: () => worldKey === 'europa',
+  show() {
+    $('dlg-zoom-close').textContent = L('saltz.close');
+    const Z = (k, v) => esc(L('saltz.' + k, v));
+    const btn = (on) => `<button type="button" class="btn" data-salt="${on}" aria-pressed="${on}">${Z(on ? 'salt_on' : 'salt_off')}</button>`;
+    const canvas = shell.zoomBody({ title: L('saltz.title'), describe: L('saltz.describe'), scale: L('saltz.scale'), path: 'europa.nacl_band', vars: {},
+      evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_i1', 'inferred'], ['ev_i2', 'inferred'], ['ev_u1', 'unknown']],
+      legend: [['<path d="M11 1l6 6-6 6-6-6z" fill="#f4f1e8" stroke="#5a4a2a"/>', L('saltz.legend_salt')],
+        [legendWave('#22c06a'), L('saltz.legend_ray')], [legendWave('#3d6bff', false) + '<circle cx="20" cy="7" r="3" fill="none" stroke="#3d6bff" stroke-width="1.5"/>', L('saltz.legend_absorbed')]],
+      extra: `<div class="zoom-row" role="group" aria-label="${Z('salt_label')}"><span class="small">${Z('salt_label')}</span>${btn(true)}${btn(false)}</div>`
+        + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
+    const closeup = createSaltIce(canvas, reducedMotion || view.paused);
+    const readout = () => { $('zoom-readout').textContent = L('saltz.readout', { which: L(closeup.salt ? 'saltz.salt_on' : 'saltz.salt_off'), blue: `${closeup.blueBack} %`, red: `${closeup.redBack} %` }); };
+    const timer = setInterval(readout, 500);
+    document.querySelectorAll('#zoom-body [data-salt]').forEach((b) => b.addEventListener('click', () => {
+      const on = b.dataset.salt === 'true';
+      closeup.setSalt(on);
+      document.querySelectorAll('#zoom-body [data-salt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      readout();
+      if (!on) { done.s4 = true; renderProcedure(); }
+    }));
+    readout();
+    return wrap(closeup, { dispose() { clearInterval(timer); closeup.dispose(); } });
+  },
+});
+
+shell.addZoom({
+  anchor: 'oval', normal: 'ovalNormal', offset: [0.1, 0.3, 0.9], label: L('auroz.open'),
+  visible: () => worldKey === 'jupiter' && view.aurora,
+  show() {
+    $('dlg-zoom-close').textContent = L('auroz.close');
+    const Z = (k, v) => esc(L('auroz.' + k, v));
+    const btn = (uv) => `<button type="button" class="btn" data-uv="${uv}" aria-pressed="${uv}">${Z(uv ? 'view_uv' : 'view_eye')}</button>`;
+    const canvas = shell.zoomBody({ title: L('auroz.title'), describe: L('auroz.describe'), scale: L('auroz.scale'), path: 'jupiter.aurora_lya', vars: {},
+      evidence: [['ev_m1', 'measured'], ['ev_m2', 'measured'], ['ev_i1', 'inferred'], ['ev_u1', 'unknown']],
+      legend: [[legendAtom('#ECE8DF'), L('auroz.legend_atom')], [legendExcited('#c9a0ff'), L('auroz.legend_excited')],
+        ['<path d="M4 2L16 12" stroke="#ECE8DF" stroke-width="2"/>', L('auroz.legend_fast')], [legendWave('#c9a0ff'), L('auroz.legend_uv')]],
+      extra: `<div class="zoom-row" role="group" aria-label="${Z('view_label')}"><span class="small">${Z('view_label')}</span>${btn(true)}${btn(false)}</div>`
+        + '<p class="small" id="zoom-readout" aria-live="polite"></p>' });
+    const closeup = createAurora(canvas, reducedMotion || view.paused, level);
+    const readout = () => { $('zoom-readout').textContent = L(closeup.uvCam ? 'auroz.readout_uv' : 'auroz.readout_eye', { n: closeup.made }); };
+    const timer = setInterval(readout, 500);
+    document.querySelectorAll('#zoom-body [data-uv]').forEach((b) => b.addEventListener('click', () => {
+      closeup.setView(b.dataset.uv === 'true');
+      document.querySelectorAll('#zoom-body [data-uv]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      readout();
+    }));
+    readout();
+    return wrap(closeup, { dispose() { clearInterval(timer); closeup.dispose(); } });
+  },
+});
 
 // ---------------------------------------------------------------- entering a world
 function enterWorld(k) {
