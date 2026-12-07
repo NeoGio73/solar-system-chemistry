@@ -117,11 +117,11 @@ function stripSVG(lines, o = {}) {
   } else b += `<rect x="${STRIP.padL}" y="${top}" width="${W - STRIP.padL - STRIP.padR}" height="${h}" fill="#000"/>`;
   // region names and edges
   for (const nm of [lo, hi]) b += `<line x1="${xOf(nm)}" y1="${top - 4}" x2="${xOf(nm)}" y2="${top + h + 4}" stroke="${C.ink2}" stroke-dasharray="3 3"/>`;
-  b += `<text x="${(xOf(STRIP.min) + xOf(lo)) / 2}" y="${top - 6}" fill="${C.ink2}" font-size="10.5" text-anchor="middle">${esc(S('uv'))}</text>`
-    + `<text x="${(xOf(lo) + xOf(hi)) / 2}" y="${top - 6}" fill="${C.ink2}" font-size="10.5" text-anchor="middle">${esc(S('visible'))}</text>`
-    + `<text x="${(xOf(hi) + xOf(STRIP.max)) / 2}" y="${top - 6}" fill="${C.ink2}" font-size="10.5" text-anchor="middle">${esc(S('ir'))}</text>`;
+  b += `<text x="${(xOf(STRIP.min) + xOf(lo)) / 2}" y="${top - 6}" fill="${C.ink2}" font-size="12.5" text-anchor="middle">${esc(S('uv'))}</text>`
+    + `<text x="${(xOf(lo) + xOf(hi)) / 2}" y="${top - 6}" fill="${C.ink2}" font-size="12.5" text-anchor="middle">${esc(S('visible'))}</text>`
+    + `<text x="${(xOf(hi) + xOf(STRIP.max)) / 2}" y="${top - 6}" fill="${C.ink2}" font-size="12.5" text-anchor="middle">${esc(S('ir'))}</text>`;
   // tick labels in nm
-  for (const nm of [STRIP.min, lo, 500, 600, hi, 1000, 1500, STRIP.max]) b += `<text x="${xOf(nm)}" y="${top + h + 14}" fill="${C.ink2}" font-size="9.5" text-anchor="middle">${nm}</text>`;
+  for (const nm of [STRIP.min, lo, 500, 600, hi, 1000, 1500, STRIP.max]) b += `<text x="${xOf(nm)}" y="${top + h + 14}" fill="${C.ink2}" font-size="11.5" text-anchor="${nm === STRIP.min ? 'start' : nm === STRIP.max ? 'end' : 'middle'}">${nm}</text>`;
   // the lines; their wavelengths in rows below so that no two labels overlap
   const maxRel = Math.max(1, ...lines.map((l) => l.rel || 1));
   const rows = [];
@@ -131,10 +131,10 @@ function stripSVG(lines, o = {}) {
     if (absorb) b += `<rect x="${x - 1.4}" y="${top}" width="2.8" height="${h}" fill="#000" opacity="${(0.55 + 0.45 * strength).toFixed(2)}"/>`;
     else if (col) b += `<rect x="${x - 1.4}" y="${top}" width="2.8" height="${h}" fill="${col}" opacity="${strength.toFixed(2)}"/>`;
     else b += `<rect x="${x - 1.2}" y="${top}" width="2.4" height="${h}" fill="#fff" opacity="${(0.35 + 0.5 * strength).toFixed(2)}"/><rect x="${x - 1.2}" y="${top}" width="2.4" height="${h}" fill="url(#hatch)"/>`;
-    let r = 0; while (rows[r] != null && x - rows[r] < 30) r++; rows[r] = x;
-    const ly = top + h + 30 + r * 12;
+    let r = 0; while (rows[r] != null && x - rows[r] < 38) r++; rows[r] = x;
+    const ly = top + h + 32 + r * 14;
     b += `<line x1="${x}" y1="${top + h}" x2="${x}" y2="${ly - 9}" stroke="${C.line}" stroke-width="0.8"/>`
-      + `<text x="${x}" y="${ly}" fill="${C.ink}" font-size="9.5" text-anchor="middle">${esc(l.text || num(l.nm, 4))}</text>`;
+      + `<text x="${x}" y="${ly}" fill="${C.ink}" font-size="11.5" text-anchor="middle">${esc(l.text || num(l.nm, 4))}</text>`;
   });
   // the line just made, marked by a triangle above it and its own label
   if (o.made) {
@@ -142,9 +142,9 @@ function stripSVG(lines, o = {}) {
     b += `<path d="M${x - 6} ${top - 16} L${x + 6} ${top - 16} L${x} ${top - 7} Z" fill="${C.made}" stroke="#000" stroke-width="0.6"/>`;
     if (!off) b += `<rect x="${x - 2}" y="${top}" width="4" height="${h}" fill="${absorb ? '#000' : rgb(o.made) || '#fff'}" stroke="${C.made}" stroke-width="1"/>`;
   }
-  const rowsH = Math.max(1, rows.length) * 12;
-  b += `<text x="${W / 2}" y="${top + h + 30 + rowsH + 6}" fill="${C.ink2}" font-size="10" text-anchor="middle">${esc(S('axis_nm'))}</text>`;
-  const H2 = top + h + 30 + rowsH + 12;
+  const rowsH = Math.max(1, rows.length) * 14;
+  b += `<text x="${W / 2}" y="${top + h + 32 + rowsH + 8}" fill="${C.ink2}" font-size="12" text-anchor="middle">${esc(S('axis_nm'))}</text>`;
+  const H2 = top + h + 32 + rowsH + 14;
   return `<svg class="strip" viewBox="0 0 ${W} ${H2}" role="img" aria-label="${esc(o.alt || '')}" xmlns="http://www.w3.org/2000/svg">`
     + `<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 L4 0" stroke="#000" stroke-width="1"/></pattern></defs>${b}</svg>`;
 }
@@ -162,11 +162,11 @@ function orbitalSVG(subs, movedSub) {
       const bx = x + i * box;
       b += `<rect x="${bx}" y="8" width="${box}" height="${box}" fill="none" stroke="${C.ink2}"/>`;
       const up = i < ups, down = i < downs, mover = isMoved && i === (downs > 0 ? downs - 1 : ups - 1);
-      if (up) b += `<text x="${bx + (down ? 7 : 11)}" y="25" fill="${mover && !down ? C.made : C.ink}" font-size="15" text-anchor="middle" font-weight="700">↑</text>`;
-      if (down) b += `<text x="${bx + 15}" y="25" fill="${mover ? C.made : C.ink}" font-size="15" text-anchor="middle" font-weight="700">↓</text>`;
+      if (up) b += `<text x="${bx + (down ? 7 : 11)}" y="25" fill="${mover && !down ? C.made : C.ink}" font-size="17" text-anchor="middle" font-weight="700">↑</text>`;
+      if (down) b += `<text x="${bx + 15}" y="25" fill="${mover ? C.made : C.ink}" font-size="17" text-anchor="middle" font-weight="700">↓</text>`;
       if (mover) b += `<rect x="${bx - 3}" y="5" width="${box + 6}" height="${box + 6}" fill="none" stroke="${C.made}" stroke-width="2" stroke-dasharray="4 2"/>`;
     }
-    b += `<text x="${x + nb * box / 2}" y="${8 + box + 14}" fill="${C.ink2}" font-size="11" text-anchor="middle">${s.sub}</text>`;
+    b += `<text x="${x + nb * box / 2}" y="${8 + box + 14}" fill="${C.ink2}" font-size="13" text-anchor="middle">${s.sub}</text>`;
     x += nb * box + gap;
   });
   return `<svg class="orbitals" viewBox="0 0 ${Math.max(W, 120)} ${box + 30}" width="${Math.round(Math.max(W, 120) * 1.5)}" role="img" aria-label="${esc(S('orbital_alt', { config: configText(subs) }))}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
@@ -178,24 +178,24 @@ function ladderSVG(key, at, lastDrop, level) {
   const W = 420, top = 28, bot = 300, X1 = 120, X2 = 250;
   const lo = lv[0].J, hi = gen ? lim : lv[lv.length - 1].J + (lv[lv.length - 1].J - lo) * 0.06;
   const y = (J) => bot - (J - lo) / (hi - lo) * (bot - top);
-  let b = `<text x="${W - 8}" y="14" fill="${C.ink2}" font-size="10.5" text-anchor="end">↑ ${esc(S('higher_energy'))}</text>`;
+  let b = `<text x="${W - 8}" y="14" fill="${C.ink2}" font-size="12.5" text-anchor="end">↑ ${esc(S('higher_energy'))}</text>`;
   // labels pushed apart where levels crowd (hydrogen's upper levels), joined to their line by a thin leader
   let prev = -1e9;
   const labY = {};
-  [...lv].reverse().forEach((v) => { const yy = y(v.J); const ly = Math.max(yy, prev + 15); labY[v.id] = ly; prev = ly; });
+  [...lv].reverse().forEach((v) => { const yy = y(v.J); const ly = Math.max(yy, prev + 17); labY[v.id] = ly; prev = ly; });
   // ionization limit
   if (gen) b += `<line x1="${X1}" y1="${y(lim)}" x2="${X2}" y2="${y(lim)}" stroke="${C.ink2}" stroke-dasharray="5 4"/>`
-    + `<text x="${X2 + 8}" y="${y(lim) + 4}" fill="${C.ink2}" font-size="10.5">${esc(S(key === 'h' ? 'h_limit' : 'na_limit'))}</text>`;
+    + `<text x="${X2 + 8}" y="${y(lim) + 4}" fill="${C.ink2}" font-size="12.5">${esc(S(key === 'h' ? 'h_limit' : 'na_limit'))}</text>`;
   lv.forEach((v) => {
     const yy = y(v.J), here = v.id === at;
     b += `<g class="lvl" data-act="level" data-id="${v.id}" tabindex="-1" role="presentation"><line x1="${X1}" y1="${yy}" x2="${X2}" y2="${yy}" stroke="${here ? C.made : C.ink}" stroke-width="${here ? 3 : 2}"/>`
       + `<rect x="${X1}" y="${yy - 6}" width="${X2 - X1}" height="12" fill="transparent"/></g>`;
     const ly = labY[v.id];
     if (Math.abs(ly - yy) > 1) b += `<line x1="${X1 - 2}" y1="${yy}" x2="${X1 - 14}" y2="${ly}" stroke="${C.line}" stroke-width="0.8"/>`;
-    b += `<text x="${X1 - 18}" y="${ly + 4}" fill="${C.ink}" font-size="11.5" text-anchor="end" font-weight="${here ? 700 : 400}">${esc(v.label)}</text>`;
-    if (gen && key === 'h') b += `<text x="${X1 - 60}" y="${ly + 4}" fill="${C.ink2}" font-size="9.5" text-anchor="end">${esc(sig(v.J * 1e19, 3))}</text>`;
+    b += `<text x="${X1 - 18}" y="${ly + 4}" fill="${C.ink}" font-size="13.5" text-anchor="end" font-weight="${here ? 700 : 400}">${esc(v.label)}</text>`;
+    if (gen && key === 'h') b += `<text x="${X1 - 60}" y="${ly + 4}" fill="${C.ink2}" font-size="11.5" text-anchor="end">${esc(sig(v.J * 1e19, 3))}</text>`;
   });
-  if (gen && key === 'h') b += `<text x="${X1 - 60}" y="${top - 12}" fill="${C.ink2}" font-size="9.5" text-anchor="end">${esc(S('h_energy_head'))}</text>`;
+  if (gen && key === 'h') b += `<text x="${X1 - 60}" y="${top - 12}" fill="${C.ink2}" font-size="11.5" text-anchor="end">${esc(S('h_energy_head'))}</text>`;
   // the electron where it is now: a filled dot with a ring
   const cur = lv.find((v) => v.id === at);
   b += `<circle cx="${(X1 + X2) / 2}" cy="${y(cur.J) - 7}" r="5.5" fill="${C.made}" stroke="#000"/><circle cx="${(X1 + X2) / 2}" cy="${y(cur.J) - 7}" r="8.5" fill="none" stroke="${C.made}" stroke-dasharray="2 2"/>`;
@@ -208,7 +208,7 @@ function ladderSVG(key, at, lastDrop, level) {
     if (down) {
       const ym = (y1 + y2) / 2; let w = `M${x + 4} ${ym}`;
       for (let i = 0; i < 6; i++) w += ` q 5 ${i % 2 ? 5 : -5} 10 0`;
-      b += `<path d="${w}" fill="none" stroke="${C.made}" stroke-width="1.6"/><text x="${x + 66}" y="${ym + 4}" fill="${C.made}" font-size="10.5">${esc(S('photon'))}</text>`;
+      b += `<path d="${w}" fill="none" stroke="${C.made}" stroke-width="1.6"/><text x="${x + 66}" y="${ym + 4}" fill="${C.made}" font-size="12.5">${esc(S('photon'))}</text>`;
     }
   }
   return `<svg class="eladder" viewBox="0 0 ${W} ${bot + 14}" role="img" aria-label="${esc(S('ladder_alt', { name: S('el.' + key) }))}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;

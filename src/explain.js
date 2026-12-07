@@ -107,19 +107,19 @@ const rainbowDefs = (id) => `<defs><linearGradient id="${id}">${RAINBOW.map((c, 
 // an energy ladder drawn to scale: levels [{ label, J }], the top line (ionized) at `top` J, and an arrow from → to
 const eLadder = (levels, top, from, to, opts, alt) => {
   const lo = levels[0].J, y = (J) => 150 - (J - lo) / (top - lo) * 130, x1 = 150, x2 = 330;
-  let o = text(10, 14, P('l4_scale_e'), { fill: C.ink2, size: 11 });
-  if (opts.limit) o += `<line x1="${x1}" y1="${y(top)}" x2="${x2}" y2="${y(top)}" stroke="${C.ink2}" stroke-dasharray="5 4"/>` + text(x2 + 8, y(top) + 4, P('l4_ionized'), { fill: C.ink2, size: 11 });
+  let o = text(10, 14, P('l4_scale_e'), { fill: C.ink2, size: 14 });
+  if (opts.limit) o += `<line x1="${x1}" y1="${y(top)}" x2="${x2}" y2="${y(top)}" stroke="${C.ink2}" stroke-dasharray="5 4"/>` + text(x2 + 8, y(top) + 4, P('l4_ionized'), { fill: C.ink2, size: 14 });
   let prev = 1e9;
   levels.forEach((v) => {
     const yy = y(v.J), ly = Math.min(yy, prev - 13); prev = ly;
-    o += `<line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="${C.ink}" stroke-width="2"/>` + text(x1 - 10, ly + 4, esc(v.label), { anchor: 'end', size: 12 });
+    o += `<line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="${C.ink}" stroke-width="2"/>` + text(x1 - 10, ly + 4, esc(v.label), { anchor: 'end', size: 15 });
   });
   const a = from === 'top' ? top : levels.find((v) => v.label === from).J, b = to === 'top' ? top : levels.find((v) => v.label === to).J;
   o += arrow(250, y(a), 250, y(b) + (b < a ? -2 : 2), opts.col || C.amber, 2.5);
   if (b < a) {
     const ym = (y(a) + y(b)) / 2; let w = `M258 ${ym}`;
     for (let i = 0; i < 6; i++) w += ` q 5 ${i % 2 ? 5 : -5} 10 0`;
-    o += `<path d="${w}" fill="none" stroke="${C.amber}" stroke-width="1.6"/>` + text(324, ym + 4, P('l4_photon'), { fill: C.amber, size: 11 });
+    o += `<path d="${w}" fill="none" stroke="${C.amber}" stroke-width="1.6"/>` + text(324, ym + 4, P('l4_photon'), { fill: C.amber, size: 14 });
   }
   return svg(166, o, alt);
 };
@@ -131,23 +131,23 @@ const heliumZoom = (alt) => {
   const lo = 586.5, hi = 590.5, x = (nm) => 20 + (nm - lo) / (hi - lo) * (W - 40);
   const D = val('spectra.na').value.filter((l) => l.nm > 580 && l.nm < 600), he = val('sun.helium_line').value;
   let o = `<rect x="20" y="24" width="${W - 40}" height="40" fill="#f0b400"/>`;
-  D.forEach((l) => { o += `<rect x="${x(l.nm) - 2.5}" y="24" width="5" height="40" fill="#111"/>` + text(x(l.nm), 80, `${l.nm} ${val('spectra.na').unit}`, { anchor: 'middle', size: 11 }); });
-  o += `<rect x="${x(he) - 2.5}" y="18" width="5" height="52" fill="#fffbe0" stroke="#000" stroke-width="0.6"/>` + text(x(he), 80, withUnit('sun.helium_line'), { anchor: 'middle', size: 11 });
-  o += text(x(he), 14, P('l4_he_bright'), { anchor: 'middle', size: 11 }) + text((x(D[0].nm) + x(D[1].nm)) / 2, 100, P('l4_d_dark'), { anchor: 'middle', fill: C.ink2, size: 11 });
-  return svg(112, o, alt);
+  D.forEach((l, i) => { o += `<rect x="${x(l.nm) - 2.5}" y="24" width="5" height="40" fill="#111"/>` + text(x(l.nm), 82 + i * 18, `${l.nm} ${val('spectra.na').unit}`, { anchor: 'middle', size: 14 }); });
+  o += `<rect x="${x(he) - 2.5}" y="18" width="5" height="52" fill="#fffbe0" stroke="#000" stroke-width="0.6"/>` + text(x(he), 80, withUnit('sun.helium_line'), { anchor: 'middle', size: 14 });
+  o += text(x(he), 14, P('l4_he_bright'), { anchor: 'middle', size: 14 }) + text((x(D[0].nm) + x(D[1].nm)) / 2, 124, P('l4_d_dark'), { anchor: 'middle', fill: C.ink2, size: 14 });
+  return svg(134, o, alt);
 };
 // Io in its sodium cloud, sunlight in and yellow light out
 const sodiumCloud = (alt) => {
   const cx = 200, cy = 78, rx = 150, ry = 54;
   let o = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#e8c64a" opacity="0.18"/><ellipse cx="${cx}" cy="${cy}" rx="95" ry="34" fill="#e8c64a" opacity="0.22"/>`
-    + circle(cx, cy, 16, '#d8b04a') + text(cx, cy + 4, P('l4_io'), { anchor: 'middle', size: 11, fill: '#0B0E11', weight: 600 });
-  o += arrow(W - 10, cy, cx + rx + 6, cy, C.ink, 2) + text(W - 10, cy - 10, P('l4_sun_in'), { anchor: 'end', fill: C.ink2, size: 11 });
+    + circle(cx, cy, 16, '#d8b04a') + text(cx, cy + 4, P('l4_io'), { anchor: 'middle', size: 14, fill: '#0B0E11', weight: 600 });
+  o += arrow(W - 10, cy, cx + rx + 6, cy, C.ink, 2) + text(W - 10, cy - 10, P('l4_sun_in'), { anchor: 'end', fill: C.ink2, size: 14 });
   // yellow light leaving the cloud in every direction but the Sun's
   for (const a of [100, 140, 180, 220, 260]) {
     const r = (a * Math.PI) / 180, x0 = cx + rx * Math.cos(r), y0 = cy - ry * Math.sin(r);
     o += arrow(x0, y0, x0 + 26 * Math.cos(r), y0 - 18 * Math.sin(r), '#e8c64a', 1.6);
   }
-  return svg(170, o + text(cx, 164, P('l4_sodium_cloud'), { anchor: 'middle', fill: '#e8c64a', size: 12 }) + text(10, 14, P('l4_yellow_out'), { fill: '#e8c64a', size: 11 }), alt);
+  return svg(170, o + text(cx, 164, P('l4_sodium_cloud'), { anchor: 'middle', fill: '#e8c64a', size: 15 }) + text(10, 14, P('l4_yellow_out'), { fill: '#e8c64a', size: 14 }), alt);
 };
 // Bohr-model pictures need the ionization limit (0 J) only when it is the subject
 const PICTURES4 = {
@@ -156,12 +156,12 @@ const PICTURES4 = {
     let o = rainbowDefs('l4rb') + `<rect x="20" y="20" width="${W - 40}" height="40" fill="url(#l4rb)"/>`;
     const rows = [];
     val('sun.fraunhofer').value.filter((l) => l.nm >= lo && l.nm <= hi).forEach((l) => {
-      const xx = x(l.nm); let r = 0; while (rows[r] != null && xx - rows[r] < 70) r++; rows[r] = xx;
-      o += `<rect x="${xx - 1.5}" y="20" width="3" height="40" fill="#000"/>` + `<line x1="${xx}" y1="60" x2="${xx}" y2="${72 + r * 26}" stroke="${C.line}"/>`
-        + text(xx, 84 + r * 26, `${l.name} ${l.nm.toFixed(1)} ${val('sun.fraunhofer').unit}`, { anchor: 'middle', size: 11 }) + text(xx, 96 + r * 26, P('l4_' + l.by), { anchor: 'middle', fill: C.ink2, size: 10 });
+      const xx = x(l.nm); let r = 0; while (rows[r] != null && xx - rows[r] < 96) r++; rows[r] = xx;
+      o += `<rect x="${xx - 1.5}" y="20" width="3" height="40" fill="#000"/>` + `<line x1="${xx}" y1="60" x2="${xx}" y2="${72 + r * 36}" stroke="${C.line}"/>`
+        + text(xx, 86 + r * 36, `${l.name} ${l.nm.toFixed(1)} ${val('sun.fraunhofer').unit}`, { anchor: 'middle', size: 14 }) + text(xx, 102 + r * 36, P('l4_' + l.by), { anchor: 'middle', fill: C.ink2, size: 13 });
     });
-    o += text(20, 14, P('l4_beyond'), { fill: C.ink2, size: 11 });
-    return svg(96 + rows.length * 26, o, alt);
+    o += text(20, 14, P('l4_beyond'), { fill: C.ink2, size: 14 });
+    return svg(108 + rows.length * 36, o, alt);
   },
   'sun.helium_1868': heliumZoom,
   'sun.helium_line': heliumZoom,
@@ -169,7 +169,7 @@ const PICTURES4 = {
     const a = val('sun.helium_sun_year').value, b = val('sun.helium_earth').value, x = (yr) => 60 + (yr - a) / (b - a) * (W - 120);
     return svg(90, `<line x1="${x(a)}" y1="40" x2="${x(b)}" y2="40" stroke="${C.ink2}" stroke-width="2"/>` + circle(x(a), 40, 7, '#f0b400') + circle(x(b), 40, 7, C.accent)
       + text(x(a), 24, String(a), { anchor: 'middle', weight: 600 }) + text(x(b), 24, String(b), { anchor: 'middle', weight: 600 })
-      + text(x(a), 66, P('l4_seen_sun'), { anchor: 'middle', fill: '#f0b400', size: 12 }) + text(x(b), 66, P('l4_found_earth'), { anchor: 'middle', fill: C.accent, size: 12 }), alt);
+      + text(x(a), 66, P('l4_seen_sun'), { anchor: 'middle', fill: '#f0b400', size: 15 }) + text(x(b), 66, P('l4_found_earth'), { anchor: 'middle', fill: C.accent, size: 15 }), alt);
   },
   'io.sodium_cloud': sodiumCloud,
   'io.sodium_excitation': sodiumCloud,
@@ -177,12 +177,12 @@ const PICTURES4 = {
   'worked.na_photon_kjmol'(alt) { return eLadder(naLevels(), naLevels()[1].J * 1.15, '3p', '3s', {}, alt); },
   'worked.so_photon_j'(alt) {
     const a = val('worked.na_photon_j').value, b = val('worked.so_photon_j').value, s = (W - 40) / a;
-    return svg(110, text(20, 18, P('l4_photon_na'), { fill: '#e8c64a', size: 12 }) + `<rect x="20" y="26" width="${a * s}" height="22" fill="#e8c64a"/>`
-      + text(20, 74, P('l4_photon_so'), { fill: '#c0504d', size: 12 }) + `<rect x="20" y="82" width="${b * s}" height="22" fill="#c0504d"/>`, alt);
+    return svg(110, text(20, 18, P('l4_photon_na'), { fill: '#e8c64a', size: 15 }) + `<rect x="20" y="26" width="${a * s}" height="22" fill="#e8c64a"/>`
+      + text(20, 74, P('l4_photon_so'), { fill: '#c0504d', size: 15 }) + `<rect x="20" y="82" width="${b * s}" height="22" fill="#c0504d"/>`, alt);
   },
   'worked.nacl_freq'(alt) {
     const wave = (y, len, col) => { let d = `M20 ${y}`; for (let x = 20; x < W - 20; x += 2) d += ` L${x} ${y - 14 * Math.sin((x - 20) / len * 2 * Math.PI)}`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2"/>`; };
-    return svg(140, wave(36, 48, '#5577ff') + text(20, 68, P('l4_short'), { fill: '#5577ff', size: 12 }) + wave(98, 96, '#ff5533') + text(20, 132, P('l4_long'), { fill: '#ff5533', size: 12 }), alt);
+    return svg(140, wave(36, 48, '#5577ff') + text(20, 68, P('l4_short'), { fill: '#5577ff', size: 15 }) + wave(98, 96, '#ff5533') + text(20, 132, P('l4_long'), { fill: '#ff5533', size: 15 }), alt);
   },
   'worked.h_alpha_bohr'(alt) { return eLadder(bohrLevels(4), 0, 'n = 3', 'n = 2', { limit: true }, alt); },
   'worked.lyman_alpha_bohr'(alt) { return eLadder(bohrLevels(4), 0, 'n = 2', 'n = 1', { limit: true }, alt); },
@@ -199,32 +199,32 @@ const PICTURES4 = {
   'jupiter.aurora_lya'(alt) {
     const lo = 100, hi = val('examples.visible_high').value, vis = val('examples.visible_low').value, x = (nm) => 20 + (nm - lo) / (hi - lo) * (W - 40), nm = val('jupiter.aurora_lya').value;
     return svg(112, rainbowDefs('l4rb2') + `<rect x="${x(lo)}" y="26" width="${x(vis) - x(lo)}" height="30" fill="#2c2346"/><rect x="${x(vis)}" y="26" width="${x(hi) - x(vis)}" height="30" fill="url(#l4rb2)"/>`
-      + text(x(lo), 18, P('l4_uv'), { fill: C.ink2, size: 12 }) + text(x(hi), 18, P('l4_visible'), { anchor: 'end', fill: C.ink2, size: 12 })
+      + text(x(lo), 18, P('l4_uv'), { fill: C.ink2, size: 15 }) + text(x(hi), 18, P('l4_visible'), { anchor: 'end', fill: C.ink2, size: 15 })
       + `<line x1="${x(nm)}" y1="22" x2="${x(nm)}" y2="60" stroke="#c9a0ff" stroke-width="3"/>` + arrow(x(nm), 92, x(nm), 64, '#c9a0ff')
-      + text(x(nm) + 10, 104, `${P('l4_lya')}: ${withUnit('jupiter.aurora_lya')}`, { fill: '#c9a0ff', size: 12 }), alt);
+      + text(x(nm) + 10, 104, `${P('l4_lya')}: ${withUnit('jupiter.aurora_lya')}`, { fill: '#c9a0ff', size: 15 }), alt);
   },
   'jupiter.aurora_io'(alt) {
     const cx = 130, cy = 90, R = 46;
     let o = circle(cx, cy, R, '#b98c62');
     for (const s of [1, -1]) o += `<path d="M${cx} ${cy - s * R} C ${cx + 90} ${cy - s * 140}, ${cx + 260} ${cy - s * 40}, ${cx + 270} ${cy}" fill="none" stroke="${C.accent}" stroke-dasharray="5 4"/>`
       + `<ellipse cx="${cx}" cy="${cy - s * (R - 3)}" rx="16" ry="4" fill="none" stroke="#c9a0ff" stroke-width="3"/>`;
-    o += circle(cx + 270, cy, 8, '#d8b04a') + text(cx + 270, cy + 26, P('l4_io'), { anchor: 'middle', size: 11 }) + text(cx, cy + R + 20, P('l4_jupiter'), { anchor: 'middle', size: 11 })
-      + text(cx + 190, 22, P('l4_field'), { anchor: 'middle', fill: C.accent, size: 11 });
+    o += circle(cx + 270, cy, 8, '#d8b04a') + text(cx + 270, cy + 26, P('l4_io'), { anchor: 'middle', size: 14 }) + text(cx, cy + R + 20, P('l4_jupiter'), { anchor: 'middle', size: 14 })
+      + text(cx + 190, 22, P('l4_field'), { anchor: 'middle', fill: C.accent, size: 14 });
     return svg(180, o, alt);
   },
   'jupiter.aurora_space'(alt) {
     return svg(170, `<rect x="20" y="70" width="${W - 40}" height="60" fill="#3a6a9a" opacity="0.35"/><rect x="20" y="130" width="${W - 40}" height="16" fill="${C.rock}"/>`
       + arrow(120, 10, 120, 96, '#c9a0ff', 2.5) + `<line x1="108" y1="100" x2="132" y2="100" stroke="#c9a0ff" stroke-width="3"/>`
-      + text(132, 24, P('l4_uv_in'), { fill: '#c9a0ff', size: 12 }) + text(W - 24, 104, P('l4_air'), { anchor: 'end', fill: C.ink2, size: 12 }) + text(W - 24, 163, P('l4_ground'), { anchor: 'end', fill: C.ink2, size: 11 })
+      + text(132, 24, P('l4_uv_in'), { fill: '#c9a0ff', size: 15 }) + text(W - 24, 104, P('l4_air'), { anchor: 'end', fill: C.ink2, size: 15 }) + text(W - 24, 163, P('l4_ground'), { anchor: 'end', fill: C.ink2, size: 14 })
       + `<rect x="300" y="26" width="46" height="18" rx="3" fill="${C.ink2}"/><rect x="340" y="22" width="10" height="26" fill="${C.ink2}"/>` + arrow(260, 10, 296, 30, '#c9a0ff', 2)
-      + text(323, 60, P('l4_telescope'), { anchor: 'middle', size: 11 }), alt);
+      + text(323, 60, P('l4_telescope'), { anchor: 'middle', size: 14 }), alt);
   },
   'titan.window_938'(alt) {
     let o = `<rect x="20" y="40" width="${W - 40}" height="56" fill="#c98a3a" opacity="0.35"/><rect x="20" y="130" width="${W - 40}" height="14" fill="${C.rock}"/>`;
     for (const xx of [50, 100, 150, 340, 400]) o += arrow(xx, 8, xx, 62, C.ink2, 1.5) + `<line x1="${xx - 8}" y1="66" x2="${xx + 8}" y2="66" stroke="${C.ink2}" stroke-width="2"/>`;
     o += arrow(240, 8, 240, 126, C.amber, 2.5) + arrow(256, 126, 256, 8, C.amber, 2.5);
-    return svg(176, o + text(268, 30, P('l4_window'), { fill: C.amber, size: 12 }) + text(W - 24, 90, P('l4_haze'), { anchor: 'end', size: 11 })
-      + text(30, 112, P('l4_blocked'), { fill: C.ink2, size: 11 }) + text(W - 24, 160, P('l4_surface'), { anchor: 'end', fill: C.ink2, size: 11 }) + text(20, 172, P('l4_sketch'), { fill: C.ink2, size: 10 }), alt);
+    return svg(176, o + text(268, 30, P('l4_window'), { fill: C.amber, size: 15 }) + text(W - 24, 90, P('l4_haze'), { anchor: 'end', size: 14 })
+      + text(30, 112, P('l4_blocked'), { fill: C.ink2, size: 14 }) + text(W - 24, 160, P('l4_surface'), { anchor: 'end', fill: C.ink2, size: 14 }) + text(20, 172, P('l4_sketch'), { fill: C.ink2, size: 13 }), alt);
   },
 };
 
