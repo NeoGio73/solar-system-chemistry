@@ -431,6 +431,8 @@ with sync_playwright() as p:
                 btns.nth(i).click(); pg.wait_for_timeout(150)
                 body = pg.locator('#source-body')
                 if body.locator('.katex-error').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: a formula did not render')
+                if not body.locator('svg.pic').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: no picture')
+                if 'Worked out here' in body.inner_text() and not body.locator('.katex').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: a worked value with no working')
                 if not body.locator('a').count() and 'Worked out here' not in body.inner_text(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: no link to the source')
                 unfilled4(f'{lv} {w} box {i + 1}', '#source-body')
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(100)

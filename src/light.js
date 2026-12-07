@@ -212,6 +212,7 @@ function renderData() {
     if (gen) list.push(card(C('sun_bohr'), 'worked.h_alpha_bohr', C('sun_bohr_text', { nm: num('worked.h_alpha_bohr'), meas: `${val('spectra.h').value.find((l) => l.nm > 600).nm} nm` })));
   } else if (worldKey === 'io') {
     list.push(card(C('io_sodium'), 'io.sodium_cloud', text('io.sodium_cloud')),
+      card(C('io_glow'), 'io.sodium_excitation', text('io.sodium_excitation')),
       card(C('io_photon'), 'worked.na_photon_j', C('io_photon_text', { nm: num('spectra.na_d2'), j: num('worked.na_photon_j') }), step('s3')));
     if (gen) list.push(card(C('io_mole'), 'worked.na_photon_kjmol', C('io_mole_text', { kj: num('worked.na_photon_kjmol') })));
     list.push(card(C('io_so'), 'worked.so_photon_j', C('io_so_text', { um: num('io.so_wavelength'), j: num('worked.so_photon_j') })));

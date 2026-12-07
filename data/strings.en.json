@@ -536,6 +536,10 @@
         "f1": "2\\,\\text{H}_2\\text{O}_2\\longrightarrow2\\,\\text{H}_2\\text{O}+\\text{O}_2",
         "s2": "Oxygen in the peroxide goes both ways: to −2 in water (reduced) and to 0 in O₂ (oxidized).",
         "assume": "Whether and how often the ice carries oxidants down is not known; this is a model."
+      },
+      "co2_tara": {
+        "why": "Webb found the carbon dioxide by the infrared light it takes out of reflected sunlight, in the same place where Hubble found salt. Together they point to material from the ocean below.",
+        "alt": "A carbon dioxide molecule: a carbon atom double-bonded to an oxygen atom on each side, in a straight line."
       }
     },
     "pic": {
@@ -710,7 +714,43 @@
       "measured_h2": "H₂ measured high and low in the air",
       "missing_c2h2": "acetylene not seen (2010)",
       "later_c2h2": "acetylene reported (2015)",
-      "life": "life: one possible cause, not the likeliest"
+      "life": "life: one possible cause, not the likeliest",
+      "l4_lines_by": "{by}",
+      "l4_h": "hydrogen",
+      "l4_na": "sodium",
+      "l4_fe": "iron",
+      "l4_ca2": "ionized calcium",
+      "l4_o2": "O₂ in Earth's air",
+      "l4_beyond": "H and K lines: just beyond violet",
+      "l4_d_dark": "sodium D2 and D1 (dark)",
+      "l4_he_bright": "helium (bright)",
+      "l4_seen_sun": "seen in the Sun",
+      "l4_found_earth": "found on Earth",
+      "l4_io": "Io",
+      "l4_sodium_cloud": "sodium cloud",
+      "l4_sun_in": "sunlight in",
+      "l4_yellow_out": "yellow light out",
+      "l4_photon": "photon",
+      "l4_photon_na": "one photon of sodium's yellow light",
+      "l4_photon_so": "one photon of the SO glow (infrared)",
+      "l4_short": "shorter wavelength, higher frequency",
+      "l4_long": "longer wavelength, lower frequency",
+      "l4_ionized": "electron removed (ionized)",
+      "l4_uv": "ultraviolet",
+      "l4_visible": "visible",
+      "l4_lya": "Lyman-alpha",
+      "l4_jupiter": "Jupiter",
+      "l4_field": "magnetic field line",
+      "l4_air": "Earth's atmosphere",
+      "l4_ground": "ground",
+      "l4_telescope": "telescope in space",
+      "l4_uv_in": "ultraviolet",
+      "l4_haze": "haze (methane absorbs)",
+      "l4_surface": "surface",
+      "l4_window": "938 nm passes",
+      "l4_blocked": "other wavelengths absorbed",
+      "l4_sketch": "sketch, not to scale",
+      "l4_scale_e": "energy, to scale"
     },
     "core": "core",
     "head_further": "Going further",
@@ -1137,6 +1177,86 @@
         "further_note": "hydrogen and methane, in grams",
         "p1": "Hydrogen used and methane made by the example acetylene, 3 mol H₂ and 2 mol CH₄ for each mol C₂H₂:",
         "pf1": "\\begin{gathered}[[worked.c2h2_mol]]\\ \\cancel{\\text{mol C}_2\\text{H}_2}\\times\\dfrac{3\\ \\cancel{\\text{mol H}_2}}{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}\\times\\dfrac{[[chemistry.molar_mass_h2]]\\ \\text{g H}_2}{1\\ \\cancel{\\text{mol H}_2}}=[[worked.titan_h2_g]]\\ \\text{g H}_2\\\\[4pt][[worked.c2h2_mol]]\\ \\cancel{\\text{mol C}_2\\text{H}_2}\\times\\dfrac{2\\ \\cancel{\\text{mol CH}_4}}{1\\ \\cancel{\\text{mol C}_2\\text{H}_2}}\\times\\dfrac{[[chemistry.molar_mass_ch4]]\\ \\text{g CH}_4}{1\\ \\cancel{\\text{mol CH}_4}}=[[worked.titan_ch4_g]]\\ \\text{g CH}_4\\end{gathered}"
+      },
+      "na_photon_j": {
+        "why": "Every photon of sodium's yellow light carries the same packet of energy: the gap between sodium's 3s and 3p levels. That is why sodium's light comes out at one wavelength, wherever the sodium is.",
+        "alt": "Sodium's outer electron falls from the 3p level to the 3s level and gives off one photon of yellow light.",
+        "s1": "Wavelength in meters:",
+        "f1": "\\lambda=[[spectra.na_d2]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-9}\\ \\text{m}}{1\\ \\cancel{\\text{nm}}}=[[worked.na_lambda_m]]\\ \\text{m}",
+        "s2": "Energy of one photon, E = hc/λ:",
+        "f2": "E=\\dfrac{hc}{\\lambda}=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.na_lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.na_photon_j]]\\ \\text{J}"
+      },
+      "na_photon_kjmol": {
+        "why": "Chemists count in moles, so the energy of light is often given per mole of photons, in the same kJ/mol used for reactions.",
+        "alt": "Sodium's outer electron falls from the 3p level to the 3s level and gives off one photon of yellow light.",
+        "s1": "Energy of one photon of sodium's yellow light, from E = hc/λ:",
+        "f1": "E=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.na_lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.na_photon_j]]\\ \\text{J}",
+        "s2": "For a mole of photons, in kilojoules:",
+        "f2": "[[worked.na_photon_j]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{photon}}}\\times\\dfrac{[[constants.avogadro|5]]\\ \\cancel{\\text{photons}}}{1\\ \\text{mol}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.na_photon_kjmol]]\\ \\text{kJ/mol}"
+      },
+      "so_photon_j": {
+        "why": "Infrared light has a longer wavelength than visible light, so each of its photons carries less energy. Compare it with a photon of sodium's yellow light.",
+        "alt": "Two bars drawn to the energy of one photon: sodium's yellow light, longer; the SO glow in the infrared, shorter.",
+        "s1": "Wavelength in meters:",
+        "f1": "\\lambda=[[io.so_wavelength]]\\ \\cancel{\\mu\\text{m}}\\times\\dfrac{10^{-6}\\ \\text{m}}{1\\ \\cancel{\\mu\\text{m}}}=[[worked.so_lambda_m]]\\ \\text{m}",
+        "s2": "Energy of one photon, E = hc/λ:",
+        "f2": "E=\\dfrac{hc}{\\lambda}=\\dfrac{([[constants.planck|4]]\\ \\text{J}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\cancel{\\text{s}})}{[[worked.so_lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.so_photon_j]]\\ \\text{J}",
+        "s3": "Less than one photon of sodium's yellow light:",
+        "f3": "[[worked.so_photon_j]]\\ \\text{J}<[[worked.na_photon_j]]\\ \\text{J}"
+      },
+      "nacl_freq": {
+        "why": "Frequency is how many wave crests pass each second. All light travels at the same speed, so a shorter wavelength means a higher frequency.",
+        "alt": "Two waves of light: the shorter wave fits more crests into the same length.",
+        "s1": "Wavelength in meters:",
+        "f1": "\\lambda=[[europa.nacl_band]]\\ \\cancel{\\text{nm}}\\times\\dfrac{10^{-9}\\ \\text{m}}{1\\ \\cancel{\\text{nm}}}=[[worked.lambda_m]]\\ \\text{m}",
+        "s2": "Frequency, ν = c/λ:",
+        "f2": "\\nu=\\dfrac{c}{\\lambda}=\\dfrac{[[constants.light_speed|4]]\\ \\cancel{\\text{m}}/\\text{s}}{[[worked.lambda_m]]\\ \\cancel{\\text{m}}}=[[worked.nacl_freq]]\\ \\text{s}^{-1}=[[worked.nacl_freq]]\\ \\text{Hz}"
+      },
+      "h_alpha_bohr": {
+        "why": "The Bohr model gives each level of hydrogen an energy, E = −k/n². The drop from n = 3 to n = 2 lands right on the red line measured in sunlight, one of the model's great successes.",
+        "alt": "Hydrogen's energy levels drawn to scale, with the electron falling from n = 3 to n = 2.",
+        "s1": "Energy of the upper level from the Bohr model, Eₙ = −k/n²:",
+        "f1": "E_3=-\\dfrac{[[chemistry.bohr_k|4]]\\ \\text{J}}{3^2}=[[worked.h_e3]]\\ \\text{J}",
+        "s2": "Energy of the lower level:",
+        "f2": "E_2=-\\dfrac{[[chemistry.bohr_k|4]]\\ \\text{J}}{2^2}=[[worked.h_e2]]\\ \\text{J}",
+        "s3": "Energy given off as the electron falls:",
+        "f3": "\\Delta E=E_3-E_2=([[worked.h_e3]]\\ \\text{J})-([[worked.h_e2]]\\ \\text{J})=[[worked.h_de32]]\\ \\text{J}",
+        "s4": "Wavelength, λ = hc/ΔE:",
+        "f4": "\\lambda=\\dfrac{([[constants.planck|4]]\\ \\cancel{\\text{J}}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\text{m}/\\cancel{\\text{s}})}{[[worked.h_de32]]\\ \\cancel{\\text{J}}}=[[worked.h_alpha_m]]\\ \\text{m}",
+        "s5": "In nanometers:",
+        "f5": "[[worked.h_alpha_m]]\\ \\cancel{\\text{m}}\\times\\dfrac{1\\ \\text{nm}}{10^{-9}\\ \\cancel{\\text{m}}}=[[worked.h_alpha_bohr]]\\ \\text{nm}"
+      },
+      "lyman_alpha_bohr": {
+        "why": "The drop to n = 1 is far bigger than any drop to n = 2, so its light has a much shorter wavelength: ultraviolet. That is why the aurora's brightest light is invisible to the eye and is stopped by Earth's air.",
+        "alt": "Hydrogen's energy levels drawn to scale, with the electron falling from n = 2 to n = 1.",
+        "s1": "Energy of the upper level from the Bohr model, Eₙ = −k/n²:",
+        "f1": "E_2=-\\dfrac{[[chemistry.bohr_k|4]]\\ \\text{J}}{2^2}=[[worked.h_e2]]\\ \\text{J}",
+        "s2": "Energy of the lower level:",
+        "f2": "E_1=-\\dfrac{[[chemistry.bohr_k|4]]\\ \\text{J}}{1^2}=[[worked.h_e1]]\\ \\text{J}",
+        "s3": "Energy given off as the electron falls:",
+        "f3": "\\Delta E=E_2-E_1=([[worked.h_e2]]\\ \\text{J})-([[worked.h_e1]]\\ \\text{J})=[[worked.h_de21]]\\ \\text{J}",
+        "s4": "Wavelength, λ = hc/ΔE:",
+        "f4": "\\lambda=\\dfrac{([[constants.planck|4]]\\ \\cancel{\\text{J}}\\,\\cancel{\\text{s}})([[constants.light_speed|4]]\\ \\text{m}/\\cancel{\\text{s}})}{[[worked.h_de21]]\\ \\cancel{\\text{J}}}=[[worked.lyman_alpha_m]]\\ \\text{m}",
+        "s5": "In nanometers:",
+        "f5": "[[worked.lyman_alpha_m]]\\ \\cancel{\\text{m}}\\times\\dfrac{1\\ \\text{nm}}{10^{-9}\\ \\cancel{\\text{m}}}=[[worked.lyman_alpha_bohr]]\\ \\text{nm}"
+      },
+      "h_ie_kjmol": {
+        "why": "Ionization energy is the energy to take an electron right out of an atom: for hydrogen, from n = 1 to n = ∞. It is the same as k in the Bohr model.",
+        "alt": "Hydrogen's energy levels, with the electron lifted from n = 1 all the way out of the atom.",
+        "s1": "From electronvolts to joules, for one atom:",
+        "f1": "[[spectra.h_ie|6]]\\ \\cancel{\\text{eV}}\\times\\dfrac{[[constants.elementary_charge|4]]\\ \\text{J}}{1\\ \\cancel{\\text{eV}}}=[[worked.h_ie_j]]\\ \\text{J}",
+        "s2": "For a mole of atoms, in kilojoules:",
+        "f2": "[[worked.h_ie_j]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{atom}}}\\times\\dfrac{[[constants.avogadro|5]]\\ \\cancel{\\text{atoms}}}{1\\ \\text{mol}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.h_ie_kjmol]]\\ \\text{kJ/mol}",
+        "s3": "The same as k in the Bohr model:",
+        "f3": "[[worked.h_ie_j]]\\ \\text{J}\\approx[[chemistry.bohr_k|4]]\\ \\text{J}"
+      },
+      "na_ie_kjmol": {
+        "why": "Sodium's 3s electron sits far from the nucleus, shielded by ten inner electrons, so it takes much less energy to remove than hydrogen's 1s electron. That is why sodium so easily becomes Na⁺.",
+        "alt": "Sodium's energy levels, with the 3s electron lifted all the way out of the atom.",
+        "s1": "From electronvolts to joules, for one atom:",
+        "f1": "[[spectra.na_ie|6]]\\ \\cancel{\\text{eV}}\\times\\dfrac{[[constants.elementary_charge|4]]\\ \\text{J}}{1\\ \\cancel{\\text{eV}}}=[[worked.na_ie_j]]\\ \\text{J}",
+        "s2": "For a mole of atoms, in kilojoules:",
+        "f2": "[[worked.na_ie_j]]\\ \\dfrac{\\cancel{\\text{J}}}{\\cancel{\\text{atom}}}\\times\\dfrac{[[constants.avogadro|5]]\\ \\cancel{\\text{atoms}}}{1\\ \\text{mol}}\\times\\dfrac{1\\ \\text{kJ}}{1000\\ \\cancel{\\text{J}}}=[[worked.na_ie_kjmol]]\\ \\text{kJ/mol}"
       }
     },
     "mars": {
@@ -1395,6 +1515,14 @@
         "s1": "Two S₂ molecules can join into S₄; sulfur stays at 0 throughout:",
         "f1": "2\\,\\text{S}_2\\longrightarrow\\text{S}_4",
         "s2": "No electrons move between elements here, so this is not a redox reaction: only the size of the molecules changes."
+      },
+      "sodium_cloud": {
+        "why": "Sodium is only a small part of what Io loses, but it shines so brightly at its D lines that it was the first gas found around Io. It is still used to watch how Io's volcanoes feed the space around Jupiter.",
+        "alt": "Io inside a much larger cloud of sodium atoms. Sunlight comes in; yellow light goes out in all directions."
+      },
+      "sodium_excitation": {
+        "why": "The glow does not come from heat. Sunlight at sodium's own wavelength lifts the 3s electron to 3p; it falls back and gives off the same yellow light. Dim the sunlight and the glow dims too.",
+        "alt": "Io inside a much larger cloud of sodium atoms. Sunlight comes in; yellow light goes out in all directions."
       }
     },
     "titan": {
@@ -1439,6 +1567,46 @@
         "why": "An idea can predict a result without being the only way to get it. At Titan's temperature, hydrogen and acetylene would need a catalyst to react; an unknown mineral could do it without any life.",
         "alt": "The evidence on Titan's missing gases: hydrogen measured, acetylene not seen in 2010, acetylene reported in 2015, and life as one possible cause, not the likeliest.",
         "s1": "Methane-based life on Titan has never been observed. What is measured is the hydrogen in the air; the rest is model and inference."
+      },
+      "window_938": {
+        "why": "Methane absorbs most near-infrared light, so Titan's surface is hidden at most wavelengths. At a few, like 938 nm, the light gets through the haze and back out, so a camera can map the ground.",
+        "alt": "A sketch: light at most wavelengths is stopped in Titan's haze, but light at 938 nanometers reaches the surface and comes back out."
+      }
+    },
+    "sun": {
+      "fraunhofer": {
+        "why": "Each element takes out its own wavelengths, so dark lines at sodium's wavelengths mean sodium atoms in the Sun's atmosphere. Lines A and B are a warning: some dark lines come from the air we look through, not from the Sun.",
+        "alt": "The visible spectrum from violet to red, crossed by the strongest dark lines, each labeled with its letter and the element that makes it."
+      },
+      "helium_1868": {
+        "why": "Helium was found in the Sun before anyone found it on Earth. Its line sat at no known element's wavelength, so it had to be a new element: chemistry read from light alone.",
+        "alt": "A narrow stretch of the spectrum near 588 nanometers: sodium's two dark D lines, and helium's bright yellow line just to their violet side."
+      },
+      "helium_line": {
+        "why": "Close is not the same. Helium's line falls near sodium's pair but not on it, and a good spectroscope tells the two apart. Every element's set of lines is its own.",
+        "alt": "A narrow stretch of the spectrum near 588 nanometers: sodium's two dark D lines, and helium's bright yellow line just to their violet side.",
+        "s1": "How far helium's line lies from sodium's D2 line:",
+        "f1": "[[spectra.na_d2]]\\ \\text{nm}-[[sun.helium_line]]\\ \\text{nm}=[[worked.he_d2_gap]]\\ \\text{nm}"
+      },
+      "helium_earth": {
+        "why": "Helium is rare on Earth's surface and does not react, so it hid for years after its line was seen in the Sun.",
+        "alt": "A timeline: helium's line seen in the Sun, then helium found on Earth.",
+        "s1": "Years between the two discoveries:",
+        "f1": "[[sun.helium_earth]]-[[sun.helium_sun_year]]=[[worked.helium_wait]]\\ \\text{years}"
+      }
+    },
+    "jupiter": {
+      "aurora_lya": {
+        "why": "The aurora's brightest light comes from hydrogen's electrons falling to n = 1, the lowest level. The drop is so large that the light is ultraviolet, far beyond what the eye can see.",
+        "alt": "A wavelength scale from the ultraviolet into the visible, with hydrogen's Lyman-alpha line marked well inside the ultraviolet."
+      },
+      "aurora_io": {
+        "why": "Io's volcanoes give the field charged particles; the field steers them down toward the poles, where they strike hydrogen in the upper air, lift its electrons, and make it glow.",
+        "alt": "Jupiter with its magnetic field lines looping out to Io's orbit; particles run along the lines down to rings of light around the poles."
+      },
+      "aurora_space": {
+        "why": "Earth's air absorbs far-ultraviolet light before it reaches the ground. A telescope must be above the air, like Hubble, to record it.",
+        "alt": "Ultraviolet light stopped in Earth's atmosphere before the ground; a telescope above the atmosphere records it."
       }
     }
   },
@@ -2561,7 +2729,8 @@
       "jup_ie_text": "{ev}, or {kj}: the energy to lift hydrogen's electron from n = 1 right out of the atom.",
       "titan_window": "A window through the haze",
       "titan_methane": "Methane near the surface",
-      "titan_methane_text": "{pct} of the air near the surface is methane. Methane absorbs most near-infrared light, except in a few narrow windows."
+      "titan_methane_text": "{pct} of the air near the surface is methane. Methane absorbs most near-infrared light, except in a few narrow windows.",
+      "io_glow": "Why the cloud glows"
     },
     "procedure": {
       "head": "Procedure",

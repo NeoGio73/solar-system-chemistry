@@ -3193,6 +3193,123 @@
       "sig": 4,
       "status": "calculated",
       "source": "Worked out here"
+    },
+    "na_lambda_m": {
+      "value": 5.88995e-07,
+      "unit": "m",
+      "what": "Wavelength of sodium's D2 line in meters",
+      "formula": "spectra.na_d2*1e-9",
+      "source": "Worked out here",
+      "sig": 6,
+      "status": "calculated"
+    },
+    "so_lambda_m": {
+      "value": 1.707e-06,
+      "unit": "m",
+      "what": "Wavelength of the SO glow in meters",
+      "formula": "io.so_wavelength*1e-6",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "h_e1": {
+      "value": -2.179e-18,
+      "unit": "J",
+      "what": "Energy of hydrogen's n = 1 level, Bohr model",
+      "formula": "-chemistry.bohr_k/1",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "h_e2": {
+      "value": -5.4475e-19,
+      "unit": "J",
+      "what": "Energy of hydrogen's n = 2 level, Bohr model",
+      "formula": "-chemistry.bohr_k/4",
+      "source": "Worked out here",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "h_e3": {
+      "value": -2.4211e-19,
+      "unit": "J",
+      "what": "Energy of hydrogen's n = 3 level, Bohr model",
+      "formula": "-chemistry.bohr_k/9",
+      "source": "Worked out here",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "h_de32": {
+      "value": 3.026e-19,
+      "unit": "J",
+      "what": "Energy given off as hydrogen's electron falls from n = 3 to n = 2",
+      "formula": "chemistry.bohr_k*(1/4-1/9)",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "h_de21": {
+      "value": 1.634e-18,
+      "unit": "J",
+      "what": "Energy given off as hydrogen's electron falls from n = 2 to n = 1",
+      "formula": "chemistry.bohr_k*(1-1/4)",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "h_alpha_m": {
+      "value": 6.56e-07,
+      "unit": "m",
+      "what": "Wavelength of hydrogen's n = 3 to 2 line from the Bohr model, in meters",
+      "formula": "constants.planck*constants.light_speed/(chemistry.bohr_k*(1/4-1/9))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "lyman_alpha_m": {
+      "value": 1.22e-07,
+      "unit": "m",
+      "what": "Wavelength of hydrogen's n = 2 to 1 line from the Bohr model, in meters",
+      "formula": "constants.planck*constants.light_speed/(chemistry.bohr_k*(1-1/4))",
+      "source": "Worked out here",
+      "sig": 3,
+      "status": "calculated"
+    },
+    "h_ie_j": {
+      "value": 2.179e-18,
+      "unit": "J",
+      "what": "First ionization energy of one hydrogen atom, in joules",
+      "formula": "spectra.h_ie*constants.elementary_charge",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "na_ie_j": {
+      "value": 8.2337e-19,
+      "unit": "J",
+      "what": "First ionization energy of one sodium atom, in joules",
+      "formula": "spectra.na_ie*constants.elementary_charge",
+      "source": "Worked out here",
+      "sig": 5,
+      "status": "calculated"
+    },
+    "he_d2_gap": {
+      "value": 1.505,
+      "unit": "nm",
+      "what": "How far helium's yellow line lies from sodium's D2 line",
+      "formula": "spectra.na_d2-sun.helium_line",
+      "source": "Worked out here",
+      "sig": 4,
+      "status": "calculated"
+    },
+    "helium_wait": {
+      "value": 14,
+      "unit": "years",
+      "what": "Years between helium's discovery in the Sun and on Earth",
+      "formula": "sun.helium_earth-sun.helium_sun_year",
+      "source": "Worked out here",
+      "sig": 2,
+      "status": "calculated"
     }
   },
   "venus": {
@@ -3682,6 +3799,14 @@
       "what": "What makes Io glow yellow",
       "source": "Brown, R. A. 1974, IAU Symposium 65, 527–531 (discovery); Oliversen et al. 2021, Astronomical Journal 162, 196 (volcanic origin)",
       "url": "https://doi.org/10.1017/S0074180900025766",
+      "status": "sourced"
+    },
+    "sodium_excitation": {
+      "value": "Sunlight makes Io's sodium glow: the main way its atoms are excited is resonant scattering, as each atom takes in sunlight at a D-line wavelength and gives the same wavelength back out",
+      "unit": "",
+      "what": "How Io's sodium cloud is made to shine",
+      "source": "Brown, R. A. & Yung, Y. L. 1976, \"Io, its Atmosphere and Optical Emissions\", in Jupiter (ed. T. Gehrels), University of Arizona Press",
+      "url": "https://resolver.caltech.edu/CaltechAUTHORS:20140822-103719910",
       "status": "sourced"
     }
   },
@@ -4320,6 +4445,14 @@
       "what": "The strongest dark (Fraunhofer) lines in sunlight and what makes them: hydrogen (C, F), neutral sodium (D1, D2), neutral iron (E) and ionized calcium (H, K) in the Sun's atmosphere; A and B come from oxygen in Earth's own air",
       "source": "\"Identifying Lines in the Solar Spectrum\", Weber State University astronomy lab (adapted from A. Larson, Learning Astronomy by Doing Astronomy), Table 1",
       "url": "https://physics.weber.edu/palen/Clearinghouse/labs/Solarspec/sunspec.html",
+      "status": "sourced"
+    },
+    "helium_sun_year": {
+      "value": 1868,
+      "unit": "year",
+      "what": "Year helium's line was first seen in the Sun's spectrum",
+      "source": "Physics Today, \"First observation of helium in the Sun's spectrum\" (18 August 2015); APS News, \"Discovery of Helium\" (August 2014)",
+      "url": "https://physicstoday.aip.org/news/first-observation-of-helium-in-the-suns-spectrum",
       "status": "sourced"
     }
   }
