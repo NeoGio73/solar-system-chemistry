@@ -151,7 +151,7 @@ export function loadRecordings() {
   if (loading) return loading;
   loading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'sounds/sounds.js';
+    s.src = '../sounds/sounds.js';   // lesson 1 lives in salt/; the recordings are shared at the top of the site
     s.onload = () => resolve(window.SSC_SOUNDS || null);
     s.onerror = () => { loading = null; resolve(null); };
     document.head.appendChild(s);

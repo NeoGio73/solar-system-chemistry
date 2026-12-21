@@ -2,9 +2,23 @@
 
 <a href="https://neogio73.github.io/solar-system-chemistry/"><img src="images/enceladus-spray.jpg" alt="Enceladus in the 3D view, with the spray of ice grains rising from its south pole and Saturn behind; tagged Not to scale." width="100%"></a>
 
-A browser tool for learning solution chemistry from the hidden oceans of Saturn's moon Enceladus and
-Jupiter's moon Europa. It is the materials for the astroEDU activity "Salty Oceans Under Ice" (ages 16–19,
-secondary and first-year university chemistry), and is built to carry later lessons on other worlds.
+Four free browser lessons that teach chemistry on other worlds with real mission data. Each is the material
+for an astroEDU activity (ages 16–19, secondary and first-year university chemistry), and all four share this
+one tool. Start at the landing page: <https://neogio73.github.io/solar-system-chemistry/>.
+
+| Lesson | Chemistry | Worlds | Folder |
+| --- | --- | --- | --- |
+| 1. Salty Oceans Under Ice | Solutions: molarity, conductivity, solubility, dilution, freezing point | Enceladus, Europa | `salt/` |
+| 2. Acid Clouds and Alkaline Oceans | Acids and bases: pH, neutralization, metals with acids | Venus, Mars, Earth, Enceladus | `acids/` |
+| 3. Rust, Peroxide and Hydrogen | Oxidation and reduction: oxidation numbers, electron transfer | Mars, Europa, Io, Titan | `redox/` |
+| 4. Fingerprints in the Light | Light and atomic spectra: photon energy, electron configurations, line spectra | Sun, Io, Europa, Jupiter, Titan | `light/` |
+
+Each lesson has a pre-lab (`<folder>/prelab/`), a numbered procedure whose step numbers turn green as each step
+is done, "About this value" boxes with a picture and full dimensional analysis, and close-ups at the scale of
+atoms that list their evidence as measured, inferred or not known yet. Lessons 2 and 3 add an organic level
+(`?level=organic`); lesson 4 adds a General chemistry level (`?level=general`).
+
+### Lesson 1 in more detail
 
 - **Enceladus, "Salt in the spray":** the spray of vapor and ice grains from the south-polar cracks,
   Cassini's results on the salt in the grains, practice readings to sample near the vents and in the E ring,
@@ -29,24 +43,17 @@ Every value shown comes from `data/worlds.json`, with its unit, source, link and
 not to scale and say so. Nothing about the student is stored or sent; the only thing kept in the browser
 is the graphics choice.
 
-## Lesson 2: Acid Clouds and Alkaline Oceans
-
-Four worlds on one pH scale: the sulfuric-acid clouds of Venus, the soil the Phoenix lander tested on Mars,
-Earth's ocean and the alkaline ocean of Enceladus. Open `acids/index.html` (pre-lab: `acids/prelab/index.html`).
-It has an intro level and an organic level (`?level=organic`: Hammett acidity, charge states, organic molecules
-found beyond Earth), a pH ladder drawn from the data, and a numbered procedure whose step numbers turn green as
-each step is done.
-
 ## Using it
 
 - **Online:** <https://neogio73.github.io/solar-system-chemistry/>
-- **Offline:** download the repository as a ZIP, unzip it, and double-click `index.html`. Everything is in
-  the folder; nothing is fetched from the internet.
+- **Offline:** download a release ZIP (or the repository as a ZIP), unzip it, and double-click `index.html`.
+  Everything is in the folder; nothing is fetched from the internet.
 
 The start screen measures the device and picks a graphics setting (Ultra, High, Medium or Low), as in the author's
 other tools; students can change it there or with the Graphics button. Address options: `?tier=low`
-(or `medium`, `high`, `ultra`) skips the check; `?world=europa` (or `enceladus`) skips the start screen;
-`?review=1` hides the author's name for double-blind review.
+(or `medium`, `high`, `ultra`) skips the check; `?world=europa` (or another world of that lesson) skips the start
+screen; `?review=1` hides the author's name. Lesson 1 lived at the top of the site until December 2026; old links
+to it are sent on to `salt/`.
 
 ## Editing it
 
@@ -55,8 +62,9 @@ other tools; students can change it there or with the Graphics button. Address o
 - "About this value" boxes: words and formulas (TeX) in the `explain` section of `data/strings.en.json`;
   worked results in `data/worlds.json` under `worked`, each with the formula `tools/check.py` recomputes.
 - Code: `src/`. It holds no science values; `tools/check.py` fails if a number with a unit appears there.
-- Build: `npm install`, then `npm run build` writes `app.js`, `acids/acids.js` and `acids/prelab/prelab.js` (each
-  one script with the code and the data inside, so the tool opens from a folder). Commit them with every change.
+- Build: `npm install`, then `npm run build` writes `home.js`, `salt/app.js`, `acids/acids.js`, `redox/redox.js`,
+  `light/light.js` and each lesson's `prelab/prelab.js` (each one script with the code and the data inside, so the
+  tool opens from a folder). Commit them with every change.
 - Surface maps: real NASA and USGS maps of Enceladus, Europa, Jupiter and Saturn's rings live in `maps/`
   (one script per graphics tier, loaded when that tier is first used). To rebuild them, download the images
   listed at the top of `tools/maps.py` into one folder and run `python3 tools/maps.py <that folder>`
@@ -65,16 +73,16 @@ other tools; students can change it there or with the Graphics button. Address o
   real Cassini and Juno recordings from `sounds/sounds.js`. To rebuild it, download the two files listed at
   the top of `tools/sounds.py` and run `python3 tools/sounds.py <that folder>` (needs ffmpeg).
 - Check before every commit: `python3 tools/check.py`. GitHub runs the same check on every push and pull
-  request (`.github/workflows/check.yml`), and fails if `app.js` was not rebuilt.
+  request (`.github/workflows/check.yml`), and fails if a built script was not rebuilt.
 - Browser test: `npm test` (or `python3 test/browser.py file <folder for screenshots>`) opens every view,
   saves screenshots, and fails on console errors, three.js warnings, or labels and buttons that are clipped or
   overlap at phone and tablet sizes. Needs Python Playwright; it uses Chrome if installed at
   `/usr/bin/google-chrome`, the browser named in `CHROME` if set, and otherwise Playwright's own Chromium
   (`python3 -m playwright install chromium`, on Windows, macOS or Linux).
 
-## Credits and licences
+## Credits and licenses
 
-Code: MIT licence (`LICENSE`). Text and data: CC BY 4.0 (`LICENSE-CONTENT.md`). Third-party parts are listed
+Code: MIT license (`LICENSE`). Text and data: CC BY 4.0 (`LICENSE-CONTENT.md`). Third-party parts are listed
 in `THIRD-PARTY-NOTICES.md`. The code and drafts of the text were developed with the help of generative AI
 tools; the author checked every scientific value against the cited sources and is responsible for all
 content.

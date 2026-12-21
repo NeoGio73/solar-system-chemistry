@@ -43,7 +43,7 @@ const shell = createShell({
   view, worlds: ['enceladus', 'europa'],
   worldName: (k) => t(`worlds.${k}.name`),
   worldKey: () => worldKey, world: () => world,
-  loadTierMaps: async (key) => { maps = await loadMaps(key); },
+  loadTierMaps: async (key) => { maps = await loadMaps(key, { base: '../' }); },
   buildWorld: (k, keep) => buildWorld(k, keep),
   onStart: (k) => enterWorld(k),
   enterWorld: (k) => enterWorld(k),

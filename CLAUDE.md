@@ -14,7 +14,7 @@ Read this at the start of every session, before changing any code.
 5. **The author's name lives only in `data/config.json`.** `?review=1` (or `"review": true`) hides it for
    double-blind review.
 6. **No student data.** No analytics, no network calls. `localStorage` holds the graphics choice only.
-7. **Opens from a folder.** `app.js` is a classic script (esbuild `iife`) with the data inside, so a
+7. **Opens from a folder.** Every built script (`salt/app.js` and the rest) is a classic script (esbuild `iife`) with the data inside, so a
    double-clicked `index.html` works. The surface maps are classic scripts too (`maps/`). Do not switch to ES
    modules, `fetch()` of data, or CDN links.
 8. **Accessibility.** Everything works by keyboard with a visible focus ring; the Text view tab describes
@@ -23,7 +23,7 @@ Read this at the start of every session, before changing any code.
 9. **Graphics tiers** (Ultra, High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
    in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository).
 10. **Before every commit:** `npm run build`, `python3 tools/check.py`, and `python3 test/browser.py`.
-    Commit `app.js` (and `acids/acids.js`, `acids/prelab/prelab.js`) with the change.
+    Commit every built script (`home.js`, `salt/app.js`, the lessons' `.js` files and their pre-labs) with the change.
 11. **Git:** author name `NeoGio73`, email as in the owner's other repositories. Keep the co-author and
     session lines at the end of each commit message. Do not change repository settings or enable hosting.
 
@@ -35,6 +35,11 @@ After any change, the browser test must show no three.js warnings at any tier.
 
 ## Where things are
 
+- `index.html` with `home.js` (from `src/home.js`) and `home.css`: the landing page, a card per lesson (pictures in
+  `images/home-*.jpg`, screenshots of the tool). Old lesson 1 links (`?world=`, `?tier=`, `?review=`) forward to `salt/`;
+  `prelab/index.html` forwards to `salt/prelab/`.
+- Lesson 1, Salty Oceans Under Ice: `salt/index.html` runs `salt/app.js` from `src/main.js`; its pre-lab is `salt/prelab/`
+  from `src/prelab-ocean.js`. Shared files (`styles.css`, `katex/`, `maps/`, `sounds/`) stay at the top, loaded with `../`.
 - `src/main.js`: start screen, graphics check, worlds, view controls, panel, dialogs, the close-up button on the cut
   face and its camera flight.
 - `src/closeup.js`: the 2D close-ups of boundaries inside a moon (Enceladus: the seafloor and the crack where the spray starts; Europa: the ice–ocean

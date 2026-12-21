@@ -14,10 +14,10 @@ server = None
 if mode == 'http':
     server = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
-    base = 'http://127.0.0.1:8765/index.html'
+    base = 'http://127.0.0.1:8765/salt/index.html'
     base2 = 'http://127.0.0.1:8765/acids/index.html'
 else:
-    base = (ROOT / 'index.html').as_uri()
+    base = (ROOT / 'salt' / 'index.html').as_uri()
     base2 = (ROOT / 'acids' / 'index.html').as_uri()
 
 problems = []
@@ -259,7 +259,7 @@ with sync_playwright() as p:
         if 'M' not in pg.inner_text('#readout'): problems.append('pre-lab: the scale explorer readout is empty')
         pg.screenshot(path=str(out / f'L2-5-prelab{lv.replace("?", "-").replace("=", "-")}.png'), full_page=True)
     # the lesson 1 pre-lab, a page of its own: text filled, formulas drawn, the tester and every question answer back
-    pre1 = base2.rsplit('/', 2)[0] + '/prelab/index.html'
+    pre1 = base2.rsplit('/', 2)[0] + '/salt/prelab/index.html'
     for vw in (1100, 390):
         pg.set_viewport_size({'width': vw, 'height': 900})
         pg.goto(pre1)
@@ -280,6 +280,30 @@ with sync_playwright() as p:
         if wide: problems.append(f'lesson 1 pre-lab at {vw} px: the page scrolls sideways')
         pg.screenshot(path=str(out / f'L1-prelab-{vw}.png'), full_page=True)
 
+    # ---------------- the landing page (index.html at the top), and old lesson 1 addresses forwarding to salt/
+    top = base2.rsplit('/', 2)[0]
+    for vw, vh in ((1400, 900), (390, 844)):
+        pg.set_viewport_size({'width': vw, 'height': vh})
+        pg.goto(top + '/index.html')
+        pg.wait_for_function('window.__home && window.__home.ready', timeout=20000)
+        txt = pg.inner_text('body')
+        if '{' in txt or re.search(r'\bhome\.[a-z_]+', txt) or 'undefined' in txt: problems.append(f'landing page at {vw} px: an unfilled placeholder or a missing text')
+        if pg.locator('.lesson-card').count() != 4: problems.append('landing page: expected four lesson cards')
+        if pg.evaluate("[...document.images].some(i => !i.complete || !i.naturalWidth)"): problems.append('landing page: a lesson picture did not load')
+        if pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'): problems.append(f'landing page at {vw} px: the page scrolls sideways')
+        pg.screenshot(path=str(out / f'L0-home-{vw}.png'), full_page=True)
+    for a in pg.locator('.lesson-card a.btn').all():
+        href = a.get_attribute('href')
+        r = pg.request.get(top + '/' + href) if top.startswith('http') else None
+        if r is not None and r.status != 200: problems.append(f'landing page: link {href} gives {r.status}')
+        if r is None and not (ROOT / href).exists(): problems.append(f'landing page: link {href} has no file')
+    pg.goto(top + '/index.html?world=europa&tier=low')
+    pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
+    if '/salt/index.html' not in pg.url or 'world=europa' not in pg.url: problems.append(f'an old lesson 1 address did not forward to salt/ with its options: {pg.url}')
+    pg.goto(top + '/prelab/index.html')
+    pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+    if '/salt/prelab/' not in pg.url: problems.append('the old lesson 1 pre-lab address did not forward to salt/prelab/')
+    pg.set_viewport_size({'width': 1400, 'height': 850})
     # ---------------- lesson 3, Rust, Peroxide and Hydrogen (redox/index.html)
     base3 = base2.rsplit('/', 2)[0] + '/redox/index.html'
     pg.set_viewport_size({'width': 1400, 'height': 850})

@@ -200,7 +200,7 @@
     "made_by": "Made by {author}, {affiliation}.",
     "made_by_review": "Author's name withheld for review.",
     "ai": "The code and drafts of the text were developed with the help of generative AI tools. The author checked every scientific value against the cited sources and is responsible for all content.",
-    "licence": "Code: MIT licence. Text and data: CC BY 4.0. Fonts: SIL Open Font License. three.js: MIT licence.",
+    "licence": "Code: MIT license. Text and data: CC BY 4.0. Fonts: SIL Open Font License. three.js: MIT license.",
     "close": "Close"
   },
   "explain": {
@@ -2991,5 +2991,58 @@
         "head": "Sources"
       }
     }
+  },
+  "home": {
+    "_about": "The landing page (index.html at the top of the site): one card per lesson, then notes for teachers and about the tool.",
+    "eyebrow": "Free lessons with real mission data",
+    "lead": "Four browser lessons that teach chemistry on other worlds, from salty oceans under ice to the light of the Sun. Every value comes from a cited mission paper or reference table. Nothing to install, no sign-in, and nothing is saved about students.",
+    "lessons_head": "The lessons",
+    "lesson": "Lesson {n}",
+    "open": "Open the lesson",
+    "prelab": "Pre-lab",
+    "levels": "Levels",
+    "worlds": "Worlds",
+    "topics": "Chemistry",
+    "l1": {
+      "title": "Salty Oceans Under Ice",
+      "topics": "Solutions: concentration and molarity, electrolytes and conductivity, solubility, dilution, freezing-point lowering",
+      "worlds": "Enceladus, Europa",
+      "levels": "Intro"
+    },
+    "l2": {
+      "title": "Acid Clouds and Alkaline Oceans",
+      "topics": "Acids and bases: pH, strong and weak acids, neutralization, single-replacement reactions of metals with acids",
+      "worlds": "Venus, Mars, Earth, Enceladus",
+      "levels": "Intro · Organic"
+    },
+    "l3": {
+      "title": "Rust, Peroxide and Hydrogen",
+      "topics": "Oxidation and reduction: oxidation numbers, electron transfer, oxidizing and reducing agents",
+      "worlds": "Mars, Europa, Io, Titan",
+      "levels": "Intro · Organic"
+    },
+    "l4": {
+      "title": "Fingerprints in the Light",
+      "topics": "Light and atomic spectra: wavelength and photon energy, electron configurations, emission and absorption lines",
+      "worlds": "Sun, Io, Europa, Jupiter, Titan",
+      "levels": "Intro · General chemistry"
+    },
+    "pic_alt": {
+      "l1": "Enceladus in the 3D view, with the spray of ice grains rising from its south pole.",
+      "l2": "Venus in the 3D view, wrapped in its pale yellow clouds of sulfuric acid.",
+      "l3": "Io in the 3D view, with a volcanic plume rising from its yellow and orange surface.",
+      "l4": "The Sun in the 3D view, with its light spread out below into a rainbow crossed by dark lines."
+    },
+    "teachers_head": "For teachers",
+    "teachers": {
+      "t1": "Each lesson takes about one class period. Students read the pre-lab first, then work through the numbered steps beside the 3D view; each step number turns green when it is done.",
+      "t2": "Every number on screen has an \"About this value\" box with its source, a picture, and worked dimensional analysis.",
+      "t3": "The lessons work by keyboard, describe each 3D view in words in the Text view, and never use color as the only signal.",
+      "t4": "A slow computer can choose a lighter graphics setting; the text and numbers are the same at every setting."
+    },
+    "about_head": "About",
+    "not_to_scale": "The 3D views are not to scale: sizes and distances are drawn so they can be seen.",
+    "credits": "Credits for the NASA and USGS images",
+    "code": "Source code"
   }
 }
