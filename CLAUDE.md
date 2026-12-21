@@ -54,17 +54,22 @@ After any change, the browser test must show no three.js warnings at any tier.
 - `maps/maps-<tier>.js`: the NASA and USGS surface maps as data: URLs, one classic script per tier (Low uses
   Medium), loaded the first time a tier is used. Built by `python3 tools/maps.py <folder of downloaded images>`;
   the list of images and every change made to them is at the top of that script. Credits: THIRD-PARTY-NOTICES.md.
-- Lesson 2, Acid Clouds and Alkaline Oceans (branch `lesson2-data` until it is shared): `acids/index.html` runs
+- Lesson 2, Acid Clouds and Alkaline Oceans: `acids/index.html` runs
   `acids/acids.js`, built from `src/acids.js` (start screen, four worlds, panel with Data, pH ladder, numbered
   Procedure and Text view; `?level=organic`, never stored). Scenes: `src/planets.js` (Venus with the cloud-deck
   cutaway, Mars with the Phoenix site, Earth) and `src/enceladus.js`. The ladder is `src/ladder.js`. The pre-lab is
   `acids/prelab/index.html` with `acids/prelab/prelab.js` from `src/prelab.js` and its own light style sheet, laid
   out like the owner's CHM1020 pre-labs. Words in `acids` of `strings.en.json`; maps in `maps/acids-<tier>.js`,
-  built by `python3 tools/maps_acids.py <downloads> <lesson 1 images>`. Lesson 1 must stay unchanged while
-  astroEDU reviews it.
-- During the astroEDU review of lesson 1, `main` carries lesson 2 (`acids/acids.js`, `acids/prelab/prelab.js`) and
-  lesson 3 (`redox/`, `maps/redox-*.js`) as built on the `lesson3` branch, whose sources (`src/shell.js` and the
-  rest) are not on `main` yet. So `npm run build` on `main` would put back the older lesson 2: after building on
-  `main` (for example, for a change astroEDU asks for in lesson 1), restore them with
-  `git checkout lesson3 -- acids/acids.js acids/prelab/prelab.js` before committing. This ends when `lesson3` is
-  merged into `main` after the review.
+  built by `python3 tools/maps_acids.py <downloads> <lesson 1 images>`.
+- Lesson 3, Rust, Peroxide and Hydrogen: `redox/index.html` runs `redox/redox.js` from `src/redox.js` (Mars, Europa,
+  Io, Titan; `src/shell.js` is the shared page), pre-lab `redox/prelab/` from `src/prelab-redox.js`; maps in
+  `maps/redox-<tier>.js`. Words in `redox` of `strings.en.json`.
+- Lesson 4, Fingerprints in the Light: `light/index.html` runs `light/light.js` from `src/light.js` (Sun, Io, Europa,
+  Jupiter, Titan; `?level=general`), with its own style sheet `light/light.css`. The spectroscope is
+  `src/spectroscope.js`; the close-ups are `src/lightzooms.js`; the Sun and Jupiter scenes are `src/sun.js` and
+  `src/jupiter.js` (no new maps: Jupiter uses lesson 1's). Pre-lab `light/prelab/` from `src/prelab-light.js`. Words in
+  `light` of `strings.en.json`; line lists and levels in `spectra` of `worlds.json` (NIST).
+- astroEDU (reply of Dec 21, 2026): each activity must be tested in a classroom before it is submitted; no anonymized
+  copy is needed; several activities may share this tool; AI use must be stated in the submission; the tool must stay
+  available for years. Lesson 1 is submitted after its Spring 2027 pilot, then lessons 2, 3 and 4, one at a time.
+  All lessons are built from the sources on `main`.

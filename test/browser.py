@@ -3,7 +3,7 @@ warnings, and labels or buttons that are clipped or overlap at phone and tablet 
 Usage: python3 test/browser.py [file|http] [outdir]   (or: npm test)
 Needs Python Playwright and a Chrome or Chromium (see CHROME below); WebGL runs in software (SwiftShader), so
 frame rates are low here."""
-import sys, os, subprocess, time, pathlib
+import sys, os, subprocess, time, pathlib, re
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -157,7 +157,7 @@ with sync_playwright() as p:
         if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 2 {q}: the NASA/USGS maps did not load')
     def unfilled(where, sel):
         txt = pg.locator(sel).inner_text()
-        if '{' in txt or '[[' in txt or 'acids.' in txt: problems.append(f'lesson 2 {where}: an unfilled placeholder or a missing text')
+        if '{' in txt or '[[' in txt or 'acids.' in txt or 'NaN' in txt: problems.append(f'lesson 2 {where}: an unfilled placeholder, a missing text or NaN')
     go2('?tier=low', world=False)
     pg.screenshot(path=str(out / 'L2-1-start.png'))
     pg.get_by_role('button', name='Venus Clouds of sulfuric acid').click(); pg.wait_for_timeout(1500)
@@ -279,7 +279,260 @@ with sync_playwright() as p:
         wide = pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1')
         if wide: problems.append(f'lesson 1 pre-lab at {vw} px: the page scrolls sideways')
         pg.screenshot(path=str(out / f'L1-prelab-{vw}.png'), full_page=True)
+
+    # ---------------- lesson 3, Rust, Peroxide and Hydrogen (redox/index.html)
+    base3 = base2.rsplit('/', 2)[0] + '/redox/index.html'
+    pg.set_viewport_size({'width': 1400, 'height': 850})
+    def go3(q, wait=1500, world=True):
+        pg.goto(base3 + q)
+        pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
+        pg.wait_for_timeout(wait)
+        if world and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 3 {q}: the NASA/USGS maps did not load')
+    def unfilled3(where, sel):
+        txt = pg.locator(sel).inner_text()
+        if '{' in txt or '[[' in txt or 'redox.' in txt or 'explain.' in txt or 'NaN' in txt: problems.append(f'lesson 3 {where}: an unfilled placeholder, a missing text or NaN')
+    # every tier draws every world without three.js warnings (the console handler collects them)
+    for tier in ('ultra', 'high', 'medium'):
+        for w in ('io', 'titan'):
+            go3(f'?tier={tier}&world={w}', 1200)
+    go3('?tier=low', world=False)
+    pg.screenshot(path=str(out / 'L3-1-start.png'))
+    if not pg.inner_text('#start-prelab') or 'prelab/index.html' not in (pg.get_attribute('#start-prelab', 'href') or ''): problems.append('lesson 3: no link to the pre-lab on the start screen')
+    pg.locator('#start-worlds button[data-world=mars]').click(); pg.wait_for_timeout(1500)
+    for lv in ('intro', 'organic'):
+        for w in ('mars', 'europa', 'io', 'titan'):
+            go3(f'?tier=low&world={w}' + ('&level=organic' if lv == 'organic' else ''), 1200)
+            unfilled3(f'{lv} {w}', '#tab-data')
+            btns = pg.locator('#tab-data button.src')
+            for i in range(btns.count()):
+                btns.nth(i).click(); pg.wait_for_timeout(200)
+                body = pg.locator('#source-body')
+                if body.locator('.katex-error').count(): problems.append(f'lesson 3 {lv} {w} box {i + 1}: a formula did not render')
+                if not body.locator('svg.pic').count(): problems.append(f'lesson 3 {lv} {w} box {i + 1}: no picture')
+                if not body.locator('.katex').count() and w != 'titan': problems.append(f'lesson 3 {lv} {w} box {i + 1}: no working')
+                if not body.locator('a').count() and 'Worked out here' not in body.inner_text(): problems.append(f'lesson 3 {lv} {w} box {i + 1}: no link to the source')
+                unfilled3(f'{lv} {w} box {i + 1}', '#source-body')
+                pg.keyboard.press('Escape'); pg.wait_for_timeout(120)
+            if lv == 'intro': pg.screenshot(path=str(out / f'L3-2-{w}.png'))
+        pg.get_by_role('tab', name='Redox ladder').click(); pg.wait_for_timeout(300)
+        if not pg.locator('#tab-ladder svg[aria-label]').count(): problems.append(f'lesson 3 {lv}: no redox ladder')
+        unfilled3(f'{lv} ladder', '#tab-ladder')
+        pg.locator('#tab-ladder').screenshot(path=str(out / f'L3-3-ladder-{lv}.png'))
+    # the procedure: each of the six steps, done in turn, turns its number green
+    go3('?tier=low&world=mars')
+    hs = pg.locator('.hotspot:visible')
+    if not hs.count(): problems.append('lesson 3 mars: no close-up button at the Phoenix site')
+    else:
+        hs.first.evaluate('b => b.click()'); pg.wait_for_selector('#dlg-zoom[open]', timeout=8000); pg.wait_for_timeout(800)
+        unfilled3('grain close-up', '#dlg-zoom')
+        if pg.locator('#dlg-zoom .ev-tag').count() != 7: problems.append('lesson 3 grain close-up: evidence list incomplete')
+        wet = pg.inner_text('#zoom-body [data-water=true]')
+        pg.locator('#zoom-body [data-water=true]').click(); pg.wait_for_timeout(400)
+        if not pg.inner_text('#zoom-readout').startswith(wet): problems.append('lesson 3 grain close-up: the water switch did not change the readout')
+        pg.locator('#dlg-zoom').screenshot(path=str(out / 'L3-4-grain.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
+    pg.locator('#tab-data .card', has_text='Perchlorate').locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
+    pg.evaluate("window.__ssc.enterWorld('europa')"); pg.wait_for_timeout(1500)
+    hs = pg.locator('.hotspot:visible')
+    if not hs.count(): problems.append('lesson 3 europa: no close-up button on the surface')
+    else:
+        hs.first.evaluate('b => b.click()'); pg.wait_for_selector('#dlg-zoom[open]', timeout=8000); pg.wait_for_timeout(800)
+        unfilled3('ice close-up', '#dlg-zoom')
+        if pg.locator('#dlg-zoom .katex-error').count(): problems.append('lesson 3 ice close-up: a formula did not render')
+        if pg.locator('#dlg-zoom .ev-tag').count() != 6: problems.append('lesson 3 ice close-up: evidence list incomplete')
+        before = pg.inner_text('#zoom-readout')
+        pg.locator('#zoom-body [data-co2=true]').click(); pg.wait_for_timeout(400)
+        on = pg.inner_text('#zoom-body [data-co2=true]')
+        if pg.inner_text('#zoom-readout') == before or not pg.inner_text('#zoom-readout').startswith(on): problems.append('lesson 3 ice close-up: the CO₂ switch did not change the readout')
+        pg.locator('#dlg-zoom').screenshot(path=str(out / 'L3-4-ice.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
+        if pg.locator('#dlg-zoom[open]').count(): problems.append('lesson 3 ice close-up: Escape did not close it')
+    pg.locator('#tab-data .card', has_text='Ganymede').locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
+    pg.evaluate("window.__ssc.enterWorld('io')"); pg.wait_for_timeout(1500)
+    hs = pg.locator('.hotspot:visible')
+    if not hs.count(): problems.append('lesson 3 io: no close-up button on the plume')
+    else:
+        hs.first.evaluate('b => b.click()'); pg.wait_for_selector('#dlg-zoom[open]', timeout=8000); pg.wait_for_timeout(800)
+        unfilled3('vent close-up', '#dlg-zoom')
+        if pg.locator('#dlg-zoom .ev-tag').count() != 7: problems.append('lesson 3 vent close-up: evidence list incomplete')
+        for k, ox in (('so2', '+4'), ('so', '+2'), ('s2', '0')):
+            pg.locator(f'#zoom-body [data-pick={k}]').click(); pg.wait_for_timeout(250)
+            if f'sulfur at {ox}' not in pg.inner_text('#zoom-readout'): problems.append(f'lesson 3 vent close-up: wrong oxidation number for {k}')
+        unfilled3('vent close-up readout', '#zoom-readout')
+        pg.locator('#dlg-zoom').screenshot(path=str(out / 'L3-4-vent.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
+    pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(1000)
+    pg.get_by_role('button', name='Plume').click(); pg.wait_for_timeout(500)
+    pg.screenshot(path=str(out / 'L3-5-io-cut.png'))
+    pg.evaluate("window.__ssc.enterWorld('titan')"); pg.wait_for_timeout(1500)
+    pg.get_by_role('button', name='Haze').click(); pg.wait_for_timeout(1500)
+    if 'haze' not in pg.evaluate("document.getElementById('describe').textContent").lower(): problems.append('lesson 3 titan: the Text view does not mention the haze')
+    pg.screenshot(path=str(out / 'L3-6-titan-nohaze.png'))
+    pg.get_by_role('tab', name='Redox ladder').click(); pg.wait_for_timeout(300)
+    pg.get_by_role('tab', name='Procedure').click(); pg.wait_for_timeout(300)
+    if pg.locator('#tab-procedure .step.done').count() != 6: problems.append(f'lesson 3: {pg.locator("#tab-procedure .step.done").count()} of 6 steps marked done after doing all six')
+    unfilled3('procedure', '#tab-procedure')
+    pg.locator('#tab-procedure').screenshot(path=str(out / 'L3-7-procedure.png'))
+    go3('?review=1&tier=low&world=titan')
+    pg.get_by_role('button', name='About', exact=True).click()
+    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 3 review mode shows the author name')
+    unfilled3('about', '#about-body')
+    pg.keyboard.press('Escape')
+    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+        pg.set_viewport_size({'width': vw, 'height': vh})
+        for w in ('mars', 'europa', 'io', 'titan'):
+            go3(f'?tier=low&world={w}', 1200)
+            for cut in ((False, True) if w in ('europa', 'io') else (False,)):
+                if cut: pg.get_by_role('button', name='Cutaway').click(); pg.wait_for_timeout(700)
+                for msg in pg.evaluate(LAYOUT): problems.append(f'lesson 3 {size} {w}{" cutaway" if cut else ""}: {msg}')
+            pg.screenshot(path=str(out / f'L3-8-{size}-{w}.png'))
+    # the lesson 3 pre-lab, at both levels and widths: text filled, formulas drawn, the checker and every question answer back
+    pre3 = base3.rsplit('/', 1)[0] + '/prelab/index.html'
+    for lv, nq in (('', 4), ('?level=organic', 6)):
+        for vw in (1100, 390):
+            pg.set_viewport_size({'width': vw, 'height': 900})
+            pg.goto(pre3 + lv)
+            pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+            txt = pg.inner_text('body')
+            if '{' in txt or '[[' in txt or 'redox.' in txt: problems.append(f'lesson 3 pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
+            if pg.locator('.katex-error').count(): problems.append(f'lesson 3 pre-lab {lv or "intro"}: a formula did not render')
+            if pg.locator('.q').count() != nq: problems.append(f'lesson 3 pre-lab {lv or "intro"}: expected {nq} questions')
+            for q in pg.locator('.q').all():
+                q.locator('.options button[data-right=true]').click()
+            if pg.locator('.feedback b.right').count() != nq: problems.append(f'lesson 3 pre-lab {lv or "intro"}: not every right answer was marked right')
+            pg.locator('.jump').first.click()
+            if not pg.locator('#ox-steps li').count() or not pg.inner_text('#readout'): problems.append('lesson 3 pre-lab: the oxidation-number checker is empty')
+            if pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'): problems.append(f'lesson 3 pre-lab at {vw} px: the page scrolls sideways')
+            pg.screenshot(path=str(out / f'L3-9-prelab{lv.replace("?", "-").replace("=", "-")}-{vw}.png'), full_page=True)
+    # ---------------- lesson 4, Fingerprints in the Light (light/index.html)
+    base4 = base2.rsplit('/', 2)[0] + '/light/index.html'
+    pg.set_viewport_size({'width': 1400, 'height': 850})
+    def go4(q, wait=1500, world=True):
+        pg.goto(base4 + q)
+        pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
+        pg.wait_for_timeout(wait)
+        if world and 'world=sun' not in q and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 4 {q}: the NASA/USGS maps did not load')
+    def unfilled4(where, sel):
+        txt = pg.locator(sel).inner_text()
+        if '{' in txt or '[[' in txt or re.search(r'\b(light|explain)\.[a-z_]+\.', txt) or 'NaN' in txt or 'undefined' in txt or 'object Object' in txt: problems.append(f'lesson 4 {where}: an unfilled placeholder, a missing text or NaN')
+    # every tier draws every new world without three.js warnings (the console handler collects them)
+    for tier in ('ultra', 'high', 'medium'):
+        for w in ('sun', 'jupiter'):
+            go4(f'?tier={tier}&world={w}', 1200)
+    go4('?tier=low', world=False)
+    pg.screenshot(path=str(out / 'L4-1-start.png'))
+    for lv in ('intro', 'general'):
+        for w in ('sun', 'io', 'europa', 'jupiter', 'titan'):
+            go4(f'?tier=low&world={w}' + ('&level=general' if lv == 'general' else ''), 1200)
+            unfilled4(f'{lv} {w}', '#tab-data')
+            btns = pg.locator('#tab-data button.src')
+            if not btns.count(): problems.append(f'lesson 4 {lv} {w}: no data cards')
+            for i in range(btns.count()):
+                btns.nth(i).click(); pg.wait_for_timeout(150)
+                body = pg.locator('#source-body')
+                if body.locator('.katex-error').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: a formula did not render')
+                if not body.locator('svg.pic').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: no picture')
+                if 'Worked out here' in body.inner_text() and not body.locator('.katex').count(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: a worked value with no working')
+                if not body.locator('a').count() and 'Worked out here' not in body.inner_text(): problems.append(f'lesson 4 {lv} {w} box {i + 1}: no link to the source')
+                unfilled4(f'{lv} {w} box {i + 1}', '#source-body')
+                pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+            if lv == 'intro': pg.screenshot(path=str(out / f'L4-2-{w}.png'))
+        # the spectroscope: every element, both strips, the ladder for hydrogen and sodium
+        pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(300)
+        for el in ('h', 'he', 'li', 'na', 'k', 'ca'):
+            pg.locator(f'#tab-spectro [data-act=el][data-key={el}]').click(); pg.wait_for_timeout(100)
+            if pg.locator('#tab-spectro svg.strip').count() != 2: problems.append(f'lesson 4 {lv} spectroscope {el}: the spectrum strips are missing')
+            if el in ('h', 'na') and not pg.locator('#tab-spectro svg.eladder').count(): problems.append(f'lesson 4 {lv} spectroscope {el}: no energy ladder')
+            if el != 'h' and not pg.locator('#tab-spectro svg.orbitals').count(): problems.append(f'lesson 4 {lv} spectroscope {el}: no orbital diagram')
+            unfilled4(f'{lv} spectroscope {el}', '#tab-spectro')
+        pg.locator('#tab-spectro [data-act=el][data-key=h]').click()
+        pg.locator('#tab-spectro .chip[data-id=n3]').click(); pg.locator('#tab-spectro .chip[data-id=n2]').click(); pg.wait_for_timeout(150)
+        if '656 nm' not in pg.inner_text('#tab-spectro .sp-readout'): problems.append(f'lesson 4 {lv} spectroscope: hydrogen n = 3 to 2 did not give 656 nm')
+        if lv == 'general' and 'kJ/mol' not in pg.inner_text('#tab-spectro .sp-readout'): problems.append('lesson 4 general spectroscope: no energy per mole')
+        pg.locator('#tab-spectro [data-act=el][data-key=na]').click()
+        pg.locator('#tab-spectro .chip[data-id="4s"]').click(); pg.locator('#tab-spectro .chip[data-id="3s"]').click(); pg.wait_for_timeout(150)
+        if 'No strong line' not in pg.inner_text('#tab-spectro .sp-readout'): problems.append(f'lesson 4 {lv} spectroscope: a drop from 4s straight to 3s was not refused')
+        pg.locator('#tab-spectro [data-act=mode][data-mode=absorption]').click(); pg.wait_for_timeout(100)
+        unfilled4(f'{lv} spectroscope after moves', '#tab-spectro')
+        pg.locator('#panel').screenshot(path=str(out / f'L4-3-spectro-{lv}.png'))
+    # the procedure: each of the six steps, done in turn, turns its number green
+    go4('?tier=low&world=sun')
+    pg.locator('#tab-data .card', has_text="Helium's yellow line").locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
+    pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(200)
+    pg.locator('#tab-spectro [data-act=el][data-key=na]').click()
+    pg.locator('#tab-spectro .chip[data-id="3p"]').click(); pg.locator('#tab-spectro .chip[data-id="3s"]').click()
+    for n in range(2):
+        unknown = pg.evaluate('window.__ssc.spectro.state.unknown')
+        pg.locator(f'#tab-spectro [data-act=guess][data-key={unknown}]').click(); pg.wait_for_timeout(100)
+        if '✓' not in pg.inner_text('#tab-spectro'): problems.append('lesson 4 match the fingerprint: a right answer was not marked right')
+        pg.locator('#tab-spectro [data-act=next]').click(); pg.wait_for_timeout(100)
+    pg.get_by_role('tab', name='Data').click()
+    # the three close-ups: each opens from its button, lists its evidence, and its control changes the readout
+    for w, n_ev, ctl in (('io', 5, 'sun'), ('europa', 5, 'salt'), ('jupiter', 4, 'uv')):
+        pg.evaluate(f"window.__ssc.enterWorld('{w}')"); pg.wait_for_timeout(1500)
+        hs = pg.locator('.hotspot:visible')
+        if not hs.count(): problems.append(f'lesson 4 {w}: no close-up button'); continue
+        hs.first.evaluate('b => b.click()'); pg.wait_for_selector('#dlg-zoom[open]', timeout=8000); pg.wait_for_timeout(800)
+        unfilled4(f'{w} close-up', '#dlg-zoom')
+        if pg.locator('#dlg-zoom .katex-error').count(): problems.append(f'lesson 4 {w} close-up: a formula did not render')
+        if pg.locator('#dlg-zoom .ev-tag').count() != n_ev: problems.append(f'lesson 4 {w} close-up: evidence list incomplete')
+        before = pg.inner_text('#zoom-readout')
+        if ctl == 'sun': pg.locator('#zoom-sun').fill('30'); pg.locator('#zoom-sun').dispatch_event('input')
+        elif ctl == 'salt': pg.locator('#zoom-body [data-salt=false]').click()
+        else: pg.locator('#zoom-body [data-uv=false]').click()
+        pg.wait_for_timeout(600)
+        after = pg.inner_text('#zoom-readout')
+        if after == before: problems.append(f'lesson 4 {w} close-up: the control did not change the readout')
+        if ctl == 'salt' and not after.startswith('Without salt: 100 %'): problems.append('lesson 4 salt close-up: without salt, not all blue light came back')
+        pg.locator('#dlg-zoom').screenshot(path=str(out / f'L4-4-zoom-{w}.png'))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
+        if pg.locator('#dlg-zoom[open]').count(): problems.append(f'lesson 4 {w} close-up: Escape did not close it')
+    pg.locator('#tab-data .card', has_text='Seen from space only').locator('button.src').click(); pg.wait_for_timeout(200); pg.keyboard.press('Escape')
+    pg.locator('#view-controls [data-view=aurora]').click(); pg.wait_for_timeout(800)
+    if 'hidden' not in pg.evaluate("document.getElementById('describe').textContent"): problems.append('lesson 4 jupiter: the Text view does not say the aurora is hidden')
+    pg.evaluate("window.__ssc.enterWorld('titan')"); pg.wait_for_timeout(1200)
+    pg.get_by_role('button', name='Haze').click(); pg.wait_for_timeout(1500)
+    pg.screenshot(path=str(out / 'L4-4-titan-nohaze.png'))
+    pg.get_by_role('tab', name='Procedure').click(); pg.wait_for_timeout(300)
+    if pg.locator('#tab-procedure .step.done').count() != 6: problems.append(f'lesson 4: {pg.locator("#tab-procedure .step.done").count()} of 6 steps marked done after doing all six')
+    unfilled4('procedure', '#tab-procedure')
+    pg.locator('#tab-procedure').screenshot(path=str(out / 'L4-5-procedure.png'))
+    go4('?review=1&tier=low&world=sun')
+    pg.get_by_role('button', name='About', exact=True).click()
+    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 4 review mode shows the author name')
+    unfilled4('about', '#about-body')
+    pg.keyboard.press('Escape')
+    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+        pg.set_viewport_size({'width': vw, 'height': vh})
+        for w in ('sun', 'io', 'europa', 'jupiter', 'titan'):
+            go4(f'?tier=low&world={w}', 1200)
+            for msg in pg.evaluate(LAYOUT): problems.append(f'lesson 4 {size} {w}: {msg}')
+            pg.screenshot(path=str(out / f'L4-6-{size}-{w}.png'))
+        pg.get_by_role('tab', name='Spectroscope').click(); pg.wait_for_timeout(300)
+        if pg.evaluate("document.getElementById('tab-spectro').scrollWidth > document.getElementById('tab-spectro').clientWidth + 1"): problems.append(f'lesson 4 {size}: the spectroscope is wider than the panel')
+    # the lesson 4 pre-lab, at both levels and widths: text filled, formulas drawn, the checker and every question answer back
+    pre4 = base4.rsplit('/', 1)[0] + '/prelab/index.html'
+    for lv, nq in (('', 4), ('?level=general', 6)):
+        for vw in (1100, 390):
+            pg.set_viewport_size({'width': vw, 'height': 900})
+            pg.goto(pre4 + lv)
+            pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
+            txt = pg.inner_text('body')
+            if '{' in txt or '[[' in txt or re.search(r'\blight\.[a-z_]+\.', txt) or 'NaN' in txt: problems.append(f'lesson 4 pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
+            if pg.locator('.katex-error').count(): problems.append(f'lesson 4 pre-lab {lv or "intro"}: a formula did not render')
+            if pg.locator('.q').count() != nq: problems.append(f'lesson 4 pre-lab {lv or "intro"}: expected {nq} questions')
+            for q in pg.locator('.q').all():
+                q.locator('.options button[data-right=true]').click()
+            if pg.locator('.feedback b.right').count() != nq: problems.append(f'lesson 4 pre-lab {lv or "intro"}: not every right answer was marked right')
+            for el in ('h', 'he', 'li', 'na', 'k', 'ca'):
+                pg.locator(f'.jump[data-el={el}]').click()
+                ground = pg.inner_text('#readout')
+                pg.locator('#excite').click()
+                if pg.inner_text('#readout') == ground or not pg.locator('#orbitals .box.moved').count(): problems.append(f'lesson 4 pre-lab: lifting the outer electron of {el} did nothing')
+            if pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'): problems.append(f'lesson 4 pre-lab at {vw} px: the page scrolls sideways')
+            pg.screenshot(path=str(out / f'L4-7-prelab{lv.replace("?", "-").replace("=", "-")}-{vw}.png'), full_page=True)
     b.close()
+
 
 if server: server.terminate()
 print('\n'.join(problems) if problems else 'no console problems')

@@ -10,7 +10,7 @@ import { t } from './text.js';
 const W = 640, H = 360, ROCK = 285;          // canvas size and the top of the rock, in canvas pixels
 const VENT = W * 0.42;                       // where hot water comes out of the crack
 
-function setup(canvas) {
+export function setup(canvas) {
   const ctx = canvas.getContext('2d');
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = W * dpr; canvas.height = H * dpr;
@@ -18,7 +18,7 @@ function setup(canvas) {
   return ctx;
 }
 
-function labeller(ctx) {
+export function labeller(ctx) {
   return function label(text, x, y, color, align = 'left') {
     ctx.font = '600 15px "Barlow Semi Condensed", sans-serif';
     ctx.textAlign = align;
@@ -28,8 +28,8 @@ function labeller(ctx) {
   };
 }
 
-// play / pause / dispose around a step-and-draw pair, starting with the picture already filled in
-function animate(step, draw, reducedMotion, warm) {
+// play / pause / dispose around a step-and-draw pair (also used by lesson 2's droplet close-up), starting with the picture already filled in
+export function animate(step, draw, reducedMotion, warm) {
   let running = !reducedMotion, raf = 0;
   for (let i = 0; i < warm; i++) step();
   draw();
