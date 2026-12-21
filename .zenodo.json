@@ -1,0 +1,34 @@
+{
+  "title": "Ocean Worlds: four browser lessons on the chemistry of the solar system",
+  "upload_type": "software",
+  "description": "<p>Four free browser lessons that teach chemistry on other worlds with real mission data: Salty Oceans Under Ice (solutions; Enceladus and Europa), Acid Clouds and Alkaline Oceans (acids and bases; Venus, Mars, Earth, Enceladus), Rust, Peroxide and Hydrogen (oxidation and reduction; Mars, Europa, Io, Titan) and Fingerprints in the Light (light and atomic spectra; the Sun, Io, Europa, Jupiter, Titan). Each lesson has a pre-lab, a numbered procedure, sourced values with worked dimensional analysis, and close-ups at the scale of atoms. The release ZIP opens offline: unzip it and double-click index.html. The code and drafts of the text were developed with the help of generative AI tools; the author checked every scientific value against the cited sources.</p>",
+  "creators": [
+    {
+      "name": "Picione, John",
+      "affiliation": "Daytona State College",
+      "orcid": "0009-0007-9182-9664"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "astronomy education",
+    "chemistry education",
+    "ocean worlds",
+    "Enceladus",
+    "Europa",
+    "solutions",
+    "acids and bases",
+    "oxidation and reduction",
+    "atomic spectra",
+    "three.js",
+    "open educational resources"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://neogio73.github.io/solar-system-chemistry/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Code: MIT license. Text and data: CC BY 4.0 (LICENSE-CONTENT.md). Third-party images, fonts and libraries keep their own licenses (THIRD-PARTY-NOTICES.md)."
+}

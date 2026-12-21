@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this tool, please cite it as below."
-title: "Ocean Worlds: a browser tool for the chemistry of the solar system"
+title: "Ocean Worlds: four browser lessons on the chemistry of the solar system"
 type: software
-version: 0.1.0
+version: 1.0.0
+date-released: "2026-12-21"
 authors:
   - family-names: Picione
     given-names: John
@@ -16,5 +17,12 @@ keywords:
   - Europa
   - ocean worlds
   - solution chemistry
+  - acids and bases
+  - oxidation and reduction
+  - atomic spectra
+  - Venus
+  - Mars
+  - Io
+  - Titan
   - astronomy education
   - chemistry education
