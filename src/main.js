@@ -228,7 +228,7 @@ function listenCard() {
     const recs = await loadRecordings();
     const url = recs && recs[worldKey];
     if (!url) { st.textContent = t('view.listen_missing'); return; }
-    const toggleBtn = [...$('view-controls').querySelectorAll('button')].find((x) => x.textContent === t('view.sound'));
+    const toggleBtn = $('view-controls').querySelector('[data-view="sound"]');
     if (!view.sound) { view.sound = true; if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'true'); sound.setWorld(worldKey); sound.plume(view.plume); }
     sound.play(url, () => renderListen());
     renderListen();

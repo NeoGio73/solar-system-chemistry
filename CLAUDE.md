@@ -21,7 +21,8 @@ Read this at the start of every session, before changing any code.
    the 3D view; colour is never the only signal (salt-rich grains are diamonds, salt-poor grains are round);
    honour `prefers-reduced-motion`.
 9. **Graphics tiers** (Ultra, High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
-   in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository).
+   in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository); it measures higher
+   tiers with the Medium maps and downloads only the maps of the tier it settles on. Tier switches queue (`setTier`).
 10. **Before every commit:** `npm run build`, `python3 tools/check.py`, and `python3 test/browser.py`.
     Commit every built script (`home.js`, `salt/app.js`, the lessons' `.js` files and their pre-labs) with the change.
 11. **Git:** author name `NeoGio73`, email as in the owner's other repositories. Keep the co-author and
@@ -50,7 +51,10 @@ After any change, the browser test must show no three.js warnings at any tier.
 - `data/`: `worlds.json` (science), `strings.en.json` (text), `config.json` (title, author, links).
 - "About this value" boxes: `src/explain.js` (pictures drawn as SVG from the data, and the layout). Their words
   and formulas are in the `explain` section of `strings.en.json`; formulas are TeX with `[[path]]` for values,
-  made into HTML with KaTeX by `tools/build.mjs`. Worked results live in `worlds.json` (`worked`, status
+  made into HTML with KaTeX by `tools/build.mjs`, which gives each page only the formulas it shows (lessons: the
+  boxes; a pre-lab: its own section plus the `'explain.…'` keys its source quotes; the landing page: none, and only
+  the `home` and `about` strings). A box whose words use another value lists it in `ALSO` in `explain.js`, which
+  fills the placeholder and shows that value's source too. Worked results live in `worlds.json` (`worked`, status
   `calculated`, with a `formula` that `tools/check.py` recomputes); numbers chosen for examples live in
   `examples` (status `model`). Dimensional analysis is always written out in full, units cancelled with `\cancel`.
 - Sound: `src/sound.js`. Off at the start and never stored. Mood sound (drone, spray hiss, field hum) is made

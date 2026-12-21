@@ -86,7 +86,14 @@ export function createSodiumGlow(canvas, reducedMotion) {
     get running() { return anim.running; },
     get sunlight() { return sun; },
     get glow() { return recent.length; },
-    setSunlight(f) { sun = f; recent = []; if (reducedMotion) { recent = []; for (let i = 0; i < 300; i++) step(); } draw(); },
+    setSunlight(f) {
+      // dimmer light: drop the oldest glows in proportion, so the glow follows the slider at once without going dark
+      // on every tick of a drag; brighter light simply builds up more glow as it runs
+      if (f < sun && sun > 0) recent = recent.slice(recent.length - Math.round(recent.length * f / sun));
+      sun = f;
+      if (reducedMotion) { recent = []; for (let i = 0; i < 300; i++) step(); }
+      draw();
+    },
     play: anim.play, pause: anim.pause, dispose: anim.dispose,
   };
 }
@@ -102,7 +109,8 @@ export function createSaltIce(canvas, reducedMotion) {
   const rays = [];
   let salt = true, back = BANDS.map(() => 0), sent = BANDS.map(() => 0);
   function step() {
-    if (rnd() < 0.45) { const b = Math.floor(rnd() * BANDS.length), x = 30 + rnd() * (W * 0.62); rays.push({ x, y: -10, b, down: true, gone: 0 }); }
+    // rays start far enough left that, after going down and back up, they end before the bar chart's box
+    if (rnd() < 0.45) { const b = Math.floor(rnd() * BANDS.length), x = 30 + rnd() * (W * 0.7 - 170); rays.push({ x, y: -10, b, down: true, gone: 0 }); }
     for (const r of rays) {
       if (r.gone) { r.gone++; continue; }
       if (r.down) {

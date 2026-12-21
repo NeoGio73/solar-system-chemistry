@@ -4,14 +4,14 @@
 // elements from data/worlds.json; the formulas were made into HTML with KaTeX when the page was built.
 //   ?level=general   adds frequency, the Bohr model, quantum numbers and ionization energy (never stored)
 import FORMULAS from 'virtual:formulas';
-import { t, val, esc, numText } from './text.js';
+import { t, val, esc, numText, qsub, keepReview } from './text.js';
 import { $, section, para, quizHTML, wireQuiz, sourcesHTML } from './prelabkit.js';
 
 const params = new URLSearchParams(location.search);
 const level = params.get('level') === 'general' ? 'general' : 'intro';
 const gen = level === 'general';
 const P = (k, v) => t('light.prelab.' + k, v);
-const E = (k, v) => esc(P(k, v));
+const E = (k, v) => qsub(esc(P(k, v)));
 const F = (k) => FORMULAS['light.prelab.' + k] || '';
 const math = (k) => `<div class="math-block">${F(k)}</div>`;
 const num = (path, sig) => { const v = val(path); return `${numText(v, sig)}${v.unit ? ' ' + v.unit : ''}`; };
@@ -22,12 +22,12 @@ const sci = (x, n = 3) => numText({ value: x }, n);
 
 // ---- masthead
 document.title = P('title');
-const simHref = `../index.html${gen ? '?level=general' : ''}`;
+const simHref = keepReview(`../index.html${gen ? '?level=general' : ''}`);
 $('eyebrow').textContent = P('eyebrow');
 $('hook').textContent = P('hook');
 $('dek').textContent = P(gen ? 'dek_general' : 'dek');
 for (const id of ['open-top', 'open-bottom']) { $(id).textContent = P('open'); $(id).href = simHref; }
-$('level-note').innerHTML = `${E('level_note', { level: t('light.level.' + level) })} <a href="?${gen ? '' : 'level=general'}">${E(gen ? 'switch_intro' : 'switch_general')}</a>`;
+$('level-note').innerHTML = `${E('level_note', { level: t('light.level.' + level) })} <a href="${keepReview('?' + (gen ? '' : 'level=general'))}">${E(gen ? 'switch_intro' : 'switch_general')}</a>`;
 
 // ---- sections
 let n = 0;
@@ -74,7 +74,8 @@ out.push(sourcesHTML(['constants.planck', 'spectra.na', 'spectra.elements', 'sun
 $('sections').innerHTML = out.join('');
 
 // ---- the configuration checker: subshells filled in order, then the outer electron lifted to the next empty one
-const ORDER = ['1s', '2s', '2p', '3s', '3p', '4s', '3d', '4p'];
+// the order subshells fill in (aufbau), through 7p, so any element added to the data has a next subshell
+const ORDER = ['1s', '2s', '2p', '3s', '3p', '4s', '3d', '4p', '5s', '4d', '5p', '6s', '4f', '5d', '6p', '7s', '5f', '6d', '7p'];
 const CAP = { s: 2, p: 6, d: 10 };
 const parse = (cfg) => cfg.split(/\s+/).map((tok) => ({ sub: tok.slice(0, 2), n: unsup(tok.slice(2)) }));
 const text = (subs) => subs.filter((s) => s.n > 0).map((s) => `${s.sub}${sup(s.n)}`).join(' ');
@@ -82,6 +83,7 @@ let cur = null, excited = false;
 function excitedOf(subs) {
   // the outer electron moves to the lowest subshell above it that is empty
   const last = subs[subs.length - 1], next = ORDER[ORDER.indexOf(last.sub) + 1];
+  if (!next) return null;
   const outSubs = subs.map((s) => ({ ...s }));
   outSubs[outSubs.length - 1].n -= 1;
   outSubs.push({ sub: next, n: 1, moved: true });
@@ -105,11 +107,11 @@ function show(key) {
 }
 function draw() {
   const e = ELS.find((x) => x.key === cur), subs = parse(e.config), name = P('checker.el.' + cur);
-  if (!excited) {
+  const x = excited ? excitedOf(subs) : null;
+  if (!x) {
     $('orbitals').innerHTML = boxes(subs);
     $('readout').textContent = P('checker.ground', { name, config: text(subs) });
   } else {
-    const x = excitedOf(subs);
     $('orbitals').innerHTML = boxes(x.subs);
     $('readout').textContent = P('checker.excited', { name, config: text(x.subs), from: x.from, to: x.to });
   }

@@ -1,7 +1,7 @@
 {
   "name": "solar-system-chemistry",
-  "version": "0.1.0",
-  "description": "A browser tool for learning solution chemistry from the hidden oceans of Enceladus and Europa.",
+  "version": "1.0.0",
+  "description": "Ocean Worlds: four browser lessons on the chemistry of the solar system (solutions, acids and bases, oxidation and reduction, light and atomic spectra), built on real mission data.",
   "scripts": {
     "build": "node tools/build.mjs",
     "check": "python3 tools/check.py",
@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "katex": "^0.19.0"
+    "katex": "0.19.0"
   },
   "private": true,
   "type": "module"

@@ -124,7 +124,7 @@ def main():
     js = ('// Real spacecraft recordings (radio and plasma waves made audible), written by tools/sounds.py.\n'
           '// Credits in THIRD-PARTY-NOTICES.md. Generated file: do not edit.\n'
           'window.SSC_SOUNDS=' + json.dumps(out) + ';\n')
-    (ROOT / 'sounds' / 'sounds.js').write_text(js)
+    (ROOT / 'sounds' / 'sounds.js').write_text(js, encoding='utf-8')
     print('sounds/sounds.js', round(len(js) / 1024), 'KB')
 
 

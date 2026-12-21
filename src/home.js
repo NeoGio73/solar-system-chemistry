@@ -1,11 +1,11 @@
 // The landing page (index.html at the top of the site): a card for each lesson with its chemistry, worlds and
 // levels, links to the lesson and its pre-lab, then notes for teachers and about the tool. Words come from
 // data/strings.en.json (home), the author's name from data/config.json (hidden with ?review=1).
-// Lesson 1 used to live at the top of the site: an old link to it (with ?world=, ?tier= or ?review=) is sent on
-// to salt/, where it lives now.
-import { t, esc, reviewMode, CONFIG } from './text.js';
+// Lesson 1 used to live at the top of the site: an old link to it (with ?world=, ?tier= or ?sound=) is sent on
+// to salt/, where it lives now. ?review=1 alone stays here, and every lesson link keeps it.
+import { t, esc, reviewMode, keepReview, CONFIG } from './text.js';
 
-const OLD = ['world', 'tier', 'review', 'sound'];
+const OLD = ['world', 'tier', 'sound'];
 const q = new URLSearchParams(location.search);
 if (OLD.some((k) => q.has(k)) && !q.has('home')) location.replace('salt/index.html' + location.search);
 
@@ -25,7 +25,7 @@ $('home-sub').textContent = CONFIG.subtitle;
 $('home-lead').textContent = H('lead');
 $('lessons-head').textContent = H('lessons_head');
 $('lessons').innerHTML = LESSONS.map((L, i) => `<article class="lesson-card" aria-labelledby="lt-${L.k}">
-  <a href="${L.dir}/index.html" tabindex="-1" aria-hidden="true"><img src="${L.pic}" alt="" loading="lazy"></a>
+  <a href="${keepReview(L.dir + '/index.html')}" tabindex="-1" aria-hidden="true"><img src="${L.pic}" alt="" loading="lazy"></a>
   <div class="body">
     <div class="eyebrow accent">${esc(H('lesson', { n: i + 1 }))}</div>
     <h3 id="lt-${L.k}">${esc(H(L.k + '.title'))}</h3>
@@ -35,8 +35,8 @@ $('lessons').innerHTML = LESSONS.map((L, i) => `<article class="lesson-card" ari
       <dt>${esc(H('levels'))}</dt><dd>${esc(H(L.k + '.levels'))}</dd>
     </dl>
     <div class="actions">
-      <a class="btn primary" href="${L.dir}/index.html">${esc(H('open'))}<span class="sr-only"> · ${esc(H(L.k + '.title'))}</span></a>
-      <a class="btn" href="${L.dir}/prelab/index.html">${esc(H('prelab'))}<span class="sr-only"> · ${esc(H(L.k + '.title'))}</span></a>
+      <a class="btn primary" href="${keepReview(L.dir + '/index.html')}">${esc(H('open'))}<span class="sr-only"> · ${esc(H(L.k + '.title'))}</span></a>
+      <a class="btn" href="${keepReview(L.dir + '/prelab/index.html')}">${esc(H('prelab'))}<span class="sr-only"> · ${esc(H(L.k + '.title'))}</span></a>
     </div>
   </div>
 </article>`).join('');

@@ -58,7 +58,7 @@ def main():
         js = ('// Surface maps for lesson 3, ' + tier + ' graphics tier, written by tools/maps_redox.py from NASA and USGS\n'
               '// images (credits in THIRD-PARTY-NOTICES.md). Generated file: do not edit.\n'
               'window.SSC_MAPS_REDOX=window.SSC_MAPS_REDOX||{};window.SSC_MAPS_REDOX[' + json.dumps(tier) + ']=' + json.dumps(maps) + ';\n')
-        (OUT / f'redox-{tier}.js').write_text(js)
+        (OUT / f'redox-{tier}.js').write_text(js, encoding='utf-8')
         print(f'maps/redox-{tier}.js', round(len(js) / 1e6, 2), 'MB')
 
 

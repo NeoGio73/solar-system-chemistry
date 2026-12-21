@@ -85,7 +85,8 @@ export function createPost(renderer, scene, camera) {
   return {
     build(tier) {
       T = tier;
-      if (composer) { composer.dispose(); composer = null; bloom = null; }
+      // the composer frees only its own buffers: each pass (the bloom above all) frees its own
+      if (composer) { composer.passes.forEach((p) => p.dispose && p.dispose()); composer.dispose(); composer = null; bloom = null; }
       if (!T.bloom) return;
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));

@@ -96,7 +96,7 @@ export function createEuropa({ T, sun, planes, period, maps }) {
 
   // magnetic field lines, traced every frame
   const NL = T.lines, STEPS = T.steps, H = 0.05;
-  // seed points in a band through the moon's centre, spread across and in depth; lines are traced both ways
+  // seed points in a band through the moon's center, spread across and in depth; lines are traced both ways
   const seeds = [];
   for (let i = 0; i < NL; i++) {
     const x = -2.5 + 5.0 * (i + 0.5) / NL, z = ((i % 3) - 1) * 0.55;

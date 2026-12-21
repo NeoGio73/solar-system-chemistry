@@ -25,7 +25,8 @@
     "world": "World",
     "graphics": "Graphics",
     "about": "About",
-    "menu": "Start screen"
+    "menu": "Start screen",
+    "home": "All lessons"
   },
   "worlds": {
     "enceladus": {
@@ -94,7 +95,7 @@
     "show_source": "About this value"
   },
   "enceladus": {
-    "intro": "Cassini flew through the spray from Enceladus's south pole and through Saturn's E ring, which the spray feeds. Its dust analyser broke ice grains apart and measured what was in them.",
+    "intro": "Cassini flew through the spray from Enceladus's south pole and through Saturn's E ring, which the spray feeds. Its dust analyzer broke ice grains apart and measured what was in them.",
     "cards": {
       "salt": "Salt in salt-rich grains",
       "salts": "Salts found",
@@ -214,7 +215,7 @@
     "example_note": "Worked example; the numbers chosen for it are listed in the data file as settings, not measurements.",
     "enceladus": {
       "salt_rich_grain_salt": {
-        "why": "Percent by mass is the grams of solute in every 100 grams of the mixture. Cassini's dust analyser found sodium salts at this level in the salt-rich grains. The scientists concluded that grains this salty must have frozen from liquid salt water: an ocean under the ice.",
+        "why": "Percent by mass is the grams of solute in every 100 grams of the mixture. Cassini's dust analyzer found sodium salts at this level in the salt-rich grains. The scientists concluded that grains this salty must have frozen from liquid salt water: an ocean under the ice.",
         "alt": "A bar standing for the melted grain: a thin slice is the salt, the rest is water.",
         "assume": "All the salt is treated as sodium chloride, the main salt found, at a round value inside the measured range.",
         "s1": "Melt some salt-rich grains. Percent by mass gives the grams of salt:",
@@ -282,7 +283,7 @@
       },
       "seafloor": {
         "why": "This is where the ocean touches rock, and it is the most active chemistry inside Enceladus that we know of. Cassini caught tiny grains of silica, the stuff of sand and quartz, that came from the ocean, and hydrogen gas in the spray. Laboratory experiments show that grains like these form when water hotter than {t} has reacted with rock and then cools. On Earth, places like this, hydrothermal vents, are home to whole communities of living things.",
-        "ev_m1": "Silica grains {r_low} to {r_high} in radius came from Enceladus's ocean (Cassini's dust analyser).",
+        "ev_m1": "Silica grains {r_low} to {r_high} in radius came from Enceladus's ocean (Cassini's dust analyzer).",
         "ev_m2": "Hydrogen gas is in the spray (Cassini's mass spectrometer, October 2015 flyby).",
         "ev_i1": "Water hotter than {t} reacted with rock to make the grains: the conditions that make them in laboratory experiments.",
         "ev_i2": "The hydrogen comes from hot rock reacting with water; the team found no other plausible source.",
@@ -298,13 +299,13 @@
         "f4": "[[worked.silica_mass]]\\ \\cancel{\\text{g}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{[[chemistry.molar_mass_sio2]]\\ \\cancel{\\text{g}}}\\times\\dfrac{[[constants.avogadro|4]]\\ \\text{SiO}_2\\ \\text{units}}{1\\ \\cancel{\\text{mol}}}=[[worked.silica_units]]\\ \\text{SiO}_2\\ \\text{units}",
         "s5": "Only a few thousand formula units: a nanoparticle, far too small to see with a light microscope.",
         "s6": "Where the hydrogen comes from: iron in the rock gives up electrons (it is oxidized), and hydrogen from water takes them (it is reduced) and leaves as H₂ gas. On Earth this happens where seawater meets hot, iron-rich rock.",
-        "p1": "How did grains from the seafloor reach Cassini? They rose through the ocean, were frozen into ice grains in the spray, and were thrown out into Saturn's E ring. There they were freed from the ice and caught by Cassini's dust analyser.",
+        "p1": "How did grains from the seafloor reach Cassini? They rose through the ocean, were frozen into ice grains in the spray, and were thrown out into Saturn's E ring. There they were freed from the ice and caught by Cassini's dust analyzer.",
         "assume": "The worked grain uses a round radius inside the measured range, and the density of amorphous silica.",
         "further_note": "for older students"
       },
       "spray_source": {
         "why": "This is where Enceladus's ocean meets space. Inside the cracks at the south pole, salty water lies open to almost no air pressure, so it evaporates fast and throws up droplets. Nearly everything in the spray, and in Saturn's E ring, starts here. It is the reason Cassini could sample an ocean it could not reach.",
-        "ev_m1": "Salt-rich grains hold {salt} of sodium salts (Cassini's dust analyser).",
+        "ev_m1": "Salt-rich grains hold {salt} of sodium salts (Cassini's dust analyzer).",
         "ev_m2": "Near the vents, salt-rich grains carry {vent}; far out in the E ring, salt-poor grains make up {ering}.",
         "ev_m3": "Salt-rich grains are typically {size} in size.",
         "ev_i1": "Salty liquid water with a large evaporating surface lies in the cracks: models without liquid water cannot explain the salt.",
@@ -318,7 +319,7 @@
         "f2": "\\begin{gathered}[[examples.spray_grain_radius]]\\ \\cancel{\\mu\\text{m}}\\times\\dfrac{10^{-4}\\ \\text{cm}}{1\\ \\cancel{\\mu\\text{m}}}=[[worked.spray_r_cm]]\\ \\text{cm}\\\\[6pt]V=\\tfrac{4}{3}\\pi r^{3}=\\tfrac{4}{3}\\pi([[worked.spray_r_cm]]\\ \\text{cm})^{3}=[[worked.spray_volume]]\\ \\text{cm}^3\\\\[6pt][[worked.spray_volume]]\\ \\cancel{\\text{cm}^3}\\times\\dfrac{[[chemistry.density_ice]]\\ \\text{g}}{1\\ \\cancel{\\text{cm}^3}}=[[worked.spray_mass]]\\ \\text{g}\\end{gathered}",
         "s3": "Grams of grain to grams of salt, to moles, to ions (each NaCl gives one Na⁺):",
         "f3": "\\begin{gathered}[[worked.spray_mass]]\\ \\cancel{\\text{g grain}}\\times\\dfrac{[[examples.salt_percent]]\\ \\text{g NaCl}}{100\\ \\cancel{\\text{g grain}}}=[[worked.spray_nacl_g]]\\ \\text{g NaCl}\\\\[6pt][[worked.spray_nacl_g]]\\ \\cancel{\\text{g}}\\times\\dfrac{1\\ \\cancel{\\text{mol}}}{[[chemistry.molar_mass_nacl]]\\ \\cancel{\\text{g}}}\\times\\dfrac{[[constants.avogadro|4]]\\ \\text{Na}^+\\ \\text{ions}}{1\\ \\cancel{\\text{mol}}}=[[worked.spray_na_ions]]\\ \\text{Na}^+\\ \\text{ions}\\end{gathered}",
-        "s4": "Tens of millions of sodium ions, each with a chloride ion, in a grain far thinner than a hair: enough for Cassini's dust analyser to see the salt when the grain hit it.",
+        "s4": "Tens of millions of sodium ions, each with a chloride ion, in a grain far thinner than a hair: enough for Cassini's dust analyzer to see the salt when the grain hit it.",
         "p1": "Why does the water evaporate so fast? A liquid boils when its vapor pressure matches the pressure above it. Above the water in the crack there is almost no pressure, so the water boils even though it is near its freezing point. Dissolved salt lowers the vapor pressure a little: a colligative property, like the lowering of the freezing point.",
         "further_note": "more chemistry, for older students",
         "assume": "The worked grain uses a round size inside the measured range and the example salt content, treats the grain's density as that of ice, and counts all the salt as NaCl."
@@ -585,7 +586,7 @@
       "to_scale": "To scale",
       "rock": "rock",
       "air_clouds": "air and clouds",
-      "centre": "center",
+      "center": "center",
       "cloud_tops": "cloud tops",
       "drop75": "weakest droplet, {p}",
       "drop98": "strongest droplet, {p}",
@@ -720,7 +721,6 @@
       "missing_c2h2": "acetylene not seen (2010)",
       "later_c2h2": "acetylene reported (2015)",
       "life": "life: one possible cause, not the likeliest",
-      "l4_lines_by": "{by}",
       "l4_h": "hydrogen",
       "l4_na": "sodium",
       "l4_fe": "iron",
@@ -730,7 +730,8 @@
       "l4_d_dark": "sodium D2 and D1 (dark)",
       "l4_he_bright": "helium (bright)",
       "l4_seen_sun": "seen in the Sun",
-      "l4_found_earth": "found on Earth",
+      "l4_found_earth": "line seen on Earth",
+      "l4_gas_collected": "gas collected",
       "l4_io": "Io",
       "l4_sodium_cloud": "sodium cloud",
       "l4_sun_in": "sunlight in",
@@ -800,7 +801,7 @@
       "spectrum": {
         "term": "spectrum",
         "match": "spectrum, spectra",
-        "define": "A measurement spread out over a range: light spread out by wavelength (as Hubble took it), or the pieces of a grain spread out by mass (as Cassini's dust analyser took it)."
+        "define": "A measurement spread out over a range: light spread out by wavelength (as Hubble took it), or the pieces of a grain spread out by mass (as Cassini's dust analyzer took it)."
       },
       "wavelength": {
         "term": "wavelength",
@@ -1599,8 +1600,8 @@
         "f1": "[[spectra.na_d2]]\\ \\text{nm}-[[sun.helium_line]]\\ \\text{nm}=[[worked.he_d2_gap]]\\ \\text{nm}"
       },
       "helium_earth": {
-        "why": "Helium is rare on Earth's surface and does not react, so it hid for years after its line was seen in the Sun.",
-        "alt": "A timeline: helium's line seen in the Sun, then helium found on Earth.",
+        "why": "Helium is rare on Earth's surface and does not react, so it hid for years after its line was seen in the Sun. Its line was first seen on Earth in volcanic lava; the gas itself was first collected in {isolated}, when William Ramsay heated the uranium mineral cleveite, which is why many textbooks give that year.",
+        "alt": "A timeline: helium's line seen in the Sun, then its line seen on Earth, then the gas collected.",
         "s1": "Years between the two discoveries:",
         "f1": "[[sun.helium_earth]]-[[sun.helium_sun_year]]=[[worked.helium_wait]]\\ \\text{years}"
       }
@@ -2106,7 +2107,7 @@
       "ready": "Ready? Open the simulation and work through the worksheet.",
       "q1": {
         "q": "Which of these was measured directly, not inferred?",
-        "why": "Cassini's dust analyser measured the grains it flew through. Europa's ocean is inferred from its magnetic field.",
+        "why": "Cassini's dust analyzer measured the grains it flew through. Europa's ocean is inferred from its magnetic field.",
         "a1": "The salt in Enceladus's spray grains",
         "a2": "Europa's ocean",
         "a3": "How deep Enceladus's ocean is",
@@ -2599,6 +2600,7 @@
       "energy_line": "Energy of one photon: E = hc/λ = ({h} J·s)({c} m/s) / ({lam} m) = {E} J",
       "mole_line": "Energy of a mole of these photons: ({E} J/photon)({NA} photons/mol) = {kj} kJ/mol",
       "off_strip": "This line lies beyond the strip, farther into the infrared.",
+      "off_strip_uv": "This line lies beyond the strip, farther into the ultraviolet.",
       "no_drop": "No strong line matches a fall from {from} straight to {to}: sodium's outer electron changes l by exactly 1 when it gives off light. Try another level.",
       "head_spectrum": "3 · The spectrum",
       "mode": "How the lines are shown",
@@ -2716,7 +2718,7 @@
       "sun_helium_line": "Helium's yellow line",
       "sun_helium_line_text": "Janssen recorded it at {nm}, close to sodium's D lines but not at them. It was bright, not dark: he saw it at the Sun's edge during an eclipse.",
       "sun_earth": "Helium found on Earth",
-      "sun_earth_text": "Not until {year}, when its line was seen in lava from Mount Vesuvius.",
+      "sun_earth_text": "Not until {year}, when its line was seen in lava from Mount Vesuvius. The gas itself was first collected in {isolated}, from a uranium mineral; many textbooks give that year.",
       "sun_bohr": "Hydrogen's red line from the Bohr model",
       "sun_bohr_text": "From n = 3 to n = 2: {nm} by the Bohr model; measured: {meas}.",
       "io_sodium": "Io's yellow glow",

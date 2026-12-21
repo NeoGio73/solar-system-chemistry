@@ -11,9 +11,11 @@ import json, re, subprocess, sys, pathlib, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 
-worlds = json.loads((ROOT / 'data/worlds.json').read_text())
-strings = json.loads((ROOT / 'data/strings.en.json').read_text())
-config = json.loads((ROOT / 'data/config.json').read_text())
+# every file is read and written as UTF-8 (the data holds ⁻, ₂, ½ …), whatever the computer's own default is
+read = lambda f: pathlib.Path(f).read_text(encoding='utf-8')
+worlds = json.loads(read(ROOT / 'data/worlds.json'))
+strings = json.loads(read(ROOT / 'data/strings.en.json'))
+config = json.loads(read(ROOT / 'data/config.json'))
 
 STATUSES = {'sourced', 'calculated', 'model'}
 def walk_values(node, path=''):
@@ -66,13 +68,23 @@ def walk_strings(node, path=''):
 for path, s in walk_strings(strings):
     if not isinstance(s, str) or not s.strip(): errors.append(f'strings {path}: empty')
 
+# every {placeholder} is filled somewhere in the code: its name appears there as a key (name: … or { name }) or is
+# set on an object (V.name = …)
+code = '\n'.join(read(f) for f in (ROOT / 'src').glob('*.js'))
+filled = {}
+for path, s in walk_strings(strings):
+    if not isinstance(s, str) or re.fullmatch(r'p?f\d+', path.split('.')[-1]): continue   # formulas are TeX
+    for name in re.findall(r'\{([a-z_][a-z0-9_]*)\}', s):
+        if name not in filled: filled[name] = re.search(r'\b' + name + r'\b\s*[:,}]|\.' + name + r'\s*=[^=]', code) is not None
+        if not filled[name]: errors.append(f'strings {path}: {{{name}}} is never filled in src/')
+
 author = config['author']
 for f in list((ROOT / 'src').glob('*.js')) + [ROOT / 'index.html', ROOT / 'salt/index.html', ROOT / 'acids/index.html', ROOT / 'acids/prelab/index.html', ROOT / 'salt/prelab/index.html', ROOT / 'redox/index.html', ROOT / 'redox/prelab/index.html', ROOT / 'light/index.html', ROOT / 'light/prelab/index.html', ROOT / 'data/strings.en.json', ROOT / 'data/worlds.json']:
-    if author.split()[-1] in f.read_text(): errors.append(f'{f.relative_to(ROOT)}: names the author (keep it in data/config.json only)')
+    if author.split()[-1].lower() in read(f).lower(): errors.append(f'{f.relative_to(ROOT)}: names the author (keep it in data/config.json only)')
 
-UNIT = re.compile(r"""['"`][^'"`\n]*\b\d+(\.\d+)?\s?(km|nm|mmol|mol|g/|kg|%|h\b|K\b|°C)""")
+UNIT = re.compile(r"""['"`][^'"`\n]*\b\d+(\.\d+)?\s?(km|nm|mmol|mol|g/|kg|%|h\b|K\b|°C|eV\b|kJ\b|J\b|mL\b|L\b|M\b|mM\b|Hz\b|Pa\b|atm\b|bar\b)""")
 for f in (ROOT / 'src').glob('*.js'):
-    for i, line in enumerate(f.read_text().splitlines(), 1):
+    for i, line in enumerate(read(f).splitlines(), 1):
         if UNIT.search(line) and not line.strip().startswith(('//', '/*', '*')):
             errors.append(f'{f.relative_to(ROOT)}:{i}: a number with a unit in code; move it to data/worlds.json')
 

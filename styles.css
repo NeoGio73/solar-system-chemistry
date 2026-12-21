@@ -32,6 +32,10 @@ a { color: var(--accent); }
 .small { font-size: 13.5px; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); }
 .eyebrow.accent { color: var(--accent); }
+/* the line above a lesson's title is a link back to the landing page */
+.home-link { display: inline-block; text-decoration: none; }
+.home-link::before { content: '\2190\00a0'; }
+.home-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 520px; }
@@ -60,7 +64,8 @@ a { color: var(--accent); }
 .world-title h2 { font-size: 26px; font-weight: 600; }
 #world-name:focus { outline: none; }
 .scale-tag { right: 14px; top: 14px; padding: 4px 10px; border: 1px dashed var(--line); border-radius: 4px; background: rgba(11, 14, 17, 0.72); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2); }
-.map-credit { right: 14px; top: 46px; max-width: 46%; text-align: right; font-size: 12px; color: var(--ink2); text-shadow: 0 1px 3px #000; }
+.map-credit { right: 14px; top: 46px; max-width: 46%; text-align: right; font-size: 12px; color: var(--ink2); text-shadow: 0 1px 3px #000; padding: 2px 6px; border-radius: 3px; background: rgba(11, 14, 17, 0.72); }
+.map-credit:empty { display: none; }
 .view-controls { left: 12px; bottom: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
 .view-controls .sep { width: 1px; background: var(--hair); margin: 0 4px; }
 .view-controls .grp { display: inline-flex; gap: 4px; align-items: center; }
@@ -151,6 +156,9 @@ dialog form { margin-top: 16px; }
   .start { background: rgba(11, 14, 17, 0.82); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* a narrow phone: the long map credit wraps to several lines, so it moves to the view's bottom corner, clear of the
+   close-up buttons near the top */
+@media (max-width: 480px) { .map-credit { top: auto; bottom: 8px; max-width: 72%; } }
 @media (max-width: 560px) {
   #source-body .katex { font-size: 0.84em; }
   #source-body .formula { padding: 6px; }

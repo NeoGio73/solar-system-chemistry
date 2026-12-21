@@ -92,7 +92,8 @@ export const sound = {
     if (!ctx) return;
     if (on && ctx.state === 'suspended') ctx.resume();
     master.gain.setTargetAtTime(on ? 0.7 : 0, ctx.currentTime, 0.4);
-    if (!on && clip) { clip.pause(); clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.3); }
+    // a recording stopped this way still tells its Listen button it has ended
+    if (!on && clip) { const a = clip; a.pause(); clip = null; mood.gain.setTargetAtTime(1, ctx.currentTime, 0.3); a.dispatchEvent(new Event('ended')); }
   },
   setWorld(k) { world = k; tune(); },
   /** Moves the listener to the camera: position, the way it looks, and its up direction (arrays of 3). */
@@ -130,7 +131,8 @@ export const sound = {
    */
   play(url, onEnd) {
     if (!on) this.set(true);
-    if (clip) { clip.pause(); clip = null; }
+    // the recording it replaces ends first, so that one's Listen button goes back to Listen
+    if (clip) { const old = clip; old.pause(); clip = null; old.dispatchEvent(new Event('ended')); }
     const a = new Audio(url);
     clip = a;
     mood.gain.setTargetAtTime(0.2, ctx.currentTime, 0.3);

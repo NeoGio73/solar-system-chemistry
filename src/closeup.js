@@ -2,7 +2,7 @@
 // scale). createSeafloor is Enceladus's seafloor; createIceOcean, at the end, is Europa's ice–ocean boundary.
 // Enceladus's seafloor: hot water rising from a crack in the rock carries dissolved
 // silica up into colder ocean water, where it comes out as tiny solid grains; pairs of hydrogen molecules rise
-// from the rock where water reacts with iron in it. Shapes carry meaning as well as colour: dissolved silica
+// from the rock where water reacts with iron in it. Shapes carry meaning as well as color: dissolved silica
 // is a small dot, a silica grain a larger ringed circle, H₂ a pair of joined circles.
 // The motions are a picture of the processes, not a simulation with measured rates.
 import { t } from './text.js';
@@ -30,14 +30,23 @@ export function labeller(ctx) {
 
 // play / pause / dispose around a step-and-draw pair (also used by lesson 2's droplet close-up), starting with the picture already filled in
 export function animate(step, draw, reducedMotion, warm) {
-  let running = !reducedMotion, raf = 0;
+  // step() is one sixtieth of a second of the drawing, so a 120 Hz or 144 Hz screen runs it at the same speed as a
+  // 60 Hz one: each frame takes as many steps as the time since the last frame holds (at most 4, after a stall)
+  const TICK = 1000 / 60;
+  let running = !reducedMotion, raf = 0, last = 0, acc = 0;
   for (let i = 0; i < warm; i++) step();
   draw();
-  function loop() { step(); draw(); if (running) raf = requestAnimationFrame(loop); }
+  function loop(now) {
+    if (last) acc = Math.min(acc + now - last, 4 * TICK); else acc = TICK;
+    last = now;
+    while (acc >= TICK) { step(); acc -= TICK; }
+    draw();
+    if (running) raf = requestAnimationFrame(loop);
+  }
   if (running) raf = requestAnimationFrame(loop);
   return {
     get running() { return running; },
-    play() { if (!running) { running = true; raf = requestAnimationFrame(loop); } },
+    play() { if (!running) { running = true; last = 0; raf = requestAnimationFrame(loop); } },
     pause() { running = false; cancelAnimationFrame(raf); },
     dispose() { running = false; cancelAnimationFrame(raf); },
   };

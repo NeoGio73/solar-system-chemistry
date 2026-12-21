@@ -3,7 +3,7 @@
 // H₃O⁺·HSO₄⁻·H₂O (a diamond with a minus, a triangle with a plus and a small circle, joined) and any free water
 // (small circles). How many of each comes from the droplet's mole ratio of water to acid in worlds.json, through
 // vars: the most ion pairs the water allows (two water molecules per pair). Shapes and the marks on them carry the
-// meaning as well as colour. The jiggling is a picture of molecules moving, not a simulation.
+// meaning as well as color. The jiggling is a picture of molecules moving, not a simulation.
 import { t } from './text.js';
 import { setup, labeller, animate } from './closeup.js';
 
@@ -58,7 +58,7 @@ export function createDroplet(canvas, vars, reducedMotion) {
         water(ctx, x + 9, y + 12);
       } else diamond(ctx, x, y, 9, false);       // whole H₂SO₄
     });
-    for (let i = 0; i < m.water; i++) {
+    for (let i = 0; i < Math.min(m.water, free.length); i++) {
       const p = free[i]; water(ctx, p.x + Math.sin(time * p.f + p.a) * 9, p.y + Math.cos(time * p.f + p.a) * 7);
     }
     label(t('acids.zoom.lbl_surface'), 16, 30, '#e8c64a');

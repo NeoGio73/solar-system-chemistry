@@ -11,12 +11,14 @@ build that is out of date.
 import json, pathlib, subprocess, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = json.loads((ROOT / 'data/config.json').read_text())['version']
+VERSION = json.loads((ROOT / 'data/config.json').read_text(encoding='utf-8'))['version']
 NAME = f'ocean-worlds-{VERSION}'
 KEEP = ['index.html', 'home.js', 'home.css', 'styles.css', 'README.md', 'CITATION.cff', 'LICENSE', 'LICENSE-CONTENT.md',
         'THIRD-PARTY-NOTICES.md', 'katex', 'assets', 'maps', 'sounds', 'licenses', 'data', 'prelab',
         'salt', 'acids', 'redox', 'light']
-PICTURES = ['images/home-salt.jpg', 'images/home-acids.jpg', 'images/home-redox.jpg', 'images/home-light.jpg']
+# the landing page's four pictures, and the four the README shows
+PICTURES = ['images/home-salt.jpg', 'images/home-acids.jpg', 'images/home-redox.jpg', 'images/home-light.jpg',
+            'images/enceladus-spray.jpg', 'images/enceladus-cutaway.jpg', 'images/seafloor-closeup.jpg', 'images/europa-field.jpg']
 
 # the built scripts must match the sources (tools/check.py rebuilds and compares)
 if subprocess.run([sys.executable, str(ROOT / 'tools/check.py')], cwd=ROOT).returncode:

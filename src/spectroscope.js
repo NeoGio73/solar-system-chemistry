@@ -8,7 +8,7 @@
 //     its wavelength in nm, shown as emission (bright on black) or absorption (dark in a rainbow).
 // Below them, "match the fingerprint": an unknown set of lines to name.
 // Every number comes from data/worlds.json and every word from data/strings.en.json (light.spectro).
-import { t, val, esc } from './text.js';
+import { t, val, esc, qsub } from './text.js';
 
 const S = (k, v) => t('light.spectro.' + k, v);
 const C = { ink: '#ECE8DF', ink2: '#A7AFB6', line: '#5B6672', hair: '#2A323A', accent: '#8CC8E8', made: '#FFD27A' };
@@ -66,7 +66,8 @@ function parseConfig(cfg) {
   });
 }
 const BOXES = { s: 1, p: 3, d: 5, f: 7 };
-const configText = (subs) => subs.map((s) => `${s.sub}${sup(s.n)}`).join(' ');
+// an empty subshell is left out, as textbooks write it: excited sodium is 1s² 2s² 2p⁶ 3p¹
+const configText = (subs) => subs.filter((s) => s.n > 0).map((s) => `${s.sub}${sup(s.n)}`).join(' ');
 
 /** The configuration with the outer electron moved to the subshell `to` (sodium's levels are subshells). */
 function excited(subs, to) {
@@ -106,7 +107,9 @@ function xOf(nm) {
   return STRIP.padL + Math.max(0, Math.min(1, f)) * W;
 }
 
+let stripN = 0;   // each strip gets its own pattern id, since two strips can share a page
 function stripSVG(lines, o = {}) {
+  const hid = `hatch-${++stripN}`;
   const { W } = STRIP, top = 18, h = 58, absorb = o.mode === 'absorption';
   const lo = val('examples.visible_low').value, hi = val('examples.visible_high').value;
   let b = '';
@@ -130,7 +133,7 @@ function stripSVG(lines, o = {}) {
     const strength = 0.45 + 0.55 * Math.sqrt((l.rel || maxRel) / maxRel);
     if (absorb) b += `<rect x="${x - 1.4}" y="${top}" width="2.8" height="${h}" fill="#000" opacity="${(0.55 + 0.45 * strength).toFixed(2)}"/>`;
     else if (col) b += `<rect x="${x - 1.4}" y="${top}" width="2.8" height="${h}" fill="${col}" opacity="${strength.toFixed(2)}"/>`;
-    else b += `<rect x="${x - 1.2}" y="${top}" width="2.4" height="${h}" fill="#fff" opacity="${(0.35 + 0.5 * strength).toFixed(2)}"/><rect x="${x - 1.2}" y="${top}" width="2.4" height="${h}" fill="url(#hatch)"/>`;
+    else b += `<rect x="${x - 1.2}" y="${top}" width="2.4" height="${h}" fill="#fff" opacity="${(0.35 + 0.5 * strength).toFixed(2)}"/><rect x="${x - 1.2}" y="${top}" width="2.4" height="${h}" fill="url(#${hid})"/>`;
     let r = 0; while (rows[r] != null && x - rows[r] < 38) r++; rows[r] = x;
     const ly = top + h + 32 + r * 14;
     b += `<line x1="${x}" y1="${top + h}" x2="${x}" y2="${ly - 9}" stroke="${C.line}" stroke-width="0.8"/>`
@@ -138,7 +141,7 @@ function stripSVG(lines, o = {}) {
   });
   // the line just made, marked by a triangle above it and its own label
   if (o.made) {
-    const x = xOf(Math.min(Math.max(o.made, STRIP.min), STRIP.max)), off = o.made > STRIP.max;
+    const x = xOf(Math.min(Math.max(o.made, STRIP.min), STRIP.max)), off = o.made > STRIP.max || o.made < STRIP.min;
     b += `<path d="M${x - 6} ${top - 16} L${x + 6} ${top - 16} L${x} ${top - 7} Z" fill="${C.made}" stroke="#000" stroke-width="0.6"/>`;
     if (!off) b += `<rect x="${x - 2}" y="${top}" width="4" height="${h}" fill="${absorb ? '#000' : rgb(o.made) || '#fff'}" stroke="${C.made}" stroke-width="1"/>`;
   }
@@ -146,7 +149,7 @@ function stripSVG(lines, o = {}) {
   b += `<text x="${W / 2}" y="${top + h + 32 + rowsH + 8}" fill="${C.ink2}" font-size="12" text-anchor="middle">${esc(S('axis_nm'))}</text>`;
   const H2 = top + h + 32 + rowsH + 14;
   return `<svg class="strip" viewBox="0 0 ${W} ${H2}" role="img" aria-label="${esc(o.alt || '')}" xmlns="http://www.w3.org/2000/svg">`
-    + `<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 L4 0" stroke="#000" stroke-width="1"/></pattern></defs>${b}</svg>`;
+    + `<defs><pattern id="${hid}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 L4 0" stroke="#000" stroke-width="1"/></pattern></defs>${b}</svg>`;
 }
 
 // ---------------------------------------------------------------- orbital diagram
@@ -274,6 +277,7 @@ export function createSpectroscope(el, o = {}) {
     s += `<p class="work">${esc(S('energy_line', { h: expo(H(), 4), c: expo(CC(), 4), lam: expo(nm * 1e-9, 3), E: expo(J, 3) }))}</p>`;
     if (gen) s += `<p class="work">${esc(S('mole_line', { E: expo(J, 3), NA: expo(NA(), 4), kj: sig(J * NA() / 1000, 3) }))}</p>`;
     if (nm > STRIP.max) s += `<p class="muted small">${esc(S('off_strip'))}</p>`;
+    else if (nm < STRIP.min) s += `<p class="muted small">${esc(S('off_strip_uv'))}</p>`;
     return s;
   }
 
@@ -293,7 +297,7 @@ export function createSpectroscope(el, o = {}) {
     h += `<p class="sp-config"><span class="muted small">${esc(S((st.key === 'na' && st.at !== '3s') || (st.key === 'h' && st.at !== 'n1') ? 'config_excited' : 'config_ground'))}</span><br><strong>${esc(cfgNow)}</strong></p>`;
     if (st.key !== 'h') h += `<div class="sp-orbitals">${orbitalSVG(subs, moved)}</div><p class="muted small">${esc(S('mover_key'))}</p>`;
     if (gen) {
-      h += `<p class="small">${esc(S('qn_head'))} ${esc(quantum())}</p>`;
+      h += `<p class="small">${esc(S('qn_head'))} ${qsub(esc(quantum()))}</p>`;
       const ie = e.ie, kj = ie * QE() * NA() / 1000;
       h += `<p class="small">${esc(S('ie_line', { name: S('el.' + st.key), ev: sig(ie, 4), kj: sig(kj, 4) }))}</p>`;
     }

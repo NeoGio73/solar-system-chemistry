@@ -1,4 +1,4 @@
-// Builds app.js (lesson 1) and acids/acids.js (lesson 2): each one classic script with three.js, the code and the data files inside it, so the tool opens
+// Builds the landing page, the four lessons and their pre-labs: each one classic script with three.js, the code and the data files inside it, so the tool opens
 // straight from a folder (index.html double-clicked) as well as from a web server. Run with: npm run build
 //
 // The formulas of the "About this value" boxes (data/strings.en.json, explain section; keys f1, f2 … and
@@ -31,36 +31,70 @@ function fill(tex, worlds, where) {
   });
 }
 
-const formulas = {
-  name: 'formulas',
-  setup(b) {
-    b.onResolve({ filter: /^virtual:formulas$/ }, (a) => ({ path: a.path, namespace: 'formulas' }));
-    b.onLoad({ filter: /.*/, namespace: 'formulas' }, () => {
-      const strings = read('data/strings.en.json'), worlds = read('data/worlds.json');
-      const out = {};
-      const walk = (node, path) => {
-        for (const [k, v] of Object.entries(node)) {
-          const p = `${path}.${k}`;
-          if (v && typeof v === 'object') walk(v, p);
-          else if (/^p?f\d+$/.test(k)) {
-            out[p] = katex.renderToString(fill(v, worlds, p), { throwOnError: true, displayMode: true, strict: 'ignore' });
-            // boxes whose working uses a number chosen for the example get a note saying so
-            if (/\[\[examples\./.test(v)) out[`${path}.uses_examples`] = true;
+// Each page gets only the formulas it shows: a lesson page the "About this value" boxes (explain); a pre-lab its own
+// section plus the few boxes it quotes (found in its source as 'explain.…' keys); the landing page none.
+function formulas(scope) {
+  return {
+    name: 'formulas',
+    setup(b) {
+      b.onResolve({ filter: /^virtual:formulas$/ }, (a) => ({ path: a.path, namespace: 'formulas' }));
+      b.onLoad({ filter: /.*/, namespace: 'formulas' }, () => {
+        const strings = read('data/strings.en.json'), worlds = read('data/worlds.json');
+        const out = {};
+        const keep = scope.explainKeys ? (p) => scope.explainKeys.some((k) => p === k || p.startsWith(k + '.')) : () => true;
+        const walk = (node, path) => {
+          for (const [k, v] of Object.entries(node)) {
+            const p = `${path}.${k}`;
+            if (v && typeof v === 'object') walk(v, p);
+            else if (/^p?f\d+$/.test(k) && (!path.startsWith('explain') || keep(p))) {
+              out[p] = katex.renderToString(fill(v, worlds, p), { throwOnError: true, displayMode: true, strict: 'ignore' });
+              // boxes whose working uses a number chosen for the example get a note saying so
+              if (/\[\[examples\./.test(v)) out[`${path}.uses_examples`] = true;
+            }
           }
-        }
-      };
-      walk(strings.explain, 'explain');
-      walk(strings.acids.prelab, 'acids.prelab');   // the lesson 2 pre-lab
-      walk(strings.prelab, 'prelab');               // the lesson 1 pre-lab
-      walk(strings.redox.prelab, 'redox.prelab');   // the lesson 3 pre-lab
-      walk(strings.light.prelab, 'light.prelab');   // the lesson 4 pre-lab
-      return { contents: JSON.stringify(out), loader: 'json', watchFiles: [`${ROOT}/data/strings.en.json`, `${ROOT}/data/worlds.json`] };
-    });
-  },
-};
+        };
+        const at = (path) => path.split('.').reduce((o, k) => o[k], strings);
+        for (const sec of scope.sections) walk(at(sec), sec);
+        return { contents: JSON.stringify(out), loader: 'json', watchFiles: [`${ROOT}/data/strings.en.json`, `${ROOT}/data/worlds.json`] };
+      });
+    },
+  };
+}
 
-// lesson 1 (app.js), lesson 2 (acids/acids.js), lesson 3 (redox/redox.js) and lesson 4 (light/light.js), each one classic script with the data inside
-for (const [entry, outfile] of [['src/main.js', 'salt/app.js'], ['src/home.js', 'home.js'], ['src/acids.js', 'acids/acids.js'], ['src/prelab.js', 'acids/prelab/prelab.js'], ['src/prelab-ocean.js', 'salt/prelab/prelab.js'], ['src/redox.js', 'redox/redox.js'], ['src/prelab-redox.js', 'redox/prelab/prelab.js'], ['src/light.js', 'light/light.js'], ['src/prelab-light.js', 'light/prelab/prelab.js']]) {
+// The landing page needs only its own words: it gets a slice of the strings file and none of the science data.
+function slicedData(keep) {
+  return {
+    name: 'sliced-data',
+    setup(b) {
+      b.onResolve({ filter: /data\/(strings\.en|worlds)\.json$/ }, (a) => ({ path: resolve(a.resolveDir, a.path), namespace: 'sliced' }));
+      b.onLoad({ filter: /.*/, namespace: 'sliced' }, (a) => {
+        const all = JSON.parse(readFileSync(a.path, 'utf8'));
+        const out = /worlds\.json$/.test(a.path) ? {} : Object.fromEntries(keep.map((k) => [k, all[k]]));
+        return { contents: JSON.stringify(out), loader: 'json', watchFiles: [a.path] };
+      });
+    },
+  };
+}
+
+// the 'explain.…' keys a pre-lab's source quotes
+const quoted = (entry) => [...new Set([...readFileSync(`${ROOT}/${entry}`, 'utf8').matchAll(/'(explain\.[a-z_0-9.]+?)\.p?f\d+'/g)].map((m) => m[1]))];
+
+// lesson 1 (salt/app.js), lesson 2 (acids/acids.js), lesson 3 (redox/redox.js), lesson 4 (light/light.js), their
+// pre-labs and the landing page (home.js), each one classic script with the data inside
+const LESSON = { sections: ['explain'] };
+const prelab = (entry, section) => ({ sections: [section, 'explain'], explainKeys: quoted(entry) });
+const PAGES = [
+  ['src/main.js', 'salt/app.js', LESSON],
+  ['src/home.js', 'home.js', null, ['home', 'about']],
+  ['src/acids.js', 'acids/acids.js', LESSON],
+  ['src/prelab.js', 'acids/prelab/prelab.js', prelab('src/prelab.js', 'acids.prelab')],
+  ['src/prelab-ocean.js', 'salt/prelab/prelab.js', prelab('src/prelab-ocean.js', 'prelab')],
+  ['src/redox.js', 'redox/redox.js', LESSON],
+  ['src/prelab-redox.js', 'redox/prelab/prelab.js', prelab('src/prelab-redox.js', 'redox.prelab')],
+  ['src/light.js', 'light/light.js', LESSON],
+  ['src/prelab-light.js', 'light/prelab/prelab.js', prelab('src/prelab-light.js', 'light.prelab')],
+];
+for (const [entry, outfile, scope, strings] of PAGES) {
   await esbuild.build({
     entryPoints: [`${ROOT}/${entry}`],
     bundle: true,
@@ -70,6 +104,6 @@ for (const [entry, outfile] of [['src/main.js', 'salt/app.js'], ['src/home.js', 
     outfile: `${ROOT}/${outfile}`,
     legalComments: 'eof',
     logLevel: 'info',
-    plugins: [formulas],
+    plugins: [formulas(scope || { sections: [] }), ...(strings ? [slicedData(strings)] : [])],
   });
 }

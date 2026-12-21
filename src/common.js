@@ -349,7 +349,8 @@ export function makeCaps(parts, sun) {
     group,
     setKind(i, kind) { mats[i].uniforms.uKind.value = kind; },
     update(t) { for (const m of mats) m.uniforms.uTime.value = t; },
-    dispose() { group.children.forEach((m) => m.geometry.dispose()); mats.forEach((m) => m.dispose()); },
+    // the two faces of a cut share one geometry: free each geometry once
+    dispose() { new Set(group.children.map((m) => m.geometry)).forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); },
   };
 }
 
@@ -368,12 +369,12 @@ export function createLabels(container, camera) {
       items.push({ el, pos, normal: opts.normal, when: opts.when });
     },
     clear() { for (const it of items) it.el.remove(); items.length = 0; },
-    // Place the labels each frame. A label sits above its point (a flat one is centred on it), then is kept
+    // Place the labels each frame. A label sits above its point (a flat one is centered on it), then is kept
     // inside the view, off the corner text and buttons given in `avoid` (rectangles in view pixels), and off
     // the labels already placed: it slides down (or up) past whatever it would cover. A label that had to move
     // loses its pointer line, since it no longer sits right on its point.
     update(show, w, h, avoid = []) {
-      const PAD = 4, GAP = 3, placed = [];
+      const PAD = 8, GAP = 5, placed = [];   // kept a little inside the view and apart from the corner text
       const vis = [];
       for (const it of items) {
         let on = show && (!it.when || it.when());

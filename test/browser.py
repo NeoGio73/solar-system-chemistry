@@ -3,12 +3,14 @@ warnings, and labels or buttons that are clipped or overlap at phone and tablet 
 Usage: python3 test/browser.py [file|http] [outdir]   (or: npm test)
 Needs Python Playwright and a Chrome or Chromium (see CHROME below); WebGL runs in software (SwiftShader), so
 frame rates are low here."""
-import sys, os, subprocess, time, pathlib, re
+import sys, os, subprocess, time, pathlib, re, json, tempfile
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 mode = sys.argv[1] if len(sys.argv) > 1 else 'file'
-out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/ssc-shots'); out.mkdir(parents=True, exist_ok=True)
+out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else pathlib.Path(tempfile.gettempdir()) / 'ssc-shots'); out.mkdir(parents=True, exist_ok=True)
+# the author's surname, read from the config, for the review-mode checks
+SURNAME = json.loads((ROOT / 'data' / 'config.json').read_text(encoding='utf-8'))['author'].split()[-1]
 
 server = None
 if mode == 'http':
@@ -122,7 +124,7 @@ with sync_playwright() as p:
             pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     go('?review=1&tier=low&world=europa', 1500)
     pg.get_by_role('button', name='About', exact=True).click()
-    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('review mode shows the author name')
+    if SURNAME in pg.locator('#about-body').inner_text(): problems.append('review mode shows the author name')
     pg.keyboard.press('Escape')
     # phone and tablet layouts: no 3D label or close-up button may stick out of the view or overlap another
     # label, button or the corner text, with the cutaway off and on, in both worlds
@@ -139,7 +141,7 @@ with sync_playwright() as p:
       }
       return out;
     }"""
-    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+    for (vw, vh, size) in [(375, 812, 'phone-small'), (390, 844, 'phone'), (769, 1024, 'tablet')]:
         pg.set_viewport_size({'width': vw, 'height': vh})
         for w in ['enceladus', 'europa']:
             go(f'?tier=low&world={w}', 1500)
@@ -231,10 +233,10 @@ with sync_playwright() as p:
     unfilled('organic venus', '#tab-data')
     go2('?review=1&tier=low&world=mars')
     pg.get_by_role('button', name='About', exact=True).click()
-    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 2 review mode shows the author name')
+    if SURNAME in pg.locator('#about-body').inner_text(): problems.append('lesson 2 review mode shows the author name')
     unfilled('about', '#about-body')
     pg.keyboard.press('Escape')
-    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+    for (vw, vh, size) in [(375, 812, 'phone-small'), (390, 844, 'phone'), (769, 1024, 'tablet')]:
         pg.set_viewport_size({'width': vw, 'height': vh})
         for w in ['venus', 'mars', 'earth', 'enceladus']:
             go2(f'?tier=low&world={w}', 1200)
@@ -251,6 +253,7 @@ with sync_playwright() as p:
         txt = pg.inner_text('body')
         if '{' in txt or '[[' in txt or 'acids.' in txt: problems.append(f'pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
         if pg.locator('.katex-error').count(): problems.append(f'pre-lab {lv or "intro"}: a formula did not render')
+        if pg.locator('.math-block:empty').count(): problems.append(f'pre-lab {lv or "intro"}: a formula is missing from the page')
         if pg.locator('.q').count() != nq: problems.append(f'pre-lab {lv or "intro"}: expected {nq} questions')
         for q in pg.locator('.q').all():
             q.locator('.options button[data-right=true]').click()
@@ -267,6 +270,7 @@ with sync_playwright() as p:
         txt = pg.inner_text('body')
         if '{' in txt or '[[' in txt or 'prelab.' in txt or 'explain.' in txt: problems.append('lesson 1 pre-lab: an unfilled placeholder or a missing text')
         if pg.locator('.katex-error').count(): problems.append('lesson 1 pre-lab: a formula did not render')
+        if pg.locator('.math-block:empty').count(): problems.append('lesson 1 pre-lab: a formula is missing from the page')
         if pg.locator('.math-block .katex').count() < 9: problems.append('lesson 1 pre-lab: a formula is missing')
         if pg.locator('.q').count() != 6: problems.append('lesson 1 pre-lab: expected 6 questions')
         for q in pg.locator('.q').all():
@@ -300,6 +304,12 @@ with sync_playwright() as p:
     pg.goto(top + '/index.html?world=europa&tier=low')
     pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
     if '/salt/index.html' not in pg.url or 'world=europa' not in pg.url: problems.append(f'an old lesson 1 address did not forward to salt/ with its options: {pg.url}')
+    pg.goto(top + '/index.html?review=1')
+    pg.wait_for_function('window.__home && window.__home.ready', timeout=20000)
+    if '/salt/' in pg.url: problems.append('the landing page with ?review=1 jumped to lesson 1')
+    if SURNAME in pg.inner_text('body'): problems.append('the landing page in review mode shows the author name')
+    hrefs = pg.eval_on_selector_all('.lesson-card a', 'as => as.map(a => a.getAttribute("href"))')
+    if not hrefs or not all('review=1' in h for h in hrefs): problems.append(f'landing page links drop ?review=1: {hrefs}')
     pg.goto(top + '/prelab/index.html')
     pg.wait_for_function('window.__prelab && window.__prelab.ready', timeout=20000)
     if '/salt/prelab/' not in pg.url: problems.append('the old lesson 1 pre-lab address did not forward to salt/prelab/')
@@ -399,10 +409,10 @@ with sync_playwright() as p:
     pg.locator('#tab-procedure').screenshot(path=str(out / 'L3-7-procedure.png'))
     go3('?review=1&tier=low&world=titan')
     pg.get_by_role('button', name='About', exact=True).click()
-    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 3 review mode shows the author name')
+    if SURNAME in pg.locator('#about-body').inner_text(): problems.append('lesson 3 review mode shows the author name')
     unfilled3('about', '#about-body')
     pg.keyboard.press('Escape')
-    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+    for (vw, vh, size) in [(375, 812, 'phone-small'), (390, 844, 'phone'), (769, 1024, 'tablet')]:
         pg.set_viewport_size({'width': vw, 'height': vh})
         for w in ('mars', 'europa', 'io', 'titan'):
             go3(f'?tier=low&world={w}', 1200)
@@ -420,6 +430,7 @@ with sync_playwright() as p:
             txt = pg.inner_text('body')
             if '{' in txt or '[[' in txt or 'redox.' in txt: problems.append(f'lesson 3 pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
             if pg.locator('.katex-error').count(): problems.append(f'lesson 3 pre-lab {lv or "intro"}: a formula did not render')
+            if pg.locator('.math-block:empty').count(): problems.append(f'lesson 3 pre-lab {lv or "intro"}: a formula is missing from the page')
             if pg.locator('.q').count() != nq: problems.append(f'lesson 3 pre-lab {lv or "intro"}: expected {nq} questions')
             for q in pg.locator('.q').all():
                 q.locator('.options button[data-right=true]').click()
@@ -436,6 +447,13 @@ with sync_playwright() as p:
         pg.wait_for_function('window.__ssc && window.__ssc.ready', timeout=60000)
         pg.wait_for_timeout(wait)
         if world and 'world=sun' not in q and not pg.evaluate('window.__ssc.realMaps'): problems.append(f'lesson 4 {q}: the NASA/USGS maps did not load')
+    # the start box is modal: Tab stays in it, never reaching the 3D view or the panel behind
+    go4('?tier=low', 800, world=False)
+    seen = []
+    for _ in range(30):
+        pg.keyboard.press('Tab'); seen.append(pg.evaluate('document.activeElement && document.activeElement.closest(".start") ? "start" : (document.activeElement && (document.activeElement.id || document.activeElement.tagName))'))
+    leaks = sorted({x for x in seen if x not in ('start', 'BODY')})
+    if leaks: problems.append(f'lesson 4 start screen: Tab reaches the page behind it ({leaks})')
     def unfilled4(where, sel):
         txt = pg.locator(sel).inner_text()
         if '{' in txt or '[[' in txt or re.search(r'\b(light|explain)\.[a-z_]+\.', txt) or 'NaN' in txt or 'undefined' in txt or 'object Object' in txt: problems.append(f'lesson 4 {where}: an unfilled placeholder, a missing text or NaN')
@@ -523,10 +541,10 @@ with sync_playwright() as p:
     pg.locator('#tab-procedure').screenshot(path=str(out / 'L4-5-procedure.png'))
     go4('?review=1&tier=low&world=sun')
     pg.get_by_role('button', name='About', exact=True).click()
-    if 'Picione' in pg.locator('#about-body').inner_text(): problems.append('lesson 4 review mode shows the author name')
+    if SURNAME in pg.locator('#about-body').inner_text(): problems.append('lesson 4 review mode shows the author name')
     unfilled4('about', '#about-body')
     pg.keyboard.press('Escape')
-    for (vw, vh, size) in [(390, 844, 'phone'), (769, 1024, 'tablet')]:
+    for (vw, vh, size) in [(375, 812, 'phone-small'), (390, 844, 'phone'), (769, 1024, 'tablet')]:
         pg.set_viewport_size({'width': vw, 'height': vh})
         for w in ('sun', 'io', 'europa', 'jupiter', 'titan'):
             go4(f'?tier=low&world={w}', 1200)
@@ -544,6 +562,7 @@ with sync_playwright() as p:
             txt = pg.inner_text('body')
             if '{' in txt or '[[' in txt or re.search(r'\blight\.[a-z_]+\.', txt) or 'NaN' in txt: problems.append(f'lesson 4 pre-lab {lv or "intro"}: an unfilled placeholder or a missing text')
             if pg.locator('.katex-error').count(): problems.append(f'lesson 4 pre-lab {lv or "intro"}: a formula did not render')
+            if pg.locator('.math-block:empty').count(): problems.append(f'lesson 4 pre-lab {lv or "intro"}: a formula is missing from the page')
             if pg.locator('.q').count() != nq: problems.append(f'lesson 4 pre-lab {lv or "intro"}: expected {nq} questions')
             for q in pg.locator('.q').all():
                 q.locator('.options button[data-right=true]').click()

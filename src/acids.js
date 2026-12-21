@@ -7,7 +7,7 @@
 //   ?level=organic                  the organic-chemistry level (default: intro); never stored
 //   ?review=1                       hide the author's name (copy for double-blind review)
 import { TIERS } from './engine.js';
-import { t, val, fmt, esc, numText, reviewMode, CONFIG } from './text.js';
+import { t, val, fmt, esc, numText, reviewMode, CONFIG, keepReview } from './text.js';
 import { loadMaps } from './common.js';
 import { createEnceladus } from './enceladus.js';
 import { createVenus, createMars, createEarth } from './planets.js';
@@ -44,7 +44,7 @@ $('scale-tag').title = t('view.not_to_scale_note');
 $('world-pick').setAttribute('aria-label', t('top.world'));
 $('view-controls').setAttribute('aria-label', t('view.controls'));
 
-function prelabHref() { return `prelab/index.html${level === 'organic' ? '?level=organic' : ''}`; }
+function prelabHref() { return keepReview(`prelab/index.html${level === 'organic' ? '?level=organic' : ''}`); }
 function setLevel(k) {
   level = k;
   const u = new URL(location.href);
@@ -193,7 +193,7 @@ function tabs() {
 }
 const card = (title, path, text, onSource) => shell.card(title, path, text, onSource);
 const minus = (s) => String(s).replace(/^-/, '−');   // a true minus sign
-const num = (path) => { const v = val(path); return `${numText(v)}${v.unit ? ' ' + v.unit : ''}`; };
+const num = (path) => { const v = val(path); return `${numText(v)}${v.unit ? ' ' + v.unit : ''}`.replace(/(^|\s)-(\d)/g, '$1−$2'); };
 const pct = (path, n = 2) => `${Number((val(path).value * 100).toPrecision(n))} %`;
 
 function renderData() {
@@ -272,7 +272,7 @@ function renderProcedure() {
   const box = $('tab-procedure');
   const keys = Object.keys(done);
   const vars = { link: t('panel.show_source'), year: val('earth.ocean_ph_preindustrial').date, button: A('true_scale.button') };
-  // the number itself turns green; a tick and the word "done" say the same without colour
+  // the number itself turns green; a tick and the word "done" say the same without color
   const items = keys.map((k, i) => `<li class="step${done[k] ? ' done' : ''}"><span class="n" aria-hidden="true">${i + 1}</span>`
     + `<span class="what">${esc(A('procedure.' + k, vars))}${done[k] ? ` <span class="sr-done">✓ ${esc(A('procedure.done'))}</span>` : ''}</span></li>`).join('');
   const all = keys.every((k) => done[k]);
@@ -317,8 +317,11 @@ const pctText = (path, sig) => `${numText(val(path), sig)} %`;
 function zoomVars() {
   const R2 = val('venus.droplet_r2');
   const mixOf = (k) => {
-    const pairs = Math.round(val(`worked.venus_${k}_pairs`).value / 100 * 24);
-    return { pairs, water: Math.max(0, Math.round(val(`worked.venus_${k}_ratio`).value * 24) - 2 * pairs) };
+    // waters for 24 acid molecules; each ion pair takes two of them (H₃O⁺ and one more), so the pairs are capped at
+    // half the waters and the picture keeps the data's ratio (upper clouds: 19 pairs + 1 free water = 39 : 24)
+    const waters = Math.round(val(`worked.venus_${k}_ratio`).value * 24);
+    const pairs = Math.min(Math.round(val(`worked.venus_${k}_pairs`).value / 100 * 24), Math.floor(waters / 2));
+    return { pairs, water: waters - 2 * pairs };
   };
   return {
     upper: pctText('venus.cloud_acid_upper'), base: pctText('venus.cloud_acid_base'),

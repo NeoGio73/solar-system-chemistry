@@ -26,13 +26,17 @@ export function createTitan({ T, maps }) {
   const map = real ? imageTexture(maps.titan) : canvasTexture(drawnSurface(T.tex));
   const ball = new THREE.Mesh(new THREE.SphereGeometry(1, T.seg, Math.round(T.seg / 2)), new THREE.MeshStandardMaterial({ map, roughness: 0.95 }));
   moon.add(ball);
-  // the haze: an orange shell, brighter at the rim, as Titan looks in visible light (drawn)
+  // the haze: an orange shell, brighter at the rim, as Titan looks in visible light (drawn); the two includes make Low
+  // (straight to the screen) match the tiers drawn through the composer
   const hazeMat = new THREE.ShaderMaterial({
     uniforms: { uOn: { value: 1 } },
     vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform float uOn; varying vec3 vN;
       void main(){ float rim = pow(1.0 - abs(vN.z), 1.6); float a = (0.72 + 0.28 * rim) * uOn;
-        gl_FragColor = vec4(mix(vec3(0.80, 0.55, 0.22), vec3(0.95, 0.75, 0.40), rim), a); }`,
+        gl_FragColor = vec4(mix(vec3(0.80, 0.55, 0.22), vec3(0.95, 0.75, 0.40), rim), a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
     transparent: true, depthWrite: false,
   });
   const haze = new THREE.Mesh(new THREE.SphereGeometry(1.08, T.seg, Math.round(T.seg / 2)), hazeMat);

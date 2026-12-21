@@ -1,7 +1,7 @@
 // The "About this value" box: a picture, why the value matters, a worked calculation with units cancelled,
 // and the physics where it helps. Words are in data/strings.en.json (explain section); every number comes
 // from data/worlds.json; the formulas were made into HTML with KaTeX when app.js was built.
-// Pictures are drawn as SVG from the data. Shapes carry meaning as well as colour: salt-rich grains are
+// Pictures are drawn as SVG from the data. Shapes carry meaning as well as color: salt-rich grains are
 // diamonds, salt-poor grains are round.
 import FORMULAS from 'virtual:formulas';
 import { t, has, val, fmt, numText, esc } from './text.js';
@@ -87,7 +87,7 @@ const dotGrid = (cols, rows, label, alt) => {
   const h = 10 + rows * s;
   return svg(h + 30, o + text(W / 2, h + 22, label, { anchor: 'middle', fill: C.amber, size: 12 }), alt);
 };
-// how the evidence on Titan's missing gases stands: each line tagged in words, not colour alone
+// how the evidence on Titan's missing gases stands: each line tagged in words, not color alone
 const titanEvidence = (alt) => {
   const rows = [['measured_h2', P('measured_h2'), C.accent, 'm'], ['missing_c2h2', P('missing_c2h2'), C.ink2, 'm'], ['later_c2h2', P('later_c2h2'), C.amber, 'u'], ['life', P('life'), C.grey, 'i']];
   let o = text(20, 16, P('evidence'), { fill: C.ink2, size: 12 });
@@ -166,10 +166,12 @@ const PICTURES4 = {
   'sun.helium_1868': heliumZoom,
   'sun.helium_line': heliumZoom,
   'sun.helium_earth'(alt) {
-    const a = val('sun.helium_sun_year').value, b = val('sun.helium_earth').value, x = (yr) => 60 + (yr - a) / (b - a) * (W - 120);
-    return svg(90, `<line x1="${x(a)}" y1="40" x2="${x(b)}" y2="40" stroke="${C.ink2}" stroke-width="2"/>` + circle(x(a), 40, 7, '#f0b400') + circle(x(b), 40, 7, C.accent)
-      + text(x(a), 24, String(a), { anchor: 'middle', weight: 600 }) + text(x(b), 24, String(b), { anchor: 'middle', weight: 600 })
-      + text(x(a), 66, P('l4_seen_sun'), { anchor: 'middle', fill: '#f0b400', size: 15 }) + text(x(b), 66, P('l4_found_earth'), { anchor: 'middle', fill: C.accent, size: 15 }), alt);
+    // three dates on one line: the line in the Sun, the line on Earth, the gas collected
+    const a = val('sun.helium_sun_year').value, b = val('sun.helium_earth').value, c = val('sun.helium_isolated').value;
+    const x = (yr) => 70 + (yr - a) / (c - a) * (W - 140);
+    const dot = (yr, col, key) => circle(x(yr), 40, 7, col) + text(x(yr), 24, String(yr), { anchor: 'middle', weight: 600 }) + text(x(yr), 66, P(key), { anchor: 'middle', fill: col, size: 15 });
+    return svg(90, `<line x1="${x(a)}" y1="40" x2="${x(c)}" y2="40" stroke="${C.ink2}" stroke-width="2"/>`
+      + dot(a, '#f0b400', 'l4_seen_sun') + dot(b, C.accent, 'l4_found_earth') + dot(c, '#ECE8DF', 'l4_gas_collected'), alt);
   },
   'io.sodium_cloud': sodiumCloud,
   'io.sodium_excitation': sodiumCloud,
@@ -516,7 +518,7 @@ const PICTURES = {
       + at(300, 80, 'R') + bond(312, 80, 340, 80) + at(352, 80, 'O', '#e06c62') + bond(364, 80, 392, 80) + at(406, 80, 'R′')
       + text(352, 124, P('ether'), { anchor: 'middle', fill: C.ink2, size: 12 }), alt);
   },
-  // Venus from centre to cloud tops, twice: as the cutaway draws it, and to scale (the air a sliver at the end)
+  // Venus from center to cloud tops, twice: as the cutaway draws it, and to scale (the air a sliver at the end)
   'worked.venus_air_height_pct'(alt) {
     const x0 = 20, bw = W - 40;
     const g = val('examples.venus_drawn_ground').value;
@@ -534,7 +536,7 @@ const PICTURES = {
       + bar(yT, R / (R + top), P('to_scale'))
       + arrow(x0 + bw - 70, yT + 42, x0 + bw - 3, yT + 27, C.amber, 1.5)
       + text(x0 + bw - 76, yT + 47, P('air_clouds'), { anchor: 'end', fill: C.amber })
-      + text(x0, 188, P('centre'), { fill: C.ink2, size: 12 }) + text(x0 + bw, 188, P('cloud_tops'), { anchor: 'end', fill: C.ink2, size: 12 }), alt);
+      + text(x0, 188, P('center'), { fill: C.ink2, size: 12 }) + text(x0 + bw, 188, P('cloud_tops'), { anchor: 'end', fill: C.ink2, size: 12 }), alt);
   },
   // the three salts and the ions each gives
   'enceladus.salts_found'(alt) {
@@ -852,14 +854,24 @@ function words(base, v) {
 }
 
 /** The body of the "About this value" box for the value at this path in worlds.json. */
+// Boxes whose words also use other values: those values fill the words' {placeholders}, and their sources are
+// listed under the box's own source.
+const ALSO = {
+  'sun.helium_earth': { isolated: 'sun.helium_isolated' },
+};
+
 export function explainHTML(path, v, vars) {
   const base = `explain.${path}`;
   const rows = [];
+  const also = ALSO[path] || {};
+  vars = { ...Object.fromEntries(Object.entries(also).map(([k, p]) => [k, val(p).value])), ...vars };
   // the value and where it comes from
   let head = `<p>${esc(v.what || '')}</p><p class="ex-val">${esc(fmt(v))}${v.date ? ' (' + esc(v.date) + ')' : ''}</p>`
     + `<p class="small muted">${esc(t('panel.status.' + v.status))}</p>`;
   if (v.note) head += `<p class="small">${esc(v.note)}</p>`;
-  if (v.source) head += `<p class="small">${esc(t('panel.source'))}: ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.source)}</a>` : esc(v.source)}</p>`;
+  const srcLine = (x, label) => `<p class="small">${esc(label)}: ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)}</p>`;
+  if (v.source) head += srcLine(v, t('panel.source'));
+  for (const p of Object.values(also)) { const x = val(p); head += srcLine(x, `${t('panel.source')} (${x.value})`); }
   rows.push(head);
   if (PICTURES[path] && has(`${base}.alt`)) rows.push(section(t('explain.head_picture'), PICTURES[path](t(`${base}.alt`))));
   if (has(`${base}.why`)) rows.push(section(t('explain.head_why'), `<p>${esc(t(`${base}.why`, vars))}</p>`));

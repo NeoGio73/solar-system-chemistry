@@ -32,7 +32,7 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'maps-source'
 OUT = ROOT / 'maps'
-W = json.loads((ROOT / 'data/worlds.json').read_text())
+W = json.loads((ROOT / 'data/worlds.json').read_text(encoding='utf-8'))
 SAT = W['saturn']
 R_EQ = SAT['equatorial_radius']['value']
 R_POLAR = SAT['polar_radius']['value']
@@ -208,7 +208,7 @@ def main():
         js = ('// Surface maps for the ' + tier + ' graphics tier, written by tools/maps.py from NASA and USGS images\n'
               '// (credits in THIRD-PARTY-NOTICES.md). Generated file: do not edit.\n'
               'window.SSC_MAPS=window.SSC_MAPS||{};window.SSC_MAPS[' + json.dumps(tier) + ']=' + json.dumps(maps) + ';\n')
-        (OUT / f'maps-{tier}.js').write_text(js)
+        (OUT / f'maps-{tier}.js').write_text(js, encoding='utf-8')
         print(f'maps/maps-{tier}.js', round(len(js) / 1e6, 2), 'MB')
 
 

@@ -8,7 +8,7 @@
 //   ?level=general                          the General chemistry level (default: intro); never stored
 //   ?review=1                               hide the author's name (copy for double-blind review)
 import { TIERS } from './engine.js';
-import { t, val, esc, numText, reviewMode, CONFIG } from './text.js';
+import { t, val, esc, numText, reviewMode, CONFIG, keepReview } from './text.js';
 import { loadMaps } from './common.js';
 import { createSun } from './sun.js';
 import { createJupiter } from './jupiter.js';
@@ -48,7 +48,7 @@ $('scale-tag').title = t('view.not_to_scale_note');
 $('world-pick').setAttribute('aria-label', t('top.world'));
 $('view-controls').setAttribute('aria-label', t('view.controls'));
 
-function prelabHref() { return `prelab/index.html${level === 'general' ? '?level=general' : ''}`; }
+function prelabHref() { return keepReview(`prelab/index.html${level === 'general' ? '?level=general' : ''}`); }
 function setLevel(k) {
   level = k;
   const u = new URL(location.href);
@@ -209,7 +209,7 @@ function renderData() {
     list.push(card(C('sun_lines'), 'sun.fraunhofer', C('sun_lines_text', { c: F.C, f: F.F, d2: F.D2, d1: F.D1, e: F.E, h: F.H, k: F.K, a: F.A, b: F.B })),
       card(C('sun_helium'), 'sun.helium_1868', text('sun.helium_1868')),
       card(C('sun_helium_line'), 'sun.helium_line', C('sun_helium_line_text', { nm: num('sun.helium_line') }), step('s1')),
-      card(C('sun_earth'), 'sun.helium_earth', C('sun_earth_text', { year: val('sun.helium_earth').value })));
+      card(C('sun_earth'), 'sun.helium_earth', C('sun_earth_text', { year: val('sun.helium_earth').value, isolated: val('sun.helium_isolated').value })));
     if (gen) list.push(card(C('sun_bohr'), 'worked.h_alpha_bohr', C('sun_bohr_text', { nm: num('worked.h_alpha_bohr'), meas: `${val('spectra.h').value.find((l) => l.nm > 600).nm} nm` })));
   } else if (worldKey === 'io') {
     list.push(card(C('io_sodium'), 'io.sodium_cloud', text('io.sodium_cloud')),

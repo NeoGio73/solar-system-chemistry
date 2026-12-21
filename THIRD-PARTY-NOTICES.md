@@ -1,10 +1,10 @@
 # Third-party material
 
-## three.js 0.187.0 (bundled in app.js)
-MIT licence; the full text is in licenses/three.js-LICENSE.txt. https://threejs.org/
+## three.js 0.187.0 (bundled in salt/app.js, acids/acids.js, redox/redox.js and light/light.js)
+MIT license; the full text is in licenses/three.js-LICENSE.txt. https://threejs.org/
 
 ## KaTeX 0.19.0 (formulas made at build time; style sheet and fonts in katex/)
-MIT licence; the full text is in licenses/KaTeX-LICENSE.txt. https://katex.org/
+MIT license; the full text is in licenses/KaTeX-LICENSE.txt. https://katex.org/
 
 ## Barlow Semi Condensed and IBM Plex Mono (assets/fonts)
 SIL Open Font License 1.1; the full texts are in licenses/Barlow-Semi-Condensed-OFL.txt and
@@ -15,15 +15,15 @@ NASA and USGS images are generally not subject to copyright in the United States
 educational use with credit. The maps are resized; what else is changed is listed in tools/maps.py.
 
 - Enceladus: "Color Maps of Enceladus – 2014", PIA18435. NASA/JPL-Caltech/Space Science Institute/Lunar and
-  Planetary Institute. Enhanced colour. https://science.nasa.gov/photojournal/ (PIA18435)
+  Planetary Institute. Enhanced color. https://science.nasa.gov/photojournal/ (PIA18435)
 - Europa: Europa Voyager - Galileo SSI Global Mosaic 500m. USGS Astrogeology Science Center; NASA/JPL.
-  Black and white; colour added for this tool.
+  Black and white; color added for this tool.
   https://planetarymaps.usgs.gov/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m.tif
 - Jupiter: "Cassini's Best Maps of Jupiter (Cylindrical Map)", PIA07782. NASA/JPL/Space Science Institute.
   https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/
 - Saturn's rings: "A Full Sweep of Saturn's Rings", PIA11142. NASA/JPL/Space Science Institute.
   https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/
-- Saturn's band colours: "The Greatest Saturn Portrait ...Yet", PIA06193. NASA/JPL/Space Science Institute.
+- Saturn's band colors: "The Greatest Saturn Portrait ...Yet", PIA06193. NASA/JPL/Space Science Institute.
   https://www.jpl.nasa.gov/images/pia06193-the-greatest-saturn-portrait-yet/
 
 The star field and the faces of the cutaway are drawn by the code.
@@ -32,7 +32,7 @@ The star field and the faces of the cutaway are drawn by the code.
 Resized; what else is changed is listed in tools/maps_acids.py. The Enceladus map is the one credited above.
 
 - Venus surface: Venus Magellan Global C3-MDIR Mosaic 2025m. USGS Astrogeology Science Center; NASA/JPL.
-  Radar brightness, shown in grey; public domain.
+  Radar brightness, shown in gray; public domain.
   https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m
 - Mars: Mars Viking Colorized Global Mosaic (MDIM 2.1), the 1 km reduction "Mars_Viking_MDIM21_ClrMosaic_1km.jpg"
   on Wikimedia Commons. NASA/JPL/USGS; colorized by NASA Ames. Public domain.
@@ -62,8 +62,14 @@ map, both credited above.
 ## Sounds (in sounds/, built by tools/sounds.py)
 Space is silent. The background sound (drone, spray hiss, field hum) is made by the code with the Web Audio
 API and is not a recording. The Listen cards play these real recordings of radio and plasma waves, made
-audible by the mission teams; they are only resized and evened out in level, and the Enceladus recording has its
-clicks taken out, its rumble below 200 Hz cut and a small treble lift (details in tools/sounds.py):
+audible by the mission teams. Both are evened out in level and stored as MP3, and both are cleaned; nothing is
+added or re-pitched (details in tools/sounds.py):
+- the Enceladus recording has its clicks taken out, its rumble below 200 Hz cut and 2 dB added around 2.4 kHz;
+- the Europa recording has the buzz at the edges of its 19 ms blocks smoothed (each frequency averaged over about
+  23 ms), its steady background noise lowered with the noisereduce package, its rumble below 60 Hz cut, and
+  2.5 dB added around 1.8 kHz and 1.5 dB above 3 kHz.
+
+The recordings:
 
 - Enceladus: "Sounds of Enceladus", PIA07869, Cassini magnetometer, flybys of 17 February and 9 March 2005.
   NASA/JPL. https://science.nasa.gov/photojournal/sounds-of-enceladus/
@@ -76,4 +82,4 @@ clicks taken out, its rumble below 200 Hz cut and a small treble lift (details i
 
 The pictures in `images/` are screenshots of this tool. The surface maps of Enceladus, Europa, Jupiter and
 Saturn seen in them are the NASA, JPL and USGS images credited above, which are in the public domain; the
-rest of each picture is this project's own work, under the licences in this repository.
+rest of each picture is this project's own work, under the licenses in this repository.

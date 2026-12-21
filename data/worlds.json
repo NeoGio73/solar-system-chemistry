@@ -104,7 +104,7 @@
     "seafloor": {
       "value": "Hot water reacting with rock on the seafloor",
       "unit": "",
-      "what": "What Cassini's dust analyser and mass spectrometer tell us about the boundary between Enceladus's ocean and its rocky core",
+      "what": "What Cassini's dust analyzer and mass spectrometer tell us about the boundary between Enceladus's ocean and its rocky core",
       "source": "Hsu, H.-W. et al. 2015, \"Ongoing hydrothermal activities within Enceladus\", Nature 519, 207–210; Waite, J. H. et al. 2017, \"Cassini finds molecular hydrogen in the Enceladus plume: Evidence for hydrothermal processes\", Science 356, 155–159",
       "url": "https://www.doi.org/10.1038/NATURE14262",
       "status": "sourced"
@@ -113,7 +113,7 @@
       "low": 2,
       "high": 8,
       "unit": "nm",
-      "what": "Radius of the silica (SiO₂) nanoparticles found by Cassini's dust analyser, which came from Enceladus's ocean",
+      "what": "Radius of the silica (SiO₂) nanoparticles found by Cassini's dust analyzer, which came from Enceladus's ocean",
       "source": "Hsu, H.-W. et al. 2015, \"Ongoing hydrothermal activities within Enceladus\", Nature 519, 207–210",
       "url": "https://www.doi.org/10.1038/NATURE14262",
       "status": "sourced"
@@ -147,7 +147,7 @@
     "spray_source": {
       "value": "Salty water evaporating inside the cracks, throwing up droplets that freeze into grains",
       "unit": "",
-      "what": "What Cassini's dust analyser tells us about where the spray starts: the ocean's surface inside the cracks near the south pole",
+      "what": "What Cassini's dust analyzer tells us about where the spray starts: the ocean's surface inside the cracks near the south pole",
       "source": "Postberg, F. et al. 2011, \"A salt-water reservoir as the source of a compositionally stratified plume on Enceladus\", Nature 474, 620–622; Postberg, F. et al. 2009, Nature 459, 1098–1101; Schmidt, J. et al. 2008, \"Slow dust in Enceladus' plume from condensation and wall collisions in tiger stripe fractures\", Nature 451, 685–688; ESA summary, 22 June 2011",
       "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini_samples_the_icy_spray_of_Enceladus_water_plumes",
       "status": "sourced"
@@ -156,7 +156,7 @@
       "low": 0.2,
       "high": 2,
       "unit": "µm",
-      "what": "Typical size of the salt-rich ice grains from Enceladus measured by Cassini's dust analyser (about 1000 grains)",
+      "what": "Typical size of the salt-rich ice grains from Enceladus measured by Cassini's dust analyzer (about 1000 grains)",
       "source": "Postberg, F., Zou, Z., Sekine, Y., Koga, M., Schmidt, J., Fox-Powell, M., Klenner, F., Hillier, J. K., Khawaja, N. & Srama, R. 2025, \"Salt diversity observed in Enceladus' ice grains suggest a complex plume formation process from the subsurface ocean\", EPSC-DPS Joint Meeting 2025, EPSC-DPS2025-618",
       "url": "https://meetingorganizer.copernicus.org/EPSC-DPS2025/EPSC-DPS2025-618.html",
       "status": "sourced"
@@ -4391,6 +4391,14 @@
       "what": "Year helium's line was first found on Earth, by Luigi Palmieri in lava from Mount Vesuvius",
       "source": "Physics Today, \"Helium discovered\" (18 August 2016)",
       "url": "https://physicstoday.aip.org/news/helium-discovered",
+      "status": "sourced"
+    },
+    "helium_isolated": {
+      "value": 1895,
+      "unit": "year",
+      "what": "Year helium gas was first collected and identified, by William Ramsay, from the uranium mineral cleveite (the year many textbooks give for helium's discovery on Earth)",
+      "source": "Ramsay, W. On a gas showing the spectrum of helium, the reputed cause of D3, one of the lines in the coronal spectrum. Preliminary note. Proc. R. Soc. Lond. 58, 65–67 (1895)",
+      "url": "https://doi.org/10.1098/rspl.1895.0006",
       "status": "sourced"
     },
     "fraunhofer": {

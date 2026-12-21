@@ -42,7 +42,7 @@ export function wireQuiz(total, text, why) {
 /** Every value the page uses, linked to its source once; the author line is left out in review mode. */
 export function sourcesHTML(paths, head) {
   const seen = new Set();
-  const items = paths.map((p) => val(p)).filter((v) => v.source && !/^Worked out here$/.test(v.source))
+  const items = paths.map((p) => val(p)).filter((v) => v.source && v.status !== 'calculated')
     .filter((v) => { const k = v.url || v.source; if (seen.has(k)) return false; seen.add(k); return true; })
     .map((v) => `<li>${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.source)}</a>` : esc(v.source)}</li>`).join('');
   return `<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">${esc(head)}</h2><ul>${items}</ul>`

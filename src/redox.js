@@ -8,7 +8,7 @@
 //   ?level=organic                  the organic level (default: intro); never stored
 //   ?review=1                       hide the author's name (copy for double-blind review)
 import { TIERS } from './engine.js';
-import { t, val, fmt, esc, numText, reviewMode, CONFIG } from './text.js';
+import { t, val, fmt, esc, numText, reviewMode, CONFIG, keepReview } from './text.js';
 import { loadMaps } from './common.js';
 import { createMars } from './planets.js';
 import { createEuropa } from './europa.js';
@@ -48,7 +48,7 @@ $('scale-tag').title = t('view.not_to_scale_note');
 $('world-pick').setAttribute('aria-label', t('top.world'));
 $('view-controls').setAttribute('aria-label', t('view.controls'));
 
-function prelabHref() { return `prelab/index.html${level === 'organic' ? '?level=organic' : ''}`; }
+function prelabHref() { return keepReview(`prelab/index.html${level === 'organic' ? '?level=organic' : ''}`); }
 function setLevel(k) {
   level = k;
   const u = new URL(location.href);

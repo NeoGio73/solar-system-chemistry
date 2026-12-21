@@ -166,7 +166,11 @@ export function createEarth({ T, maps }) {
   const rim = new THREE.Mesh(new THREE.SphereGeometry(1.025, T.seg, Math.round(T.seg / 2)),
     new THREE.ShaderMaterial({
       vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'varying vec3 vN; void main(){ float r = pow(1.0 - abs(vN.z), 3.0); gl_FragColor = vec4(vec3(0.45, 0.7, 1.0) * r, r); }',
+      // the two includes make Low (straight to the screen) match the tiers drawn through the composer
+      fragmentShader: `varying vec3 vN; void main(){ float r = pow(1.0 - abs(vN.z), 3.0); gl_FragColor = vec4(vec3(0.45, 0.7, 1.0) * r, r);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
     }));
   g.root.add(rim);

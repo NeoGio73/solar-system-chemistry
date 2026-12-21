@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TIERS, ORDER, BENCH, ADAPT, webglAvailable, createRenderer, createPost } from './engine.js';
-import { t, val, fmt, esc, CONFIG } from './text.js';
+import { t, val, fmt, esc, keepReview, CONFIG } from './text.js';
 import { makeStars, makeClipPlanes, createLabels } from './common.js';
 import { explainHTML } from './explain.js';
 
@@ -46,6 +46,14 @@ export function createShell(o) {
   }
   const prefs = loadPrefs();
   const view = o.view;
+
+  // While the start box is up, the page behind it takes no focus or clicks (it is a modal dialog)
+  const behind = [document.querySelector('.topbar'), document.querySelector('.stage')].filter(Boolean);
+  behind.forEach((el) => { el.inert = true; });
+
+  // the line above the lesson title goes back to the landing page with all four lessons
+  const home = $('brand-sub');
+  if (home && home.tagName === 'A') { home.href = keepReview('../index.html'); home.title = t('top.home'); home.setAttribute('aria-label', `${t('top.home')}: ${home.textContent}`); }
 
   // ---------------------------------------------------------------- 3D stage
   const viewport = $('viewport');
@@ -102,11 +110,17 @@ export function createShell(o) {
   }
   new ResizeObserver(() => S.tierKey && applySize()).observe(viewport);
 
-  async function setTier(key) {
-    if (S.busy) return;
+  // Tier switches run one after another: a click while maps are loading waits its turn instead of being dropped.
+  // maps: false keeps the maps already loaded (the speed check tries higher tiers without downloading theirs).
+  let tierChain = Promise.resolve(), mapsTier = null;
+  function setTier(key, { maps = true } = {}) {
+    tierChain = tierChain.then(() => applyTier(key, maps)).catch((e) => { S.busy = false; console.error(e); });
+    return tierChain;
+  }
+  async function applyTier(key, maps) {
     S.busy = true;
     // the surface maps for this tier are loaded the first time it is used
-    await o.loadTierMaps(key);
+    if (maps && mapsTier !== key) { await o.loadTierMaps(key); mapsTier = key; }
     const T = TIERS[key];
     S.tierKey = key;
     S.renderScale = T.scale;
@@ -145,18 +159,18 @@ export function createShell(o) {
   }
 
   function pickTier(k) {
+    benchGen++;              // a check still running stops at its next step and leaves this choice alone
     if (k === 'auto') {
       S.auto = true; savePrefs({ ...prefs, tier: 'auto' });
       setTier('medium').then(() => runBenchmark(false));
       return;
     }
     S.auto = false; savePrefs({ ...prefs, tier: k });
-    setTier(k);
-    setStatus(t('start.status_chosen', { tier: t('tiers.' + k) }));
+    setTier(k).then(() => { if (!S.auto && S.tierKey === k) setStatus(t('start.status_chosen', { tier: t('tiers.' + k) })); });
   }
 
   const frameTimes = [];
-  let benchmarking = false;
+  let benchmarking = false, benchGen = 0;
   async function measure(frames) {
     // a page in a background tab or a hidden window draws few or no frames; wait until it can be seen
     while (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
@@ -191,27 +205,40 @@ export function createShell(o) {
   }
 
   async function runBenchmark(first) {
+    const gen = ++benchGen, stale = () => gen !== benchGen;
+    // a tier picked by hand during the check wins: the check stops, and the start screen is still unlocked
+    const quit = () => { benchmarking = false; if (first) lockStart(false); };
     if (first) lockStart(true);
     setStatus(t('start.status_measuring', { tier: t('tiers.' + S.tierKey) }));
     await sleep(600);
+    if (stale()) return quit();
     let ms = await measure(BENCH.frames);
+    if (stale()) return quit();
+    // Higher and lower tiers are tried with the maps already loaded; only the tier it settles on downloads its own
+    // maps, at the end (a fast computer no longer fetches the High and Ultra maps just to be measured).
     if (ms !== null && ms < BENCH.fast) {
       // fast: try each higher tier in turn, keeping it only if it stays fast
       while (ORDER.indexOf(S.tierKey) < ORDER.length - 1) {
         const prev = S.tierKey;
-        await setTier(ORDER[ORDER.indexOf(S.tierKey) + 1]);
+        await setTier(ORDER[ORDER.indexOf(S.tierKey) + 1], { maps: false });
         await sleep(800);
+        if (stale()) return quit();
         const ms2 = await measure(BENCH.frames);
-        if (ms2 === null || ms2 > BENCH.keepHigh) { await setTier(prev); break; }
+        if (stale()) return quit();
+        if (ms2 === null || ms2 > BENCH.keepHigh) { await setTier(prev, { maps: false }); break; }
         ms = ms2;
         if (ms2 >= BENCH.fast) break;
       }
     } else if (ms !== null && ms > BENCH.slow && ORDER.indexOf(S.tierKey) > 0) {
-      await setTier(ORDER[ORDER.indexOf(S.tierKey) - 1]);
+      await setTier(ORDER[ORDER.indexOf(S.tierKey) - 1], { maps: false });
       await sleep(800);
+      if (stale()) return quit();
       const ms2 = await measure(BENCH.frames);   // report the speed of the tier it settled on
+      if (stale()) return quit();
       if (ms2 !== null) ms = ms2;
     }
+    if (mapsTier !== S.tierKey) await setTier(S.tierKey);   // now the chosen tier's own maps
+    if (stale()) return quit();
     setStatus(ms === null
       ? t('start.status_unmeasured', { tier: t('tiers.' + S.tierKey) })
       : t('start.status_result', { tier: t('tiers.' + S.tierKey), fps: Math.round(1000 / ms) }));
@@ -223,6 +250,7 @@ export function createShell(o) {
   function start(k) {
     S.started = true;
     document.body.classList.remove('starting');
+    behind.forEach((el) => { el.inert = false; });
     $('start').hidden = true;
     applySize();
     o.onStart(k);
@@ -274,10 +302,11 @@ export function createShell(o) {
       $(`tab-${id}`).setAttribute('aria-labelledby', b.id);
       b.addEventListener('click', () => select(i));
       b.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          const j = (i + (e.key === 'ArrowRight' ? 1 : defs.length - 1)) % defs.length;
-          select(j); btns[j].focus();
-        }
+        let j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') j = (i + (e.key === 'ArrowRight' ? 1 : defs.length - 1)) % defs.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = defs.length - 1;
+        if (j !== null) { e.preventDefault(); select(j); btns[j].focus(); }
       });
       list.append(b);
       return b;
@@ -304,7 +333,7 @@ export function createShell(o) {
     return z;
   }
   const hsPos = new THREE.Vector3(), hsN = new THREE.Vector3(), hsTo = new THREE.Vector3();
-  let zoomOpen = false, closeup = null, fly = null, saved = null, lastZoom = null;
+  let zoomOpen = false, closeup = null, fly = null, saved = null, lastZoom = null, zoomWorld = null;
   function updateHotspots() {
     const W = o.world(), A = W && W.anchors;
     for (const z of ZOOMS) {
@@ -327,19 +356,26 @@ export function createShell(o) {
   }
   function flyTo(pos, target, seconds, done) {
     if (reducedMotion || seconds <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); done && done(); return; }
+    controls.enabled = false;   // a drag during the flight would fight it
     fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), s0: performance.now(), d: seconds * 1000, done };
   }
   function stepFly() {
     if (!fly) return;
+    // another world was opened while flying in or out: drop the flight and the close-up it belonged to
+    if (zoomWorld !== null && o.worldKey() !== zoomWorld) {
+      fly = null; controls.enabled = true; zoomOpen = false; zoomWorld = null;
+      if (saved) { controls.minDistance = saved.min; saved = null; }
+      return;
+    }
     const k = Math.min(1, (performance.now() - fly.s0) / fly.d), e = k * k * (3 - 2 * k);
     camera.position.lerpVectors(fly.p0, fly.p1, e);
     controls.target.lerpVectors(fly.t0, fly.t1, e);
-    if (k >= 1) { const d = fly.done; fly = null; d && d(); }
+    if (k >= 1) { const d = fly.done; fly = null; controls.enabled = true; d && d(); }
   }
   function openZoom(z) {
     const W = o.world();
     if (zoomOpen || !W || !W.anchors[z.anchor]) return;
-    zoomOpen = true; lastZoom = z; z.button.hidden = true;
+    zoomOpen = true; lastZoom = z; z.button.hidden = true; zoomWorld = o.worldKey();
     saved = { pos: camera.position.clone(), target: controls.target.clone(), min: controls.minDistance };
     controls.minDistance = 0.4;
     const pt = new THREE.Vector3(); W.anchors[z.anchor](pt);
@@ -370,8 +406,8 @@ export function createShell(o) {
     $('zoom-body').innerHTML = '';
     if (saved) {
       const s = saved; saved = null;
-      flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; if (lastZoom) { updateHotspots(); lastZoom.button.focus(); } });
-    } else zoomOpen = false;
+      flyTo(s.pos, s.target, 1.0, () => { controls.minDistance = s.min; zoomOpen = false; zoomWorld = null; if (lastZoom) { updateHotspots(); lastZoom.button.focus(); } });
+    } else { zoomOpen = false; zoomWorld = null; }
   });
 
   // what the 3D labels must not cover: the corner text, the view controls when they sit on the scene, and the
@@ -390,6 +426,7 @@ export function createShell(o) {
   }
 
   // ---------------------------------------------------------------- the frame loop
+  const UP = new THREE.Vector3(0, 1, 0);   // made once, not every frame
   const timer = new THREE.Timer();
   timer.connect(document);
   let fpsAcc = 0, fpsN = 0, lowSince = 0;
@@ -404,7 +441,7 @@ export function createShell(o) {
     if (!W) return;
     W.update(dt, moving, renderer.getPixelRatio());
     if (o.onFrame) o.onFrame(dt);
-    if (!S.started) camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), reducedMotion ? 0 : dt * 0.02);
+    if (!S.started) camera.position.applyAxisAngle(UP, reducedMotion ? 0 : dt * 0.02);
     updateHotspots();
     labels.update(view.labels && S.started, viewport.clientWidth, viewport.clientHeight, labelAvoid());
     post.render();

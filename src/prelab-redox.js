@@ -4,7 +4,7 @@
 // checker's compounds from data/worlds.json; the formulas were made into HTML with KaTeX when the page was built.
 //   ?level=organic   adds reduction potentials and free energy (never stored)
 import FORMULAS from 'virtual:formulas';
-import { t, val, esc, numText } from './text.js';
+import { t, val, esc, numText, keepReview } from './text.js';
 import { $, section, para, quizHTML, wireQuiz, sourcesHTML } from './prelabkit.js';
 
 const params = new URLSearchParams(location.search);
@@ -20,12 +20,12 @@ const ox = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
 // ---- masthead
 document.title = P('title');
-const simHref = `../index.html${org ? '?level=organic' : ''}`;
+const simHref = keepReview(`../index.html${org ? '?level=organic' : ''}`);
 $('eyebrow').textContent = P('eyebrow');
 $('hook').textContent = P('hook');
 $('dek').textContent = P(org ? 'dek_organic' : 'dek');
 for (const id of ['open-top', 'open-bottom']) { $(id).textContent = P('open'); $(id).href = simHref; }
-$('level-note').innerHTML = `${E('level_note', { level: t('redox.level.' + level) })} <a href="?${org ? '' : 'level=organic'}">${E(org ? 'switch_intro' : 'switch_organic')}</a>`;
+$('level-note').innerHTML = `${E('level_note', { level: t('redox.level.' + level) })} <a href="${keepReview('?' + (org ? '' : 'level=organic'))}">${E(org ? 'switch_intro' : 'switch_organic')}</a>`;
 
 // ---- sections
 let n = 0;

@@ -1,10 +1,10 @@
-// The lesson 1 pre-lab (prelab/index.html): the chemistry and physics behind Salty Oceans Under Ice, laid out like
+// The lesson 1 pre-lab (salt/prelab/index.html): the chemistry and physics behind Salty Oceans Under Ice, laid out like
 // the lesson 2 pre-lab and the owner's CHM1020 pre-labs. Words come from data/strings.en.json (prelab), numbers
 // from data/worlds.json; the formulas were made into HTML with KaTeX when the page was built. Some formulas are the
-// same ones the lesson's "About this value" boxes show (explain.*). It is a page of its own: the lesson 1 tool does
-// not link to it while astroEDU reviews that version.
+// same ones the lesson's "About this value" boxes show (explain.*). The landing page links to it; the lesson 1 page
+// itself has no pre-lab button.
 import FORMULAS from 'virtual:formulas';
-import { t, val, fmt, esc, numText } from './text.js';
+import { t, val, fmt, esc, numText, keepReview } from './text.js';
 import { $, section, para, mathBlock, quizHTML, wireQuiz, sourcesHTML } from './prelabkit.js';
 
 const P = (k, v) => t('prelab.' + k, v);
@@ -18,7 +18,7 @@ document.title = P('title');
 $('eyebrow').textContent = P('eyebrow');
 $('hook').textContent = P('hook');
 $('dek').textContent = P('dek');
-for (const id of ['open-top', 'open-bottom']) $(id).textContent = P('open');
+for (const id of ['open-top', 'open-bottom']) { $(id).textContent = P('open'); $(id).href = keepReview('../index.html'); }
 
 let n = 0;
 const out = [];

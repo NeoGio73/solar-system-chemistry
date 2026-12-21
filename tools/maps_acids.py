@@ -100,6 +100,7 @@ def venus_clouds(files, width=2048, contrast=2.5):
         edge = np.clip((frac - 0.6) / 0.4, 0, 1) ** 2                  # little weight near the edge of the seen disk
         w = np.where(ok, mu0 * mu * edge, 0)
         hours = f['time'][0]
+        f.close()                                                      # all it needs has been read
         if feat is None:
             feat, wsum, low, t0 = np.zeros_like(r), np.zeros_like(r), np.zeros_like(r), hours
         px = int(round((hours - t0) / 24 / CLOUD_DAYS * r.shape[1]))   # the clouds have turned westward since the first map
@@ -151,7 +152,7 @@ def main():
         js = ('// Surface maps for lesson 2, ' + tier + ' graphics tier, written by tools/maps_acids.py from NASA, USGS and\n'
               '// JAXA images (credits in THIRD-PARTY-NOTICES.md). Generated file: do not edit.\n'
               'window.SSC_MAPS_ACIDS=window.SSC_MAPS_ACIDS||{};window.SSC_MAPS_ACIDS[' + json.dumps(tier) + ']=' + json.dumps(maps) + ';\n')
-        (OUT / f'acids-{tier}.js').write_text(js)
+        (OUT / f'acids-{tier}.js').write_text(js, encoding='utf-8')
         print(f'maps/acids-{tier}.js', round(len(js) / 1e6, 2), 'MB', '(with cloud map)' if clouds is not None else '(no cloud map)')
 
 
