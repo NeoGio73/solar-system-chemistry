@@ -14,4 +14,3 @@
 #tab-spectro .work { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
 #tab-spectro .ok { color: var(--good); font-weight: 600; }
 /* the pictures in the "About this value" boxes fill the box, so their lettering reads at a comfortable size */
-.exbox .pic { max-width: 720px; }

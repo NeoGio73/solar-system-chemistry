@@ -26,7 +26,7 @@ h3 { margin: 26px 0 10px; font-family: var(--serif); font-size: 1.18rem; font-we
 .step { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--enamel); color: #fff; font-family: var(--sans); font-size: 0.92rem; font-weight: 650; }
 p { margin: 0 0 12px; }
 .prose { max-width: 68ch; }
-.math-block { margin: 6px 0 16px; overflow-x: auto; }
+.math-block { margin: 6px 0 16px; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }   /* no stray vertical scroll bar beside a formula */
 .math-block .katex-display { margin: 0.4em 0; text-align: left; }
 .explorer { margin-top: 14px; padding: 18px; border: 1px solid var(--rule); border-radius: 10px; background: #fbfcfb; max-width: 760px; }
 .explorer-help { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }

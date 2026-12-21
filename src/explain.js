@@ -15,7 +15,10 @@ const withUnit = (path) => { const v = val(path); return `${numText(v)} ${v.unit
 const shortShare = (path) => { const v = val(path); return `${v.qualifier ? v.qualifier + ' ' : ''}${numText(v)} ${v.unit.split(' ')[0]}`; };
 
 const svg = (h, body, alt) => `<svg class="pic" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
-const text = (x, y, s, o = {}) => `<text x="${x}" y="${y}" fill="${o.fill || C.ink}" font-size="${o.size || 13}" text-anchor="${o.anchor || 'start'}"${o.weight ? ` font-weight="${o.weight}"` : ''}>${s}</text>`;
+// Lessons 1–3's pictures were drawn with 11–13-unit lettering; they get 3 units more (bump), as lesson 4's were
+// drawn from the start. explainHTML sets bump for each picture it draws.
+let bump = 0;
+const text = (x, y, s, o = {}) => `<text x="${x}" y="${y}" fill="${o.fill || C.ink}" font-size="${(o.size || 13) + bump}" text-anchor="${o.anchor || 'start'}"${o.weight ? ` font-weight="${o.weight}"` : ''}>${s}</text>`;
 const diamond = (x, y, r, fill) => `<path d="M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z" fill="${fill}"/>`;
 const circle = (x, y, r, fill, stroke) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ''}/>`;
 const arrow = (x1, y1, x2, y2, col, w = 2) => {
@@ -30,11 +33,11 @@ const phAxis = (h, from, to, bands, marks) => {
   const x = (v) => 30 + (v - from) / (to - from) * (W - 60), y = 50;
   let out = `<line x1="${x(from)}" y1="${y}" x2="${x(to)}" y2="${y}" stroke="${C.ink2}" stroke-width="2"/>`;
   for (let v = Math.ceil(from); v <= to; v++) out += `<line x1="${x(v)}" y1="${y - 4}" x2="${x(v)}" y2="${y + 4}" stroke="${C.ink2}"/>` + text(x(v), y + 18, String(v), { anchor: 'middle', fill: C.ink2, size: 11 });
-  if (from <= 7 && to >= 7) out += `<line x1="${x(7)}" y1="${y - 8}" x2="${x(7)}" y2="${y + 8}" stroke="${C.ink}" stroke-width="2"/>` + text(x(7), y + 31, P('neutral7'), { anchor: 'middle', fill: C.ink, size: 11 });
+  if (from <= 7 && to >= 7) out += `<line x1="${x(7)}" y1="${y - 8}" x2="${x(7)}" y2="${y + 8}" stroke="${C.ink}" stroke-width="2"/>` + text(x(7), y + 37, P('neutral7'), { anchor: 'middle', fill: C.ink, size: 11 });
   out += text(30, 16, P('acidic'), { fill: C.amber, size: 11 }) + text(W - 30, 16, P('basic'), { anchor: 'end', fill: C.accent, size: 11 });
   bands.forEach(([lo, hi, label], k) => {
     out += `<rect x="${x(lo)}" y="${y - 7}" width="${Math.max(2, x(hi) - x(lo))}" height="14" fill="${C.accent}" opacity="${0.25 + 0.2 * k}"/>`;
-    if (label) out += text((x(lo) + x(hi)) / 2, y + 48 + k * 16, label, { anchor: 'middle', fill: C.accent, size: 11 });
+    if (label) out += text((x(lo) + x(hi)) / 2, y + 56 + k * 17, label, { anchor: 'middle', fill: C.accent, size: 11 });
   });
   marks.forEach(([v, label, col], k) => {
     out += diamond(x(v), y, 7, col || C.ink) + text(x(v), y - 14, label, { anchor: 'middle', fill: col || C.ink, size: 12 });
@@ -67,15 +70,15 @@ const glycineBar = (path, alt) => {
 // a vertical scale of standard reduction potentials with two half-reactions marked and the gap between them
 const eScale = (topPath, lowPath, cellPath, alt) => {
   const a = val(topPath), b = val(lowPath), lo = -0.2, hi = 2.0;
-  const y = (e) => 270 - (e - lo) / (hi - lo) * 248, x = 90;
+  const y = (e) => 282 - (e - lo) / (hi - lo) * 248, x = 90;
   let o = `<line x1="${x}" y1="${y(lo)}" x2="${x}" y2="${y(hi)}" stroke="${C.ink2}" stroke-width="2"/>`;
   for (let e = 0; e <= 2; e += 0.5) o += `<line x1="${x - 5}" y1="${y(e)}" x2="${x + 5}" y2="${y(e)}" stroke="${C.ink2}"/>` + text(x - 10, y(e) + 4, `${e.toFixed(1)} V`, { anchor: 'end', fill: C.ink2, size: 11 });
-  o += text(x, 12, P('e_scale'), { anchor: 'middle', fill: C.ink2, size: 11 });
+  o += text(x, 17, P('e_scale'), { anchor: 'middle', fill: C.ink2, size: 11 });
   for (const [v, col] of [[a, C.amber], [b, C.accent]]) o += diamond(x, y(v.value), 7, col) + text(x + 16, y(v.value) + 4, esc(v.half), { fill: col, size: 12 });
   const bx = 362;
   o += `<path d="M${bx - 6} ${y(a.value)}H${bx}V${y(b.value)}H${bx - 6}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`
     + text(bx + 8, (y(a.value) + y(b.value)) / 2 + 4, P('cell', { e: withUnit(cellPath) }), { size: 12 });
-  return svg(280, o, alt);
+  return svg(292, o, alt);
 };
 // a block of small dots for molecules, one of them marked
 const dotGrid = (cols, rows, label, alt) => {
@@ -104,14 +107,17 @@ const titanEvidence = (alt) => {
 // a rainbow from the violet end to the red end of the picture's range (data: examples.visible_low/high)
 const RAINBOW = ['#7a3cff', '#3355ff', '#00a8ff', '#00d26a', '#e8e800', '#ff9a00', '#ff2a1a'];
 const rainbowDefs = (id) => `<defs><linearGradient id="${id}">${RAINBOW.map((c, i, a) => `<stop offset="${i / (a.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
-// an energy ladder drawn to scale: levels [{ label, J }], the top line (ionized) at `top` J, and an arrow from → to
+// an energy ladder drawn to scale: levels [{ label, J }], the top line (ionized) at `top` J, and an arrow from → to.
+// The lines sit at their true energies; a label too close to the one below is lifted (16 units apart, enough for
+// its 15-unit lettering), since hydrogen's n = 3 and n = 4 lie close together near the top.
 const eLadder = (levels, top, from, to, opts, alt) => {
-  const lo = levels[0].J, y = (J) => 150 - (J - lo) / (top - lo) * 130, x1 = 150, x2 = 330;
+  const lo = levels[0].J, y = (J) => 170 - (J - lo) / (top - lo) * 130, x1 = 150, x2 = 330;
   let o = text(10, 14, P('l4_scale_e'), { fill: C.ink2, size: 14 });
-  if (opts.limit) o += `<line x1="${x1}" y1="${y(top)}" x2="${x2}" y2="${y(top)}" stroke="${C.ink2}" stroke-dasharray="5 4"/>` + text(x2 + 8, y(top) + 4, P('l4_ionized'), { fill: C.ink2, size: 14 });
+  // "electron removed (ionized)" sits just above its dashed line, ending at the line's right end, inside the picture
+  if (opts.limit) o += `<line x1="${x1}" y1="${y(top)}" x2="${x2}" y2="${y(top)}" stroke="${C.ink2}" stroke-dasharray="5 4"/>` + text(x2, y(top) - 7, P('l4_ionized'), { anchor: 'end', fill: C.ink2, size: 14 });
   let prev = 1e9;
   levels.forEach((v) => {
-    const yy = y(v.J), ly = Math.min(yy, prev - 13); prev = ly;
+    const yy = y(v.J), ly = Math.min(yy, prev - 16); prev = ly;
     o += `<line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="${C.ink}" stroke-width="2"/>` + text(x1 - 10, ly + 4, esc(v.label), { anchor: 'end', size: 15 });
   });
   const a = from === 'top' ? top : levels.find((v) => v.label === from).J, b = to === 'top' ? top : levels.find((v) => v.label === to).J;
@@ -121,7 +127,7 @@ const eLadder = (levels, top, from, to, opts, alt) => {
     for (let i = 0; i < 6; i++) w += ` q 5 ${i % 2 ? 5 : -5} 10 0`;
     o += `<path d="${w}" fill="none" stroke="${C.amber}" stroke-width="1.6"/>` + text(324, ym + 4, P('l4_photon'), { fill: C.amber, size: 14 });
   }
-  return svg(166, o, alt);
+  return svg(186, o, alt);
 };
 const bohrLevels = (n) => Array.from({ length: n }, (_, i) => ({ label: `n = ${i + 1}`, J: -val('chemistry.bohr_k').value / ((i + 1) * (i + 1)) }));
 const hJ = (cm) => val('constants.planck').value * val('constants.light_speed').value * cm * 100;
@@ -319,7 +325,7 @@ const PICTURES = {
       + text(xs[2] + 40, y + 34, 'OH', { size: 18, weight: 600 })
       + `<circle cx="${xs[0] + 14}" cy="${y - 18}" r="8" fill="none" stroke="${C.amber}" stroke-width="1.5"/>`
       + text(xs[0] + 14, y - 13.5, '+', { anchor: 'middle', fill: C.amber, size: 14, weight: 700 })
-      + text(xs[0] + 30, y - 34, P('amine_gains'), { fill: C.amber, size: 12 })
+      + text(xs[0] + 14, y - 34, P('amine_gains'), { anchor: 'middle', fill: C.amber, size: 12 })
       + `<path d="M${xs[0] - 8} ${y + 26}V${y + 34}H${xs[2] + 8}V${y + 26}" fill="none" stroke="${C.accent}"/>`
       + text((xs[0] + xs[2]) / 2, y + 52, P('backbone'), { anchor: 'middle', fill: C.accent, size: 12 }), alt);
   },
@@ -380,14 +386,15 @@ const PICTURES = {
   },
   // steel under a skin of iron(II) sulfate, with the acid above
   'chemistry.iron_conc_acid'(alt) {
-    return svg(150, `<rect x="60" y="20" width="360" height="56" fill="${C.amber}" opacity="0.45"/>`
-      + text(70, 40, P('conc_acid'), { fill: C.amber, size: 12 })
-      + `<rect x="60" y="76" width="360" height="12" fill="${C.ink2}"/>`
-      + `<rect x="60" y="88" width="360" height="44" fill="${C.line}"/>`
-      + text(70, 116, P('steel'), { size: 13 })
-      + arrow(110, 50, 110, 74, C.ink, 1.5) + arrow(400, 50, 400, 74, C.ink, 1.5)
-      + text(255, 64, P('shields'), { anchor: 'middle', fill: C.ink, size: 12 })
-      + text(426, 86, P('layer'), { fill: C.ink2, size: 12 }), alt);
+    // the bars end at x = 370, leaving room on the right for the layer's label
+    return svg(150, `<rect x="40" y="20" width="330" height="56" fill="${C.amber}" opacity="0.45"/>`
+      + text(50, 40, P('conc_acid'), { fill: C.amber, size: 12 })
+      + `<rect x="40" y="76" width="330" height="12" fill="${C.ink2}"/>`
+      + `<rect x="40" y="88" width="330" height="44" fill="${C.line}"/>`
+      + text(50, 116, P('steel'), { size: 13 })
+      + arrow(80, 50, 80, 74, C.ink, 1.5) + arrow(350, 50, 350, 74, C.ink, 1.5)
+      + text(215, 64, P('shields'), { anchor: 'middle', fill: C.ink, size: 12 })
+      + text(378, 86, P('layer'), { fill: C.ink2, size: 12 }), alt);
   },
   // copper gives two electrons to the sulfur of the acid, which leaves as SO₂
   'chemistry.copper_conc_acid'(alt) {
@@ -413,7 +420,7 @@ const PICTURES = {
   // ---- lesson 2, Mars
   'mars.soil_ph'(alt) {
     const v = val('mars.soil_ph');
-    return svg(100, phAxis(100, 0, 14, [[v.value - v.uncertainty, v.value + v.uncertainty, P('uncert')]], [[v.value, P('phoenix', { ph: numText(v) }), C.rock]]), alt);
+    return svg(114, phAxis(100, 0, 14, [[v.value - v.uncertainty, v.value + v.uncertainty, P('uncert')]], [[v.value, P('phoenix', { ph: numText(v) }), C.rock]]), alt);
   },
   // the beaker drawn to its two volumes
   'mars.soil_ratio'(alt) {
@@ -500,7 +507,7 @@ const PICTURES = {
   },
   'enceladus.ocean_ph_range'(alt) {
     const all = val('enceladus.ocean_ph_range'), a = val('enceladus.ocean_ph_2015'), b = val('enceladus.ocean_ph_2025');
-    return svg(140, phAxis(140, 6, 14, [[all.low, all.high, P('all_est')], [b.low, b.high, P('est2025')], [a.low, a.high, P('est2015')]], []), alt);
+    return svg(150, phAxis(140, 6, 14, [[all.low, all.high, P('all_est')], [b.low, b.high, P('est2025')], [a.low, a.high, P('est2015')]], []), alt);
   },
   // carbonate against bicarbonate, Earth beside Enceladus
   'worked.carbonate_ratio_enceladus'(alt) {
@@ -614,9 +621,9 @@ const PICTURES = {
       const x = X(v), up = i % 2 === 0;
       b += `<line x1="${x}" y1="52" x2="${x}" y2="68" stroke="${col}" stroke-width="3"/>`
         + text(x, up ? 40 : 90, P(k), { anchor: 'middle', fill: col, size: 12 })
-        + text(x, up ? 24 : 106, esc(withUnit(path)), { anchor: 'middle', fill: col, size: 12 });
+        + text(x, up ? 22 : 108, esc(withUnit(path)), { anchor: 'middle', fill: col, size: 12 });
     });
-    return svg(116, b, alt);
+    return svg(118, b, alt);
   },
   // the swinging part of Jupiter's field at Europa, reversing every half cycle
   'europa.field_reversal'(alt) {
@@ -624,7 +631,7 @@ const PICTURES = {
     for (let i = 0; i <= 200; i++) { const x = 30 + i * 2.1, y = 70 - 42 * Math.sin(i / 200 * Math.PI * 4); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
     let b = `<line x1="30" y1="70" x2="460" y2="70" stroke="${C.line}"/>` + `<path d="${d}" fill="none" stroke="${C.accent}" stroke-width="2.5"/>`;
     for (let k = 1; k <= 3; k++) b += circle(30 + k * 105, 70, 4, C.amber);
-    b += text(30, 14, P('field'), { fill: C.ink2 }) + text(460, 134, P('time') + ' →', { anchor: 'end', fill: C.ink2 })
+    b += text(30, 18, P('field'), { fill: C.ink2 }) + text(460, 134, P('time') + ' →', { anchor: 'end', fill: C.ink2 })
       + text(135, 134, P('reversal', { p: withUnit('europa.field_reversal') }), { fill: C.amber });
     return svg(142, b, alt);
   },
@@ -873,7 +880,10 @@ export function explainHTML(path, v, vars) {
   if (v.source) head += srcLine(v, t('panel.source'));
   for (const p of Object.values(also)) { const x = val(p); head += srcLine(x, `${t('panel.source')} (${x.value})`); }
   rows.push(head);
-  if (PICTURES[path] && has(`${base}.alt`)) rows.push(section(t('explain.head_picture'), PICTURES[path](t(`${base}.alt`))));
+  if (PICTURES[path] && has(`${base}.alt`)) {
+    bump = path in PICTURES4 ? 0 : 3;
+    try { rows.push(section(t('explain.head_picture'), PICTURES[path](t(`${base}.alt`)))); } finally { bump = 0; }
+  }
   if (has(`${base}.why`)) rows.push(section(t('explain.head_why'), `<p>${esc(t(`${base}.why`, vars))}</p>`));
   // the working every student is expected to follow
   const work = steps(base, 's', 'f', vars);

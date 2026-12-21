@@ -134,7 +134,7 @@ dialog form { margin-top: 16px; }
 #zoom-body { max-height: 74vh; overflow-y: auto; padding-right: 6px; }
 .exbox .ex-val { font-family: var(--mono); font-size: 17px; }
 .exbox .ex-head { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.exbox .pic { display: block; width: 100%; height: auto; max-width: 480px; font-family: var(--sans); }
+.exbox .pic { display: block; width: 100%; height: auto; max-width: 720px; font-family: var(--sans); }
 .exbox .formula { margin: 8px 0 12px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--hair); border-radius: 6px; overflow-x: auto; }
 .exbox .formula .katex-display { margin: 0; }
 .exbox .katex { font-size: 1.08em; color: var(--ink); }
