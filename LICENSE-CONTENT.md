@@ -7,5 +7,5 @@ International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/l
 
 This covers the files in data/, the README and any lesson materials added later. You may share and adapt
 them for any purpose, provided you give appropriate credit, link to the license, and indicate if changes
-were made. The code is under the MIT licence (LICENSE). Third-party material keeps its own licence
+were made. The code is under the MIT license (LICENSE). Third-party material keeps its own license
 (THIRD-PARTY-NOTICES.md).

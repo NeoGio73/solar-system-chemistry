@@ -18,8 +18,8 @@ Read this at the start of every session, before changing any code.
    double-clicked `index.html` works. The surface maps are classic scripts too (`maps/`). Do not switch to ES
    modules, `fetch()` of data, or CDN links.
 8. **Accessibility.** Everything works by keyboard with a visible focus ring; the Text view tab describes
-   the 3D view; colour is never the only signal (salt-rich grains are diamonds, salt-poor grains are round);
-   honour `prefers-reduced-motion`.
+   the 3D view; color is never the only signal (salt-rich grains are diamonds, salt-poor grains are round);
+   honor `prefers-reduced-motion`.
 9. **Graphics tiers** (Ultra, High, Medium, Low) are one table in `src/engine.js`. Text and numbers are identical
    in all tiers. The start-screen check follows the owner's Daughter game (CHM1025 repository); it measures higher
    tiers with the Medium maps and downloads only the maps of the tier it settles on. Tier switches queue (`setTier`).
