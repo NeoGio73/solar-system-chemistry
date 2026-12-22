@@ -2,6 +2,8 @@
 
 <a href="https://neogio73.github.io/solar-system-chemistry/"><img src="images/enceladus-spray.jpg" alt="Enceladus in the 3D view, with the spray of ice grains rising from its south pole and Saturn behind; tagged Not to scale." width="100%"></a>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25504594.svg)](https://doi.org/10.5281/zenodo.25504594)
+
 Four free browser lessons that teach chemistry on other worlds with real mission data. Each is the material
 for an astroEDU activity (ages 16–19, secondary and first-year university chemistry), and all four share this
 one tool. Start at the landing page: <https://neogio73.github.io/solar-system-chemistry/>.
@@ -79,6 +81,15 @@ to it are sent on to `salt/`.
   overlap at phone and tablet sizes. Needs Python Playwright; it uses Chrome if installed at
   `/usr/bin/google-chrome`, the browser named in `CHROME` if set, and otherwise Playwright's own Chromium
   (`python3 -m playwright install chromium`, on Windows, macOS or Linux).
+
+## Citing it
+
+Picione, J. *Ocean Worlds: four browser lessons on the chemistry of the solar system* (version 1.0.0), 2026.
+Zenodo. <https://doi.org/10.5281/zenodo.25504594>
+
+That DOI always leads to the newest version; version 1.0.0 alone is <https://doi.org/10.5281/zenodo.25504595>.
+Each release is archived on Zenodo, with an offline ZIP of the whole tool attached to its
+[GitHub release](https://github.com/NeoGio73/solar-system-chemistry/releases). The details are in `CITATION.cff`.
 
 ## Credits and licenses
 

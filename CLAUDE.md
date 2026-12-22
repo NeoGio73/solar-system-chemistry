@@ -78,6 +78,11 @@ After any change, the browser test must show no three.js warnings at any tier.
   `src/spectroscope.js`; the close-ups are `src/lightzooms.js`; the Sun and Jupiter scenes are `src/sun.js` and
   `src/jupiter.js` (no new maps: Jupiter uses lesson 1's). Pre-lab `light/prelab/` from `src/prelab-light.js`. Words in
   `light` of `strings.en.json`; line lists and levels in `spectra` of `worlds.json` (NIST).
+- Releases: `python3 tools/release.py` builds `dist/ocean-worlds-<version>.zip` (the version is in `config.json`,
+  `CITATION.cff`, `package.json` and `.zenodo.json`). The owner publishes the GitHub release (tag `v<version>`, ZIP
+  attached; this session cannot create releases), and Zenodo archives it. DOI for all versions (cite this):
+  10.5281/zenodo.25504594; version 1.0.0 (Dec 21, 2026): 10.5281/zenodo.25504595. The landing page shows the DOI
+  from `config.json` (hidden with ?review=1). A fix after a release is a new version (1.0.1), never a changed 1.0.0.
 - astroEDU (reply of Dec 21, 2026): each activity must be tested in a classroom before it is submitted; no anonymized
   copy is needed; several activities may share this tool; AI use must be stated in the submission; the tool must stay
   available for years. Lesson 1 is submitted after its Spring 2027 pilot, then lessons 2, 3 and 4, one at a time.

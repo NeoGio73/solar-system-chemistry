@@ -53,5 +53,7 @@ $('about').innerHTML = [
   t('about.licence'),
 ].map((s) => `<p>${esc(s)}</p>`).join('')
   + `<p><a href="${esc(CONFIG.repository)}/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">${esc(H('credits'))}</a>`
-  + (rev ? '' : ` · <a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(H('code'))}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a>`) + '</p>';
+  + (rev ? '' : ` · <a href="${esc(CONFIG.repository)}" target="_blank" rel="noopener">${esc(H('code'))}</a> · <a href="${esc(CONFIG.orcid)}" target="_blank" rel="noopener">ORCID</a>`) + '</p>'
+  // the archived release (Zenodo); hidden in review mode, since the record names the author
+  + (rev || !CONFIG.doi ? '' : `<p><a href="https://doi.org/${esc(CONFIG.doi)}" target="_blank" rel="noopener">${esc(H('cite', { doi: CONFIG.doi }))}</a></p>`);
 window.__home = { ready: true };

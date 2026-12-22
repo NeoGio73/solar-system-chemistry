@@ -3045,6 +3045,7 @@
     "about_head": "About",
     "not_to_scale": "The 3D views are not to scale: sizes and distances are drawn so they can be seen.",
     "credits": "Credits for the NASA and USGS images",
+    "cite": "Cite: DOI {doi}",
     "code": "Source code"
   }
 }

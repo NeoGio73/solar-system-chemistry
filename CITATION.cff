@@ -10,6 +10,14 @@ authors:
     affiliation: Daytona State College
     orcid: "https://orcid.org/0009-0007-9182-9664"
 license: MIT
+doi: 10.5281/zenodo.25504594
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25504594
+    description: "All versions (resolves to the newest)"
+  - type: doi
+    value: 10.5281/zenodo.25504595
+    description: "Version 1.0.0"
 repository-code: "https://github.com/NeoGio73/solar-system-chemistry"
 url: "https://neogio73.github.io/solar-system-chemistry/"
 keywords:
